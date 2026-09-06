@@ -989,6 +989,7 @@ state can influence Cyclops.
 | A Manaic Surface response | `ManaicSystem` calls an opted-in Surface's response API | Surface/Reflection owns pulse time/meaning and feeds its current scalar into a per-Surface `ScalarInfluenceTarget` | Surface-owned decay removes the identified contribution; `ReflectionSystem.reset()` or session discard clears the target |
 | A Reflection frame's resolved sources | `ReflectionSystem.update()` (every render frame) | `ReflectionSystem._lastFrame` (recomputed, replaced wholesale each frame) | Nothing to "stop" — it's recomputed, never accumulated |
 | A Scene binding's cooldown timestamp | First successful `triggerEvent` for that binding | `SceneSystem.instance.cooldowns` (a `Map`, keyed by the binding object) | Discarded wholesale on `exit()`/`reset()` — never persisted |
+| A temporary translation-follow relationship | Explicit Scene spatial response | `SpatialCommitSystem._translationFollows`; Presentation stores only its resolved named offset | Explicit release/transfer, or `SpatialCommitSystem.reset()` on Stop |
 | A Play session's whole system stack | `PlayMode.start()` | `PlayMode`'s own fields (`this.world`/`this.audio`/etc.) | `PlayMode.stop()` — every field explicitly disposed/nulled |
 | A Zilo VIBE listening observation/decision | Genuine browser playback, completion/departure, like, measured sample, or VIBE request | `ZiloVibeContinuityMemory`; bounded factual track evidence plus session-only active/decision provenance | Zilo product memory may restore factual evidence by exact track identity; active/pending/decisions restart clean; never persisted to MapData |
 | A Zilo current-track identity presentation | Current track preparation plus sufficient genuine four-band evidence; committed only at arrival | `ZiloTrackIdentity` owns the transient authored-choice record; Presentation/Infinite Colour/Light/Surface/Reflection own the selected visible response | Transition settle, display Stop/reset, or replacement clears it; exact re-import may recompute it from durable factual evidence; never persisted to World/MapData |
@@ -1191,12 +1192,42 @@ Motion (one authored clip + one playhead)
 ```
 
 Authored MapData remains the starting truth; Play/Zilo build a runtime clone,
-and STOP discards the clone. SpatialCommitSystem has no update loop,
+and STOP discards the clone. Its commit path has no independent clock,
 destination, velocity, route, facing, controller, collision, physics or
 navigation meaning. Move Network ignores a paused carrier for current-Move
 observation and otherwise remains unchanged. Opposite turn/reach performances
 make facing visually meaningful at both stations without claiming persistent
 orientation truth.
+
+Workshop Hoist Handoff v1 earns one adjacent relationship without changing
+that ownership. `SpatialCommitSystem` can explicitly establish a transient
+translation follow from ordinary follower entities to one ordinary carrier
+entity and one existing Motion slot. Establishment records the carrier's
+current sample as a baseline, so pickup does not teleport. Its render-clock
+`update(nowMs)` samples that already-owned Motion and hands Presentation only a
+resolved named translation contribution; it owns no new clock or animation.
+
+When the carrier is spatially committed, each follower advances by exactly its
+currently inherited delta and the relationship rebases to zero. Explicit
+release performs the same final follower commit before deleting the old
+carrier relationship. A follower cannot silently replace one active carrier
+with another. Matching Compound anchors move only when all ordinary children
+receive the same delta. Thus transfer is:
+
+```text
+Hoist A Motion → Presentation sample
+  → SpatialCommitSystem temporary translation follow
+  → cargo Presentation offset
+  → explicit commit/release → cargo runtime World position
+  → explicit establish on Hoist B
+```
+
+Motion and rendering ownership never transfer. Compound remains arrangement,
+not a transform hierarchy. Scene conducts only explicit establish/release/
+commit calls. Runtime relation ids, baselines, offsets and bounded provenance
+are absent from MapData and cleared at Stop. Rotation inheritance, scale
+inheritance, persistent parenting, skeletons, sockets/grips, inventory,
+physics joints and constraint solving are not part of the seam.
 
 | System | Author (Map UI) | Save | Load | Play | Stop clean | Tested |
 |---|---|---|---|---|---|---|
@@ -1208,7 +1239,7 @@ orientation truth.
 | Motion (authored clips) | ✅ via Motion tool; saved clips are registry-discovered and adopted into Map | ✅ full adopted definition | ✅ | ✅ | ✅ | ✅ production-asset gates + `validation/production-authoring.html` |
 | Audio Source instance (loop definition/gain/state/position) | ✅ (registry-backed Inspector) | ✅ | ✅ | ✅ (real spatial Voice) | ✅ (AudioContext disposed; authored World unchanged) | ✅ `validation/audio-map-authoring.html` |
 | AudioAsset/Definition/Effect content | code-authored, not Map-authored | n/a | n/a | ✅ | ✅ | current Audio Map/campfire/provenance product gates; deeper definition coverage is historical |
-| Scene bindings (event/cooldown/responses; Motion base slot/hold/resume; explicit spatial commit) | ✅ (ScenePanel; existing ambient/transient plus the earned options only) | ✅ | ✅ | ✅ | ✅ (runtime cooldowns/trace/paused samples/commits never written back) | ✅ `validation/integrity-scene-panel.html` + maintenance/two-station gates |
+| Scene bindings (event/cooldown/responses; Motion base slot/hold/resume; explicit spatial commit and transient translation follow/release) | ✅ (ScenePanel; existing ambient/transient plus the earned options and carrier id only) | ✅ | ✅ | ✅ | ✅ (runtime cooldowns/trace/paused samples/commits/relationships never written back) | ✅ `validation/integrity-scene-panel.html` + maintenance/two-station/workshop gates |
 | Scene environment (ambient light/emitter/audio) | id-list only, authored in `sceneSeed.js`, not the Map UI | ✅ (as part of sceneDefinition when overridden) | ✅ | ✅ | ✅ | ✅ Scene panel/provenance/compound product gates |
 | Mechanical Eye v1 composition (8 geometry/Surface parts + Point Light + 6 performances) | ✅ (ordinary parts can be placed, collected into a user-created reusable composition, and bound through Motion/Scene) | ✅ | ✅ | ✅ (real Motion/Light/Reflection/Scene stack) | ✅ (byte-identical) | ✅ `validation/mechanical-eye-production.html` (25/25) + production-authoring gate |
 | Eye Semantic Performance V0 (optional event/state bindings + LOOK/BLINK/PUPIL channels) | ✅ (small Eye panel; registered Motion references; normal undo/redo) | ✅ (rules only) | ✅ (instances empty) | ✅ (real EventBus/Action input + existing Motion/Presentation; same MapData in Zilo) | ✅ (instances/channel owners cleared; byte-identical rules) | ✅ `validation/eye-semantic-performance-v0.html` (26/26) |
@@ -1223,6 +1254,7 @@ orientation truth.
 | Maintenance / Interaction Vignette v1 (13 Moves, 78 links, ten-step manual route, one ordinary console) | ✅ existing Motion/Map/Scene/Choreography/Inspector; Scene exposes base slot + hold | ✅ target, clips, Scene/Manaic/network definitions only; no sampled offset/operation/route cursor | ✅ Move/phase/link → request → Scene/Motion and operate → Manaic → Light/Surface | ✅ real reload | ✅ byte-identical; restart at IDLE with empty route/operation history | ✅ `validation/drawplayer-maintenance-vignette.html` (43/43; complete suite 978/978) |
 | Two-Station Spatial Continuity v1 (15-Move-ID manual route; two ordinary stations) | ✅ existing Map/Motion/Scene/Choreography plus explicit spatial commit/resume authoring | ✅ authored/current/presented position separated; current commits exist only in runtime World | ✅ Move/phase → Scene → Motion sample → spatial delta → World; operation → Manaic → local owners | ✅ real reload | ✅ byte-identical; fresh origin, empty commit/route history | ✅ `validation/drawplayer-two-station-vignette.html` (51/51; complete suite 1029/1029) |
 | Ordinary Cargo Handoff v1 (three-part non-character Compound; three stations) | ✅ existing Map/Compound/Motion/Scene plus unchanged spatial commit/resume | ✅ authored/current/presented position and grouped commit provenance | ✅ Scene → Motion sample → spatial delta → World; explicit handoff → Manaic → local Light/Surface | ✅ real reload | ✅ byte-identical; fresh source, empty playhead/commit history | ✅ `validation/cargo-handoff-v1.html` (40/40; complete suite 1069/1069) |
+| Workshop Hoist Handoff v1 (two independent mechanisms; one cargo) | ✅ existing Compound/Motion/Scene/Manaic plus earned transient translation follow | ✅ carrier Motion → inherited offset → Spatial Commit → cargo World; explicit release/accept and local receiver provenance | ✅ real authoring-form edit/undo/redo and reload | ✅ same cargo identity through A→B; no duplicated Motion/render ownership | ✅ byte-identical; fresh relationships/history/playheads empty | ✅ `validation/workshop-hoist-v1.html` (55/55; complete suite 1124/1124) |
 | Movement source V0 (`movement:committed`) | ✅ (existing Manaic source selector; Movement itself has no effect UI) | ✅ (binding only; no past commit) | ✅ | ✅ (real Movement owner) | ✅ | ✅ `validation/movement-source-v0.html` (24/24) |
 | Reactive-world compound proof Map | ✅ (ordinary palette/Inspector/Particle/Manaic/Scene controls) | ✅ | ✅ | ✅ | ✅ (explicit owner cleanup; byte-identical) | ✅ `validation/reactive-world-compound-v0.html` (34/34) |
 | Perceptable-facing showcase Map | ✅ (ordinary paint/placement/Inspector/Particle/Manaic/Scene controls) | ✅ | ✅ | ✅ (clean pixels plus debug provenance) | ✅ (byte-identical) | ✅ `validation/perceptable-showcase-v0.html` (31/31) |

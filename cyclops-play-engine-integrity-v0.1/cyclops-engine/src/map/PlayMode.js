@@ -21,7 +21,7 @@
 import { Engine } from '../engine/Engine.js?v=reactive-compound-v0-1';
 import { GameLoop } from '../engine/GameLoop.js';
 import { Camera } from '../rendering/Camera.js?v=reflection-v0-6';
-import { PresentationSystem } from '../presentation/PresentationSystem.js?v=two-station-v1-2';
+import { PresentationSystem } from '../presentation/PresentationSystem.js?v=workshop-hoist-v1-1';
 import { DepthSystem } from '../presentation/DepthSystem.js';
 import { LightSystem } from '../presentation/LightSystem.js?v=propagation-v0-1';
 import { ParticleSystem } from '../presentation/ParticleSystem.js?v=manaic-v0-1';
@@ -31,8 +31,8 @@ import { startAuthoredAudioSources } from '../audio/startAuthoredAudioSources.js
 import { startAmbientMotion } from '../presentation/ambientMotion.js';
 import { startDepthPlacement } from '../presentation/depthPlacement.js';
 import { ObservationSystem } from '../observation/ObservationSystem.js';
-import { SceneSystem } from '../scene/SceneSystem.js?v=two-station-v1-2';
-import { SpatialCommitSystem } from '../spatial/SpatialCommitSystem.js?v=two-station-v1-2';
+import { SceneSystem } from '../scene/SceneSystem.js?v=workshop-hoist-v1-1';
+import { SpatialCommitSystem } from '../spatial/SpatialCommitSystem.js?v=workshop-hoist-v1-1';
 import { ManaicSystem } from '../manaic/ManaicSystem.js?v=scene-manaic-1';
 import { EyePerformanceSystem } from '../eye/EyePerformanceSystem.js?v=eye-semantic-v0-2';
 import { InputSystem } from '../input/InputSystem.js';
@@ -236,6 +236,7 @@ export class PlayMode {
                 const nowMs = performance.now();
                 this.camera.follow(this.player.position, 1 / 60);
                 this.eye.update(nowMs);
+                this.spatial?.update(nowMs);
                 this.presentation.update(nowMs);
                 this.moveNetwork?.update(nowMs);
                 this.depth.update();

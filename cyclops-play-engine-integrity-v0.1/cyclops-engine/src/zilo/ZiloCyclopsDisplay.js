@@ -8,12 +8,12 @@ import { createCompoundInstance } from '../content/CompoundRegistry.js?v=product
 import { getEntityDefinition } from '../content/ContentRegistry.js';
 import { CanvasRenderer } from '../rendering/CanvasRenderer.js?v=zilo-composition-output-v1';
 import { Camera } from '../rendering/Camera.js?v=reflection-v0-6';
-import { PresentationSystem } from '../presentation/PresentationSystem.js?v=two-station-v1-1';
+import { PresentationSystem } from '../presentation/PresentationSystem.js?v=workshop-hoist-v1-1';
 import { LightSystem } from '../presentation/LightSystem.js?v=propagation-v0-1';
 import { ParticleSystem } from '../presentation/ParticleSystem.js?v=manaic-v0-1';
 import { ReflectionSystem } from '../presentation/ReflectionSystem.js?v=propagation-v0-1';
-import { SceneSystem } from '../scene/SceneSystem.js?v=two-station-v1-1';
-import { SpatialCommitSystem } from '../spatial/SpatialCommitSystem.js?v=two-station-v1-1';
+import { SceneSystem } from '../scene/SceneSystem.js?v=workshop-hoist-v1-1';
+import { SpatialCommitSystem } from '../spatial/SpatialCommitSystem.js?v=workshop-hoist-v1-1';
 import { ObservationSystem } from '../observation/ObservationSystem.js';
 import { EventBus } from '../events/EventBus.js';
 import { Engine } from '../engine/Engine.js?v=reactive-compound-v0-1';
@@ -506,6 +506,7 @@ export class ZiloCyclopsDisplay {
         const nowMs = performance.now();
         this.audioExpression?.update(this.audioSignalSource?.() ?? null, nowMs);
         this.eye.update(nowMs);
+        this.spatial?.update(nowMs);
         this.presentation.update(nowMs);
         this.manaic.update(nowMs);
         this.light.update(nowMs);

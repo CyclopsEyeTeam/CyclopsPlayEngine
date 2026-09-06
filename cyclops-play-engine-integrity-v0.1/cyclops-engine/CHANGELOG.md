@@ -2,6 +2,39 @@
 
 ## Migration audit — 2026-09-06
 
+### Added — Workshop Hoist Handoff v1
+
+- Built two independent ordinary reusable mechanisms around the existing
+  three-part cargo: Hoist A is a horizontal gantry and Hoist B is a vertical
+  lift. One cargo identity is explicitly picked up, carried, released,
+  accepted by the second mechanism, carried again, and placed.
+- Creation first attempted existing Motion/Presentation/Spatial Commit. It
+  proved the blocking gap precisely: without copying every carrier Motion
+  track onto every cargo child, an independent cargo entity could not share a
+  carrier's live displacement. Promoted only a transient translation-follow
+  relationship inside `SpatialCommitSystem`.
+- The relationship transfers no Motion/rendering ownership and creates no
+  hierarchy. Establish/release are explicit Scene responses; carrier commits
+  advance follower World positions and Compound anchors once; release commits
+  the current inherited delta before removing the old carrier. Presentation
+  consumes only a resolved named offset.
+- Added the matching Scene authoring controls (effect plus carrier entity id),
+  normal whole-Scene undo/redo, missing-carrier warnings, bounded spatial
+  provenance, and render-clock sampling in Map, Scene and Zilo composition
+  roots. Runtime relationships never enter MapData and Stop clears them.
+- Added a restrained authored workshop environment using existing Surface,
+  Reflection, Point Light, Infinite Colour, Manaic and a six-particle contact
+  burst. There is no HoistSystem, CargoSystem, TransportSystem, parent,
+  socket, inventory, physics, rotation or scale seam.
+- Added `validation/workshop-hoist-v1.html`: 55 focused real-UI checks covering
+  authoring, partial release, both interruption/resume cycles, explicit
+  transfer, old/new carrier independence, cumulative World truth, no duplicate
+  identity or displacement, provenance, save/reload, and byte-identical
+  Stop/restart. Complete validation is **1124/1124**.
+- Pressure decisions: temporary moves-with and translation inheritance
+  **EARNED**; rotation inheritance, scale inheritance, persistent hierarchy,
+  and sockets/grips **NOT EARNED**.
+
 ### Added — Ordinary Cargo Handoff v1
 
 - Built one reusable three-part mechanical cargo Compound and three ordinary
@@ -36,7 +69,7 @@
   honest current location. Promoted `SpatialCommitSystem`, a single explicit
   operation that samples one existing Motion slot, rebases its translation,
   and commits only that delta into the disposable runtime World's ordinary
-  entity positions. It has no update loop, destination, velocity, facing,
+  entity positions. It has no independent clock, destination, velocity, facing,
   route, controller, navigation or physics ownership.
 - Scene now authors/conducts `commit-motion-translation`; Motion retains its
   original playhead and can resume a matching paused carrier. Move Network

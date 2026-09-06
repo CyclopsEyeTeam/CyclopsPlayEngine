@@ -92,7 +92,7 @@ export const RESPONSE_SYSTEMS = [
     { id: 'particles', label: 'Particles' },
     { id: 'surface', label: 'Surface' },
     { id: 'audio', label: 'Audio' },
-    { id: 'spatial', label: 'World spatial commit' },
+    { id: 'spatial', label: 'World spatial relationship / commit' },
 ];
 
 export class SceneSystem {
@@ -395,17 +395,30 @@ export class SceneSystem {
 
     _dispatchSpatial(response, payload, cause) {
         if (!this.spatialCommitSystem) return false;
-        if (response.effect !== 'commit-motion-translation') {
-            console.warn(`[SceneSystem] unknown spatial effect "${response.effect}" — skipping safely`, response);
-            return false;
-        }
         const targets = this._resolveTargets(response);
         if (targets.length === 0) return false;
-        return this.spatialCommitSystem.commitPresentedTranslation(targets, {
-            slot: response.slot ?? 'ambient',
-            pause: response.pause !== false,
-            cause,
-        }) !== null;
+        switch (response.effect) {
+            case 'commit-motion-translation':
+                return this.spatialCommitSystem.commitPresentedTranslation(targets, {
+                    slot: response.slot ?? 'ambient',
+                    pause: response.pause !== false,
+                    cause,
+                }) !== null;
+            case 'establish-translation-follow':
+                return this.spatialCommitSystem.establishTranslationFollow(targets, {
+                    carrierId: response.carrierId,
+                    slot: response.slot ?? 'ambient',
+                    cause,
+                }) !== null;
+            case 'release-translation-follow':
+                return this.spatialCommitSystem.releaseTranslationFollow(targets, {
+                    cause,
+                    commit: response.commit !== false,
+                }) !== null;
+            default:
+                console.warn(`[SceneSystem] unknown spatial effect "${response.effect}" — skipping safely`, response);
+                return false;
+        }
     }
 
     _dispatchManaic(response, payload, cause) {
@@ -516,6 +529,7 @@ export class SceneSystem {
                 system: r.system,
                 effect: r.effect ?? r.responseName ?? r.motionClip ?? null,
                 target: r.targetId ?? r.targetTag ?? r.positionEntity ?? null,
+                carrierId: r.carrierId ?? null,
             })),
         }));
     }

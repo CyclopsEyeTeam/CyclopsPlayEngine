@@ -18,7 +18,7 @@ import { Engine } from '../engine/Engine.js?v=reactive-compound-v0-1';
 import { GameLoop } from '../engine/GameLoop.js';
 import { Camera } from '../rendering/Camera.js';
 import { CanvasRenderer } from '../rendering/CanvasRenderer.js';
-import { PresentationSystem } from '../presentation/PresentationSystem.js?v=two-station-v1-1';
+import { PresentationSystem } from '../presentation/PresentationSystem.js?v=workshop-hoist-v1-1';
 import { DepthSystem } from '../presentation/DepthSystem.js';
 import { LightSystem } from '../presentation/LightSystem.js?v=propagation-v0-1';
 import { ParticleSystem } from '../presentation/ParticleSystem.js?v=manaic-v0-1';
@@ -33,8 +33,8 @@ import { ContextMenu } from '../ui/ContextMenu.js';
 import { DebugOverlay } from '../ui/DebugOverlay.js?v=reactive-compound-v0-1';
 import { InventoryPanel } from '../ui/InventoryPanel.js';
 import { Toast } from '../ui/Toast.js';
-import { SceneSystem } from './SceneSystem.js?v=two-station-v1-1';
-import { SpatialCommitSystem } from '../spatial/SpatialCommitSystem.js?v=two-station-v1-1';
+import { SceneSystem } from './SceneSystem.js?v=workshop-hoist-v1-1';
+import { SpatialCommitSystem } from '../spatial/SpatialCommitSystem.js?v=workshop-hoist-v1-1';
 
 const gameRoot = document.getElementById('game-root');
 const canvas = document.getElementById('game-canvas');
@@ -168,6 +168,7 @@ function boot() {
             camera.follow(player.position, 1 / 60);
 
             const presentationStart = performance.now();
+            spatialCommitSystem.update(nowMs);
             presentationSystem.update(nowMs);
             depthSystem.update();
             manaicSystem.update(nowMs);

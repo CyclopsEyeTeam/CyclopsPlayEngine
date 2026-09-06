@@ -2160,9 +2160,10 @@ rewrite the authored logical composition. Run
 ownership, product,
 library, playback-event, rendering, reload, and lifecycle proof. With the
 DrawPlayer Mark I, Mark II, Move Network v1, Maintenance Vignette and
-Two-Station Spatial Continuity and Ordinary Cargo Handoff creation gates, the 774 non-Zilo
+Two-Station Spatial Continuity, Ordinary Cargo Handoff and Workshop Hoist
+Handoff creation gates, the 829 non-Zilo
 checks and 295 Zilo checks are green: current executable validation is
-**1069/1069**.
+**1124/1124**.
 `validation/all.html` runs every assertion-bearing browser suite
 sequentially from one page.
 
@@ -2302,7 +2303,7 @@ seam: on an explicit Scene response it samples one existing Motion slot,
 rebases that slot so the image does not move twice, and adds the sampled
 translation to the disposable Play World's ordinary entity positions. Motion
 still owns the clip and playhead; Presentation still owns the live sample;
-World owns current runtime position. The system has no update loop,
+World owns current runtime position. The commit path has no independent clock,
 destination, velocity, facing, controller, route, navigation or physics.
 Authored starting position remains unchanged and STOP still discards the whole
 runtime clone.
@@ -2343,6 +2344,42 @@ Authored, current World and presented positions remain inspectably distinct;
 STOP and restart restore the saved MapData byte-identically. This supplies the
 non-character evidence needed to classify Spatial Commit as general Cyclops
 runtime language rather than a DrawPlayer mechanism.
+
+### Workshop Hoist Handoff v1 — temporary translation relationship
+
+`src/content/seed/workshopHoistVignette.js` creates two independent ordinary
+mechanisms and reuses the mechanical cargo vocabulary. Hoist A is a five-part
+horizontal gantry; Hoist B is a six-part vertical receiving lift. Three
+ordinary station areas use the existing Surface/Reflection, Point Light,
+Infinite Colour, Manaic and Particle systems to make pickup, transfer and
+placement readable without obscuring the spatial proof.
+
+Creation exposed one blocking limitation in the previous language. A cargo
+entity could be committed after its own Motion, but remaining carried by a
+different ordinary entity required manually copying that carrier's live
+Motion displacement onto every cargo child. `SpatialCommitSystem` now owns the
+smallest general answer: an explicit, transient, translation-only follow
+relationship. It samples the carrier's existing Motion slot relative to the
+moment of pickup, asks Presentation to compose only the resolved offset, and
+commits that delta into the follower's runtime World position whenever the
+carrier commits or the follower is released.
+
+Scene authors `establish-translation-follow` and
+`release-translation-follow` alongside the existing
+`commit-motion-translation`. A follower must be released before a different
+carrier can accept it, so transfer is observable and deterministic. Motion and
+rendering ownership never transfer; children remain ordinary entities;
+matching Compound anchors advance once; Stop clears every relation and the
+authored MapData stays byte-identical.
+
+Focused validation is **55/55** and the complete suite is **1124/1124**. It
+includes release after partial travel, both interruption/resume cycles, old
+carrier movement after transfer, new carrier movement after final release,
+one persistent cargo identity, cumulative horizontal-plus-vertical World
+position, bounded provenance, real Scene-form undo/redo, save/reload and clean
+restart. This earns only temporary moves-with/translation inheritance.
+Rotation inheritance, scale inheritance, persistent parent hierarchy and
+sockets/grips remain explicitly unearned.
 
 Particle V0 and the later foundation gates are already included in the
 non-Zilo checks above. See `CYCLOPS-FOUNDATION-EXECUTION.md` for their audited

@@ -120,6 +120,15 @@ export class PresentationSystem {
         /** @type {Map<string, Record<string, {clip:object,startedAt:number,hold?:boolean}>>} */
         this._motion = new Map();
 
+        // SpatialCommitSystem's one earned runtime relationship seam:
+        // resolved TRANSLATION contributions only. Presentation does not
+        // know what a carrier, cargo, pickup or handoff means; it merely
+        // composes a named source's already-resolved offset with every
+        // other Presentation entry. The relationship itself and all World
+        // commits remain owned by SpatialCommitSystem.
+        /** @type {Map<string, Map<string, {x:number,y:number}>>} entityId -> sourceId -> translation */
+        this._spatialTranslation = new Map();
+
         // Cyclops Light (src/presentation/LightSystem.js): entityId -> this
         // frame's array of per-light colour-influence fragments currently
         // reaching this entity. Recomputed WHOLESALE every LightSystem tick
@@ -354,6 +363,46 @@ export class PresentationSystem {
         return relative;
     }
 
+    /** Set/replace one transient, resolved spatial translation contribution. */
+    setSpatialTranslation(entityId, sourceId, translation) {
+        if (!entityId || !sourceId) return false;
+        const x = Number.isFinite(translation?.x) ? translation.x : 0;
+        const y = Number.isFinite(translation?.y) ? translation.y : 0;
+        let sources = this._spatialTranslation.get(entityId);
+        if (!sources) {
+            sources = new Map();
+            this._spatialTranslation.set(entityId, sources);
+        }
+        sources.set(sourceId, { x, y });
+        return true;
+    }
+
+    /** Remove only one relationship contribution, never unrelated expression. */
+    clearSpatialTranslation(entityId, sourceId) {
+        const sources = this._spatialTranslation.get(entityId);
+        if (!sources) return false;
+        const removed = sources.delete(sourceId);
+        if (sources.size === 0) this._spatialTranslation.delete(entityId);
+        return removed;
+    }
+
+    /** Inspect the resolved contribution without exposing mutable state. */
+    getSpatialTranslation(entityId, sourceId = null) {
+        const sources = this._spatialTranslation.get(entityId);
+        if (!sources) return sourceId ? null : { x: 0, y: 0 };
+        if (sourceId) {
+            const value = sources.get(sourceId);
+            return value ? { ...value } : null;
+        }
+        let x = 0;
+        let y = 0;
+        for (const value of sources.values()) {
+            x += value.x;
+            y += value.y;
+        }
+        return { x, y };
+    }
+
     /**
      * Cyclops Light: replace WHOLESALE the set of colour-influence
      * fragments currently reaching `entityId` from any active light this
@@ -383,6 +432,7 @@ export class PresentationSystem {
         this._timed.clear();
         this._positional = [];
         this._motion.clear();
+        this._spatialTranslation.clear();
         this._light.clear();
         this._pendingAcknowledgeSince = null;
     }
@@ -610,8 +660,20 @@ export class PresentationSystem {
         const timed = this._timed.get(entityId);
         if (timed) entries.push(...timed);
         entries.push(...this._motionEntries(entityId, nowMs));
+        entries.push(...this._spatialTranslationEntries(entityId));
         entries.push(...this._lightEntries(entityId));
         return entries;
+    }
+
+    _spatialTranslationEntries(entityId) {
+        const sources = this._spatialTranslation.get(entityId);
+        if (!sources) return [];
+        return [...sources.entries()]
+            .sort(([a], [b]) => a.localeCompare(b))
+            .map(([, value]) => ({
+                definition: { visual: { offsetX: value.x, offsetY: value.y } },
+                sustained: true,
+            }));
     }
 
     /**

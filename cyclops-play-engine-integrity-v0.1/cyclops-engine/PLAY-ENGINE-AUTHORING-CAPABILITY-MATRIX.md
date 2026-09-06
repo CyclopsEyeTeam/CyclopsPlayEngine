@@ -1,6 +1,6 @@
 # Play Engine Authoring Capability Matrix
 
-Repository reality after the Ordinary Cargo Handoff v1 creation pass.
+Repository reality after the Workshop Hoist Handoff v1 creation pass.
 “Runtime” means Cyclops can execute the capability. “Authorable” means a user
 can make or edit the relevant truth through the shipped Play Engine UI without
 editing source or JSON. Seeded content is evidence only; it is not counted as
@@ -17,7 +17,7 @@ UI authoring.
 | Particles | ✅ | ✅ placed emitters and Map-authored burst definitions | ✅ bounded metrics/provenance | ✅ definitions only | Workshop embers + Reactive World |
 | Spatial Audio Source | ✅ | ✅ loop, gain, state, position | ✅ | ✅ source config only | Workshop campfire + audio suite |
 | MotionClip | ✅ | ✅ in Cyclops Motion; saved clips can now be adopted into Map | ✅ tracks/playback | ✅ full adopted clip | `authoring-mechanism-arrive` |
-| Scene semantic bindings | ✅ | ✅ event, cooldown, receiver, registered effect/clip, Motion slot/hold/resume, explicit spatial commit | ✅ trigger result/provenance | ✅ | `authoring.mechanism-arrive` → Eye focus; two-station commit/resume |
+| Scene semantic bindings | ✅ | ✅ event, cooldown, receiver, registered effect/clip, Motion slot/hold/resume, explicit spatial commit and establish/release translation-follow | ✅ trigger result/provenance | ✅ | `authoring.mechanism-arrive` → Eye focus; two-station commit/resume; workshop transfer |
 | Compound placement | ✅ | ✅ registered and Map-authored definitions | ✅ anchor/children/owner | ✅ definition + instance | Workshop Eye/FAIR/RANDOM |
 | Create reusable composition from ordinary entities | ✅ | ✅ collect selections → name → create reusable | ✅ children stay ordinary | ✅ local offsets/params | Workshop Eye/FAIR/RANDOM |
 | Compound nesting / overrides / rotation / scale | — | — intentionally unsupported | — | — | Rejected as unearned |
@@ -29,6 +29,7 @@ UI authoring.
 | Mark II Maintenance / Interaction Vignette v1 | ✅ visual approach → stop/turn/reach → one operation → return/settle against an ordinary three-part console | ✅ existing Motion adoption, Scene form (including existing slot/hold), Choreography Web, Compound and Inspector controls; canonical composition recipe is content, not a new tool | ✅ Move/phase/link → request → Scene/Motion → `drawplayer.operate` → Manaic → Light/Surface | ✅ one MapData document; no route cursor, sampled travel, operation or receiver runtime | `validation/drawplayer-maintenance-vignette.html` 43/43; complete suite 978/978 |
 | Two-Station Spatial Continuity v1 | ✅ cumulative origin → A → B → settle, STOP/ATTENTION commit + same-playhead resume, opposite-side operations | ✅ existing Motion/Scene/Choreography controls plus one spatial-commit response and Motion resume checkbox | ✅ authored/current/presented position; commit cause/entity delta; Move request/phase; operation → Impulse → local receivers | ✅ authored stations/clips/Scene/network only; current positions, paused carriers, commit/route histories stay transient | `validation/drawplayer-two-station-vignette.html` 51/51; complete suite 1029/1029 |
 | Ordinary Cargo Handoff v1 | ✅ one non-character Compound travels SOURCE → CHECKPOINT → DESTINATION across horizontal and vertical legs with two interrupted same-playhead resumes | ✅ ordinary entity/Compound, Motion and Scene controls; no cargo UI or Move Network | ✅ authored/current/presented positions; Scene → sample → commit → World and handoff → Impulse → local receivers | ✅ cargo/stations/clips/Scene only; committed positions, paused playheads and histories stay transient | `validation/cargo-handoff-v1.html` 40/40; complete suite 1069/1069 |
+| Workshop Hoist Handoff v1 | ✅ one cargo identity moves with independent horizontal Hoist A, transfers explicitly, moves with vertical Hoist B, then remains placed while both carriers move independently | ✅ ordinary Entity/Compound/Motion plus Scene establish/release/commit controls and carrier id; no hoist/cargo UI | ✅ carrier Motion → inherited translation → commit → cargo World; establish/release/transfer and Manaic receiver provenance | ✅ authored mechanisms/cargo/clips/Scene only; active relationships, inherited offsets, commits and histories stay transient | `validation/workshop-hoist-v1.html` 55/55; complete suite 1124/1124 |
 | PLAY / STOP isolation | ✅ | ✅ | ✅ live owner traces | ✅ authored truth only | All production creations; byte-identical gates |
 | General geometry/path construction | ◐ ordinary circle/rect recipes; no path authoring language | ◐ registered parts can be arranged, but arbitrary geometry parameters require content definitions | ✅ | ✅ existing recipes | Sufficient for current mechanisms; future creation must earn more |
 
@@ -87,7 +88,7 @@ anchor when every child moved together, and records bounded provenance.
 
 Motion retains the single playhead and may resume the matching paused clip;
 Presentation retains sampling; World retains current spatial truth. There is
-no update loop, destination, speed, controller, path, navigation, physics,
+no independent clock, destination, speed, controller, path, navigation, physics,
 facing, second World or second clock. Authored starting positions remain
 serializable and STOP discards all committed runtime state byte-identically.
 
@@ -96,6 +97,30 @@ non-character Compound across two differently directed legs and two
 interrupt/resume cycles. Its shared entity tag is authored content, not a
 runtime owner. No additional seam was promoted; this is the independent
 generality evidence the original DrawPlayer task could not provide alone.
+
+## Earned seam in the Workshop Hoist Handoff pass
+
+**Temporary translation follow between ordinary entities.** Creation proved
+that a separately owned cargo could not travel with a carrier's existing live
+Motion without duplicating the carrier's displacement tracks onto cargo.
+`SpatialCommitSystem` now owns an explicit transient relationship from follower
+to carrier plus one existing Motion slot. Establishment samples a baseline so
+pickup cannot teleport. Each render update publishes only the current relative
+translation into Presentation. Carrier commit advances the follower's runtime
+World position once and rebases both offsets; release commits any remaining
+visible delta before removing the old carrier. A follower must be explicitly
+released before a different carrier can accept it.
+
+Motion ownership never moves to cargo. Presentation only composes the resolved
+named offset. World remains current-position truth. Compound remains authored
+arrangement. Scene's structured form authors only effect, target and carrier
+identity through the existing whole-definition undo stack. Runtime relations
+and bounded provenance never serialize and Stop clears them.
+
+The production result earns temporary moves-with and translation inheritance
+only. Rotation inheritance, scale inheritance, persistent hierarchy,
+skeletons, sockets/grips, inventory, physics joints and constraints remain
+unearned.
 
 ## Earned seams in the Production Authoring pass
 

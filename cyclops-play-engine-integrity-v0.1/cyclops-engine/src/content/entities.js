@@ -43,6 +43,10 @@ import './productionCompoundSeed.js?v=production-authoring-1';
 // shared authored tag; travel, time and commits remain owned by the existing
 // Motion/Presentation/Spatial systems.
 import './cargoHandoffContent.js?v=cargo-handoff-v1-1';
+// Workshop Hoist Handoff: two sets of ordinary mechanical renderable
+// definitions only. The content has no carrier/cargo runtime behaviour;
+// Scene + Motion + Spatial Commit compose that in the authored vignette.
+import './workshopHoistContent.js?v=workshop-hoist-v1-1';
 // Side-effect import: registers Cyclops Audio's authored definitions. Map
 // needs the same registry data as runtime so an Audio Source Inspector
 // dropdown is discovered from real content, never a hand-written UI list.

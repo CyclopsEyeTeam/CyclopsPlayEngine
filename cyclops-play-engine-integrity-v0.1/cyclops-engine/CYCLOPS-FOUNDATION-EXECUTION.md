@@ -912,3 +912,71 @@ this hardens the harness without extending effect lifetimes or relaxing any
 assertion. The checkout contains no standalone `test_*.js` runner files, so
 older Node-command results remain historical evidence rather than part of the
 current **760/760** total.
+
+## Workshop Hoist Handoff v1 — promoted 2026-09-06
+
+### Repository reality and creation result
+
+- Starting canonical remote-backed baseline: 28 browser assertion pages,
+  **1069/1069**, zero failures, Ordinary Cargo Handoff v1.
+- The existing Spatial Commit could truthfully rebase an entity's own Motion,
+  but an independent cargo object could not remain carried by a separately
+  moving mechanism without manually duplicating the carrier displacement onto
+  cargo. This was reproduced with two ordinary Compound mechanisms before any
+  relationship API was added.
+- Hoist A now performs a horizontal carry and Hoist B a vertical carry. The
+  same three ordinary cargo child ids survive explicit pickup, partial release,
+  interruption/resume, A release, B acceptance, second interruption/resume,
+  placement, and independent old/new carrier movement.
+
+### Smallest semantic delta
+
+- `SpatialCommitSystem` owns an explicit transient translation-follow
+  relationship: follower entity, carrier entity, existing Motion slot, and a
+  pickup-time sample baseline. It updates a resolved Presentation translation,
+  coherently commits followers when the carrier commits, and commits the live
+  remainder before release.
+- Scene conducts only `establish-translation-follow`,
+  `release-translation-follow`, and the prior
+  `commit-motion-translation`. The Map Scene form authors target and carrier id
+  using its existing whole-definition command/undo path.
+- Motion remains with each hoist; Presentation only composes the resolved
+  offset; World owns current runtime positions; Compound owns arrangement;
+  Manaic/Light/Surface/Particles own station expression. No relationship state
+  crosses MapData or Stop.
+
+### Important files
+
+Core changes are in `src/spatial/SpatialCommitSystem.js`,
+`src/presentation/PresentationSystem.js`, `src/scene/SceneSystem.js`,
+`src/map/ui/ScenePanel.js`, and the three composition-root update paths.
+Creation content is in `src/content/workshopHoistContent.js` and
+`src/content/seed/workshopHoistVignette.js`. Focused proof is
+`validation/workshop-hoist-v1.html` / `.js`.
+
+### Proof and promotion gate
+
+- Focused real authoring/runtime gate: **55/55**, zero failures.
+- Complete current browser suite: 29 pages, **1124/1124**, zero failures.
+- Proven path: author/edit carrier → undo/redo → save/reload → Play → partial
+  pickup/release → restart → A carry/interrupt/resume/commit/release → B
+  accept/carry/interrupt/resume/commit/place → both carriers move independently
+  → Stop → byte-identical authored truth → clean restart.
+- Bounded Spatial/Observation provenance shows carrier Motion, inherited
+  displacement, commit, release and new carrier identity. Repeated relationship
+  stress leaves no active relation and never serializes transient state.
+
+### Pressure decisions and next dependency
+
+- Temporary moves-with relationship: **EARNED**.
+- Translation inheritance: **EARNED**.
+- Rotation inheritance: **NOT EARNED**.
+- Scale inheritance: **NOT EARNED**.
+- Persistent parent hierarchy: **NOT EARNED**.
+- Sockets/grips: **NOT EARNED**.
+
+Do not extend the seam automatically. The next work must again be a real
+creation. A useful candidate is an ordinary workshop process that begins with
+the released cargo and proves whether independent machine action on that object
+is already expressible; it is not authorization for parenting, constraints,
+inventory, physics or another foundation phase.

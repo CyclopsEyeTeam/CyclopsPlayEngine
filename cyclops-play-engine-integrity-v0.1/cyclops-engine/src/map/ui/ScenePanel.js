@@ -30,7 +30,7 @@
 
 import { getSceneDefinition, listSceneDefinitions, registerSceneDefinition } from '../../scene/SceneRegistry.js';
 import { normalizeSceneDefinition } from '../../scene/SceneDefinition.js';
-import { RESPONSE_SYSTEMS } from '../../scene/SceneSystem.js?v=maintenance-vignette-v1-1';
+import { RESPONSE_SYSTEMS } from '../../scene/SceneSystem.js?v=workshop-hoist-v1-1';
 import { listEmitterDefinitions } from '../../particles/EmitterRegistry.js?v=particle-authoring-3';
 import { listMotionClips } from '../../motion/MotionClipRegistry.js?v=production-authoring-1';
 import { listAudioTargets } from '../../audio/AudioRegistry.js';
@@ -151,6 +151,9 @@ export class ScenePanel {
                 }
                 if (response.positionEntity && !world.getEntity(response.positionEntity)) {
                     warnings.push(`${binding.event}: ${response.system} position “${response.positionEntity}” is not in this map.`);
+                }
+                if (response.carrierId && !world.getEntity(response.carrierId)) {
+                    warnings.push(`${binding.event}: ${response.system} carrier “${response.carrierId}” is not in this map.`);
                 }
             }
         }
@@ -381,7 +384,7 @@ export class ScenePanel {
                 // fields (an effect id from one registry means nothing to
                 // another) — start that part clean rather than carrying
                 // stale, silently-wrong fields across the switch.
-                delete r.effect; delete r.motionClip; delete r.targetId; delete r.targetTag; delete r.positionEntity;
+                delete r.effect; delete r.motionClip; delete r.targetId; delete r.targetTag; delete r.positionEntity; delete r.carrierId;
                 delete r.slot; delete r.hold; delete r.resume; delete r.pause;
                 r.params = {};
             });
@@ -408,6 +411,13 @@ export class ScenePanel {
             line2.appendChild(this._smallTextField(field.label, response[field.key] ?? '', (value) => {
                 updateResponse((r) => { if (value) r[field.key] = value; else delete r[field.key]; });
             }));
+        }
+        if (response.system === 'spatial' && response.effect === 'establish-translation-follow') {
+            const carrierField = this._smallTextField('Carrier ID', response.carrierId ?? '', (value) => {
+                updateResponse((r) => { if (value) r.carrierId = value; else delete r.carrierId; });
+            });
+            carrierField.querySelector('input').dataset.spatialCarrier = 'true';
+            line2.appendChild(carrierField);
         }
         for (const field of this._paramFields(response.system)) {
             line2.appendChild(this._smallNumberField(field.label, response.params?.[field.key] ?? '', (value) => {
@@ -471,7 +481,7 @@ export class ScenePanel {
             resumeField.appendChild(resumeInput);
             line2.appendChild(resumeField);
         }
-        if (response.system === 'spatial') {
+        if (response.system === 'spatial' && response.effect !== 'release-translation-follow') {
             const slotField = document.createElement('label');
             slotField.className = 'cyclops-map-scene-panel__field';
             slotField.textContent = 'Motion slot: ';
@@ -524,7 +534,10 @@ export class ScenePanel {
         }
         select.value = current;
         select.addEventListener('change', () => {
-            updateResponse((r) => { r[field] = select.value; });
+            updateResponse((r) => {
+                r[field] = select.value;
+                if (response.system === 'spatial' && select.value !== 'establish-translation-follow') delete r.carrierId;
+            });
         });
         wrap.appendChild(select);
         if (current && !known) {
@@ -555,9 +568,15 @@ export class ScenePanel {
                 return listAudioTargets().map((t) => ({ id: t.id, label: `${t.label ?? t.id} (${t.kind})` }));
             case 'spatial':
                 // This is the complete deliberately-small public semantic
-                // surface of SpatialCommitSystem: one explicit commit, no
-                // destinations, routing, controller or physics vocabulary.
-                return [{ id: 'commit-motion-translation', label: 'Commit presented translation' }];
+                // surface of SpatialCommitSystem: explicit translation
+                // commit plus the one creation-earned temporary translation
+                // relationship. No destinations, hierarchy, sockets,
+                // routing, controller or physics vocabulary.
+                return [
+                    { id: 'commit-motion-translation', label: 'Commit presented translation' },
+                    { id: 'establish-translation-follow', label: 'Establish translation follow' },
+                    { id: 'release-translation-follow', label: 'Release translation follow' },
+                ];
             default:
                 return [];
         }

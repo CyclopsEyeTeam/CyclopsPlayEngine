@@ -1479,50 +1479,104 @@ navigation/pathfinding **NOT EARNED**; capability semantics **NOT EARNED**;
 persistent gate/world state beyond PLAY **NOT EARNED**. The current Move plus
 explicit links is sufficient for this one finite world situation.
 
+## DrawPlayer Mark III — Systemic World Participation v1
+
+`src/content/seed/drawplayerMarkIIIWorldVignette.js` evolves the exact Mark II
+character rather than replacing it. The same 18 ordinary child entities,
+Compound definition, body proportions, materials, authored movement vocabulary
+and Move Network identity participate in the complete existing workshop. The
+Map contains 107 ordinary entities and reuses the real cargo/controller, access
+gate, far-side relay, calibrated sample and near-side receiver; there are no
+simplified character-only copies.
+
+The authored route is:
+
+```text
+IDLE
+  → approach closed gate / interrupt / resume
+  → position + install the real cargo / open access
+  → cross / interrupt / resume
+  → approach + explicitly service the far-side relay
+  → interrupt / resume / complete work / release the existing sample
+  → acquire the sample with the real right hand
+  → interrupt pickup / resume
+  → turn + attention + crouch while carrying
+  → carry / interrupt / resume / STOP
+  → reposition + reinstall the same cargo / reopen access
+  → return / interrupt / resume
+  → approach existing receiver / explicit handoff + release
+  → walk away / settle
+```
+
+Character/world parity is exact at the ownership boundary:
+
+- travel: **SAME GENERAL PATH** — ordinary Motion clips conducted by Scene;
+- interruption: **SAME GENERAL PATH** — current named-slot sample and
+  same-playhead resume;
+- Spatial Commit: **SAME GENERAL PATH** — `SpatialCommitSystem` advances
+  disposable World position and grouped Compound children;
+- gate availability: **SAME GENERAL PATH** — explicit Move Network links reject
+  the closed crossing and expose the open crossing;
+- pickup and moves-with: **SAME GENERAL PATH** — the existing translation-follow
+  relationship, with the genuine right-hand entity as carrier;
+- explicit use: **SAME GENERAL PATH** — arrival remains separate from the Scene
+  cause that services the relay;
+- Manaic response: **SAME GENERAL PATH** — Scene emits the cause, Manaic delivers,
+  Light/Surface/Reflection/Particles interpret their own receivers;
+- release and handoff: **SAME GENERAL PATH** — explicit relation release followed
+  by the existing receiver Motion/Manaic path.
+
+Only authored intent/event names and the mechanical body's part performances
+are character-specific. No character-specific World semantics, renderer,
+spatial path, gate bypass, inventory, equipment or interaction owner exists.
+
+The important hand test is green. Every grouped travel clip applies the same
+transient translation to each body group while preserving ordinary gait
+rotation. The real right hand therefore supplies a coherent current
+Presentation sample for the sample to follow. The sample remains stable through
+walking, turn, attention, crouch, STOP, immediate carry interruption,
+same-playhead resume, return interruption and handoff. Spatial Commit advances
+carrier and follower exactly once, and release leaves the same sample identity
+independently placed. No local-offset, rotation-inheritance, socket or grip seam
+was required.
+
+The third character-as-editor probe is green: the author can select/move the
+whole character, select the real hand and arm, inspect the sample and target,
+edit ordinary authoring state, undo/redo, save and reload through the current
+Map/Motion/Scene/Choreography controls. The richer task strengthens the value of
+the existing connected editors but does not earn another editor.
+
+Focused validation is **81/81**. The complete 38-page browser suite is
+**1653/1653**, zero failures, including ZiloPlayer and every ordinary-world
+proof. Edit→PLAY→STOP and fresh restart clear relations, positions, playheads,
+route/provenance histories and visibility while restoring authored MapData
+byte-for-byte. The final dogfood Map is saved and left in Edit/STOP at
+`map.html?drawplayer-mark-iii-systemic-world-v1=dogfood`.
+
+Pressure decisions: body-part carrier relationship **EARNED AS AN EXISTING-
+LANGUAGE CREATION USE**; local-offset moves-with **NOT EARNED**; rotation
+inheritance **NOT EARNED**; grip/socket semantics **NOT EARNED**; contextual
+Move availability while carrying **NOT EARNED**; blending **NOT EARNED**;
+persistent facing **NOT EARNED**; inventory/equipment **NOT EARNED**; capability
+semantics **NOT EARNED**; Influencer **NOT EARNED**.
+
 ## First recommended action
 
-Begin with creation, not another foundation subsystem. The canonical phases,
-the Reactive World proof, the Perceptable-facing showcase, and Eye Semantic
-Performance V0 remain promoted; the source-backed Zilo merge and genuine
-measured-audio Expression Composition v1 plus Track Transition Performance v1,
-VIBE Continuity Memory v1, VIBE Attention Performance v1, and Zilo Living
-Display v2, Zilo Session Flow v1, Zilo Presence Choreography v1, Library
-Presence & Track Arrival v1, Zilo Direct Presence v1, and ZiloPlayer Durable
-Memory & Resume v1, Zilo Track Identity v1, Zilo Environmental Memory v1,
-Zilo AMBIENT Surround Reception v1, and DrawPlayer display → Cyclops Migration
-Proof v1 plus DrawPlayer Display Migration Passes 2–6 and the production-
-authoring pass plus DrawPlayer Mark I, Mark II, Move Network v1, Maintenance
-Vignette, Two-Station Spatial Continuity v1, Ordinary Cargo Handoff v1,
-Workshop Hoist Handoff v1, Ordinary Workshop Process v1 and Downstream Delivery
-v1, Recipient Release / Outflow v1, Outflow Pickup / Third-Mechanism Transfer
-v1, Processed Cargo Installation / Machine Activation v1 and Open Gate
-Traversal v1 are green at **1449/1449**.
-Pass 7 is a green no-migration frontier audit; Pass 8 confirms that frontier at
-the same total and deliberately selects no Pass-9 candidate.
-The Cyclops foundation reconciliation found no duplicate World, clock, event
-queue, Motion format, or material owner. The source-preservation bridge now
-deliberately retains every unmigrated DrawPlayer display responsibility beside
-the transparent Cyclops room and mechanism receptor; one ceiling, one horizon,
-one ambient-floor, one edge-vibrance, one ambient-side, and one passive-
-atmosphere responsibility have been promoted, not the renderer as a whole.
-Preserve the explicit
-deferred boundaries below and let a real creation demonstrate each migration
-seam. The two-station task and independent cargo handoff now prove cumulative
-current position and interrupted same-playhead resume through the small
-explicit runtime commit bridge. The hoist adds only an explicit transient
-translation relationship; the subsequent process and downstream recipient use
-existing language unchanged and earn no process or capability abstraction.
-The next recommended creation is one useful far-side task: let the ordinary
-inspection trolley carry or service one ordinary object beyond the gate after
-the passage is enabled. That would prove traversal enables downstream work,
-without presupposing collision, navigation, inventory, persistent gate state
-or capability architecture.
-None of these creations grants permission
-to add blending,
-IK, a controller, persistent facing, route context, scoring, conditions,
-destination logic, rotation/scale inheritance or automatic routing. Continue
-with a new real creation; do not automatically extend the relationship, build
-inventory/capabilities, build a factory framework, or build Move Network v2.
+Begin with another DrawPlayer creation, not a subsystem. A strong next probe is
+one short **two-hand workshop alignment** task in which the unchanged Mark III
+body operates an existing ordinary mechanism while keeping one ordinary object
+spatially coherent, then releases and verifies the result. Treat that as a
+creation proposal only: first compose it from current Motion, Scene, Move
+Network, Spatial Commit, translation-follow and Manaic language. Its value is
+to test real hand/arm coordination and world participation without presuming a
+socket, IK, inventory, contextual predicate, blend stack or capability model.
+
+The current canonical baseline is **1653/1653** across 38 browser assertion
+pages. Preserve the calibrated-sample milestone at commit
+`3bb5de7093e0ce24f5e30941ac1584438464259f` and tag
+`cyclops-calibrated-sample-return-v1`; Mark III is the working tree creation on
+top of that remote-backed point. Do not automatically start Influencer, mood,
+Move Network v2, IK, inventory, equipment or any pressure item above.
 
 ## Foundation Freeze decision
 

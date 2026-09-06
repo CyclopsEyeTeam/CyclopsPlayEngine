@@ -1358,6 +1358,48 @@ position. Gate presentation and every current move, playhead, position and
 trace remain disposable PLAY truth. No collision, navigation, pathfinding,
 capability, persistent gate-state or condition-expression owner exists.
 
+### DrawPlayer Mark III systemic-world parity
+
+Mark III adds no character runtime. It reuses the exact 18-part Mark II
+Compound as an ordinary participant in the existing workshop. Character intent
+is authored as additional Move/Scene names; every effect on the world follows
+the same ownership path used by the non-character trolley and mechanisms:
+
+```text
+Move Network request / finite link availability
+  → Scene semantic cause
+  → Motion-authored body-part performance
+  → named-slot sample
+  → Spatial Commit
+  → disposable current World position
+
+explicit sample pickup
+  → SpatialCommitSystem translation-follow
+  → real right-hand current Presentation translation
+  → same ordinary sample identity
+  → carrier + follower commit / rebase
+  → explicit release
+
+explicit relay use / handoff
+  → Scene
+  → Manaic Impulse
+  → independent Light / Surface / Reflection / Particle receivers
+```
+
+The important body-part carrier result requires no hierarchy or socket. The
+authored travel clips express coherent root translation on all body groups, so
+the genuine hand entity remains a valid general relationship source even while
+its ordinary gait/reach rotations continue. Translation follow remains
+translation-only; rotation and local grip pose are not silently inferred.
+
+Mark III preserves the authored/runtime split. MapData owns body/world
+definitions, Motion clips, Scene bindings and Move links. The Play World owns
+current positions, relationships, visibility, playheads, current Move/route and
+bounded provenance. STOP destroys the latter and restores authored bytes.
+There is no character-specific World mutation, gate rule, commit function,
+pickup/held state, inventory, equipment, capability, navigation, IK or blend
+owner.
+
 | System | Author (Map UI) | Save | Load | Play | Stop clean | Tested |
 |---|---|---|---|---|---|---|
 | Entity position/state (all types) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ current Map-backed validation suite |
@@ -1390,6 +1432,7 @@ capability, persistent gate-state or condition-expression owner exists.
 | Outflow Pickup / Third-Mechanism Transfer v1 (same cargo re-enters temporary follow) | ✅ existing Compound/Scene/Motion/Spatial Commit | ✅ independent approach → explicit pickup/follow → interrupted carry → explicit release/departure | ✅ Compound move and carrier-id Scene edit/undo/redo/reload | ✅ same cargo ids/result; carrier owns Motion, Spatial owns inherited translation | ✅ byte-identical; fresh positions/slots/relationships/history empty | ✅ `validation/outflow-third-mechanism-v1.html` (60/60; complete suite 1322/1322) |
 | Processed Cargo Installation / Machine Activation v1 (same cargo; ordinary destination machine and access gate) | ✅ existing Compound/Move Network/Scene/Motion/Spatial Commit/Manaic/domain receivers | ✅ position availability → explicit install → useful gate opening → interrupt/resume → remove/reinstall | ✅ Compound/Scene/Move authoring, undo/redo and reload | ✅ cargo remains independently selectable; no containment, ownership, socket or follow | ✅ byte-identical; fresh move/playhead/receiver/provenance state | ✅ `validation/processed-cargo-installation-v1.html` (68/68; complete suite 1390/1390) |
 | Open Gate Traversal v1 (independent seven-part traveller; closed/open passage consequence) | ✅ existing Compound/Move Network/Scene/Motion/Spatial Commit | ✅ closed rejection → real install/open → interrupted crossing/commit → close/reblock → reinstall/reopen → return | ✅ ordinary Compound move plus Scene/Move authoring, undo/redo and reload | ✅ traveller stays independent; no collision, navigation, predicate or capability owner | ✅ byte-identical; fresh closed route/current positions/playheads/history | ✅ `validation/open-gate-traversal-v1.html` (59/59; complete suite 1449/1449) |
+| DrawPlayer Mark III — Systemic World Participation v1 (same 18-part Mark II body; real workshop task) | ✅ existing Compound/Move Network/Scene/Motion/Spatial Commit/translation-follow/Manaic/domain receivers | ✅ closed-gate rejection → open/cross/work → right-hand pickup → carry/return → handoff/release/settle | ✅ whole body plus genuine hand/arm/sample/target editing; save/reload and bounded provenance | ✅ same general world paths as ordinary trolley/mechanisms; no character runtime or duplicate owner | ✅ byte-identical; fresh relation/position/playhead/route/history state | ✅ `validation/drawplayer-mark-iii-systemic-world.html` (81/81; complete suite 1653/1653) |
 | Movement source V0 (`movement:committed`) | ✅ (existing Manaic source selector; Movement itself has no effect UI) | ✅ (binding only; no past commit) | ✅ | ✅ (real Movement owner) | ✅ | ✅ `validation/movement-source-v0.html` (24/24) |
 | Reactive-world compound proof Map | ✅ (ordinary palette/Inspector/Particle/Manaic/Scene controls) | ✅ | ✅ | ✅ | ✅ (explicit owner cleanup; byte-identical) | ✅ `validation/reactive-world-compound-v0.html` (34/34) |
 | Perceptable-facing showcase Map | ✅ (ordinary paint/placement/Inspector/Particle/Manaic/Scene controls) | ✅ | ✅ | ✅ (clean pixels plus debug provenance) | ✅ (byte-identical) | ✅ `validation/perceptable-showcase-v0.html` (31/31) |

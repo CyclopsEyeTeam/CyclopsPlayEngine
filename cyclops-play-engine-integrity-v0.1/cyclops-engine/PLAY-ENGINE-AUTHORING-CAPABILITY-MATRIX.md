@@ -1,6 +1,7 @@
 # Play Engine Authoring Capability Matrix
 
-Repository reality after the Far-Side Maintenance / Delivery v1 creation pass.
+Repository reality after the DrawPlayer Mark III — Systemic World Participation
+v1 creation pass.
 “Runtime” means Cyclops can execute the capability. “Authorable” means a user
 can make or edit the relevant truth through the shipped Play Engine UI without
 editing source or JSON. Seeded content is evidence only; it is not counted as
@@ -37,6 +38,8 @@ UI authoring.
 | Processed Cargo Installation / Machine Activation v1 | ✅ same cargo explicitly docks, installs, activates an ordinary machine and opens an independent access gate; interruption/removal/reinstall are deterministic | ✅ existing Compound/Inspector/Scene/Choreography Web controls; no machine/install/socket/power UI | ✅ request/phase rejection → Scene cause → Motion/Spatial Commit + Manaic → domain receivers → gate consequence | ✅ machine/gate/clips/Scene/network only; installation, current moves/playheads/receivers/history remain transient | `validation/processed-cargo-installation-v1.html` 68/68; complete suite 1390/1390 |
 | Open Gate Traversal v1 | ✅ independent traveller is blocked by the closed gate, crosses only after the real cargo install opens it, remains far-side after closure, and can return after reinstall/reopen | ✅ ordinary Compound/Inspector plus existing Scene/Choreography Web/Motion/Spatial Commit controls; no gate-condition, collision or navigation UI | ✅ rejected/accepted request → current Move/link → Scene cause → Motion sample → Spatial Commit → current World position | ✅ traveller/clips/Scene/network only; gate phase, current move, positions, playheads and histories remain transient | `validation/open-gate-traversal-v1.html` 59/59; complete suite 1449/1449 |
 | Far-Side Maintenance / Delivery v1 | ✅ real cargo opens real gate; trolley crosses, approaches from committed far-side World position, explicitly calibrates an ordinary relay, is blocked from return after closure, then returns after reinstall/reopen | ✅ ordinary Compound/Inspector plus existing Scene/Choreography Web/Motion/Spatial Commit/Manaic controls; no task, capability, condition, area or navigation UI | ✅ install → open → cross → approach → explicit work → Motion/Manaic → Light/Surface/Reflection/Particles; close → blocked return → reopen → return | ✅ target/clips/Scene/network/receiver definitions only; task result, access, current positions, playheads and histories remain transient | `validation/far-side-maintenance-v1.html` 63/63; complete suite 1512/1512 |
+| Calibrated Sample Return v1 | ✅ relay work releases one pre-authored sample; the existing trolley picks it up, carries it through the reopened gate and explicitly hands it to the existing receiver | ✅ ordinary Compound/Inspector plus existing Scene/Choreography Web/Motion/Spatial Commit/translation-follow/Manaic controls; no spawning, inventory or ownership UI | ✅ work completion → reveal → pickup/follow → interrupted carry/commit → release/handoff → receiver domains | ✅ one sample identity and authored rules only; visibility, relation, current position, playheads and histories remain transient | `validation/calibrated-sample-return-v1.html` 60/60; complete suite 1572/1572 |
+| DrawPlayer Mark III — Systemic World Participation v1 | ✅ unchanged 18-part Mark II body uses the real cargo/controller/gate/relay/sample/receiver task chain: approach, open, cross, service, acquire, carry, return, handoff, release and settle | ✅ existing Compound/Inspector/Motion/Scene/Choreography Web/Spatial Commit/translation-follow/Manaic controls; genuine hand/arm/sample/target remain ordinary selectable entities | ✅ Move request/phase → Scene → Motion sample → Spatial Commit; sample follows the real right-hand entity; explicit work/handoff → Manaic/domain receivers | ✅ body/world/clips/Scene/network definitions only; relation, visibility, positions, playheads, route and provenance remain transient | `validation/drawplayer-mark-iii-systemic-world.html` 81/81; complete 38-page suite 1653/1653 |
 | PLAY / STOP isolation | ✅ | ✅ | ✅ live owner traces | ✅ authored truth only | All production creations; byte-identical gates |
 | General geometry/path construction | ◐ ordinary circle/rect recipes; no path authoring language | ◐ registered parts can be arranged, but arbitrary geometry parameters require content definitions | ✅ | ✅ existing recipes | Sufficient for current mechanisms; future creation must earn more |
 
@@ -234,6 +237,45 @@ presence/availability, exactly-once production machinery, inventory, crafting,
 capability semantics, ownership and persistent object state beyond PLAY remain
 pressure points only.
 
+## DrawPlayer Mark III — Systemic World Participation result
+
+Mark III evolves the exact Mark II identity: the same 18 ordinary child
+entities, Compound definition, authored movement vocabulary and Move Network
+remain intact. The body is placed in the existing 107-entity systemic workshop
+and completes one coherent route:
+
+```text
+idle → approach / open access → cross → far-side service
+  → acquire the existing sample → carry / return
+  → explicit handoff / release → walk away → settle
+```
+
+Every world capability uses the same general path already proven by ordinary
+objects. Travel is grouped Motion conducted by Scene; interruption and arrival
+sample the named transient clips through Spatial Commit; closed/open gate
+availability is expressed by finite Move links; relay use is an explicit Scene
+cause; Manaic and the ordinary receiver domains own environmental response;
+handoff explicitly releases the existing translation-follow relationship.
+There is no character-specific renderer, clock, World mutation, commit path,
+gate bypass, pickup owner, inventory or interaction subsystem.
+
+The body-part carrier experiment succeeds with existing language. The real
+right-hand entity is the carrier. Mark III's authored travel clips give every
+body group the same transient translation while preserving group-specific gait
+rotation, so the hand's current Presentation sample carries the sample without
+drift. Pickup interruption, carry interruption/resume, STOP, attention, turn,
+crouch, return interruption and release remain deterministic. Spatial Commit
+commits both carrier and follower once and rebases the transient relationship;
+the sample remains one ordinary identity and is independent after release.
+
+No engine or authoring seam was earned. Pressure decisions: body-part carrier
+relationship is **EARNED AS A REAL USE OF THE EXISTING GENERAL RELATIONSHIP**;
+local-offset moves-with, rotation inheritance, grip/socket semantics,
+contextual Move availability while carrying, blending, persistent facing,
+inventory/equipment, capability semantics and Influencer are **NOT EARNED**.
+Focused validation is **81/81**; the complete 38-page suite is **1653/1653**,
+zero failures. Save/reload and Edit→PLAY→STOP restore authored bytes exactly.
+
 ## Earned seams in the Production Authoring pass
 
 1. **Author-created reusable compositions.** The user collects existing placed
@@ -267,3 +309,8 @@ pressure points only.
   and cancelling an independently-held travel carrier are now concrete pressure,
   but scoring, blending, scheduling and generalized interaction conditions are
   still unearned.
+- Mark III proves an articulated body part can act as an ordinary transient
+  translation carrier when the authored locomotion shares a coherent root
+  translation. Rotation/local-offset inheritance, sockets, equipment-aware Move
+  predicates and blending remain visible future pressure only; this creation is
+  coherent without them.

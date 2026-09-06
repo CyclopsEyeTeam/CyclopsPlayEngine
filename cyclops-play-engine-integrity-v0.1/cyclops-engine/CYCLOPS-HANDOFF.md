@@ -1724,6 +1724,40 @@ Scene arrival/commit confirmations used between several requests. The existing
 Scene preview and Choreography Web controls still express the performance
 truthfully, so route automation/generalization remains **NOT EARNED**.
 
+## Workshop Readability Composition v1 — visual causality
+
+`src/content/seed/workshopReadabilityCompositionVignette.js` is a presentation-
+only restaging of the exact Installed-Beam Access → Downstream Task MapData. It
+retains every authored entity identity and all Scene, Move Network, Manaic,
+compound, particle and system ownership. No new entity or runtime system was
+introduced.
+
+The existing 61-entry creation now fits the normal Map viewport as a restrained
+two-tier workshop: DrawPlayer/beam/fixture establish the left-hand cause, the
+calibration press occupies the centre, the trolley has a clear lower traversal
+lane through the right-hand barrier, and the dormant far-side relay remains
+visible above it as the eventual destination. Existing local Point Lights,
+Surface/Reflection response and structured Infinite Colour were tuned to move
+attention from seat → operate → open → cross → work without global wash or UI
+explanation. Existing crossing and relay-approach Motion clips were adjusted
+only to land at the restaged authored anchors.
+
+Two complete visible PLAY sequences were watched through beam acquisition,
+alignment, seating, machine operation, access opening, trolley crossing,
+barrier closure, relay approach and explicit downstream work. The process is
+readable without Inspector/provenance assistance and returns to the same
+Edit/STOP composition each time. Focused validation is **28/28**. Complete
+validation is **1914/1914**, zero failures across 42 assertion pages, including
+ZiloPlayer **295/295**. Real save/reload is byte-identical at **148,407 bytes**;
+STOP/restart and repeated PLAY/STOP restore authored truth byte-identically.
+
+No runtime architecture was earned. The existing saved-route versus standalone
+Scene-arrival authoring friction remains real but non-blocking and is not a
+roadmap item. The next creation should be a genuinely new visible production
+need that reuses this readable workshop language; do not deepen task,
+predicate, navigation, installed-state or route-automation semantics merely to
+generalize this proof.
+
 ## First recommended action
 
 Continue creation-first from a new visible authored need. Do not deepen access,

@@ -14,6 +14,7 @@ const suites = [
     'drawplayer-two-hand-alignment.html',
     'installed-beam-machine-consequence.html',
     'installed-beam-downstream-task.html',
+    'workshop-readability-composition.html',
     'cargo-handoff-v1.html',
     'workshop-hoist-v1.html',
     'workshop-process-v1.html',

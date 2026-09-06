@@ -14,6 +14,7 @@ const suites = [
     'workshop-hoist-v1.html',
     'workshop-process-v1.html',
     'downstream-delivery-v1.html',
+    'recipient-release-outflow-v1.html',
     'eye-semantic-performance-v0.html',
     'fair-infinity-production.html',
     'influence-v0.html',

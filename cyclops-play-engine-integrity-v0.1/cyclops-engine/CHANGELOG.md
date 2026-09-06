@@ -2,6 +2,29 @@
 
 ## Migration audit — 2026-09-06
 
+### Added — Recipient Release / Outflow v1
+
+- Continued the exact accepted and calibrated cargo through explicit
+  `downstream.recipient.release`, interrupted/resumed outflow, and arrival at
+  one ordinary staging Surface/Point Light location. The original cargo
+  Compound and all three child ids survive unchanged.
+- Release performs only a short recipient Motion settle. It does not move,
+  clone, parent, contain, own or otherwise influence cargo. The recipient can
+  move in presentation while cargo remains stationary and no translation-
+  follow relation exists.
+- Outflow replaces only the cargo's completed `transient` travel clip. The
+  existing held calibration result remains independently active in `ambient`;
+  named-slot Spatial Commit preserves exact World position and same-playhead
+  resume with no snap or double displacement.
+- Added `src/content/seed/recipientReleaseOutflowVignette.js` and
+  `validation/recipient-release-outflow-v1.html`: **47/47** focused checks.
+  Complete validation is **1262/1262**, zero failures across 32 assertion
+  pages; the entire visible hoist → process → recipient → release → outflow
+  path was watched and returned to Edit/STOP.
+- Existing language remained sufficient. Containment, ownership transfer,
+  recipient-held relationships, moves-with expansion, persistent object state
+  and capability semantics remain **NOT EARNED**.
+
 ### Added — Downstream Delivery v1
 
 - Continued the exact processed workshop cargo into one ordinary six-part

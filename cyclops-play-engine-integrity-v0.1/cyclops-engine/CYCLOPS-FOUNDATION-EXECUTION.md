@@ -1094,3 +1094,59 @@ The explicit Scene event is sufficient for one recipient and keeps cargo
 identity, World position, process Presentation and recipient response visibly
 separate. Continue from another concrete creation; do not treat this proof as
 permission for generic capability or inventory architecture.
+
+## Recipient Release / Outflow v1 — promoted 2026-09-06
+
+### Repository reality and creation result
+
+- Starting canonical remote-backed baseline: 31 browser assertion pages,
+  **1215/1215**, zero failures, Downstream Delivery v1 at commit
+  `eb90cacad073819185736e4d5e6fb0733224ba2f` and tag
+  `cyclops-downstream-delivery-v1`.
+- The exact accepted cargo is deliberately released from the cradle, remains
+  present and independently movable, interrupts/resumes a third journey, and
+  arrives at one neutral existing Surface/Point Light staging location.
+- All original body/band/core ids and the held remainder-of-PLAY calibration
+  response survive. The recipient's own release Motion changes no cargo
+  position and no relationship, clone or alternate outgoing object exists.
+
+### Semantic delta
+
+None. Acceptance was already only an explicit Scene interaction and never
+created containment. Release is another explicit Scene cause with one bounded
+recipient Motion response. Existing cargo `transient` Motion plus named-slot
+Spatial Commit own outflow, interruption and arrival; the independent
+`ambient` calibration result remains untouched.
+
+### Important files
+
+Creation content is in
+`src/content/seed/recipientReleaseOutflowVignette.js`. Focused proof is
+`validation/recipient-release-outflow-v1.html` / `.js`; `validation/all.js`
+registers the new assertion page. No content definition or runtime owner was
+added because the destination reuses ordinary Surface and Light content.
+
+### Proof and promotion gate
+
+- Focused real authoring/runtime gate: **47/47**, zero failures.
+- Complete current browser suite: 32 pages, **1262/1262**, zero failures.
+- Proven path: real Map load → Scene response edit/undo/redo → save/reload →
+  Play → full upstream hoist/process/delivery → explicit accept → explicit
+  release → independently moving/settling recipient → cargo outflow → partial
+  commit → same-playhead resume → arrival → bounded provenance → Stop → byte-
+  identical authored truth → clean restart.
+- The visible Map creation was watched through its full lifecycle and left in
+  Edit/STOP.
+
+### Pressure decisions and next dependency
+
+- Containment semantics: **NOT EARNED**.
+- Ownership-transfer semantics: **NOT EARNED**.
+- Recipient-held relationship: **NOT EARNED**.
+- Moves-with expansion: **NOT EARNED**.
+- Persistent object-state abstraction: **NOT EARNED**.
+- Capability semantics: **NOT EARNED**.
+
+Existing Cyclops language truthfully expresses acceptance, release and onward
+movement. Continue from another concrete creation; do not promote a generic
+holder, inventory, ownership or persistence model from this proof.

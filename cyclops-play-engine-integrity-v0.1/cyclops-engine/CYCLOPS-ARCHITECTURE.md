@@ -1272,6 +1272,27 @@ infer proximity, contain or consume cargo, and no generic capability or
 recipient state is created. Both slots, current positions, acceptance response
 and histories are disposable with the Play World.
 
+Recipient Release / Outflow v1 extends the same truth without inventing an
+ownership transition. Release is one explicit Scene event whose only receiver
+is a bounded recipient Motion. It establishes no relation and changes no cargo
+truth. The cargo's next outflow leg uses its existing `transient` slot and
+named-slot Spatial Commit while the held calibration result remains in
+`ambient`.
+
+```text
+recipient.accept (semantic history only)
+  → recipient.release → recipient transient settle
+  → cargo.outflow → cargo transient translation
+  → interrupt/arrive → transient-slot Spatial Commit
+  → same cargo World identity at new position
+```
+
+The release performance proves recipient independence because recipient
+presentation changes while cargo remains stationary. Outflow proves the same
+cargo can move again without any holder, parent, inventory or accepted-by
+state. Release/result/playheads/current positions remain disposable PLAY
+truth; MapData stores only the authored causes, clips and ordinary destination.
+
 | System | Author (Map UI) | Save | Load | Play | Stop clean | Tested |
 |---|---|---|---|---|---|---|
 | Entity position/state (all types) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ current Map-backed validation suite |
@@ -1300,6 +1321,7 @@ and histories are disposable with the Play World.
 | Workshop Hoist Handoff v1 (two independent mechanisms; one cargo) | ✅ existing Compound/Motion/Scene/Manaic plus earned transient translation follow | ✅ carrier Motion → inherited offset → Spatial Commit → cargo World; explicit release/accept and local receiver provenance | ✅ real authoring-form edit/undo/redo and reload | ✅ same cargo identity through A→B; no duplicated Motion/render ownership | ✅ byte-identical; fresh relationships/history/playheads empty | ✅ `validation/workshop-hoist-v1.html` (55/55; complete suite 1124/1124) |
 | Ordinary Workshop Process v1 (released cargo; independent scanner) | ✅ existing Compound/Motion/Scene/Spatial Commit/Manaic/Light/Surface/Reflection/Particles | ✅ stage → mechanism Motion/commit → causal receivers → held cargo Presentation result | ✅ real Compound move plus Scene-form edit/undo/redo and reload | ✅ same cargo ids and World position; no moves-with or duplicate offset | ✅ byte-identical; fresh result/playheads/provenance empty | ✅ `validation/workshop-process-v1.html` (46/46; complete suite 1170/1170) |
 | Downstream Delivery v1 (same processed cargo; ordinary docking cradle) | ✅ existing ambient/transient Motion + Scene/Spatial Commit/Manaic/Light/Surface | ✅ calibration/travel/current position/acceptance provenance stay distinct | ✅ real Compound move plus Scene-form edit/undo/redo and reload | ✅ same cargo ids and held result; arrival quiet until explicit accept | ✅ byte-identical; fresh positions/slots/receivers/history empty | ✅ `validation/downstream-delivery-v1.html` (45/45; complete suite 1215/1215) |
+| Recipient Release / Outflow v1 (same accepted cargo; independent recipient) | ✅ existing Scene/Motion/Presentation/Spatial Commit + ordinary Surface/Light destination | ✅ accept → explicit release → recipient settle → independent outflow → commit | ✅ Scene-form edit/undo/redo and full save/reload | ✅ same cargo ids/result; recipient motion never controls cargo | ✅ byte-identical; fresh positions/slots/relationships/history empty | ✅ `validation/recipient-release-outflow-v1.html` (47/47; complete suite 1262/1262) |
 | Movement source V0 (`movement:committed`) | ✅ (existing Manaic source selector; Movement itself has no effect UI) | ✅ (binding only; no past commit) | ✅ | ✅ (real Movement owner) | ✅ | ✅ `validation/movement-source-v0.html` (24/24) |
 | Reactive-world compound proof Map | ✅ (ordinary palette/Inspector/Particle/Manaic/Scene controls) | ✅ | ✅ | ✅ | ✅ (explicit owner cleanup; byte-identical) | ✅ `validation/reactive-world-compound-v0.html` (34/34) |
 | Perceptable-facing showcase Map | ✅ (ordinary paint/placement/Inspector/Particle/Manaic/Scene controls) | ✅ | ✅ | ✅ (clean pixels plus debug provenance) | ✅ (byte-identical) | ✅ `validation/perceptable-showcase-v0.html` (31/31) |

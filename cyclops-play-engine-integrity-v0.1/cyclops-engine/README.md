@@ -2161,9 +2161,9 @@ ownership, product,
 library, playback-event, rendering, reload, and lifecycle proof. With the
 DrawPlayer Mark I, Mark II, Move Network v1, Maintenance Vignette and
 Two-Station Spatial Continuity, Ordinary Cargo Handoff, Workshop Hoist Handoff,
-Ordinary Workshop Process and Downstream Delivery creation gates, the 920 non-Zilo
-checks and 295 Zilo checks are green: current executable validation is
-**1215/1215**.
+Ordinary Workshop Process, Downstream Delivery and Recipient Release / Outflow
+creation gates, the 967 non-Zilo checks and 295 Zilo checks are green: current
+executable validation is **1262/1262**.
 `validation/all.html` runs every assertion-bearing browser suite
 sequentially from one page.
 
@@ -2433,6 +2433,26 @@ hoist and process, downstream travel, interruption/resume, quiet arrival,
 explicit acceptance and STOP. The process result, travel position, acceptance
 history and receiver expression remain runtime-only; STOP and fresh PLAY
 restore authored bytes exactly.
+
+### Recipient Release / Outflow v1 — accepted is not owned
+
+`src/content/seed/recipientReleaseOutflowVignette.js` continues that exact
+accepted cargo again. `downstream.recipient.release` plays one bounded settle
+on the ordinary cradle but creates no owner, parent, holder or containment
+truth. The cargo remains stationary, present and calibrated while the
+recipient moves independently in presentation.
+
+`downstream.cargo.outflow` then replaces only the completed cargo
+`transient` clip and carries the same body/band/core entities predominantly
+upward to a neutral existing Surface/Point Light staging pad. Interruption
+commits the exact visible translation, pauses one playhead, and the same event
+resumes it without reset. The held calibration response stays in `ambient`
+through release, travel and arrival.
+
+Focused validation is **47/47** and the complete 32-page suite is
+**1262/1262**. Real Map authoring, save/reload, the full upstream lifecycle,
+release, recipient independence, interrupted outflow, provenance, byte-
+identical STOP and clean restart are green. No new runtime seam was earned.
 
 Particle V0 and the later foundation gates are already included in the
 non-Zilo checks above. See `CYCLOPS-FOUNDATION-EXECUTION.md` for their audited

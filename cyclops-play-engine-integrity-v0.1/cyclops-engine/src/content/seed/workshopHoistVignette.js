@@ -34,7 +34,8 @@ export const HOIST_B_TRAVEL = Object.freeze({ x: 0, y: 180 });
 const WORLD_SIZE = Object.freeze({ width: 22, height: 17 });
 const SOURCE = Object.freeze({ x: 170, y: 242 });
 const TRANSFER = Object.freeze({ x: 430, y: 242 });
-const DESTINATION = Object.freeze({ x: 430, y: 422 });
+export const WORKSHOP_DESTINATION_POSITION = Object.freeze({ x: 430, y: 422 });
+const DESTINATION = WORKSHOP_DESTINATION_POSITION;
 const HOIST_A_ANCHOR = Object.freeze({ x: 170, y: 170 });
 const HOIST_B_ANCHOR = Object.freeze({ x: 458, y: 242 });
 

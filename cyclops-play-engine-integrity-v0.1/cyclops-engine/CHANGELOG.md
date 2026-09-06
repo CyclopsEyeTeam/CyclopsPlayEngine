@@ -2,6 +2,33 @@
 
 ## Migration audit — 2026-09-06
 
+### Added — Ordinary Workshop Process v1
+
+- Continued the released three-part cargo into one restrained calibration
+  operation. A reusable five-part scanner engages, traverses the stationary
+  cargo, can be interrupted and resumed from the same playhead, completes a
+  held calibrated Presentation response, and returns to neutral.
+- Authored explicit `workshop.process.begin`, `.apply`, `.interrupt`,
+  `.complete`, and `.release` Scene events. Scene composes only existing
+  Motion, Spatial Commit, and Manaic responses; Light, Surface/Reflection,
+  Particles, Infinite Colour, and Presentation retain their domain ownership.
+- The cargo keeps the same three entity ids and truthful runtime World
+  position throughout. The completed brightness/scale/structured-colour result
+  is disposable PLAY presentation, never authored MapData. STOP removes the
+  result and all playheads/provenance byte-identically.
+- Added ordinary scanner content and a Map-authored process vignette. The
+  complete Map path covers compound placement, selection/move, undo/redo,
+  Scene-form editing, serialization/reload, PLAY, interruption/recovery,
+  completion/release, inspection, STOP, and clean restart.
+- Added `validation/workshop-process-v1.html`: **46/46** focused checks.
+  Complete validation is **1170/1170**, zero failures across 30 assertion
+  pages.
+- Existing language was sufficient. No Process/Crafting/Manufacturing system
+  or new runtime state was added, and the translation-follow seam was not used
+  or extended. Temporary moves-with expansion, rotation/scale inheritance,
+  process-state abstraction, constraints, and object-capability semantics are
+  all **NOT EARNED** by this creation.
+
 ### Added — Workshop Hoist Handoff v1
 
 - Built two independent ordinary reusable mechanisms around the existing

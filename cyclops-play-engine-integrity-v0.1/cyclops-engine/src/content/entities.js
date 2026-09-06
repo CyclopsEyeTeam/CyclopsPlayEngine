@@ -47,6 +47,10 @@ import './cargoHandoffContent.js?v=cargo-handoff-v1-1';
 // definitions only. The content has no carrier/cargo runtime behaviour;
 // Scene + Motion + Spatial Commit compose that in the authored vignette.
 import './workshopHoistContent.js?v=workshop-hoist-v1-1';
+// Ordinary calibration-station geometry used by Workshop Process v1.
+// Definitions only: Scene/Motion/Manaic and the existing presentation
+// domains conduct every part of the process at runtime.
+import './workshopProcessContent.js?v=workshop-process-v1-1';
 // Side-effect import: registers Cyclops Audio's authored definitions. Map
 // needs the same registry data as runtime so an Audio Source Inspector
 // dropdown is discovered from real content, never a hand-written UI list.

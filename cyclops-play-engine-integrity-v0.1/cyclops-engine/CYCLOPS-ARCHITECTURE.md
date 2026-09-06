@@ -1229,6 +1229,28 @@ are absent from MapData and cleared at Stop. Rotation inheritance, scale
 inheritance, persistent parenting, skeletons, sockets/grips, inventory,
 physics joints and constraint solving are not part of the seam.
 
+Ordinary Workshop Process v1 uses that architecture unchanged after the cargo
+has been released. An ordinary scanner Compound moves under Motion; explicit
+Scene events commit only the scanner's presented translation, route process
+causes through Manaic, and play one held cargo response. Light,
+Surface/Reflection, Particles, Infinite Colour and Presentation interpret only
+their own authored state. The same cargo entities remain stationary in current
+World truth while the scanner traverses them. Completion is a disposable held
+Presentation result, not a new World/process property; STOP discards it with
+the runtime clone.
+
+```text
+Scene process event
+  → scanner Motion / explicit scanner Spatial Commit
+  → Manaic impulse → existing local receivers
+  → completion → held Motion sample on the same cargo entities
+  → STOP → authored MapData unchanged
+```
+
+No relationship is active during the process, so temporary moves-with remains
+narrow. There is no ProcessSystem, crafting model, state machine, constraint,
+rotation/scale inheritance, or object-capability owner.
+
 | System | Author (Map UI) | Save | Load | Play | Stop clean | Tested |
 |---|---|---|---|---|---|---|
 | Entity position/state (all types) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ current Map-backed validation suite |
@@ -1255,6 +1277,7 @@ physics joints and constraint solving are not part of the seam.
 | Two-Station Spatial Continuity v1 (15-Move-ID manual route; two ordinary stations) | ✅ existing Map/Motion/Scene/Choreography plus explicit spatial commit/resume authoring | ✅ authored/current/presented position separated; current commits exist only in runtime World | ✅ Move/phase → Scene → Motion sample → spatial delta → World; operation → Manaic → local owners | ✅ real reload | ✅ byte-identical; fresh origin, empty commit/route history | ✅ `validation/drawplayer-two-station-vignette.html` (51/51; complete suite 1029/1029) |
 | Ordinary Cargo Handoff v1 (three-part non-character Compound; three stations) | ✅ existing Map/Compound/Motion/Scene plus unchanged spatial commit/resume | ✅ authored/current/presented position and grouped commit provenance | ✅ Scene → Motion sample → spatial delta → World; explicit handoff → Manaic → local Light/Surface | ✅ real reload | ✅ byte-identical; fresh source, empty playhead/commit history | ✅ `validation/cargo-handoff-v1.html` (40/40; complete suite 1069/1069) |
 | Workshop Hoist Handoff v1 (two independent mechanisms; one cargo) | ✅ existing Compound/Motion/Scene/Manaic plus earned transient translation follow | ✅ carrier Motion → inherited offset → Spatial Commit → cargo World; explicit release/accept and local receiver provenance | ✅ real authoring-form edit/undo/redo and reload | ✅ same cargo identity through A→B; no duplicated Motion/render ownership | ✅ byte-identical; fresh relationships/history/playheads empty | ✅ `validation/workshop-hoist-v1.html` (55/55; complete suite 1124/1124) |
+| Ordinary Workshop Process v1 (released cargo; independent scanner) | ✅ existing Compound/Motion/Scene/Spatial Commit/Manaic/Light/Surface/Reflection/Particles | ✅ stage → mechanism Motion/commit → causal receivers → held cargo Presentation result | ✅ real Compound move plus Scene-form edit/undo/redo and reload | ✅ same cargo ids and World position; no moves-with or duplicate offset | ✅ byte-identical; fresh result/playheads/provenance empty | ✅ `validation/workshop-process-v1.html` (46/46; complete suite 1170/1170) |
 | Movement source V0 (`movement:committed`) | ✅ (existing Manaic source selector; Movement itself has no effect UI) | ✅ (binding only; no past commit) | ✅ | ✅ (real Movement owner) | ✅ | ✅ `validation/movement-source-v0.html` (24/24) |
 | Reactive-world compound proof Map | ✅ (ordinary palette/Inspector/Particle/Manaic/Scene controls) | ✅ | ✅ | ✅ | ✅ (explicit owner cleanup; byte-identical) | ✅ `validation/reactive-world-compound-v0.html` (34/34) |
 | Perceptable-facing showcase Map | ✅ (ordinary paint/placement/Inspector/Particle/Manaic/Scene controls) | ✅ | ✅ | ✅ (clean pixels plus debug provenance) | ✅ (byte-identical) | ✅ `validation/perceptable-showcase-v0.html` (31/31) |

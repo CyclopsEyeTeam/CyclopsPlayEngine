@@ -1,6 +1,6 @@
 # Play Engine Authoring Capability Matrix
 
-Repository reality after the Workshop Hoist Handoff v1 creation pass.
+Repository reality after the Ordinary Workshop Process v1 creation pass.
 “Runtime” means Cyclops can execute the capability. “Authorable” means a user
 can make or edit the relevant truth through the shipped Play Engine UI without
 editing source or JSON. Seeded content is evidence only; it is not counted as
@@ -30,6 +30,7 @@ UI authoring.
 | Two-Station Spatial Continuity v1 | ✅ cumulative origin → A → B → settle, STOP/ATTENTION commit + same-playhead resume, opposite-side operations | ✅ existing Motion/Scene/Choreography controls plus one spatial-commit response and Motion resume checkbox | ✅ authored/current/presented position; commit cause/entity delta; Move request/phase; operation → Impulse → local receivers | ✅ authored stations/clips/Scene/network only; current positions, paused carriers, commit/route histories stay transient | `validation/drawplayer-two-station-vignette.html` 51/51; complete suite 1029/1029 |
 | Ordinary Cargo Handoff v1 | ✅ one non-character Compound travels SOURCE → CHECKPOINT → DESTINATION across horizontal and vertical legs with two interrupted same-playhead resumes | ✅ ordinary entity/Compound, Motion and Scene controls; no cargo UI or Move Network | ✅ authored/current/presented positions; Scene → sample → commit → World and handoff → Impulse → local receivers | ✅ cargo/stations/clips/Scene only; committed positions, paused playheads and histories stay transient | `validation/cargo-handoff-v1.html` 40/40; complete suite 1069/1069 |
 | Workshop Hoist Handoff v1 | ✅ one cargo identity moves with independent horizontal Hoist A, transfers explicitly, moves with vertical Hoist B, then remains placed while both carriers move independently | ✅ ordinary Entity/Compound/Motion plus Scene establish/release/commit controls and carrier id; no hoist/cargo UI | ✅ carrier Motion → inherited translation → commit → cargo World; establish/release/transfer and Manaic receiver provenance | ✅ authored mechanisms/cargo/clips/Scene only; active relationships, inherited offsets, commits and histories stay transient | `validation/workshop-hoist-v1.html` 55/55; complete suite 1124/1124 |
+| Ordinary Workshop Process v1 | ✅ released cargo is engaged, scanned, interrupted/resumed, completed and released by an independent ordinary mechanism; same entity ids and World position survive | ✅ ordinary Compound/Inspector plus existing Motion adoption and Scene motion/spatial/Manaic responses; no process UI | ✅ begin/apply/interrupt/complete/release → mechanism Motion/commit → Impulse/receivers → held cargo Presentation result | ✅ mechanism, clips, receiver rules and Scene only; result, playheads, impulses and process history remain transient | `validation/workshop-process-v1.html` 46/46; complete suite 1170/1170 |
 | PLAY / STOP isolation | ✅ | ✅ | ✅ live owner traces | ✅ authored truth only | All production creations; byte-identical gates |
 | General geometry/path construction | ◐ ordinary circle/rect recipes; no path authoring language | ◐ registered parts can be arranged, but arbitrary geometry parameters require content definitions | ✅ | ✅ existing recipes | Sufficient for current mechanisms; future creation must earn more |
 
@@ -121,6 +122,22 @@ The production result earns temporary moves-with and translation inheritance
 only. Rotation inheritance, scale inheritance, persistent hierarchy,
 skeletons, sockets/grips, inventory, physics joints and constraints remain
 unearned.
+
+## Ordinary Workshop Process creation result
+
+The released cargo could be acted upon without another semantic owner. A
+five-part scanner uses existing Motion and explicit scanner-only Spatial
+Commit; Scene names the operation stages; Manaic supplies the causal impulse;
+Light, Surface/Reflection and Particles receive it; a held Motion clip supplies
+the same cargo's bounded structured-colour/brightness/scale result for the
+remainder of PLAY. Interruption is an ordinary commit/pause followed by the
+existing same-clip resume path. Release returns the scanner independently.
+
+No temporary translation follow is needed during processing, so that seam does
+not expand. The result remains disposable Presentation rather than invented
+authored or durable process state. This creation therefore earns no Process
+System, constraint, rotation/scale inheritance, crafting model, or generic
+object-capability abstraction.
 
 ## Earned seams in the Production Authoring pass
 

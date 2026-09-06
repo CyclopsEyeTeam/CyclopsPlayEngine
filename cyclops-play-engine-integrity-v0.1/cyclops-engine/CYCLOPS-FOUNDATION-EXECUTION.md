@@ -980,3 +980,62 @@ creation. A useful candidate is an ordinary workshop process that begins with
 the released cargo and proves whether independent machine action on that object
 is already expressible; it is not authorization for parenting, constraints,
 inventory, physics or another foundation phase.
+
+## Ordinary Workshop Process v1 — promoted 2026-09-06
+
+### Repository reality and creation result
+
+- Starting canonical remote-backed baseline: 29 browser assertion pages,
+  **1124/1124**, zero failures, Workshop Hoist Handoff v1 at commit
+  `811744cbdd6524624556b01e94a98348d1d6b7a6` and tag
+  `cyclops-workshop-hoist-v1`.
+- Creation continued the exact released three-part cargo into one ordinary
+  calibration/inspection operation. A reusable five-part scanner engages,
+  traverses the stationary cargo, pauses/resumes, completes, and returns.
+- The same cargo entity ids and truthful current World position survive every
+  stage. Completion adds a restrained held structured Infinite Colour,
+  brightness and scale Presentation response for the remainder of PLAY; it
+  neither swaps the object nor invents authored process truth.
+
+### Semantic delta
+
+None. Existing Scene, Motion, Presentation, Spatial Commit, Manaic, Point
+Light, Surface/Reflection, Particles and Infinite Colour expressed the complete
+operation. The scanner commits only its own translation; temporary
+translation-follow is not used. Explicit Scene events name begin, apply,
+interrupt, complete and release without adding an event architecture or
+process state machine.
+
+### Important files
+
+Creation content is in `src/content/workshopProcessContent.js` and
+`src/content/seed/workshopProcessVignette.js`. Registration touches only the
+existing content loading path. Focused proof is
+`validation/workshop-process-v1.html` / `.js`; `validation/all.js` includes the
+new assertion page.
+
+### Proof and promotion gate
+
+- Focused real authoring/runtime gate: **46/46**, zero failures.
+- Complete current browser suite: 30 pages, **1170/1170**, zero failures.
+- Proven path: real Map load → Compound selection/move → undo/redo → Scene
+  response edit → undo/redo → serialization/reload → Play → existing hoist
+  delivery → process begin/apply → interrupt/resume → completion → release →
+  bounded provenance → Stop → byte-identical authored truth → clean restart.
+- The visible Map creation was watched through its full performance and left
+  in Edit/STOP.
+
+### Pressure decisions and next dependency
+
+- Temporary moves-with expansion: **NOT EARNED**.
+- Rotation inheritance: **NOT EARNED**.
+- Scale inheritance: **NOT EARNED**.
+- Process-state abstraction: **NOT EARNED**.
+- Constraints: **NOT EARNED**.
+- Generic object-capability semantics: **NOT EARNED**.
+
+Cyclops can now express an ordinary object lifecycle through transport,
+mechanism-to-mechanism handoff, independent release and another mechanism's
+process without game-specific systems. The next dependency is not an engine
+feature. Begin another concrete creation and allow its failure, if any, to earn
+the smallest next seam.

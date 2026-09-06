@@ -2160,10 +2160,10 @@ rewrite the authored logical composition. Run
 ownership, product,
 library, playback-event, rendering, reload, and lifecycle proof. With the
 DrawPlayer Mark I, Mark II, Move Network v1, Maintenance Vignette and
-Two-Station Spatial Continuity, Ordinary Cargo Handoff and Workshop Hoist
-Handoff creation gates, the 829 non-Zilo
+Two-Station Spatial Continuity, Ordinary Cargo Handoff, Workshop Hoist Handoff
+and Ordinary Workshop Process creation gates, the 875 non-Zilo
 checks and 295 Zilo checks are green: current executable validation is
-**1124/1124**.
+**1170/1170**.
 `validation/all.html` runs every assertion-bearing browser suite
 sequentially from one page.
 
@@ -2380,6 +2380,34 @@ position, bounded provenance, real Scene-form undo/redo, save/reload and clean
 restart. This earns only temporary moves-with/translation inheritance.
 Rotation inheritance, scale inheritance, persistent parent hierarchy and
 sockets/grips remain explicitly unearned.
+
+### Ordinary Workshop Process v1 — cargo calibration
+
+`src/content/seed/workshopProcessVignette.js` continues the released cargo
+from the two-hoist workshop into a restrained calibration process. One
+five-part reusable scanner Compound engages and traverses the stationary cargo,
+can be interrupted and resumed at the same Motion playhead, completes a held
+structured-colour/brightness/scale response on the same three cargo entities,
+then returns to neutral.
+
+The process is ordinary Cyclops composition. Scene conducts explicit begin,
+apply, interrupt, complete and release semantics. Motion owns scanner action
+and the held cargo response; Spatial Commit rebases only the scanner's own
+translation; Manaic routes the genuine process cause; existing Light,
+Surface/Reflection and a four-particle definition make the interaction locally
+readable. The process never establishes a moves-with relationship and adds no
+process, crafting, manufacturing, constraint or object-capability runtime.
+
+The calibrated result is deliberately disposable PLAY presentation. Cargo ids
+and current World position do not change at completion, old hoists remain
+independent, and no result/playhead/provenance enters MapData. STOP restores the
+authored workshop byte-identically and a fresh PLAY begins with the original
+cargo and scanner state.
+
+Focused validation is **46/46** and the complete 30-page suite is
+**1170/1170**. The real visible Map path was watched through delivery, begin,
+apply, interrupt/resume, complete, release and STOP. Existing language was
+sufficient; no new semantic seam was earned.
 
 Particle V0 and the later foundation gates are already included in the
 non-Zilo checks above. See `CYCLOPS-FOUNDATION-EXECUTION.md` for their audited

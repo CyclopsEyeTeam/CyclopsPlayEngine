@@ -1270,3 +1270,65 @@ becoming part of its type system. The next recommended creation is an ordinary
 actor/mechanism traversing the access gate, proving that the installed cargo's
 useful consequence changes the world without pre-authorizing navigation,
 collision, power or capability architecture.
+
+## Open Gate Traversal v1 — promoted 2026-09-06
+
+### Repository reality and creation result
+
+- Starting canonical remote-backed baseline: 34 browser assertion pages,
+  **1390/1390**, zero failures, Processed Cargo Installation / Machine
+  Activation v1 at commit `a0a12b78a398687bdf4d9f369a229eaaa11b3d8a` and
+  tag `cyclops-processed-cargo-installation-v1`.
+- The exact original cargo/controller/gate chain now governs one independent
+  seven-part inspection trolley. Closed-gate traversal is rejected without
+  Motion or displacement. Real cargo position/install opens the passage and
+  makes crossing available.
+- The traveller crosses with existing Motion and Spatial Commit, supports a
+  halfway commit plus same-playhead resume, and remains on the far side after
+  cargo removal closes the gate. Repositioning and reinstalling the same cargo
+  reopens the passage and permits return.
+
+### Semantic delta
+
+None. One finite authored Move Network represents this concrete world
+situation through current Move identity and explicit links. Scene names the
+causes; Motion and Spatial Commit own performance and current World position.
+No general predicate, collision, navigation, capability or persistent gate
+state was introduced.
+
+### Important files
+
+The ordinary traveller definitions are in
+`src/content/openGateTravellerContent.js`; the complete creation is in
+`src/content/seed/openGateTraversalVignette.js`. Focused proof is
+`validation/open-gate-traversal-v1.html` / `.js`; `validation/all.js`
+registers the new assertion page.
+
+### Proof and promotion gate
+
+- Focused real authoring/runtime gate: **59/59**, zero failures.
+- Complete current browser suite: 35 pages, **1449/1449**, zero failures;
+  ZiloPlayer remains **295/295**.
+- Proven path: ordinary Compound selection/move → undo/redo → save/reload →
+  Play → closed rejection → complete upstream lifecycle → cargo positioning
+  interruption/resume/commit → activation interruption/resume/commit → open-
+  gate availability → midway traveller commit/same-playhead resume/final
+  commit → cargo removal/gate closure/reblock → cargo reposition/reinstall/
+  reopen → return → bounded provenance → Stop → byte-identical authored truth
+  → clean restart.
+- The visible Map sequence was watched through close, reblock, reopen and
+  return, then left in Edit/STOP.
+
+### Pressure decisions and next dependency
+
+- World-conditioned Move availability: **NOT EARNED**.
+- General condition/predicate language: **NOT EARNED**.
+- Collision: **NOT EARNED**.
+- Navigation/pathfinding: **NOT EARNED**.
+- Capability semantics: **NOT EARNED**.
+- Persistent gate/world state beyond PLAY: **NOT EARNED**.
+
+The current authored Move plus explicit links is sufficient. The next
+recommended creation is one ordinary far-side delivery or maintenance task,
+using the traversal to enable useful work rather than extending movement
+architecture.

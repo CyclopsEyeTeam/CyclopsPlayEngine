@@ -1336,6 +1336,28 @@ owns actuator/gate performance, Spatial Commit owns current World translation,
 Manaic owns impulse delivery and each receiver domain owns its response. All
 runtime state is discarded with the Play World.
 
+Open Gate Traversal v1 uses that useful gate result without adding another
+world interpreter. One ordinary inspection-trolley Compound remains a set of
+normal entities. The existing Move Network represents the finite authored
+situation directly: no link to crossing exists while the gate is closed;
+completing the real cargo installation makes crossing the next valid Move.
+
+```text
+closed gate → rejected traversal / no Motion
+  → same cargo position + install → existing gate-open Motion
+  → crossing Move becomes available
+  → traveller Motion → interrupt → Spatial Commit → same-playhead resume
+  → far-side World position → cargo removal / closed gate / traversal blocked
+  → same cargo reposition + reinstall → reopened gate → return Move
+```
+
+This is authored availability, not a generic world predicate. Move Network
+owns request/link truth; Scene owns named causes; Motion owns the performance;
+Spatial Commit owns current World translation; World owns the resulting
+position. Gate presentation and every current move, playhead, position and
+trace remain disposable PLAY truth. No collision, navigation, pathfinding,
+capability, persistent gate-state or condition-expression owner exists.
+
 | System | Author (Map UI) | Save | Load | Play | Stop clean | Tested |
 |---|---|---|---|---|---|---|
 | Entity position/state (all types) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ current Map-backed validation suite |
@@ -1367,6 +1389,7 @@ runtime state is discarded with the Play World.
 | Recipient Release / Outflow v1 (same accepted cargo; independent recipient) | ✅ existing Scene/Motion/Presentation/Spatial Commit + ordinary Surface/Light destination | ✅ accept → explicit release → recipient settle → independent outflow → commit | ✅ Scene-form edit/undo/redo and full save/reload | ✅ same cargo ids/result; recipient motion never controls cargo | ✅ byte-identical; fresh positions/slots/relationships/history empty | ✅ `validation/recipient-release-outflow-v1.html` (47/47; complete suite 1262/1262) |
 | Outflow Pickup / Third-Mechanism Transfer v1 (same cargo re-enters temporary follow) | ✅ existing Compound/Scene/Motion/Spatial Commit | ✅ independent approach → explicit pickup/follow → interrupted carry → explicit release/departure | ✅ Compound move and carrier-id Scene edit/undo/redo/reload | ✅ same cargo ids/result; carrier owns Motion, Spatial owns inherited translation | ✅ byte-identical; fresh positions/slots/relationships/history empty | ✅ `validation/outflow-third-mechanism-v1.html` (60/60; complete suite 1322/1322) |
 | Processed Cargo Installation / Machine Activation v1 (same cargo; ordinary destination machine and access gate) | ✅ existing Compound/Move Network/Scene/Motion/Spatial Commit/Manaic/domain receivers | ✅ position availability → explicit install → useful gate opening → interrupt/resume → remove/reinstall | ✅ Compound/Scene/Move authoring, undo/redo and reload | ✅ cargo remains independently selectable; no containment, ownership, socket or follow | ✅ byte-identical; fresh move/playhead/receiver/provenance state | ✅ `validation/processed-cargo-installation-v1.html` (68/68; complete suite 1390/1390) |
+| Open Gate Traversal v1 (independent seven-part traveller; closed/open passage consequence) | ✅ existing Compound/Move Network/Scene/Motion/Spatial Commit | ✅ closed rejection → real install/open → interrupted crossing/commit → close/reblock → reinstall/reopen → return | ✅ ordinary Compound move plus Scene/Move authoring, undo/redo and reload | ✅ traveller stays independent; no collision, navigation, predicate or capability owner | ✅ byte-identical; fresh closed route/current positions/playheads/history | ✅ `validation/open-gate-traversal-v1.html` (59/59; complete suite 1449/1449) |
 | Movement source V0 (`movement:committed`) | ✅ (existing Manaic source selector; Movement itself has no effect UI) | ✅ (binding only; no past commit) | ✅ | ✅ (real Movement owner) | ✅ | ✅ `validation/movement-source-v0.html` (24/24) |
 | Reactive-world compound proof Map | ✅ (ordinary palette/Inspector/Particle/Manaic/Scene controls) | ✅ | ✅ | ✅ | ✅ (explicit owner cleanup; byte-identical) | ✅ `validation/reactive-world-compound-v0.html` (34/34) |
 | Perceptable-facing showcase Map | ✅ (ordinary paint/placement/Inspector/Particle/Manaic/Scene controls) | ✅ | ✅ | ✅ (clean pixels plus debug provenance) | ✅ (byte-identical) | ✅ `validation/perceptable-showcase-v0.html` (31/31) |

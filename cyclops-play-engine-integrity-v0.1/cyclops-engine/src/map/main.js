@@ -12,7 +12,7 @@
 // Cyclops Engine's existing modules.
 
 import { TILE_SIZE } from '../world/World.js';
-import '../content/entities.js?v=processed-cargo-installation-v1-1';
+import '../content/entities.js?v=open-gate-traversal-v1-1';
 // Mark I contributes ordinary placeable content definitions only. The
 // finished character, Motion clips and Scene stay in authored MapData.
 import '../content/drawplayerMarkI.js?v=drawplayer-mark-i-1';

@@ -63,6 +63,10 @@ import './outflowTransferSledContent.js?v=outflow-third-mechanism-v1-1';
 // Cargo Installation / Machine Activation v1. These definitions own no
 // installation, capability, power or machine behaviour.
 import './installationMachineContent.js?v=processed-cargo-installation-v1-1';
+// Ordinary inspection-trolley geometry for Open Gate Traversal v1. The
+// definitions provide appearance only; world-conditioned availability stays
+// authored through existing Move Network and Scene language.
+import './openGateTravellerContent.js?v=open-gate-traversal-v1-1';
 // Side-effect import: registers Cyclops Audio's authored definitions. Map
 // needs the same registry data as runtime so an Audio Source Inspector
 // dropdown is discovered from real content, never a hand-written UI list.

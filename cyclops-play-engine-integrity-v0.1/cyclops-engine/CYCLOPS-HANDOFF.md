@@ -271,7 +271,7 @@ browser module path as the products:
   Handoff 40, Workshop Hoist Handoff 55, Ordinary Workshop Process 46,
   Downstream Delivery 45, Recipient Release / Outflow 47, Outflow Pickup /
   Third-Mechanism Transfer 60, Processed Cargo Installation / Machine
-  Activation 68 — **1116/1116**;
+  Activation 68, Open Gate Traversal 59 — **1175/1175**;
 - foundation gates: Particle authoring 21, planar Reflection 24, Manaic/Light
   34, Surface response 25, Influence 22, Manaic propagation 33, Movement
   source 24, reactive compound 34, Perceptable showcase 31 — **248/248**;
@@ -280,7 +280,8 @@ browser module path as the products:
 Each assertion page ends in `Failures: 0`. `willow-integration.html`,
 `light-integration.html`, `particle-integration.html`, and
 `surface-integration.html` are live visual harnesses rather than assertion
-suites; all four also boot and render. Current total: **1390/1390**.
+suites; all four also boot and render. Current total: **1449/1449** across 35
+assertion pages.
 
 ## Authoring workflow (Cyclops Map, in real UI terms)
 
@@ -1443,6 +1444,41 @@ state **NOT EARNED**; power/resource semantics **NOT EARNED**; moves-with
 expansion **NOT EARNED**. Existing Scene, Move Network, Motion, Spatial Commit,
 Manaic and domain receivers express the creation without a new runtime seam.
 
+## Open Gate Traversal v1 — a world consequence changes what can happen
+
+`src/content/seed/openGateTraversalVignette.js` reuses the exact controller,
+access gate and original cargo lifecycle above. It adds one independent
+seven-part inspection trolley from `src/content/openGateTravellerContent.js`.
+The traveller is ordinary Compound content; children retain normal entity
+identity and every existing owner continues to interpret its own state.
+
+The gate begins closed. The finite authored Move Network has no link from
+`Wait — Gate Closed` to `Cross Open Gate`, so a premature request is rejected
+without Motion or World displacement. Completing the real cargo-position and
+install chain opens the gate and advances the current authored move to the
+only state from which crossing is available.
+
+Scene names wait/cross/interrupt/resume/arrive. Motion owns the visual journey
+and Spatial Commit owns current World translation. A halfway interruption
+commits exactly once, pauses the existing playhead and resumes that same
+playhead to a final far-side commit. Removing cargo closes the gate while the
+trolley remains across it and exposes no return. Explicitly repositioning and
+reinstalling the same cargo reopens the passage and permits the authored
+return Move.
+
+Focused validation is **59/59** and the complete 35-page browser suite is
+**1449/1449**, zero failures; ZiloPlayer remains **295/295**. Real Map
+placement/selection/movement, undo/redo, save/reload, closed rejection, both
+interruption cycles, final commits, close/reblock/reopen, bounded provenance,
+byte-identical STOP and clean restart are green. The complete visible route
+was watched and left in Edit/STOP.
+
+Pressure decisions: world-conditioned move availability **NOT EARNED**;
+general condition/predicate language **NOT EARNED**; collision **NOT EARNED**;
+navigation/pathfinding **NOT EARNED**; capability semantics **NOT EARNED**;
+persistent gate/world state beyond PLAY **NOT EARNED**. The current Move plus
+explicit links is sufficient for this one finite world situation.
+
 ## First recommended action
 
 Begin with creation, not another foundation subsystem. The canonical phases,
@@ -1459,8 +1495,8 @@ authoring pass plus DrawPlayer Mark I, Mark II, Move Network v1, Maintenance
 Vignette, Two-Station Spatial Continuity v1, Ordinary Cargo Handoff v1,
 Workshop Hoist Handoff v1, Ordinary Workshop Process v1 and Downstream Delivery
 v1, Recipient Release / Outflow v1, Outflow Pickup / Third-Mechanism Transfer
-v1 and Processed Cargo Installation / Machine Activation v1 are green at
-**1390/1390**.
+v1, Processed Cargo Installation / Machine Activation v1 and Open Gate
+Traversal v1 are green at **1449/1449**.
 Pass 7 is a green no-migration frontier audit; Pass 8 confirms that frontier at
 the same total and deliberately selects no Pass-9 candidate.
 The Cyclops foundation reconciliation found no duplicate World, clock, event
@@ -1476,10 +1512,11 @@ current position and interrupted same-playhead resume through the small
 explicit runtime commit bridge. The hoist adds only an explicit transient
 translation relationship; the subsequent process and downstream recipient use
 existing language unchanged and earn no process or capability abstraction.
-The next recommended creation is an ordinary passage consequence: let one
-independent actor or mechanism traverse the access gate that installation now
-opens. That would prove the useful world result changes what can happen,
-without presupposing collision, navigation, power or capability architecture.
+The next recommended creation is one useful far-side task: let the ordinary
+inspection trolley carry or service one ordinary object beyond the gate after
+the passage is enabled. That would prove traversal enables downstream work,
+without presupposing collision, navigation, inventory, persistent gate state
+or capability architecture.
 None of these creations grants permission
 to add blending,
 IK, a controller, persistent facing, route context, scoring, conditions,

@@ -2498,6 +2498,33 @@ Focused validation is **68/68** and the complete 34-page suite is
 premature rejection, activation interruption, remove/reinstall, provenance,
 byte-identical STOP and clean restart. No new runtime seam was earned.
 
+### Open Gate Traversal v1 — useful consequence changes availability
+
+`src/content/seed/openGateTraversalVignette.js` extends that exact authored
+world with one independent seven-part inspection trolley. Its Compound owns
+only local arrangement; each constituent remains an ordinary Cyclops entity.
+The access gate starts closed, and the Move Network exposes only the honest
+closed-gate wait plus cargo positioning. A crossing request has no valid link
+until the real cargo has been positioned and explicitly installed.
+
+The resulting open passage is not a collision or navigation simulation. It is
+one finite authored semantic progression expressed through existing Move
+links. Scene owns the causes, Motion owns the crossing performance, and
+Spatial Commit owns the trolley's disposable current World position. A
+halfway interruption commits the visible translation exactly once and the
+same event resumes the same playhead before final arrival on the far side.
+
+Removing the cargo closes the gate and leaves the traveller beyond it; the
+network again has no traversal link. Repositioning and reinstalling the same
+cargo reopens the passage and permits a return journey. No gate state,
+condition result, playhead, current position or route history enters MapData.
+
+Focused validation is **59/59** and the complete 35-page suite is
+**1449/1449**, zero failures; ZiloPlayer remains **295/295**. The visible Map
+sequence was watched through the full upstream chain, crossing, close/reblock,
+reinstall/reopen, return and Edit/STOP. Existing language was sufficient; no
+new runtime seam was earned.
+
 Particle V0 and the later foundation gates are already included in the
 non-Zilo checks above. See `CYCLOPS-FOUNDATION-EXECUTION.md` for their audited
 execution order and recovery record; their smaller milestone totals remain

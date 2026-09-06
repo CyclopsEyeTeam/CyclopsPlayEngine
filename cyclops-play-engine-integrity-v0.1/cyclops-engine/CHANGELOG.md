@@ -2,6 +2,35 @@
 
 ## Migration audit — 2026-09-06
 
+### Added — Open Gate Traversal v1
+
+- Continued the exact installed-cargo/controller/access-gate chain with one
+  independent seven-part inspection trolley. The trolley is ordinary
+  Compound content: its children remain normal Cyclops entities and the
+  composition owns arrangement only.
+- The access gate begins closed. Existing Move Network links make the
+  closed-gate wait truthful and reject traversal before installation; the
+  completed cargo install is the only authored route to the crossing Move.
+  No collision, navigation, capability or general predicate layer was added.
+- Scene conducts the named wait/cross/interrupt/resume/arrive causes; Motion
+  owns the performance and Spatial Commit owns the traveller's current World
+  position. A halfway interruption commits once and resumes the same
+  playhead. Final arrival leaves the trolley on the far side.
+- Removing the cargo closes the gate and blocks a new traversal request while
+  preserving the far-side World position. Repositioning and reinstalling the
+  same cargo reopens the passage, after which the trolley can return through
+  the same existing systems.
+- Added `src/content/openGateTravellerContent.js`,
+  `src/content/seed/openGateTraversalVignette.js`, and
+  `validation/open-gate-traversal-v1.html`: **59/59** focused checks.
+  Complete validation is **1449/1449**, zero failures across 35 assertion
+  pages; ZiloPlayer remains **295/295**. The visible lifecycle was watched
+  through close, reblock, reinstall, reopen, return and Edit/STOP.
+- Existing language remained sufficient. World-conditioned move
+  availability, a general condition/predicate layer, collision, navigation,
+  capability semantics and persistent gate state beyond PLAY all remain
+  **NOT EARNED**.
+
 ### Added — Processed Cargo Installation / Machine Activation v1
 
 - Continued the exact calibrated cargo into one ordinary two-compound

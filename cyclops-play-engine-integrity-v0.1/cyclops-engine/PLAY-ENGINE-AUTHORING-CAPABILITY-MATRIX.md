@@ -1,7 +1,6 @@
 # Play Engine Authoring Capability Matrix
 
-Repository reality after the Processed Cargo Installation / Machine Activation v1
-creation pass.
+Repository reality after the Open Gate Traversal v1 creation pass.
 “Runtime” means Cyclops can execute the capability. “Authorable” means a user
 can make or edit the relevant truth through the shipped Play Engine UI without
 editing source or JSON. Seeded content is evidence only; it is not counted as
@@ -36,6 +35,7 @@ UI authoring.
 | Recipient Release / Outflow v1 | ✅ same accepted cargo is explicitly released, moves independently again, interrupts/resumes and arrives at an ordinary staging pad | ✅ existing Motion adoption and Scene motion/spatial response controls; no release/outflow/holder UI | ✅ accept → release → recipient settle; cargo Motion → commit → new World position; identity/result/relationship inspection remains separate | ✅ clips, Scene and ordinary destination only; release, result, playheads, positions and histories remain transient | `validation/recipient-release-outflow-v1.html` 47/47; complete suite 1262/1262 |
 | Outflow Pickup / Third-Mechanism Transfer v1 | ✅ one new independent sled approaches, explicitly picks up the same cargo, carries/interrupts/resumes, releases and departs alone | ✅ ordinary Compound/Inspector plus existing Motion adoption and Scene follow/carrier-id controls; no carrier/pickup UI | ✅ approach commit → pickup/follow → carrier Motion → carrier+cargo commit → release; cargo identity/result remain separate | ✅ sled/destination/clips/Scene only; relationship, current positions, playheads and lifecycle history remain transient | `validation/outflow-third-mechanism-v1.html` 60/60; complete suite 1322/1322 |
 | Processed Cargo Installation / Machine Activation v1 | ✅ same cargo explicitly docks, installs, activates an ordinary machine and opens an independent access gate; interruption/removal/reinstall are deterministic | ✅ existing Compound/Inspector/Scene/Choreography Web controls; no machine/install/socket/power UI | ✅ request/phase rejection → Scene cause → Motion/Spatial Commit + Manaic → domain receivers → gate consequence | ✅ machine/gate/clips/Scene/network only; installation, current moves/playheads/receivers/history remain transient | `validation/processed-cargo-installation-v1.html` 68/68; complete suite 1390/1390 |
+| Open Gate Traversal v1 | ✅ independent traveller is blocked by the closed gate, crosses only after the real cargo install opens it, remains far-side after closure, and can return after reinstall/reopen | ✅ ordinary Compound/Inspector plus existing Scene/Choreography Web/Motion/Spatial Commit controls; no gate-condition, collision or navigation UI | ✅ rejected/accepted request → current Move/link → Scene cause → Motion sample → Spatial Commit → current World position | ✅ traveller/clips/Scene/network only; gate phase, current move, positions, playheads and histories remain transient | `validation/open-gate-traversal-v1.html` 59/59; complete suite 1449/1449 |
 | PLAY / STOP isolation | ✅ | ✅ | ✅ live owner traces | ✅ authored truth only | All production creations; byte-identical gates |
 | General geometry/path construction | ◐ ordinary circle/rect recipes; no path authoring language | ◐ registered parts can be arranged, but arbitrary geometry parameters require content definitions | ✅ | ✅ existing recipes | Sufficient for current mechanisms; future creation must earn more |
 
@@ -172,6 +172,21 @@ Removal closes the gate and moves the same independent cargo back; reinstall
 repeats cleanly. No translation-follow is used, and no installation, machine,
 socket, containment, ownership, object-state, power/resource or capability
 owner is promoted. The result is content expressed through existing language.
+
+## Open Gate Traversal creation result
+
+The same access gate now has one independent ordinary consumer. The authored
+Move Network has no crossing link while its current Move expresses the closed
+situation. Completing the real cargo install moves the finite progression to
+the state from which crossing is available. This is direct authored
+availability for one production creation, not a general predicate engine.
+
+Scene names crossing/interruption/arrival, Motion owns the trolley performance,
+and Spatial Commit advances its disposable current World position. Removal
+closes the gate without moving the far-side trolley; reposition/reinstall
+reopens it and permits the authored return. No condition language, collision,
+navigation/pathfinding, capability semantics or persistent gate state is
+earned.
 
 ## Earned seams in the Production Authoring pass
 

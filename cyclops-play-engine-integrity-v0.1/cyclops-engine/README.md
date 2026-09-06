@@ -2591,6 +2591,31 @@ pickup/follow, closed-gate rejection, genuine reopen, carried interruption/
 Spatial Commit/resume, explicit acceptance, domain provenance, clean restart
 and byte-identical STOP. No runtime seam was earned.
 
+### DrawPlayer Mark III — two hands as ordinary participants
+
+The next creation reuses the exact 18-part mechanical body in a compact
+workshop task. After approaching one ordinary three-part calibration beam, the
+genuine right hand establishes the one existing translation-follow relation.
+The genuine left hand braces the other collar through ordinary authored Motion.
+The body carries the beam, survives interruption/resume, aligns it between an
+ordinary fixture's jaws, releases the left hand, performs a small final
+adjustment, explicitly seats the beam, releases the right hand and walks away.
+
+Cyclops does not contain a two-hand, grip, socket, alignment, IK or constraint
+system. A direct attempt to give the same beam a second live carrier is rejected
+by the existing one-follower/one-carrier rule, preventing double translation.
+The left hand is still a meaningful visible participant; it simply is not a
+second mathematical owner. Explicit seat remains distinct from position and
+conducts the ordinary Scene → Manaic → target Light/Surface/Reflection/Particle
+path.
+
+Focused validation is **67/67** and the complete 39-page browser suite is
+**1720/1720**, zero failures. The real Map path covers authoring, whole-beam
+movement, undo/redo, save/reload, interruption before/after both participants,
+carry/alignment interruption, sequential release, independent walk-away, real
+STOP during carry, clean restart and byte-identical authored restoration. No
+new runtime seam was earned.
+
 Particle V0 and the later foundation gates are already included in the
 non-Zilo checks above. See `CYCLOPS-FOUNDATION-EXECUTION.md` for their audited
 execution order and recovery record; their smaller milestone totals remain

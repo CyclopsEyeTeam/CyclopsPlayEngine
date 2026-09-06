@@ -1560,23 +1560,100 @@ Move availability while carrying **NOT EARNED**; blending **NOT EARNED**;
 persistent facing **NOT EARNED**; inventory/equipment **NOT EARNED**; capability
 semantics **NOT EARNED**; Influencer **NOT EARNED**.
 
+## DrawPlayer Mark III — Two-Hand Workshop Alignment v1
+
+`src/content/seed/drawplayerTwoHandAlignmentVignette.js` reuses the exact
+18-part mechanical body in one standalone 29-entity workshop Map. One ordinary
+three-part calibration beam begins between the hand positions reached by the
+authored approach. One ordinary four-part fixture provides the receiving jaws,
+Surface and Point Light. Neither content definition owns task behaviour.
+
+The bounded performance is:
+
+```text
+IDLE
+  → approach / interrupt / same-playhead resume
+  → right hand acquires one translation-follow relationship
+  → interrupt / commit carrier and beam once / resume
+  → left arm and hand brace through ordinary Motion
+  → interrupt / resume while the one right-hand relationship remains
+  → carry / interrupt / Spatial Commit / resume
+  → coarse align / interrupt / resume
+  → left hand releases first
+  → right-hand-led final 6px adjustment
+  → explicit seat
+  → Scene → Manaic → fixture Light/Surface/Particle response
+  → right hand releases second
+  → character walks away; beam remains installed
+  → IDLE
+```
+
+The core result is deliberately asymmetric at the transform boundary. The
+right hand is the only mathematical carrier. The left hand is an ordinary
+visible participant through authored Motion and semantics. A direct pressure
+probe attempts to establish the same beam entities against the left hand while
+the right relationship is live; `SpatialCommitSystem` rejects the second
+carrier and preserves the first, so the beam cannot receive doubled or fighting
+translation. That one-carrier rule is sufficient for the creation and remains
+the truthful current boundary.
+
+The initial reuse of Mark I's generic right-hand reach moved the long beam
+37.77px off its authored centre. Real visual dogfood rejected that authoring.
+The final acquisition/brace clips are restrained in-place hand performances:
+the hands already meet the beam collars, so Motion communicates control without
+inventing a socket or correcting position in engine code. Carry, coarse align
+and final adjustment then resolve exactly to beam x=512, x=526 and seated
+x=532 through ordinary grouped Motion plus Spatial Commit.
+
+Explicit position and explicit intent remain distinct. Reaching the fixture
+does not make `alignment-seat` available. The finite Move links first require
+coarse alignment, left release and the small final adjustment. Only the
+explicit seat event conducts the Manaic cause. Light, Surface/Reflection and
+Particles remain independent receivers; seating does not release the right
+hand until the next explicit Move.
+
+Focused validation is **67/67**. The complete 39-page browser suite is
+**1720/1720**, zero failures, including ZiloPlayer **295/295** and all earlier
+ordinary-world proofs. Authoring movement/undo/redo, save/reload, the full
+interruption matrix, second-carrier rejection, no double displacement, target
+arrival, sequential release, target provenance, real STOP during carry,
+byte-identical restoration and clean restart are green. The complete visible
+performance was watched and the saved Map is left in Edit/STOP at
+`map.html?two-hand-alignment-v1=dogfood`.
+
+Pressure decisions, independently:
+
+- multiple simultaneous spatial relationships — **NOT EARNED**;
+- local-offset relationship — **NOT EARNED**;
+- rotation inheritance — **NOT EARNED**;
+- grip/socket semantics — **NOT EARNED**;
+- generalized explicit-alignment system — **NOT EARNED** (named Scene/Move
+  events already express this creation's intent);
+- contextual Move availability — **NOT EARNED** (finite links are sufficient);
+- IK — **NOT EARNED**;
+- constraints — **NOT EARNED**;
+- general blending — **NOT EARNED**.
+
+Cyclops did not need to understand “two hands.” The finished creation is
+ordinary entities + one ordinary relationship + Motion + Spatial Commit +
+Scene semantics + Manaic/domain receivers. No runtime seam was promoted.
+
 ## First recommended action
 
-Begin with another DrawPlayer creation, not a subsystem. A strong next probe is
-one short **two-hand workshop alignment** task in which the unchanged Mark III
-body operates an existing ordinary mechanism while keeping one ordinary object
-spatially coherent, then releases and verifies the result. Treat that as a
-creation proposal only: first compose it from current Motion, Scene, Move
-Network, Spatial Commit, translation-follow and Manaic language. Its value is
-to test real hand/arm coordination and world participation without presuming a
-socket, IK, inventory, contextual predicate, blend stack or capability model.
+Continue with another real creation, not a pressure-driven subsystem. The
+strongest small follow-up is an **installed-beam workshop consequence**: let
+the seated ordinary beam make one existing machine operation visibly useful,
+then have the unchanged Mark III body verify/operate it through current finite
+Move links and the ordinary Scene → Manaic receiver path. The creation should
+be chosen for what it makes, not to force rotation, sockets or predicates.
 
-The current canonical baseline is **1653/1653** across 38 browser assertion
-pages. Preserve the calibrated-sample milestone at commit
-`3bb5de7093e0ce24f5e30941ac1584438464259f` and tag
-`cyclops-calibrated-sample-return-v1`; Mark III is the working tree creation on
-top of that remote-backed point. Do not automatically start Influencer, mood,
-Move Network v2, IK, inventory, equipment or any pressure item above.
+The current working baseline is **1720/1720** across 39 browser assertion
+pages. Preserve the Mark III milestone at commit
+`36676d4cc810ef7235f8bb599ae844190061fa7f` and tag
+`cyclops-drawplayer-mark-iii-v1`; the two-hand alignment creation is the clean
+working-tree slice on top of that milestone. Do not automatically start
+Influencer, mood, Move Network v2, IK, inventory, equipment or any pressure
+item above.
 
 ## Foundation Freeze decision
 

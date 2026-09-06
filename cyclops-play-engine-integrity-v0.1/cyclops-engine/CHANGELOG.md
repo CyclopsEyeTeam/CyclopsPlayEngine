@@ -2,6 +2,32 @@
 
 ## Migration audit — 2026-09-06
 
+### Added — DrawPlayer Mark III Two-Hand Workshop Alignment v1
+
+- Reused the exact 18-part Mark II/III body in a standalone 29-entity workshop
+  creation with one ordinary three-part calibration beam and one ordinary
+  four-part receiving fixture.
+- The genuine right hand owns the one temporary translation-follow relation.
+  The genuine left hand braces and releases through ordinary authored Motion.
+  A direct second-carrier probe is rejected deterministically, proving no
+  double translation or fighting transform is hidden.
+- Authored approach, acquire, brace, carry, interrupted/resumed alignment,
+  left-first release, six-pixel final adjustment, explicit seat, right-second
+  release and walk-away through existing Move Network, Scene, Motion and
+  Spatial Commit language.
+- Explicit seat conducts one ordinary Scene → Manaic consequence to the
+  fixture's independent Light, Surface/Reflection and restrained Particle
+  receivers. Position alone never completes the operation.
+- Added `src/content/drawplayerAlignmentContent.js`,
+  `src/content/seed/drawplayerTwoHandAlignmentVignette.js`, and
+  `validation/drawplayer-two-hand-alignment.html`: **67/67** focused checks.
+  Complete validation is **1720/1720**, zero failures across 39 assertion
+  pages; ZiloPlayer remains **295/295**.
+- Existing language was sufficient. Multiple carriers, local-offset follow,
+  rotation inheritance, grip/socket semantics, generalized alignment,
+  contextual predicates, IK, constraints and general blending remain
+  **NOT EARNED**.
+
 ### Added — Calibrated Sample Return v1
 
 - Extended the exact far-side maintenance world with one ordinary three-part

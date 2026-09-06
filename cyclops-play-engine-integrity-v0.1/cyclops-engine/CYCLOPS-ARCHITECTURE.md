@@ -1400,6 +1400,41 @@ There is no character-specific World mutation, gate rule, commit function,
 pickup/held state, inventory, equipment, capability, navigation, IK or blend
 owner.
 
+### Two-hand alignment without a two-hand owner
+
+The first Mark III follow-up composes one ordinary calibration beam and one
+ordinary receiving fixture around the unchanged body. The relationship model
+remains intentionally singular: beam children temporarily follow the genuine
+right-hand entity's `transient` translation. The left hand participates through
+ordinary authored Motion; it never becomes a second transform owner.
+
+```text
+right-hand Motion sample ─┐
+                          ├─ SpatialCommitSystem translation-follow
+beam ordinary entities ───┘        → one current World position
+
+left-hand authored Motion ─────────→ visible brace / first release
+
+explicit seat Scene event
+  → Manaic Impulse
+  → independent fixture Light / Surface / Reflection / Particle receivers
+```
+
+`SpatialCommitSystem` already refuses a second live relationship for the same
+follower entity. The creation exercises that rule directly and proves it is a
+useful deterministic boundary: right-hand ownership remains intact, the beam
+is not double-translated, and no conflict is hidden by offsets. Coherent
+two-participant performance therefore does not imply mathematical dual
+ownership or a character-level “two hands” concept.
+
+Position and intent are also separate. Grouped Motion plus Spatial Commit owns
+coarse/final placement; finite Move links own availability; a named Scene event
+owns explicit seating. No alignment calculation, snap, local-offset relation,
+rotation inheritance, grip/socket, IK, constraint, contextual predicate or
+blend system was added. Runtime relationship, positions, move phase and
+receiver expression remain disposable PLAY truth; authored MapData restores
+byte-identically on STOP.
+
 | System | Author (Map UI) | Save | Load | Play | Stop clean | Tested |
 |---|---|---|---|---|---|---|
 | Entity position/state (all types) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ current Map-backed validation suite |
@@ -1433,6 +1468,7 @@ owner.
 | Processed Cargo Installation / Machine Activation v1 (same cargo; ordinary destination machine and access gate) | ✅ existing Compound/Move Network/Scene/Motion/Spatial Commit/Manaic/domain receivers | ✅ position availability → explicit install → useful gate opening → interrupt/resume → remove/reinstall | ✅ Compound/Scene/Move authoring, undo/redo and reload | ✅ cargo remains independently selectable; no containment, ownership, socket or follow | ✅ byte-identical; fresh move/playhead/receiver/provenance state | ✅ `validation/processed-cargo-installation-v1.html` (68/68; complete suite 1390/1390) |
 | Open Gate Traversal v1 (independent seven-part traveller; closed/open passage consequence) | ✅ existing Compound/Move Network/Scene/Motion/Spatial Commit | ✅ closed rejection → real install/open → interrupted crossing/commit → close/reblock → reinstall/reopen → return | ✅ ordinary Compound move plus Scene/Move authoring, undo/redo and reload | ✅ traveller stays independent; no collision, navigation, predicate or capability owner | ✅ byte-identical; fresh closed route/current positions/playheads/history | ✅ `validation/open-gate-traversal-v1.html` (59/59; complete suite 1449/1449) |
 | DrawPlayer Mark III — Systemic World Participation v1 (same 18-part Mark II body; real workshop task) | ✅ existing Compound/Move Network/Scene/Motion/Spatial Commit/translation-follow/Manaic/domain receivers | ✅ closed-gate rejection → open/cross/work → right-hand pickup → carry/return → handoff/release/settle | ✅ whole body plus genuine hand/arm/sample/target editing; save/reload and bounded provenance | ✅ same general world paths as ordinary trolley/mechanisms; no character runtime or duplicate owner | ✅ byte-identical; fresh relation/position/playhead/route/history state | ✅ `validation/drawplayer-mark-iii-systemic-world.html` (81/81; complete suite 1653/1653) |
+| DrawPlayer Mark III — Two-Hand Workshop Alignment v1 (same body; ordinary beam + fixture) | ✅ existing Compound/Move Network/Scene/Motion/Spatial Commit/translation-follow/Manaic/domain receivers | ✅ approach/acquire/brace/carry/align/left-release/adjust/seat/right-release/walk-away; one truthful carrier | ✅ beam/fixture/hand selection, Compound movement, undo/redo, save/reload and bounded provenance | ✅ right hand carries; left hand performs; second-carrier probe rejects double ownership; no new runtime system | ✅ byte-identical; real STOP during carry and fresh relationship/position/playhead/history state | ✅ `validation/drawplayer-two-hand-alignment.html` (67/67; complete suite 1720/1720) |
 | Movement source V0 (`movement:committed`) | ✅ (existing Manaic source selector; Movement itself has no effect UI) | ✅ (binding only; no past commit) | ✅ | ✅ (real Movement owner) | ✅ | ✅ `validation/movement-source-v0.html` (24/24) |
 | Reactive-world compound proof Map | ✅ (ordinary palette/Inspector/Particle/Manaic/Scene controls) | ✅ | ✅ | ✅ | ✅ (explicit owner cleanup; byte-identical) | ✅ `validation/reactive-world-compound-v0.html` (34/34) |
 | Perceptable-facing showcase Map | ✅ (ordinary paint/placement/Inspector/Particle/Manaic/Scene controls) | ✅ | ✅ | ✅ (clean pixels plus debug provenance) | ✅ (byte-identical) | ✅ `validation/perceptable-showcase-v0.html` (31/31) |

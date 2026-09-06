@@ -246,3 +246,29 @@ Repeated leg names and handoff events remain understandable authored content;
 destination bookkeeping, rotation/scale commit, path authoring and automatic
 routing remain **NOT EARNED**. Focused evidence is **40/40**; current complete
 browser validation is **1069/1069**.
+
+## DrawPlayer Mark III — Two-Hand Workshop Alignment v1
+
+The exact 18-part body approaches one ordinary three-part beam, places both
+existing hand entities visibly around its collars, carries it to one ordinary
+fixture, aligns it, releases the left hand, makes a small right-hand-led final
+adjustment, explicitly seats it, releases the right hand and walks away. The
+right hand is the sole translation carrier. Left-hand participation is ordinary
+Motion and semantic choreography, not transform ownership.
+
+| Pressure | Classification | Creation evidence | Result / decision |
+|---|---|---|---|
+| Multiple simultaneous spatial relationships | **OBSERVED, non-blocking** | A direct second-carrier attempt targets the already-following beam from the left hand | Existing one-carrier rule rejects it and preserves right-hand truth; no double translation. **NOT EARNED.** |
+| Local-offset relationship | **OBSERVED, non-blocking** | Both authored hand positions already meet beam collars after approach | In-place acquire/brace Motion preserves arrangement. **NOT EARNED.** |
+| Rotation inheritance | **NOT REQUIRED** | Beam remains horizontal through the deliberate task | Group Motion supplies body expression; relation remains translation-only. **NOT EARNED.** |
+| Grip/socket semantics | **NOT REQUIRED** | Explicit acquire/release causes and actual entity identity are sufficient | No hidden occupancy or attachment truth is claimed. **NOT EARNED.** |
+| Explicit alignment semantics | **RESOLVED AS CONTENT** | Reaching fixture is not completion; author requests coarse align, adjust and seat | Named Move/Scene events express finite intent. No generalized alignment owner. **NOT EARNED.** |
+| Contextual Move availability | **RESOLVED AS CONTENT** | Early release/seat are invalid; sequential operations become available in order | Finite phase-aware links are sufficient. No held-item predicate. **NOT EARNED.** |
+| IK | **NOT REQUIRED** | Restrained authored arm Motion reads as brace/release | No procedural hand solving. **NOT EARNED.** |
+| Constraints | **NOT REQUIRED** | One carrier plus grouped body translation produces one rigid beam result | No physics/joint/constraint owner. **NOT EARNED.** |
+| General blending | **OBSERVED, non-blocking** | Hand performances replace deterministically at semantic boundaries | In-place authored clips remain coherent. **NOT EARNED.** |
+
+Focused evidence is **67/67**; the complete 39-page suite is **1720/1720**.
+No runtime seam was promoted. The critical result is that Cyclops did not need
+to understand “two hands”: two ordinary participants, one ordinary spatial
+relationship, Motion, Spatial Commit, Scene and Manaic were sufficient.

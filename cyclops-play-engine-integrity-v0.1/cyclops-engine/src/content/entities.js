@@ -73,6 +73,11 @@ import './farSideServiceContent.js?v=far-side-maintenance-v1-1';
 // One ordinary authored world object whose initial ambient Motion withholds it
 // until the calibrated-sample creation conducts a legitimate release.
 import './calibratedSampleContent.js?v=calibrated-sample-return-v1-1';
+// Ordinary beam + receiving-fixture parts for the DrawPlayer Mark III
+// two-participant alignment creation. They carry appearance and opt-in
+// receiver data only; hands, carrying, alignment and seating remain composed
+// from Scene/Motion/Spatial Commit/Manaic in the authored vignette.
+import './drawplayerAlignmentContent.js?v=two-hand-alignment-v1-1';
 // Side-effect import: registers Cyclops Audio's authored definitions. Map
 // needs the same registry data as runtime so an Audio Source Inspector
 // dropdown is discovered from real content, never a hand-written UI list.

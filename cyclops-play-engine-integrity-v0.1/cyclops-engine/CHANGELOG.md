@@ -2,6 +2,58 @@
 
 ## Migration audit — 2026-09-06
 
+### Added — Cyclops Playable World v1
+
+- Extended the exact 61-entry readable workshop without adding an entity or a
+  runtime owner. Three independent authored opportunities now coexist at PLAY
+  start: observe the alignment fixture, exercise the inspection trolley, and
+  ping the far-side relay. The original workshop task remains simultaneously
+  available.
+- Each opportunity is ordinary finite Move/Scene/Motion content. Every ordering
+  is valid, an active choice may be replaced deterministically by another, and
+  none of the three claims objective completion, capability truth, navigation,
+  AI intent, scoring, or persistent gameplay state.
+- Improved the shared direct-control surface only where real play proved
+  friction: the requestable authored role wins over generic Inspect, context
+  labels state when a request is unavailable, actionable targets receive a
+  restrained world cue, and failed requests visibly answer across the target
+  group. All feedback is transient Presentation state.
+- Three manual free-choice runs and a final full direct workshop playthrough
+  used only the shipping canvas/context interaction surface. The final run also
+  recovered from an interrupted machine operation and an invalid machine
+  request without editor/debug controls.
+- Added `src/content/seed/playableWorldVignette.js` and
+  `validation/playable-world.html`: **36/36** focused checks. Direct-control
+  validation is now **49/49**. Complete validation is **1999/1999**, zero
+  failures across 44 assertion pages; ZiloPlayer remains **295/295**.
+- Save/reload is byte-identical at **166,050 bytes** and repeated PLAY/STOP
+  restores authored truth exactly. No world-conditioned predicate layer, Move
+  Network v2, controller, navigation, objectives, Influencer, mood, AI intent,
+  animation blend stack, or new Motion slot was earned.
+
+### Added — Direct-Control Workshop Playthrough v1
+
+- Kept the complete production-readable workshop and exposed six ordinary
+  authored target roles through the existing Interaction → Intent → Action
+  path: DrawPlayer, beam, fixture, machine, trolley and relay.
+- Added a disposable PLAY-only adapter that requests existing finite Moves.
+  Move Network still owns availability; Scene, Motion, Spatial Commit, Manaic
+  and the rendering domains still own every resulting world consequence.
+- Promoted five existing alignment arrival Scene meanings into explicit
+  confirmation Moves so the complete task no longer depends on editor/debug
+  dispatch. No saved route is executed automatically.
+- Added contextual availability/rejection feedback, transient selection and
+  presentation-aware pointer picking. These remain runtime-only and do not
+  alter World truth or authored MapData.
+- Three complete manual browser playthroughs are green. The second recovered
+  from an unavailable machine request and interrupted approach, acquisition
+  and trolley traversal; the third verified the refined availability and
+  rejection presentation through the actual canvas. Focused validation is
+  **49/49**; the phase gate is **1963/1963** across 43 pages, including
+  ZiloPlayer **295/295**.
+- No character controller, navigation, pathfinding, general predicate layer,
+  route automation, quest/objective UI, autoplay or Influencer was earned.
+
 ### Added — Installed-Beam Access → Downstream Task v1
 
 - Extended the exact remotely preserved Installed Beam → Machine Consequence

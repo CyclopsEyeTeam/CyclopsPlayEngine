@@ -17,7 +17,7 @@ export class ContextMenu {
     }
 
     /**
-     * @param {{ screen: {x:number,y:number}, title: string, items: {id:string,label:string,available:boolean}[] }} options
+     * @param {{ screen: {x:number,y:number}, title: string, items: {id:string,label:string,available:boolean,requestable?:boolean,reasons?:string[]}[] }} options
      * @param {(id: string) => void} onChoose
      */
     show({ screen, title, items }, onChoose) {
@@ -32,8 +32,12 @@ export class ContextMenu {
         for (const item of items) {
             const button = document.createElement('button');
             button.className = 'cyclops-context-menu__item';
-            button.textContent = item.label;
-            button.disabled = !item.available;
+            button.textContent = item.available ? item.label : `${item.label} · UNAVAILABLE`;
+            button.disabled = !item.available && !item.requestable;
+            if (!item.available && item.reasons?.length) {
+                button.title = item.reasons.join(', ');
+                button.dataset.unavailable = 'true';
+            }
             button.addEventListener('click', () => {
                 this.hide();
                 this._onChoose?.(item.id);

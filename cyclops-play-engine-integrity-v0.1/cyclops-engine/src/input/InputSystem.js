@@ -33,7 +33,7 @@ const PICK_PADDING = 6;
 const RUN_DISTANCE = 2000; // "walk in this direction" — far enough to not arrive mid-press
 
 export class InputSystem {
-    constructor(canvas, { world, getPlayer, camera, interactionSystem, intentSystem, eventBus, onLeftClickEmpty, onRequestContextMenu, onDismissContextMenu }) {
+    constructor(canvas, { world, getPlayer, camera, interactionSystem, intentSystem, eventBus, getPresentedPosition = null, onLeftClickEmpty, onRequestContextMenu, onDismissContextMenu }) {
         this.canvas = canvas;
         this.world = world;
         this.getPlayer = getPlayer;
@@ -41,6 +41,11 @@ export class InputSystem {
         this.interactionSystem = interactionSystem;
         this.intentSystem = intentSystem;
         this.eventBus = eventBus;
+        // Optional read-only presentation receptor for pointer picking. The
+        // renderer may show an ordinary entity away from its World anchor
+        // during Motion before an explicit Spatial Commit; selecting those
+        // visible pixels must not require the human to click stale truth.
+        this.getPresentedPosition = getPresentedPosition;
         this.onLeftClickEmpty = onLeftClickEmpty;
         this.onRequestContextMenu = onRequestContextMenu;
         this.onDismissContextMenu = onDismissContextMenu;
@@ -102,8 +107,9 @@ export class InputSystem {
         for (const entity of this.world.allEntities()) {
             const renderable = entity.components.renderable;
             if (!renderable) continue;
-            const dx = entity.position.x - worldPos.x;
-            const dy = entity.position.y - worldPos.y;
+            const presented = this.getPresentedPosition?.(entity) ?? entity.position;
+            const dx = presented.x - worldPos.x;
+            const dy = presented.y - worldPos.y;
             const dist = Math.sqrt(dx * dx + dy * dy);
             const reach = this._pickReach(renderable) + PICK_PADDING;
             if (dist <= reach && dist < bestDist) {

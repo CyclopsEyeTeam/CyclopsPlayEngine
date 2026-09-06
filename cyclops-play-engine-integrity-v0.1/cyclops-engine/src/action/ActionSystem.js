@@ -89,7 +89,12 @@ export class ActionSystem {
         const { ok, failures } = this.interactionSystem.checkFullyValid(definition, actor, target, this.world);
         const rangeOnly = ok || failures.every((f) => f === 'target out of range');
         if (!rangeOnly) {
-            this.eventBus?.emit('action:failed', { actorId: actor.id, targetId: target.id, reason: failures.join(', ') });
+            this.eventBus?.emit('action:failed', {
+                actorId: actor.id,
+                targetId: target.id,
+                interactionId: definition.id,
+                reason: failures.join(', '),
+            });
             return;
         }
 

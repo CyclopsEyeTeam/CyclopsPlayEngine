@@ -1476,6 +1476,80 @@ expression and bounded provenance are disposable PLAY state. No installed-
 component, requirement/predicate, socket/local-anchor, persistent machine
 state, capability, power/resource or ownership/containment semantic was added.
 
+### Direct control requests authored Moves; it does not own play
+
+The Direct-Control Workshop creation adds optional `directControl.roles` to a
+Move Network definition. A role associates ordinary target/focus tags with a
+finite set of existing Move ids. It defines neither an input device nor a rule
+for choosing the next Move. During PLAY only, `MoveInteractionAdapter`
+registers one ordinary Interaction definition for each role:
+
+```text
+pointer press
+  -> InputSystem
+  -> InteractionSystem discovery / contextual availability
+  -> IntentSystem
+  -> ActionSystem
+  -> MoveInteractionAdapter request
+  -> MoveNetworkSystem availability / acceptance
+  -> existing Scene / Motion / Spatial Commit / Manaic path
+```
+
+The adapter is a boundary, not a new semantic owner. It owns only disposable
+registrations, transient Presentation focus, feedback and a 24-entry
+inspection history. `MoveNetworkSystem` remains authoritative for finite-link
+availability and rejection. An unavailable authored request may remain
+clickable in the context menu specifically so the normal Action failure and
+reason are visible; it still cannot bypass Move availability.
+
+Pointer selection uses an optional read-only presented-position callback. This
+matches the position already resolved for rendering while Motion is visible
+before explicit Spatial Commit; it does not write the sampled offset to World.
+STOP unregisters the adapter, clears focus/history and discards the PLAY World.
+Authored MapData contains roles and Move vocabulary only, never selection,
+intent, current Move, rejection, playhead or consequence state.
+
+Five pre-existing alignment arrival Scene events became explicit bounded
+confirmation Moves because direct play cannot depend on editor Scene buttons.
+Their short Motion acknowledgement is presentation only; the Scene event still
+owns the existing Spatial Commit. This is authored vocabulary, not automatic
+route traversal, transition search or a character controller. The same request
+path operates DrawPlayer parts, a beam, fixture, machine, trolley and relay.
+
+### Playable possibility is finite composition, not an objective system
+
+Playable World v1 adds three independent opportunities to the same initial
+Move. They are ordinary Moves, qualitative links, Scene events and transient
+Motion clips. Every completed choice links to both others and to the existing
+workshop approach. While one choice is active, the other two use existing
+`WORKABLE` links; their Scene responses replace the previous transient slot
+with a short settle before starting their own ordinary response. This is the
+existing latest-accepted performance rule, not an animation blend stack.
+
+```text
+human selects an ordinary target
+  -> authored Interaction role exposes a finite Move request
+  -> Move Network decides current qualitative availability
+  -> Scene conducts ordinary Motion
+  -> Presentation expresses the selected participant(s)
+  -> the human may choose another legitimate finite request
+```
+
+The three choices do not mutate authored truth or introduce completion truth.
+The fixture, trolley, relay and Mark III parts remain ordinary entities owned
+by their established systems. Direct-role metadata is serializable definition
+content; the general Map UI does not yet author those roles, so that remains a
+truthful authoring pressure rather than a falsely claimed shipped control.
+
+World-facing discovery is likewise presentation, not availability ownership.
+`MoveInteractionAdapter` derives one `availableAction` response only after the
+current Move/phase changes, and clears it on STOP. `InteractionSystem` still
+discovers and prioritizes authored roles, `ActionSystem` still owns failure,
+and `MoveNetworkSystem` remains the sole authority deciding whether the finite
+request is accepted. There is no controller, predicate evaluator, objective,
+action scoring, pathfinding, navigation, AI-intent or new per-frame world
+calculation.
+
 | System | Author (Map UI) | Save | Load | Play | Stop clean | Tested |
 |---|---|---|---|---|---|---|
 | Entity position/state (all types) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ current Map-backed validation suite |
@@ -1512,6 +1586,8 @@ state, capability, power/resource or ownership/containment semantic was added.
 | DrawPlayer Mark III — Two-Hand Workshop Alignment v1 (same body; ordinary beam + fixture) | ✅ existing Compound/Move Network/Scene/Motion/Spatial Commit/translation-follow/Manaic/domain receivers | ✅ approach/acquire/brace/carry/align/left-release/adjust/seat/right-release/walk-away; one truthful carrier | ✅ beam/fixture/hand selection, Compound movement, undo/redo, save/reload and bounded provenance | ✅ right hand carries; left hand performs; second-carrier probe rejects double ownership; no new runtime system | ✅ byte-identical; real STOP during carry and fresh relationship/position/playhead/history state | ✅ `validation/drawplayer-two-hand-alignment.html` (67/67; complete suite 1720/1720) |
 | Installed Beam → Machine Consequence v1 (same beam/fixture; ordinary press + access barrier) | ✅ existing Compound/Move Network/Scene/Motion/Spatial Commit/translation-follow/Manaic/domain receivers | ✅ pre-seat rejection → explicit seat/release → operate/open access → interrupt/resume → remove/reject → reseat/reoperate | ✅ press Compound movement, Scene edit, undo/redo, save/reload and bounded provenance | ✅ same beam remains ordinary; press/barrier act independently; no installed-component or machine runtime | ✅ byte-identical STOP/restart; no stale position, relation, playhead, Move or receiver history | ✅ `validation/installed-beam-machine-consequence.html` (75/75; complete suite 1795/1795) |
 | Installed-Beam Access → Downstream Task v1 (same beam/machine/barrier; ordinary trolley + relay) | ✅ existing Compound/Move Network/Scene/Motion/Spatial Commit/Manaic/domain receivers | ✅ pre-seat crossing/work rejection → real installation/opening → crossing interrupt/resume → far-side commit → same-beam removal/closure → local approach/work | ✅ trolley/relay Compound movement, Scene edit, undo/redo, save/reload and bounded provenance | ✅ DrawPlayer creates the condition only; trolley/relay remain ordinary and independent; no access/task runtime | ✅ byte-identical STOP/restart; no stale position, relation, playhead, Move or receiver history | ✅ `validation/installed-beam-downstream-task.html` (91/91; complete suite 1886/1886) |
+| Direct-Control Workshop Playthrough v1 (same readable workshop; six ordinary target roles) | ✅ authored role-to-Move metadata; existing Map/Move/Scene content remains authoritative | ✅ roles and five explicit confirmation Moves only; no focus/intent/current-Move/runtime truth | ✅ real Map reload at 156,962 bytes | ✅ pointer → Interaction → Intent → Action → existing Move/Scene owners; invalid requests reject; DrawPlayer and ordinary trolley share the path | ✅ byte-identical; adapter registrations/focus/history/current Move discarded | ✅ `validation/direct-control-workshop.html` (49/49; phase suite 1963/1963) |
+| Cyclops Playable World v1 (unchanged 61-entry workshop; original task + three free choices) | ✅ three ordinary source-authored Move/Scene/Motion opportunities; direct-role definition schema preserves labels/tags/Move ids; general role editor remains pressure | ✅ human can choose every ordering, replace an active choice, recover from rejection/interruption and still enter the original task | ✅ real Map reload at 166,050 bytes | ✅ existing Interaction/Intent/Action → Move/Scene/Motion path; fixture, Mark III, trolley and relay stay ordinary system-owned participants | ✅ byte-identical; focus/registrations/current Move/playheads/responses/history discarded | ✅ `validation/playable-world.html` (36/36; complete suite 1999/1999) |
 | Movement source V0 (`movement:committed`) | ✅ (existing Manaic source selector; Movement itself has no effect UI) | ✅ (binding only; no past commit) | ✅ | ✅ (real Movement owner) | ✅ | ✅ `validation/movement-source-v0.html` (24/24) |
 | Reactive-world compound proof Map | ✅ (ordinary palette/Inspector/Particle/Manaic/Scene controls) | ✅ | ✅ | ✅ | ✅ (explicit owner cleanup; byte-identical) | ✅ `validation/reactive-world-compound-v0.html` (34/34) |
 | Perceptable-facing showcase Map | ✅ (ordinary paint/placement/Inspector/Particle/Manaic/Scene controls) | ✅ | ✅ | ✅ (clean pixels plus debug provenance) | ✅ (byte-identical) | ✅ `validation/perceptable-showcase-v0.html` (31/31) |

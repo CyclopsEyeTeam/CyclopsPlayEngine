@@ -9,7 +9,7 @@ import { clipDuration } from '../motion/MotionClip.js';
 import {
     normalizeMoveNetworkDefinition,
     compatibilityForPhase,
-} from './MoveNetworkDefinition.js';
+} from './MoveNetworkDefinition.js?v=direct-control-workshop-v1-1';
 
 const HISTORY_LIMIT = 24;
 
@@ -70,6 +70,15 @@ export class MoveNetworkSystem {
     }
 
     _findObservedMove() {
+        // A start Move and its explicit resume Move may intentionally observe
+        // the same Motion clip/slot. Once one has been accepted, keep that
+        // authored semantic identity while its own source is live instead of
+        // relabelling it as whichever equivalent definition happens to occur
+        // first in the array. Only fall back to discovery when the accepted
+        // Move's source is no longer the performance actually being observed.
+        const current = this.getMove(this.currentMoveId);
+        const currentActive = this._activeMotionFor(current);
+        if (currentActive?.clip?.id === current?.phaseSource.motionClipId) return current;
         for (const move of this.definition?.moves ?? []) {
             const active = this._activeMotionFor(move);
             if (active?.clip?.id === move.phaseSource.motionClipId) return move;

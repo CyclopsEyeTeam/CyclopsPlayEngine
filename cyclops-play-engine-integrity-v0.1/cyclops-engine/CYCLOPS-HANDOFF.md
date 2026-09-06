@@ -1758,20 +1758,125 @@ need that reuses this readable workshop language; do not deepen task,
 predicate, navigation, installed-state or route-automation semantics merely to
 generalize this proof.
 
-## First recommended action
+## Direct-Control Workshop Playthrough v1 — choices in the player's hands
 
-Continue creation-first from a new visible authored need. Do not deepen access,
-task, predicate, navigation or installed-state semantics merely because this
-vignette names them; the present finite language is sufficient.
+`src/content/seed/directControlWorkshopVignette.js` extends the exact readable
+61-entry workshop without redesigning or duplicating it. Six authored
+`directControl.roles` associate ordinary tagged world targets with finite sets
+of existing Move ids: DrawPlayer, alignment beam, fixture, machine actuator,
+inspection trolley and far-side relay. The roles define possible requests;
+they contain no input device, transition search, world mutation or automatic
+route.
 
-The current working baseline is **1886/1886** across 41 browser assertion
-pages. Preserve the remote-backed Installed Beam → Machine Consequence
-milestone at commit `9bd20b1e69bbab5553d9789804422b4c36386568` and tag
-`cyclops-installed-beam-machine-consequence-v1`; Installed-Beam Access →
-Downstream Task v1 is the clean working-tree slice on top of it. Do not
-automatically start an installed-state system, predicates, capabilities,
-navigation, collision, objectives, persistence, Influencer, Move Network v2
-or any other pressure item.
+In PLAY, the disposable `MoveInteractionAdapter` turns those authored roles
+into ordinary Interaction definitions. The established path remains:
+
+```text
+pointer input -> Interaction -> Intent -> Action
+  -> Move request -> Scene -> Motion
+  -> Spatial Commit / Manaic -> ordinary world consequence
+```
+
+Move Network remains the owner of current availability. Scene, Motion,
+Spatial Commit, Manaic, Light, Surface/Reflection and Particles retain their
+existing meanings. Selection is transient Presentation state. Unavailable
+world choices remain explicitly requestable through the context menu so the
+normal Action rejection and its reason are visible rather than silently
+hidden. Pointer picking reads the same resolved presentation position that the
+renderer displays during pre-commit Motion, without changing World truth.
+
+Creation pressure promoted only two small seams. First, the five existing
+alignment arrival/commit Scene meanings are now explicit confirmation Moves,
+because a player cannot use an editor Scene button. Second, the generic PLAY
+bridge supplies contextual labels/availability, bounded provenance and
+read-only presentation-aware picking. It does not choose an action for the
+human or own any consequence. A shared source Motion clip retains the accepted
+start/resume Move identity while live, preventing semantic relabelling by
+array order.
+
+Three complete manual browser playthroughs used the shipping PLAY surface only.
+The first completed beam acquisition/alignment/seating, machine operation,
+barrier opening, trolley crossing, beam removal, relay approach and explicit
+downstream work. The second first requested the unavailable machine, then
+recovered from interrupted beam approach, interrupted right-hand acquisition
+and interrupted trolley crossing before completing the same causal chain. No
+Scene editor button, Move authoring control, console call, validation control
+or autoplay route was used. The stopped map remains PLAY-ready.
+
+AUTHORING defines entities, Moves, links, Scene responses, Motion and world
+relationships. PLAYING chooses among the legitimate authored possibilities.
+Runtime focus, rejections, Move history and performance never enter MapData.
+Focused validation is **49/49**; the phase's complete 43-page browser gate is
+**1963/1963**, zero failures, including ZiloPlayer **295/295**. Save/reload is
+byte-identical at **156,962 bytes** and repeated PLAY/STOP restores authored
+truth byte-identically with no stale selection or request history.
+
+Pressure decisions: general direct-action requesting **EARNED as a thin
+generic adapter**; contextual action presentation **EARNED minimally**;
+focus/selection semantics **EARNED as transient Presentation only**;
+conventional character controller **NOT EARNED**; world-conditioned predicate
+framework **NOT EARNED**; route automation **NOT EARNED**; navigation/pathfinding
+**NOT EARNED**; quest/objective UI **NOT EARNED**; Influencer **NOT EARNED**.
+The existing finite Move graph remains sufficient for this creation.
+
+## Cyclops Playable World v1 — direct authored possibility
+
+`src/content/seed/playableWorldVignette.js` extends the same direct-control
+workshop without adding any entity, Compound, runtime system, state machine or
+new Motion slot. At the initial Move, the player can pursue the original
+workshop task or independently choose three bounded ordinary-world responses:
+
+1. observe the alignment fixture, with the unchanged Mark III body making a
+   restrained survey and the fixture answering;
+2. exercise the ordinary inspection trolley with a small reversible sensor
+   movement; or
+3. ping the far-side relay and receive a local mechanical/light response that
+   deliberately does not claim task completion.
+
+All six orderings are authored finite links. A choice in progress can be
+abandoned for either other choice using the existing latest-accepted Motion
+replacement rule. Completion leaves the other opportunities and the original
+workshop approach legitimate. No objective, score, quest, controller,
+navigation, AI intent or hidden capability state chooses for the player.
+
+Real play also earned three small interaction refinements. Authored direct
+roles now retain priority over generic Inspect even while unavailable;
+availability breaks equal-priority ties. Context labels explicitly say
+`UNAVAILABLE`, current legitimate targets receive one restrained
+`availableAction` Presentation response, and a rejected request briefly marks
+the whole ordinary target group. The adapter recomputes that cue only when the
+current Move or phase changes. These are runtime presentation/feedback only;
+they contain no availability mathematics or World truth.
+
+Three manual free-choice runs covered two complete orderings and one rapid
+replacement ordering with an unavailable machine request. The final
+consolidation playthrough completed the entire beam → machine → barrier →
+trolley → relay workshop through canvas interaction, recovered from a real
+machine interruption, then exercised a fresh alternate-choice sequence and
+invalid request. No editor Scene buttons, Choreography controls, validation
+buttons, console calls or autoplay were used.
+
+Focused Playable World evidence is **36/36**. The complete 44-page browser
+suite is **1999/1999**, zero failures, including ZiloPlayer **295/295**. The
+real saved document is byte-identical at **166,050 bytes**; STOP/restart clears
+focus, interactions, current Move, playheads, response state and bounded
+history while restoring authored truth exactly.
+
+The preserved parent remains commit
+`398eea44069ba50a92265867a67cb029b539c75a` and tag
+`cyclops-workshop-readability-v1`. The consolidated milestone is identified by
+the annotated tag `cyclops-playable-world-v1` once preservation is complete.
+
+## Current creation frontier
+
+Cyclops now proves a human can discover, request, interrupt and complete both
+one long systemic-world task and several simultaneous authored opportunities
+through the world itself. The next step must again be a concrete creation, not
+automatic deepening of task, predicate, navigation, installed-state,
+route-automation, blending, scoring or AI semantics. Direct-role editing in
+the general Map UI remains an authoring-pressure item: the schema serializes
+cleanly, but this milestone's roles and finite choice content are source-
+authored production recipes rather than a new generic role editor.
 
 ## Foundation Freeze decision
 

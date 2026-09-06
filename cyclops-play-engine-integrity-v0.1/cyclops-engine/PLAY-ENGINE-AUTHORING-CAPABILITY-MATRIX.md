@@ -1,11 +1,21 @@
 # Play Engine Authoring Capability Matrix
 
-Repository reality after the DrawPlayer Mark III — Systemic World Participation
-v1 creation pass.
+Repository reality after Cyclops Playable World v1.
 “Runtime” means Cyclops can execute the capability. “Authorable” means a user
 can make or edit the relevant truth through the shipped Play Engine UI without
 editing source or JSON. Seeded content is evidence only; it is not counted as
 UI authoring.
+
+## Playable World v1 — human capability split
+
+| Capability area | AUTHORING CAPABILITY | PLAY CAPABILITY | RUNTIME WORLD CAPABILITY | Status / evidence |
+|---|---|---|---|---|
+| Ordinary world construction | Map UI places, selects, edits and composes the unchanged 61-entry workshop; Motion, Scene and Choreography Web author existing world behaviour | Player encounters the authored body, beam, fixture, machine, trolley and relay through the world | World owns ordinary entity truth; domain systems retain their entities and interpretation | **PROVEN** by the existing workshop chain |
+| Direct target roles | Definition schema saves/loads named role, target/focus tags and finite Move ids; current production roles are source-authored because no general Map role editor exists | Pointer or context selection requests the role's currently relevant action | Disposable adapter maps Interaction → Intent → Action to a Move request; Move Network alone decides availability | **PARTIAL AUTHORING / PROVEN PLAY+RUNTIME**; `validation/direct-control-workshop.html` 49/49 |
+| Discovery and rejection | Authors supply action labels and ordinary target groupings | Legitimate targets receive a restrained world cue; context states `UNAVAILABLE`; invalid requests visibly answer and explain why | Presentation owns cues/focus; Action owns failure; histories are bounded and runtime-only | **PROVEN MINIMUM**, not a quest/objective UI |
+| Finite free choice | Three choices are ordinary source-authored Moves/links/Scene/Motion content; every ordering is explicit and inspectable | At PLAY start, the player may observe the fixture, exercise the trolley, ping the relay, or begin the full workshop; active choices can be replaced | Existing qualitative links, Scene conduction and latest-accepted transient Motion resolve deterministically | **PROVEN**; `validation/playable-world.html` 36/36 |
+| Full systemic task | Existing authored sequence remains unchanged; no saved route is auto-executed | Human can acquire/align/seat beam, operate machine, open access, cross, remove/close, approach relay and perform work | Spatial Commit, translation-follow, Manaic, Light, Surface/Reflection and Particles keep their established ownership | **PROVEN** by manual canvas-only playthrough and full suite |
+| Runtime isolation | MapData retains only authored definitions and entity truth | STOP returns to a clean PLAY-ready creation | Focus, registrations, current Move, playheads, positions, consequences and history are discarded | **PROVEN**; save/reload 166,050-byte identical; complete suite 1999/1999 |
 
 | Capability | Runtime | Authorable in Play Engine | Inspectable | Serializable | Production proof |
 |---|---:|---:|---:|---:|---|

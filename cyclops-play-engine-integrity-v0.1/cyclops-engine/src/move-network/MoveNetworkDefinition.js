@@ -75,6 +75,26 @@ function normalizeRoute(route, moveIds) {
     };
 }
 
+function normalizeDirectControlRole(role, moveIds) {
+    const id = typeof role?.id === 'string' ? role.id.trim() : '';
+    const targetTags = [...new Set((role?.targetTags ?? [])
+        .filter((tag) => typeof tag === 'string' && tag.trim())
+        .map((tag) => tag.trim()))];
+    const roleMoveIds = [...new Set((role?.moveIds ?? [])
+        .filter((moveId) => moveIds.has(moveId)))];
+    if (!id || targetTags.length === 0 || roleMoveIds.length === 0) return null;
+    const focusTags = [...new Set((role?.focusTags ?? targetTags)
+        .filter((tag) => typeof tag === 'string' && tag.trim())
+        .map((tag) => tag.trim()))];
+    return {
+        id,
+        label: (typeof role.label === 'string' && role.label.trim()) ? role.label.trim() : id,
+        targetTags,
+        focusTags: focusTags.length > 0 ? focusTags : targetTags.slice(),
+        moveIds: roleMoveIds,
+    };
+}
+
 export function normalizeMoveNetworkDefinition(definition) {
     if (!definition || typeof definition !== 'object') return null;
     const id = typeof definition.id === 'string' ? definition.id.trim() : '';
@@ -108,6 +128,20 @@ export function normalizeMoveNetworkDefinition(definition) {
         routes.push(route);
     }
 
+    // Optional authored bridge from ordinary world targets to this
+    // network's existing Moves. It names no input device and contains no
+    // transition logic: Interaction chooses a role, Move Network remains
+    // the sole owner of relationship/availability, and Scene still owns
+    // every resulting performance.
+    const directControlRoles = [];
+    const seenDirectControlRoles = new Set();
+    for (const candidate of definition.directControl?.roles ?? []) {
+        const role = normalizeDirectControlRole(candidate, seenMoves);
+        if (!role || seenDirectControlRoles.has(role.id)) continue;
+        seenDirectControlRoles.add(role.id);
+        directControlRoles.push(role);
+    }
+
     return {
         id,
         label: (typeof definition.label === 'string' && definition.label.trim())
@@ -124,6 +158,7 @@ export function normalizeMoveNetworkDefinition(definition) {
         moves,
         links,
         ...(routes.length > 0 ? { routes } : {}),
+        ...(directControlRoles.length > 0 ? { directControl: { roles: directControlRoles } } : {}),
     };
 }
 
@@ -137,4 +172,3 @@ export function isValidMoveNetworkDefinition(definition) {
 export function compatibilityForPhase(link, phase) {
     return compatibility(link?.phaseCompatibility?.[phase], compatibility(link?.compatibility));
 }
-

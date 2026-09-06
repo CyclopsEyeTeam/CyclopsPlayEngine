@@ -317,3 +317,39 @@ remains truthfully far-side when removal closes access behind it.
 Focused evidence is **91/91**; complete validation is **1886/1886** across 41
 assertion pages. No runtime seam was promoted. DrawPlayer creates a condition
 that unrelated ordinary participants can use without becoming their owner.
+
+## Direct-Control Workshop Playthrough v1
+
+| Pressure | Classification | Creation evidence | Result / decision |
+|---|---|---|---|
+| General direct-action requesting | **EARNED NARROWLY** | A human cannot use editor Scene/Move buttons as the shipping play surface | One disposable adapter maps ordinary Interaction → Intent → Action to an existing finite Move request. It owns no action selection or consequence. |
+| Contextual action presentation | **EARNED MINIMALLY** | Real play made unavailable choices and current targets difficult to understand | Context states availability, one restrained world cue marks legitimate roles, and rejection answers visibly. Presentation only; no objective HUD. |
+| Focus / selection | **EARNED AS TRANSIENT PRESENTATION** | The player must know which ordinary mechanism was addressed | Existing Presentation response and selection lifecycle; nothing enters World or MapData. |
+| Character as interface | **PROVEN USEFUL** | The same pointer path requests DrawPlayer and ordinary trolley/mechanism Moves | DrawPlayer receives no controller or privileged interaction semantics. Character-as-editor remains only an authoring foothold, but direct PLAY control is now real. |
+| Presentation-aware picking | **EARNED READ-ONLY** | Moving targets must be selectable where the renderer visibly presents them before commit | Input reads the existing resolved presentation position; it does not commit or duplicate Motion truth. |
+| World-conditioned availability | **OBSERVED, NON-BLOCKING** | Machine/crossing/work requests change through the finite causal chain | Existing explicit links remain sufficient. No general World query/predicate language. **NOT EARNED.** |
+| Controller / navigation / route automation | **NOT REQUIRED** | Three manual runs complete and recover through direct requests | Human chooses; Move/Scene content performs. **NOT EARNED.** |
+
+Focused evidence is **49/49**. The direct-control phase gate is **1963/1963**
+across 43 pages. Save/reload and STOP/restart remain byte-identical.
+
+## Cyclops Playable World v1 — authored possibility
+
+| Pressure | Classification | Creation evidence | Result / decision |
+|---|---|---|---|
+| Multiple simultaneous legitimate opportunities | **RESOLVED AS CONTENT** | Fixture observation, trolley exercise and relay ping must all be available from the same initial world | Three ordinary Moves plus explicit qualitative links support every ordering. No objective/branch owner. |
+| Abandoning one choice for another | **RESOLVED BY EXISTING MOTION** | A player may select trolley while fixture response is active, then relay immediately | Existing latest-accepted transient-slot replacement plus authored settle clips is deterministic. No blend/cancellation stack. |
+| Action discovery | **PROVEN MINIMUM** | Three manual runs found and executed choices through the visible world | `availableAction`, labels and group feedback are sufficient for this bounded creation. No generalized hint or quest UI. |
+| Direct-role authoring | **AUTHORING PRESSURE, NON-BLOCKING** | The definition shape serializes, but roles are currently supplied by the production seed rather than a general Map editor | Do not claim full UI authorability. A future creation must prove repeated author friction before a role editor is earned. |
+| World-conditioned predicates | **NOT REQUIRED** | Full systemic task and independent choices coexist using the finite current Move graph | Explicit qualitative links remain understandable. **NOT EARNED.** |
+| Move Network v2 / numeric scoring | **NOT REQUIRED** | Clean/Workable/Invalid express every tested ordering and interruption | Existing v1 remains authoritative. **NOT EARNED.** |
+| General animation blending | **OBSERVED, NON-BLOCKING** | Rapid replacement is discrete but readable and responsive | Authored settle/replacement is sufficient. **NOT EARNED.** |
+| Influencer / mood / AI intent | **NOT REQUIRED** | No system chooses, ranks or interprets the three opportunities for the human | Availability is authored and selection is human. **NOT EARNED.** |
+| Navigation / objectives / capability semantics | **NOT REQUIRED** | Players complete meaningful world action without any of these owners | Keep them outside the roadmap until a creation proves a missing meaning. **NOT EARNED.** |
+| Same-anchor layering / nested composition | **UNCHANGED PRESSURE** | This creation adds no new arrangement need | Existing tiny depth offsets and flat compounds remain sufficient. **NOT EARNED.** |
+
+Focused evidence is **36/36**; complete validation is **1999/1999** across 44
+pages, including ZiloPlayer **295/295**. The saved creation round-trips
+byte-identically at **166,050 bytes**, and STOP/restart clears all direct-choice
+runtime state. The core result is authored possibility without objective,
+controller or AI architecture.

@@ -32,6 +32,10 @@ export class InteractionSystem {
         this.definitions.set(definition.id, definition);
     }
 
+    unregister(id) {
+        return this.definitions.delete(id);
+    }
+
     getDefinition(id) {
         return this.definitions.get(id);
     }
@@ -52,13 +56,20 @@ export class InteractionSystem {
             if (!appliesToTarget) continue;
 
             const ctx = { actor, target, world, interaction: def };
-            const { ok, failures } = evaluateAll(def.requirements, ctx, { excludeTypes: ['inRange'] });
+            const { ok: requirementsOk, failures } = evaluateAll(def.requirements, ctx, { excludeTypes: ['inRange'] });
+            const contextual = def.getAvailability?.(ctx) ?? { ok: true, failures: [] };
+            const contextualFailures = contextual.ok === false
+                ? (contextual.failures?.length ? contextual.failures : [contextual.reason ?? 'currently unavailable'])
+                : [];
+            const available = requirementsOk && contextual.ok !== false;
 
             results.push({
                 id: def.id,
-                label: def.label,
-                available: ok,
-                reasons: failures,
+                label: def.getLabel?.({ ...ctx, availability: contextual }) ?? def.label,
+                available,
+                requestable: available || !!def.requestableWhenUnavailable,
+                reasons: [...failures, ...contextualFailures],
+                priority: Number.isFinite(def.priority) ? def.priority : 0,
                 definition: def,
             });
         }
@@ -66,13 +77,22 @@ export class InteractionSystem {
     }
 
     /**
-     * Pick the default (left-click) interaction for a target: the first
-     * currently-available discovered interaction, in registration order.
-     * Falls back to `null` if nothing is currently available.
+     * Pick the default (left-click) interaction for a target. Authored
+     * priority chooses the role; availability breaks equal-priority ties.
+     * An explicitly requestable unavailable high-priority interaction may
+     * therefore reach the ordinary Action rejection/feedback path instead
+     * of silently falling through to a generic low-priority interaction.
      */
     getDefaultInteraction(actor, target, world) {
         const discovered = this.discover(actor, target, world);
-        return discovered.find((d) => d.available) ?? null;
+        let best = null;
+        for (const candidate of discovered) {
+            if (!candidate.available && !candidate.requestable) continue;
+            if (!best
+                || candidate.priority > best.priority
+                || (candidate.priority === best.priority && candidate.available && !best.available)) best = candidate;
+        }
+        return best;
     }
 
     /**
@@ -82,7 +102,13 @@ export class InteractionSystem {
      */
     checkFullyValid(definition, actor, target, world) {
         const ctx = { actor, target, world, interaction: definition };
-        return evaluateAll(definition.requirements, ctx, {});
+        const requirements = evaluateAll(definition.requirements, ctx, {});
+        const contextual = definition.getAvailability?.(ctx) ?? { ok: true, failures: [] };
+        if (requirements.ok && contextual.ok !== false) return requirements;
+        const contextualFailures = contextual.ok === false
+            ? (contextual.failures?.length ? contextual.failures : [contextual.reason ?? 'currently unavailable'])
+            : [];
+        return { ok: false, failures: [...requirements.failures, ...contextualFailures] };
     }
 
     isWithinRange(definition, actor, target) {

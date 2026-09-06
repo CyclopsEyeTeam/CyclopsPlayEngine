@@ -18,10 +18,10 @@
 // No manual export step, no save-to-disk, no page reload — AUTHORED DATA
 // -> runtime clone -> PLAY, exactly the shape spec section 19 asks for.
 
-import { Engine } from '../engine/Engine.js?v=reactive-compound-v0-1';
+import { Engine } from '../engine/Engine.js?v=direct-interaction-v2-2';
 import { GameLoop } from '../engine/GameLoop.js';
 import { Camera } from '../rendering/Camera.js?v=reflection-v0-6';
-import { PresentationSystem } from '../presentation/PresentationSystem.js?v=workshop-hoist-v1-1';
+import { PresentationSystem } from '../presentation/PresentationSystem.js?v=direct-interaction-v2-1';
 import { DepthSystem } from '../presentation/DepthSystem.js';
 import { LightSystem } from '../presentation/LightSystem.js?v=propagation-v0-1';
 import { ParticleSystem } from '../presentation/ParticleSystem.js?v=manaic-v0-1';
@@ -35,12 +35,13 @@ import { SceneSystem } from '../scene/SceneSystem.js?v=workshop-hoist-v1-1';
 import { SpatialCommitSystem } from '../spatial/SpatialCommitSystem.js?v=workshop-hoist-v1-1';
 import { ManaicSystem } from '../manaic/ManaicSystem.js?v=scene-manaic-1';
 import { EyePerformanceSystem } from '../eye/EyePerformanceSystem.js?v=eye-semantic-v0-2';
-import { InputSystem } from '../input/InputSystem.js';
-import { ContextMenu } from '../ui/ContextMenu.js';
+import { InputSystem } from '../input/InputSystem.js?v=direct-interaction-v2-1';
+import { ContextMenu } from '../ui/ContextMenu.js?v=direct-interaction-v2-1';
 import { Toast } from '../ui/Toast.js';
 import { InventoryPanel } from '../ui/InventoryPanel.js';
-import { serializeWorld, buildWorldFromMapData } from '../content/MapSerializer.js?v=move-network-v1-1';
-import { MoveNetworkSystem } from '../move-network/MoveNetworkSystem.js?v=two-station-v1-1';
+import { serializeWorld, buildWorldFromMapData } from '../content/MapSerializer.js?v=direct-control-workshop-v1-1';
+import { MoveNetworkSystem } from '../move-network/MoveNetworkSystem.js?v=direct-control-workshop-v1-2';
+import { MoveInteractionAdapter } from '../move-network/MoveInteractionAdapter.js?v=direct-interaction-v2-1';
 
 export class PlayMode {
     constructor({ canvas, renderer, hostElement, getEditorWorld, editorObservation }) {
@@ -157,6 +158,22 @@ export class PlayMode {
         this.toast = new Toast(this.hostElement);
         this.inventoryPanel = new InventoryPanel(this.hostElement, player.components.inventory, this.engine.eventBus);
 
+        // Optional authored direct control does not bypass the normal input
+        // path. It contributes ordinary InteractionDefinitions whose effects
+        // request existing Moves; the adapter owns no world consequence.
+        this.moveInteraction = this.moveNetwork?.definition?.directControl
+            ? new MoveInteractionAdapter({
+                world,
+                eventBus: this.engine.eventBus,
+                interactionSystem: this.engine.interactionSystem,
+                moveNetworkSystem: this.moveNetwork,
+                presentationSystem: this.presentation,
+                observationSystem: this.observation,
+                onFeedback: (message) => this.toast.show(message),
+            })
+            : null;
+        this.moveInteraction?.start();
+
         this.input = new InputSystem(this.canvas, {
             world,
             getPlayer: () => this.player,
@@ -164,9 +181,25 @@ export class PlayMode {
             interactionSystem: this.engine.interactionSystem,
             intentSystem: this.engine.intentSystem,
             eventBus: this.engine.eventBus,
+            // Pointer picking follows the same resolved position already
+            // consumed by CanvasRenderer. This is a read-only receptor:
+            // World position and explicit Spatial Commit remain untouched.
+            getPresentedPosition: (entity) => {
+                const state = this.presentation.getState(entity, performance.now());
+                return {
+                    x: entity.position.x + (state.offsetX ?? 0),
+                    y: entity.position.y + (state.offsetY ?? 0) - (state.elevation ?? 0),
+                };
+            },
             onDismissContextMenu: () => this.contextMenu.hide(),
             onRequestContextMenu: ({ target, screen, discovered }) => {
-                const items = discovered.map((d) => ({ id: d.id, label: d.label, available: d.available }));
+                const items = discovered.map((d) => ({
+                    id: d.id,
+                    label: d.label,
+                    available: d.available,
+                    requestable: d.requestable,
+                    reasons: d.reasons,
+                }));
                 items.push({ id: 'cancel', label: 'Cancel', available: true });
                 this.contextMenu.show({ screen, title: target.type.toUpperCase(), items }, (chosenId) => {
                     if (chosenId === 'cancel') {
@@ -239,6 +272,7 @@ export class PlayMode {
                 this.spatial?.update(nowMs);
                 this.presentation.update(nowMs);
                 this.moveNetwork?.update(nowMs);
+                this.moveInteraction?.update();
                 this.depth.update();
                 this.manaic.update(nowMs);
                 this.light.update(nowMs);
@@ -303,6 +337,7 @@ export class PlayMode {
         // data). The World this Scene ran against is discarded right below
         // anyway, same as everything else Play built.
         this.scene?.exit();
+        this.moveInteraction?.dispose();
         this.moveNetwork?.reset();
         this.manaic?.dispose();
         this.eye?.dispose();
@@ -327,7 +362,7 @@ export class PlayMode {
         // Nothing to restore: the editor World was never mutated by Play —
         // everything above ran against its own fresh clone, which simply
         // becomes garbage the moment we stop referencing it here.
-        this.world = this.engine = this.camera = this.presentation = this.observation = this.depth = this.light = this.particles = this.reflection = this.scene = this.audio = this.manaic = this.moveNetwork = this.spatial = null;
+        this.world = this.engine = this.camera = this.presentation = this.observation = this.depth = this.light = this.particles = this.reflection = this.scene = this.audio = this.manaic = this.moveNetwork = this.moveInteraction = this.spatial = null;
         this.input = this.contextMenu = this.toast = this.inventoryPanel = null;
 
         this.active = false;

@@ -55,7 +55,7 @@
 //                              Decided every frame by DepthSystem.js via
 //                              setReactiveResponse(), not by an event here.
 
-import { computeState, resolveResponseDefinition } from './PresentationState.js?v=track-identity-v1';
+import { computeState, resolveResponseDefinition } from './PresentationState.js?v=direct-interaction-v2-1';
 import { sampleMotionClip, sampledToVisual, isClipFinished } from '../motion/MotionClip.js';
 import { getMotionClip } from '../motion/MotionClipRegistry.js?v=production-authoring-1';
 

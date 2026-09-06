@@ -75,6 +75,7 @@ export const PRESENTATION_DEFAULTS = {
     // setResponseActive/fireResponse/firePositionalResponse API rather than
     // a second, tool-only presentation system. Any future runtime content
     // is free to trigger these the same way.
+    availableAction: { sustained: true, visual: { brightness: 1.035, outline: true, outlineColor: '#8fb8bd', outlineWidth: 1 } },
     selected: { sustained: true, visual: { outline: true, outlineColor: '#29b6f6', outlineWidth: 3 } },
     // Presence allocation — earned by the first real ZiloPlayer living
     // display. A mechanism may remain available in the authored World while

@@ -1529,3 +1529,69 @@ Existing Cyclops language is sufficient. A useful next creation is one ordinary
 workshop participant using the newly opened access for a concrete downstream
 action. That should remain a creation recommendation, not permission to build
 gate predicates, capabilities or navigation.
+
+## Installed-Beam Access → Downstream Task v1 — promoted 2026-09-06
+
+### Repository reality and creation result
+
+- Starting canonical remote-backed baseline: 40 browser assertion pages,
+  **1795/1795**, zero failures, Installed Beam → Machine Consequence v1 at
+  commit `9bd20b1e69bbab5553d9789804422b4c36386568` and tag
+  `cyclops-installed-beam-machine-consequence-v1`.
+- The exact beam, fixture, press and access barrier remain unchanged. One
+  reused ordinary inspection trolley starts near-side and one reused ordinary
+  calibration relay waits beyond the barrier.
+- Passage and work reject at start. The genuine alignment/seat/release/
+  operate/open chain makes crossing available; the trolley survives a
+  committed interruption/resume and arrives at truthful far-side coordinates.
+- Removing the same beam closes the barrier after traversal. The trolley
+  remains far-side and can still explicitly approach and calibrate its local
+  target.
+
+### Semantic delta
+
+None. Move Network expresses this finite creation's availability; Scene
+conducts explicit causes; Motion owns performance; Spatial Commit owns current
+runtime position; Manaic delivers calibration to the existing Light,
+Surface/Reflection and Particle owners. DrawPlayer creates a world condition
+but supplies no participant-specific runtime behaviour.
+
+### Important files
+
+The portable creation is
+`src/content/seed/installedBeamDownstreamTaskVignette.js`. It reuses authored
+arrangements exported by `openGateTraversalVignette.js` and
+`farSideMaintenanceVignette.js`. Focused proof is
+`validation/installed-beam-downstream-task.html` / `.js`; `validation/all.js`
+registers the assertion page.
+
+### Proof and promotion gate
+
+- Focused real authoring/runtime gate: **91/91**, zero failures.
+- Complete browser suite: 41 pages, **1886/1886**, zero failures; ZiloPlayer
+  remains **295/295**.
+- Proven path: closed rejection → genuine DrawPlayer installation → machine
+  interruption/resume → barrier open → trolley crossing interruption/resume →
+  far-side arrival → same-beam removal/barrier closure → local approach →
+  explicit useful work → independent domain response → bounded provenance →
+  STOP/fresh PLAY → byte-identical authored truth.
+- Return/reseat is not required by this creation; the participant legitimately
+  remains far-side and completes work after access closes.
+
+### Pressure decisions
+
+- Generalized installed-state semantics: **NOT EARNED**.
+- World-conditioned availability: **NOT EARNED**.
+- Predicate/requirement language: **NOT EARNED**.
+- Collision: **NOT EARNED**.
+- Navigation/pathfinding: **NOT EARNED**.
+- Capability semantics: **NOT EARNED**.
+- Quest/objective semantics: **NOT EARNED**.
+- Persistent World state beyond PLAY: **NOT EARNED**.
+- Saved-route authoring across standalone Scene confirmations: **OBSERVED,
+  non-blocking; NOT EARNED**. The visible playthrough can alternate the
+  existing Choreography Web and Scene preview controls without changing
+  runtime semantics.
+
+Existing Cyclops language remains sufficient. The next creation should test a
+new visible authored need rather than extending access or task semantics.

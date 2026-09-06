@@ -79,6 +79,11 @@ const TRAVELLER_CHILDREN = Object.freeze([
     { key: 'bumper', definition: 'inspection-trolley-bumper', offset: { x: 32, y: 1 }, initialState: 'ON' },
 ]);
 
+// Reusable authored arrangement. Other creations may place this same
+// ordinary mechanism without importing traversal, gate or availability
+// behaviour into the entity definitions themselves.
+export const OPEN_GATE_TRAVELLER_CHILDREN = TRAVELLER_CHILDREN;
+
 const k = (t, value) => ({ t, value, ease: 'easeInOut' });
 const track = (property, keyframes) => ({ property, keyframes });
 const TRAVELLER_CLIPS = Object.freeze([

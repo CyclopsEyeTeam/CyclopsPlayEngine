@@ -1680,24 +1680,64 @@ requirements/predicates **NOT EARNED**; socket/local-anchor semantics **NOT
 EARNED**; persistent machine state **NOT EARNED**; capabilities **NOT EARNED**;
 power/resources **NOT EARNED**; ownership/containment **NOT EARNED**.
 
+## Installed-Beam Access → Downstream Task v1
+
+`src/content/seed/installedBeamDownstreamTaskVignette.js` extends the exact
+remote-backed installed-beam MapData. It reuses the ordinary inspection
+trolley and far-side relay arrangements without importing their older gate or
+task meanings. The real beam, fixture, calibration press and access barrier
+remain unchanged and authoritative.
+
+The causal progression is explicit and inspectable:
+
+```text
+closed access: crossing/work rejected
+  → DrawPlayer acquires, aligns, seats and releases the same beam
+  → explicit machine operation opens the real barrier
+  → ordinary trolley crosses, including interrupt/commit/resume
+  → far-side arrival commits truthful World position
+  → same beam removed; real barrier closes behind trolley
+  → local approach remains available
+  → explicit relay calibration reaches Motion + Manaic domain receivers
+```
+
+Arrival never implies work, and barrier closure never revokes legitimate
+travel. DrawPlayer creates the condition only; it neither owns nor helps the
+trolley/relay at runtime. The relay's Light, Surface/Reflection and Particle
+responses remain independent owners. Return/reseat was deliberately not
+authored because the completed proof ends with useful local work behind the
+closed access.
+
+Focused validation is **91/91**. Complete validation is **1886/1886**, zero
+failures across 41 assertion pages, including ZiloPlayer **295/295**. Real Map
+placement/edit/undo/redo, save/reload, interruption/recovery, bounded
+provenance, byte-identical STOP and clean restart are green. No engine file or
+runtime owner changed.
+
+Pressure decisions: generalized installed state **NOT EARNED**;
+world-conditioned availability **NOT EARNED**; predicates/requirements **NOT
+EARNED**; collision **NOT EARNED**; navigation/pathfinding **NOT EARNED**;
+capabilities **NOT EARNED**; quests/objectives **NOT EARNED**; persistent World
+state beyond PLAY **NOT EARNED**. The visible full playthrough also exposed one
+non-blocking authoring friction: saved Move routes do not encode the standalone
+Scene arrival/commit confirmations used between several requests. The existing
+Scene preview and Choreography Web controls still express the performance
+truthfully, so route automation/generalization remains **NOT EARNED**.
+
 ## First recommended action
 
-Continue with another real creation, not a pressure-driven subsystem. The
-strongest small follow-up is to let one ordinary workshop participant use the
-newly opened access for a concrete downstream action. That would test whether
-the useful consequence composes beyond its own mechanism while reusing the
-existing traveller/Spatial Commit/finite Move language. Do not add a general
-gate condition, capability, navigation or access system unless that creation
-first proves the finite authored language insufficient.
+Continue creation-first from a new visible authored need. Do not deepen access,
+task, predicate, navigation or installed-state semantics merely because this
+vignette names them; the present finite language is sufficient.
 
-The current working baseline is **1795/1795** across 40 browser assertion
-pages. Preserve the remote-backed Two-Hand milestone at commit
-`62c18513157226c5c1e16e7fb34d950fc13fd378` and tag
-`cyclops-drawplayer-two-hand-alignment-v1`; Installed Beam → Machine
-Consequence v1 is the clean working-tree slice on top of it. Do not
-automatically start an installed-component system, predicates, capabilities,
-power, sockets, ownership, Influencer, Move Network v2 or any other pressure
-item.
+The current working baseline is **1886/1886** across 41 browser assertion
+pages. Preserve the remote-backed Installed Beam → Machine Consequence
+milestone at commit `9bd20b1e69bbab5553d9789804422b4c36386568` and tag
+`cyclops-installed-beam-machine-consequence-v1`; Installed-Beam Access →
+Downstream Task v1 is the clean working-tree slice on top of it. Do not
+automatically start an installed-state system, predicates, capabilities,
+navigation, collision, objectives, persistence, Influencer, Move Network v2
+or any other pressure item.
 
 ## Foundation Freeze decision
 

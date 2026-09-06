@@ -2,6 +2,33 @@
 
 ## Migration audit — 2026-09-06
 
+### Added — Installed-Beam Access → Downstream Task v1
+
+- Extended the exact remotely preserved Installed Beam → Machine Consequence
+  world with one independent seven-part inspection trolley and one ordinary
+  nine-part far-side calibration relay. Existing authored arrangements and
+  entity definitions are reused; no DrawPlayer part becomes the downstream
+  participant.
+- Finite Move links reject passage and relay work at PLAY start. The genuine
+  DrawPlayer beam alignment, explicit seat/release, calibration-press
+  operation and real barrier travel are the only path that makes crossing
+  legitimate.
+- Crossing uses existing Motion and Spatial Commit, including a committed
+  interruption and deterministic resume. After the trolley reaches the far
+  side, removing the same beam closes the real barrier without revoking the
+  trolley's truthful position; local approach and explicit relay calibration
+  remain legitimate behind the closed access.
+- Relay calibration uses ordinary Motion plus one Manaic cause reaching
+  independent Light, Surface/Reflection and restrained Particle receivers.
+  Arrival alone remains quiet and insufficient.
+- Added `src/content/seed/installedBeamDownstreamTaskVignette.js` and
+  `validation/installed-beam-downstream-task.html`: **91/91** focused checks.
+  Complete validation is **1886/1886**, zero failures across 41 assertion
+  pages; ZiloPlayer remains **295/295**.
+- Existing language remained sufficient. General installed-state,
+  world-condition/predicate, collision, navigation/pathfinding, capability,
+  quest/objective and persistent-world-state semantics remain **NOT EARNED**.
+
 ### Added — Installed Beam → Machine Consequence v1
 
 - Extended the exact Two-Hand Alignment creation without cloning or replacing

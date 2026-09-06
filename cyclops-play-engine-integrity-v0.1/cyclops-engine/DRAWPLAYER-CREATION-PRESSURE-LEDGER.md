@@ -294,3 +294,26 @@ explicit reseat and reoperation all use existing authored semantics.
 Focused evidence is **75/75**; complete validation is **1795/1795** across
 40 assertion pages. No runtime seam was promoted. A part changes what this
 authored world can do without becoming a special engine type.
+
+## Installed-Beam Access → Downstream Task v1
+
+The exact installed-beam world now supports one unrelated inspection trolley
+using the access consequence and one ordinary far-side relay receiving useful
+work. The trolley crosses only after the real beam/press/barrier chain, then
+remains truthfully far-side when removal closes access behind it.
+
+| Pressure | Classification | Creation evidence | Result / decision |
+|---|---|---|---|
+| Generalized installed-state semantics | **NOT REQUIRED** | The exact beam seat/release and ordinary operation remain the cause | Existing finite content preserves the chain. **NOT EARNED.** |
+| World-conditioned availability | **OBSERVED, non-blocking** | Crossing rejects before opening and becomes available after real operation | One authored Move progression is sufficient; no generic World query. **NOT EARNED.** |
+| Predicate/requirement language | **OBSERVED, non-blocking** | Passage/work have concrete prerequisites in this vignette | Phase-aware links express them without a predicate evaluator. **NOT EARNED.** |
+| Collision | **NOT REQUIRED** | The closed crossing request rejects before Motion starts | No physical overlap test is needed for this authored path. **NOT EARNED.** |
+| Navigation/pathfinding | **NOT REQUIRED** | Trolley follows one short authored crossing/approach path | Motion keyframes and explicit commits remain truthful. **NOT EARNED.** |
+| Capability semantics | **NOT REQUIRED** | Open access creates one opportunity, not a transferable ability | No entity gains a general capability. **NOT EARNED.** |
+| Quest/objective semantics | **NOT REQUIRED** | Relay calibration is one explicit useful cause, not tracked progression | Scene/Move content is sufficient. **NOT EARNED.** |
+| Persistent World state beyond PLAY | **NOT REQUIRED** | Current positions/consequences are disposable PLAY truth | STOP rebuilds the authored closed initial world byte-identically. **NOT EARNED.** |
+| Saved-route authoring across explicit Scene confirmations | **OBSERVED, non-blocking** | The visible full playthrough alternates Move requests with existing explicit arrival/commit Scene events | Both controls already express the creation truthfully; a saved Move route does not currently encode those standalone confirmations. Record as authoring friction only. **NOT EARNED.** |
+
+Focused evidence is **91/91**; complete validation is **1886/1886** across 41
+assertion pages. No runtime seam was promoted. DrawPlayer creates a condition
+that unrelated ordinary participants can use without becoming their owner.

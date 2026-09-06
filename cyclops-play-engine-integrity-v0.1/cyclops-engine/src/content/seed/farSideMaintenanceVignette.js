@@ -120,6 +120,11 @@ const TARGET_CHILDREN = Object.freeze([
     },
 ]);
 
+// Reusable authored arrangement. The relay remains ordinary geometry plus
+// existing Surface/Light receiver data; each creation supplies its own
+// explicit Scene meaning and identifiers.
+export const FAR_SIDE_SERVICE_CHILDREN = TARGET_CHILDREN;
+
 const k = (t, value) => ({ t, value, ease: 'easeInOut' });
 const track = (property, keyframes) => ({ property, keyframes });
 const FAR_SIDE_CLIPS = Object.freeze([

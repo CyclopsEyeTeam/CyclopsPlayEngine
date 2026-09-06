@@ -2644,6 +2644,35 @@ provenance, byte-identical STOP and clean restart. No runtime seam was earned.
 Optional interruption links remain available outside the saved complete route;
 the route itself contains only completion-valid steps so it plays continuously.
 
+### Installed-Beam Access → Downstream Task v1 — the world uses the consequence
+
+`src/content/seed/installedBeamDownstreamTaskVignette.js` extends the exact
+installed-beam world again. It reuses the existing seven-part inspection
+trolley as an unrelated ordinary participant and the existing nine-part
+calibration-relay construction as a useful target beyond the real access
+barrier. Neither receives DrawPlayer identity or privileged runtime help.
+
+At PLAY start, crossing and relay work are rejected. The existing DrawPlayer
+must acquire, align, explicitly seat and release the same beam; the existing
+press must then be explicitly operated and its real barrier travel committed.
+Only that finite authored chain exposes the trolley crossing. Motion owns its
+travel, Spatial Commit owns its current runtime position, and interruption/
+resume uses the same retained-playhead contract already proven elsewhere.
+
+After the trolley arrives far-side, DrawPlayer removes the same beam and the
+barrier closes. The trolley stays at the coordinates it legitimately reached
+and may approach the local relay. Arrival remains distinct from intent; only
+an explicit calibration request conducts relay Motion and a restrained Manaic
+cause to independent Light, Surface/Reflection and Particle receivers.
+
+Focused validation is **91/91** and the complete 41-page suite is
+**1886/1886**, zero failures, including ZiloPlayer **295/295**. The real Map
+path covers Compound placement, Scene editing, undo/redo, save/reload, the full
+cause chain, interruption/resume, bounded provenance, byte-identical STOP and
+clean restart. No engine seam was earned. Return/reseat was intentionally not
+added: the useful proof ends with the participant legitimately isolated on the
+far side and able to complete local work.
+
 Particle V0 and the later foundation gates are already included in the
 non-Zilo checks above. See `CYCLOPS-FOUNDATION-EXECUTION.md` for their audited
 execution order and recovery record; their smaller milestone totals remain

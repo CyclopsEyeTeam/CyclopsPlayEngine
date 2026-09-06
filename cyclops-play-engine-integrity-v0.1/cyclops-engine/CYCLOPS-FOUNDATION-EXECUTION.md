@@ -1332,3 +1332,69 @@ The current authored Move plus explicit links is sufficient. The next
 recommended creation is one ordinary far-side delivery or maintenance task,
 using the traversal to enable useful work rather than extending movement
 architecture.
+
+## Far-Side Maintenance / Delivery v1 — promoted 2026-09-06
+
+### Repository reality and creation result
+
+- Starting canonical remote-backed baseline: 35 browser assertion pages,
+  **1449/1449**, zero failures, Open Gate Traversal v1 at commit
+  `9736c8738dbb770a3a4c85f00e9efc00f6e8c776` and tag
+  `cyclops-open-gate-traversal-v1`.
+- One ordinary nine-part calibration relay now waits at a truthful far-side
+  World position. The exact existing cargo/controller/gate chain must open the
+  passage, and the exact existing trolley must cross before approaching it.
+- Cargo removal closes the gate behind the trolley. The isolated trolley can
+  still explicitly calibrate the local relay, but it cannot return until the
+  same cargo is repositioned/reinstalled and the same gate reopens.
+
+### Semantic delta
+
+None. The finite Move Network supplies concrete availability and phase-aware
+interruption. Scene names approach/work/departure causes; Motion and Spatial
+Commit own performance/current World position; one Manaic impulse is received
+by existing Light, Surface/Reflection and Particle systems. Explicit service
+resume continues the `ambient` Motion without emitting a duplicate impulse.
+
+### Important files
+
+Ordinary target definitions are in `src/content/farSideServiceContent.js`; the
+creation is in `src/content/seed/farSideMaintenanceVignette.js`. Focused proof
+is `validation/far-side-maintenance-v1.html` / `.js`; `validation/all.js`
+registers the new assertion page.
+
+### Proof and promotion gate
+
+- Focused real authoring/runtime gate: **63/63**, zero failures.
+- Complete current browser suite: 36 pages, **1512/1512**, zero failures;
+  ZiloPlayer remains **295/295**.
+- Proven path: ordinary Compound selection/move → undo/redo → Scene edit →
+  save/reload → Play → full real cargo/controller/gate lifecycle →
+  opening interruption/recovery → crossing interruption/recovery → gate
+  closure → approach from committed far-side World position → rejected
+  premature work → approach interruption/recovery → explicit service →
+  target Motion/Manaic/domain responses → service interruption/recovery →
+  closed-gate local completion → blocked return → reinstall/reopen →
+  successful return → bounded provenance → Stop → byte-identical
+  authored truth → clean restart.
+- The visible Map sequence was watched through the full cause and left in
+  Edit/STOP. Creation-first inspection moved the relay into a clearer in-frame
+  relationship; this was content calibration, not architecture.
+
+### Pressure decisions and next creation
+
+- Capability semantics: **NOT EARNED**.
+- General world-condition predicates: **NOT EARNED**.
+- Navigation/pathfinding: **NOT EARNED**.
+- Collision: **NOT EARNED**.
+- Quest/objective semantics: **NOT EARNED**.
+- Area/zone semantics: **NOT EARNED**.
+- Persistent World state beyond PLAY: **NOT EARNED**.
+
+Existing Cyclops language truthfully expresses that access enabled work without
+formalizing access or work into new runtime owners. A useful next creation is a
+small ordinary sample produced by the calibrated relay and explicitly carried
+back through the reopened gate to an existing receiver. That would test whether
+work can release a new ordinary world object into the established handoff
+language without inventory, objectives, capabilities or persistence. It is a
+recommendation only; do not treat it as an automatic roadmap item.

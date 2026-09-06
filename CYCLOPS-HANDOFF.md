@@ -158,6 +158,17 @@ undo/redo, serialization/reload, independent PLAY clones, existing
 Scene/Motion/Light/Reflection ownership, and byte-identical STOP. Current
 packaged total: **191/191**.
 
+The current creation-first browser inventory is now collected by
+`validation/all.html`: **36 assertion pages, 1512/1512 checks, zero
+failures**, freshly verified on 2026-09-06. Its **1217 non-Zilo** checks
+include the complete DrawPlayer/workshop/cargo/gate lineage through
+`validation/far-side-maintenance-v1.html` (**63/63**); ZiloPlayer remains
+**295/295**. The far-side proof uses the exact cargo/controller/gate/trolley
+world, approaches from the traveller's committed World position, requires an
+explicit service cause, exercises interruption/resume, permits local work
+behind a closed gate, blocks return, then reopens and returns. Save/reload,
+bounded provenance, fresh PLAY and byte-identical STOP are included.
+
 ```
 node test_map.js                        # Cyclops Map core (place/move/paint/undo/save/load/PLAY/STOP)
 node test_map_surface.js                # Surface Inspector authoring + PLAY round trip
@@ -254,6 +265,13 @@ Full architectural detail for every system below lives in
   and four Scene/Motion performances. With their focused and family proofs
   plus the focused compound-placement suite, all packaged validation is green
   at 191/191 on 2026-09-05.
+- **Far-Side Maintenance / Delivery v1** — the exact established cargo,
+  controller, access gate and inspection trolley now enable one explicit
+  calibration job at an ordinary far-side relay. Existing Move Network,
+  Scene, Motion, Spatial Commit, Manaic, Light, Surface/Reflection and
+  Particles express the entire creation. No task, capability, condition,
+  navigation, collision, area or persistence owner was added. Current complete
+  validation is 1512/1512 across 36 assertion pages.
 
 ## Historical test status (producing session's recorded results)
 
@@ -493,14 +511,14 @@ creation-first Play Engine development.
 
 ## First recommended action
 
-Before adding any new system or authoring surface, restore the omitted test
-scripts from the development workspace, then run the full list in "How to
-run everything" from a clean `git status`-equivalent and confirm the same
-all-green result recorded here. Until those scripts are restored, exercise
-the real pages and their author/save/reload/play/stop paths directly, and do
-not present that narrower check as equivalent to the missing suite. If a
-restored test is red where this document records green, stop and reconcile
-the discrepancy before writing new code.
+Begin from `validation/all.html` at **1512/1512** and the Far-Side Maintenance
+/ Delivery v1 map in Edit/STOP. Do not add a system merely because the current
+causal pattern resembles capabilities, objectives or areas; this creation was
+fully expressible as finite authored content. A useful next creation candidate
+is a small ordinary sample released by the calibrated relay and explicitly
+carried back through the reopened gate to an existing receiver. Attempt that
+with the established entity/handoff/Scene/Move language first. Promote a seam
+only if the real creation proves it cannot otherwise be expressed cleanly.
 
 ## Foundation Freeze decision
 

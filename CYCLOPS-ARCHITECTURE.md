@@ -605,6 +605,34 @@ There is no compound renderer, update loop, transform hierarchy, nesting,
 inheritance, override propagation, rotation, or scale in v1. Scene selection
 also remains independent Map composition rather than hidden compound behavior.
 
+Far-Side Maintenance / Delivery v1 extends the real processed-cargo,
+controller, access-gate and inspection-trolley composition without another
+runtime owner. One finite Move Network carries the concrete causal
+progression:
+
+```
+cargo install -> gate open -> trolley cross -> gate close
+              -> approach from committed World position
+              -> explicit service -> ordinary domain responses
+              -> blocked return -> reinstall/reopen -> return
+```
+
+The relay is a nine-child Compound for arrangement only. Its children remain
+ordinary renderable parts, one Surface and one Point Light. Scene names each
+cause; Motion owns the approach and relay actuator playheads; Spatial Commit
+owns the traveller's disposable current World position; Manaic routes the one
+service Impulse; LightSystem, ReflectionSystem/Surface, ParticleSystem and
+CanvasRenderer retain interpretation and pixel ownership. Arrival is not work,
+gate closure does not invalidate already-reached local work, and service resume
+continues the existing `ambient` playhead without emitting a second Impulse.
+
+No access flag, capability, objective, area, condition evaluation, pathfinding,
+collision or durable task result exists in World or MapData. The current Move
+and its explicit links are the entire concrete availability truth. PLAY owns
+that progression and STOP discards it with byte-identical authored restoration.
+`validation/far-side-maintenance-v1.html` is the focused 63-check proof; the
+complete current browser suite is 1512/1512 across 36 pages.
+
 | System | Author (Map UI) | Save | Load | Play | Stop clean | Tested |
 |---|---|---|---|---|---|---|
 | Entity position/state (all types) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ `test_map.js` |
@@ -621,6 +649,7 @@ also remains independent Map composition rather than hidden compound behavior.
 | FAIR Infinity v1 (24 segments + Surface core + Point Light + 4 performances) | ✅ (saved Map + existing Surface/Scene controls) | ✅ | ✅ | ✅ | ✅ (byte-identical) | ✅ `validation/fair-infinity-production.html` (23/23) |
 | RANDOM Spiral v1 (28 segments + Surface core + Point Light + 4 performances) | ✅ (saved Map + existing Surface/Scene controls) | ✅ | ✅ | ✅ | ✅ (byte-identical) | ✅ `validation/random-spiral-production.html` (23/23) + family proof (11/11) |
 | Compound composition v1 (named anchor + ordinary child refs/local offsets) | ✅ (registry-backed palette; select/move as one; child Inspector remains normal) | ✅ | ✅ | ✅ (metadata clone; systems still consume children) | ✅ (byte-identical) | ✅ `validation/compound-composition.html` (50/50 across Eye/FAIR/RANDOM) |
+| Far-Side Maintenance / Delivery v1 (real gate enables explicit relay work) | ✅ (ordinary Compound/Scene/Move controls) | ✅ | ✅ | ✅ (Motion/Spatial Commit/Manaic/domain owners) | ✅ (byte-identical) | ✅ `validation/far-side-maintenance-v1.html` (63/63); complete suite 1512/1512 |
 | World tiles | ✅ | ✅ | ✅ | ✅ | n/a (tiles aren't runtime-mutable) | ✅ `test_map.js` |
 
 See `CYCLOPS-HANDOFF.md` for the current debt register (what's

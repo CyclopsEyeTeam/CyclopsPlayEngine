@@ -2162,9 +2162,10 @@ library, playback-event, rendering, reload, and lifecycle proof. With the
 DrawPlayer Mark I, Mark II, Move Network v1, Maintenance Vignette and
 Two-Station Spatial Continuity, Ordinary Cargo Handoff, Workshop Hoist Handoff,
 Ordinary Workshop Process, Downstream Delivery and Recipient Release / Outflow
-creation gates plus Outflow Pickup / Third-Mechanism Transfer v1 and Processed
-Cargo Installation / Machine Activation v1, the 1095 non-Zilo checks and 295
-Zilo checks are green: current executable validation is **1390/1390**.
+creation gates plus Outflow Pickup / Third-Mechanism Transfer v1, Processed
+Cargo Installation / Machine Activation v1, Open Gate Traversal v1 and
+Far-Side Maintenance / Delivery v1, the 1217 non-Zilo checks and 295 Zilo
+checks are green: current executable validation is **1512/1512**.
 `validation/all.html` runs every assertion-bearing browser suite
 sequentially from one page.
 
@@ -2524,6 +2525,38 @@ Focused validation is **59/59** and the complete 35-page suite is
 sequence was watched through the full upstream chain, crossing, close/reblock,
 reinstall/reopen, return and Edit/STOP. Existing language was sufficient; no
 new runtime seam was earned.
+
+### Far-Side Maintenance / Delivery v1 — access enables useful work
+
+`src/content/seed/farSideMaintenanceVignette.js` extends the exact gate and
+trolley world with one ordinary calibration relay. Its nine constituent
+entities remain normal Cyclops content: six restrained mechanical parts, a
+Surface service bed and a Point Light arranged by one Compound. The target is
+present but dormant at PLAY start; it owns no Maintenance, Objective,
+Capability or Area behaviour.
+
+The only route to the relay uses the complete real cause: the same processed
+cargo is positioned and installed, the existing controller opens the existing
+gate, and the inspection trolley crosses. After cargo removal closes the gate
+behind it, the trolley begins its new approach from the far-side World position
+already committed by Spatial Commit. Arrival does not calibrate anything.
+Explicit `far-side.service` starts the relay's authored `ambient` Motion and one
+Manaic impulse; Light, Surface/Reflection and Particles answer independently.
+
+Approach and work both survive explicit interruption and resume through the
+existing named Motion slots. Service resume does not repeat the Manaic cause.
+The local job remains possible with the gate closed, but departure leaves the
+trolley waiting at a legitimately unavailable return. Repositioning and
+reinstalling the exact cargo reopens the same gate and restores the existing
+return Move.
+
+Focused validation is **63/63** and the complete 36-page suite is
+**1512/1512**, zero failures; ZiloPlayer remains **295/295**. It covers real
+Map authoring, undo/redo, save/reload, the full upstream cargo path, gate/open/
+cross/work/reblock/reopen/return, bounded provenance, fresh PLAY and byte-
+identical STOP. The full visible sequence was watched and left in Edit/STOP.
+Existing Cyclops composition remained sufficient; no new runtime seam was
+earned.
 
 Particle V0 and the later foundation gates are already included in the
 non-Zilo checks above. See `CYCLOPS-FOUNDATION-EXECUTION.md` for their audited

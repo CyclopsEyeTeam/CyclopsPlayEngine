@@ -67,6 +67,9 @@ import './installationMachineContent.js?v=processed-cargo-installation-v1-1';
 // definitions provide appearance only; world-conditioned availability stays
 // authored through existing Move Network and Scene language.
 import './openGateTravellerContent.js?v=open-gate-traversal-v1-1';
+// Ordinary far-side calibration-relay geometry. Access, approach and useful
+// work remain authored through existing Scene/Move/Motion/Manaic language.
+import './farSideServiceContent.js?v=far-side-maintenance-v1-1';
 // Side-effect import: registers Cyclops Audio's authored definitions. Map
 // needs the same registry data as runtime so an Audio Source Inspector
 // dropdown is discovered from real content, never a hand-written UI list.

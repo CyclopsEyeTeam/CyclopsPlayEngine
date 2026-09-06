@@ -2,6 +2,36 @@
 
 ## Migration audit — 2026-09-06
 
+### Added — Far-Side Maintenance / Delivery v1
+
+- Continued the exact processed-cargo/controller/gate/trolley world with one
+  ordinary nine-part far-side calibration relay. The relay is a normal
+  Compound containing ordinary renderable parts, a Surface and a Point Light;
+  it owns no task, access, capability or traversal behaviour.
+- The real cargo install opens the existing gate, the real trolley crosses and
+  commits its far-side World position, and cargo removal closes the gate behind
+  it. Only then can the trolley approach the relay from that committed position.
+  Arrival remains distinct from intent: explicit `far-side.service` is required
+  before the target responds.
+- Scene conducts approach, interruption, service, departure and return causes.
+  Motion and Spatial Commit own current position/performance; one Manaic impulse
+  reaches the existing Light, Surface/Reflection and Particle owners. Interrupted
+  service resumes its existing `ambient` playhead without firing a second
+  impulse or inventing task state.
+- Local service remains available with the gate closed, while return remains
+  unavailable. Departing back to the closed gate, repositioning/reinstalling the
+  same cargo and reopening the real gate makes the existing return traversal
+  available again.
+- Added `src/content/farSideServiceContent.js`,
+  `src/content/seed/farSideMaintenanceVignette.js`, and
+  `validation/far-side-maintenance-v1.html`: **63/63** focused checks. Complete
+  validation is **1512/1512**, zero failures across 36 assertion pages;
+  ZiloPlayer remains **295/295**. The full visible path was watched and returned
+  to Edit/STOP.
+- Existing language remained sufficient. Capability semantics, general world-
+  condition predicates, navigation/pathfinding, collision, quest/objective,
+  area/zone and persistent World state beyond PLAY remain **NOT EARNED**.
+
 ### Added — Open Gate Traversal v1
 
 - Continued the exact installed-cargo/controller/access-gate chain with one

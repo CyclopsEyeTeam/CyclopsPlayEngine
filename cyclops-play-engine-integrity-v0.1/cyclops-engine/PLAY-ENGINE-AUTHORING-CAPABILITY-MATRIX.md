@@ -1,6 +1,6 @@
 # Play Engine Authoring Capability Matrix
 
-Repository reality after the Open Gate Traversal v1 creation pass.
+Repository reality after the Far-Side Maintenance / Delivery v1 creation pass.
 “Runtime” means Cyclops can execute the capability. “Authorable” means a user
 can make or edit the relevant truth through the shipped Play Engine UI without
 editing source or JSON. Seeded content is evidence only; it is not counted as
@@ -36,6 +36,7 @@ UI authoring.
 | Outflow Pickup / Third-Mechanism Transfer v1 | ✅ one new independent sled approaches, explicitly picks up the same cargo, carries/interrupts/resumes, releases and departs alone | ✅ ordinary Compound/Inspector plus existing Motion adoption and Scene follow/carrier-id controls; no carrier/pickup UI | ✅ approach commit → pickup/follow → carrier Motion → carrier+cargo commit → release; cargo identity/result remain separate | ✅ sled/destination/clips/Scene only; relationship, current positions, playheads and lifecycle history remain transient | `validation/outflow-third-mechanism-v1.html` 60/60; complete suite 1322/1322 |
 | Processed Cargo Installation / Machine Activation v1 | ✅ same cargo explicitly docks, installs, activates an ordinary machine and opens an independent access gate; interruption/removal/reinstall are deterministic | ✅ existing Compound/Inspector/Scene/Choreography Web controls; no machine/install/socket/power UI | ✅ request/phase rejection → Scene cause → Motion/Spatial Commit + Manaic → domain receivers → gate consequence | ✅ machine/gate/clips/Scene/network only; installation, current moves/playheads/receivers/history remain transient | `validation/processed-cargo-installation-v1.html` 68/68; complete suite 1390/1390 |
 | Open Gate Traversal v1 | ✅ independent traveller is blocked by the closed gate, crosses only after the real cargo install opens it, remains far-side after closure, and can return after reinstall/reopen | ✅ ordinary Compound/Inspector plus existing Scene/Choreography Web/Motion/Spatial Commit controls; no gate-condition, collision or navigation UI | ✅ rejected/accepted request → current Move/link → Scene cause → Motion sample → Spatial Commit → current World position | ✅ traveller/clips/Scene/network only; gate phase, current move, positions, playheads and histories remain transient | `validation/open-gate-traversal-v1.html` 59/59; complete suite 1449/1449 |
+| Far-Side Maintenance / Delivery v1 | ✅ real cargo opens real gate; trolley crosses, approaches from committed far-side World position, explicitly calibrates an ordinary relay, is blocked from return after closure, then returns after reinstall/reopen | ✅ ordinary Compound/Inspector plus existing Scene/Choreography Web/Motion/Spatial Commit/Manaic controls; no task, capability, condition, area or navigation UI | ✅ install → open → cross → approach → explicit work → Motion/Manaic → Light/Surface/Reflection/Particles; close → blocked return → reopen → return | ✅ target/clips/Scene/network/receiver definitions only; task result, access, current positions, playheads and histories remain transient | `validation/far-side-maintenance-v1.html` 63/63; complete suite 1512/1512 |
 | PLAY / STOP isolation | ✅ | ✅ | ✅ live owner traces | ✅ authored truth only | All production creations; byte-identical gates |
 | General geometry/path construction | ◐ ordinary circle/rect recipes; no path authoring language | ◐ registered parts can be arranged, but arbitrary geometry parameters require content definitions | ✅ | ✅ existing recipes | Sufficient for current mechanisms; future creation must earn more |
 
@@ -187,6 +188,28 @@ closes the gate without moving the far-side trolley; reposition/reinstall
 reopens it and permits the authored return. No condition language, collision,
 navigation/pathfinding, capability semantics or persistent gate state is
 earned.
+
+## Far-Side Maintenance / Delivery creation result
+
+The existing useful gate consequence now permits useful work rather than only
+movement. One ordinary nine-part calibration relay waits beyond the real gate.
+The same cargo/controller opens access, the same trolley crosses, and its next
+Motion begins from the World position already committed on the far side.
+Approach and explicit work are separate Moves: arrival changes nothing, while
+`far-side.service` conducts an `ambient` target Motion and one Manaic impulse
+received by ordinary Light, Surface/Reflection and Particle owners.
+
+Approach and work can each be interrupted and resumed through current phase,
+slot and Spatial Commit semantics. Closing the gate after crossing does not
+invalidate local work, but it does leave the return Move unavailable. The same
+cargo must be repositioned and reinstalled before the existing return link is
+available. No task result, access state, position, playhead or provenance enters
+MapData, and STOP restores authored bytes exactly.
+
+This concrete causal progression remains finite authored content. It earns no
+capability semantics, general world-condition predicates, navigation/pathfinding,
+collision, quest/objective semantics, area/zone semantics or persistent World
+state beyond PLAY.
 
 ## Earned seams in the Production Authoring pass
 

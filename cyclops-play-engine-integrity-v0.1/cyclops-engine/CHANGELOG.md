@@ -2,6 +2,37 @@
 
 ## Migration audit — 2026-09-06
 
+### Added — Calibrated Sample Return v1
+
+- Extended the exact far-side maintenance world with one ordinary three-part
+  calibrated sample Compound. The sample is authored once with a distinct
+  structured Infinite Colour body, restrained polished Surface shell and
+  small Point Light core; the Compound owns arrangement only.
+- Before successful work, a looping authored Motion withholds all three parts
+  from Presentation and therefore from Light contribution. Interrupted relay
+  service leaves that same stable identity withheld. Only explicit successful
+  completion replaces the withholding Motion with the bounded release
+  performance; repeated completion can replay that presentation but cannot
+  create another entity.
+- Explicit pickup establishes the existing translation-only spatial relation
+  from each ordinary sample part to the existing trolley. The same sample is
+  carried to the closed gate, survives a partial return commit and same-
+  playhead resume, and crosses only after the exact cargo/controller cause
+  reopens the real gate.
+- Near-side arrival remains distinct from acceptance. An explicit handoff
+  releases the temporary relations, leaves the sample present and identifiable,
+  and routes one Scene/Manaic cause to the existing workshop receiver's Light,
+  Surface/Reflection and Motion responses.
+- Added `src/content/calibratedSampleContent.js`,
+  `src/content/seed/calibratedSampleReturnVignette.js`, and
+  `validation/calibrated-sample-return-v1.html`: **60/60** focused checks.
+  Complete validation is **1572/1572**, zero failures across 37 assertion
+  pages; ZiloPlayer remains **295/295**.
+- Existing language remained sufficient. Runtime spawning, general presence/
+  availability, exactly-once production machinery, inventory, crafting,
+  capability, ownership and persistent object state beyond PLAY remain
+  **NOT EARNED**.
+
 ### Added — Far-Side Maintenance / Delivery v1
 
 - Continued the exact processed-cargo/controller/gate/trolley world with one

@@ -159,15 +159,15 @@ Scene/Motion/Light/Reflection ownership, and byte-identical STOP. Current
 packaged total: **191/191**.
 
 The current creation-first browser inventory is now collected by
-`validation/all.html`: **36 assertion pages, 1512/1512 checks, zero
-failures**, freshly verified on 2026-09-06. Its **1217 non-Zilo** checks
+`validation/all.html`: **37 assertion pages, 1572/1572 checks, zero
+failures**, freshly verified on 2026-09-06. Its **1277 non-Zilo** checks
 include the complete DrawPlayer/workshop/cargo/gate lineage through
-`validation/far-side-maintenance-v1.html` (**63/63**); ZiloPlayer remains
-**295/295**. The far-side proof uses the exact cargo/controller/gate/trolley
-world, approaches from the traveller's committed World position, requires an
-explicit service cause, exercises interruption/resume, permits local work
-behind a closed gate, blocks return, then reopens and returns. Save/reload,
-bounded provenance, fresh PLAY and byte-identical STOP are included.
+`validation/calibrated-sample-return-v1.html` (**60/60**); ZiloPlayer remains
+**295/295**. The newest proof uses the exact cargo/controller/gate/trolley/
+relay world, withholds one authored sample until successful explicit service,
+preserves it through pickup and an interrupted return, requires the genuine
+gate-reopen cause, and distinguishes receiver arrival from handoff. Save/
+reload, bounded provenance, fresh PLAY and byte-identical STOP are included.
 
 ```
 node test_map.js                        # Cyclops Map core (place/move/paint/undo/save/load/PLAY/STOP)
@@ -271,7 +271,16 @@ Full architectural detail for every system below lives in
   Scene, Motion, Spatial Commit, Manaic, Light, Surface/Reflection and
   Particles express the entire creation. No task, capability, condition,
   navigation, collision, area or persistence owner was added. Current complete
-  validation is 1512/1512 across 36 assertion pages.
+  validation was 1512/1512 across 36 assertion pages at that milestone.
+- **Calibrated Sample Return v1** — one ordinary three-part sample is authored
+  once and withheld by Presentation until successful far-side service.
+  Existing Scene, Motion, Move Network, translation-follow, Spatial Commit,
+  Light and Surface/Reflection carry that stable identity through pickup,
+  closed-gate rejection, genuine reopening, interrupted return and explicit
+  handoff to the existing workshop receiver. Repeated completion cannot
+  duplicate it. No spawn, inventory, crafting, production, capability,
+  ownership or persistent-object runtime was added. Current validation is
+  1572/1572 across 37 assertion pages.
 
 ## Historical test status (producing session's recorded results)
 
@@ -511,14 +520,15 @@ creation-first Play Engine development.
 
 ## First recommended action
 
-Begin from `validation/all.html` at **1512/1512** and the Far-Side Maintenance
-/ Delivery v1 map in Edit/STOP. Do not add a system merely because the current
-causal pattern resembles capabilities, objectives or areas; this creation was
-fully expressible as finite authored content. A useful next creation candidate
-is a small ordinary sample released by the calibrated relay and explicitly
-carried back through the reopened gate to an existing receiver. Attempt that
-with the established entity/handoff/Scene/Move language first. Promote a seam
-only if the real creation proves it cannot otherwise be expressed cleanly.
+Begin from `validation/all.html` at **1572/1572** and the Calibrated Sample
+Return v1 map in Edit/STOP. Existing language fully expressed authored
+withholding, exactly-one identity, pickup/carry, gate return and explicit
+acceptance; do not promote spawning, inventory or production architecture.
+A useful next creation candidate is a small receiver-side sample verification:
+after explicit handoff, request one bounded inspection/readout while the same
+sample remains present. Attempt it with current Scene, Move, Motion, Manaic,
+Light and Surface language first. This is a recommendation only, not an
+automatic workshop-chain phase.
 
 ## Foundation Freeze decision
 

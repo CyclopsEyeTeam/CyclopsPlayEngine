@@ -211,6 +211,29 @@ capability semantics, general world-condition predicates, navigation/pathfinding
 collision, quest/objective semantics, area/zone semantics or persistent World
 state beyond PLAY.
 
+## Calibrated Sample Return creation result
+
+One ordinary sample Compound is authored exactly once. Its three ordinary
+entities begin PLAY under a looping `visible:false` ambient Motion, so World
+identity and current Presentation availability remain distinct. Successful
+relay completion replaces that Motion with a bounded reveal; interrupted work
+does not. Repeated completion can repeat expression but cannot duplicate the
+one authored identity.
+
+Explicit pickup uses the promoted translation-follow seam. Spatial Commit
+keeps the sample coherent with the existing trolley through return
+interruption/resume, and current Move links require the genuine cargo/
+controller gate-reopen cause. Receiver arrival is not acceptance. Explicit
+handoff releases the relation, retains the sample and routes ordinary Motion
+and Manaic to the existing receiver's Light and Surface owners. Runtime
+position, follow state, visibility, Move history and response provenance never
+enter MapData; STOP restores authored bytes exactly.
+
+No new authoring or runtime seam was earned. Runtime spawning, general
+presence/availability, exactly-once production machinery, inventory, crafting,
+capability semantics, ownership and persistent object state beyond PLAY remain
+pressure points only.
+
 ## Earned seams in the Production Authoring pass
 
 1. **Author-created reusable compositions.** The user collects existing placed

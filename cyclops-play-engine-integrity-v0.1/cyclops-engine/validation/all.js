@@ -19,6 +19,7 @@ const suites = [
     'processed-cargo-installation-v1.html',
     'open-gate-traversal-v1.html',
     'far-side-maintenance-v1.html',
+    'calibrated-sample-return-v1.html',
     'eye-semantic-performance-v0.html',
     'fair-infinity-production.html',
     'influence-v0.html',

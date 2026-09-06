@@ -1366,7 +1366,7 @@ registers the new assertion page.
 ### Proof and promotion gate
 
 - Focused real authoring/runtime gate: **63/63**, zero failures.
-- Complete current browser suite: 36 pages, **1512/1512**, zero failures;
+- Complete browser suite at that milestone: 36 pages, **1512/1512**, zero failures;
   ZiloPlayer remains **295/295**.
 - Proven path: ordinary Compound selection/move → undo/redo → Scene edit →
   save/reload → Play → full real cargo/controller/gate lifecycle →
@@ -1398,3 +1398,70 @@ back through the reopened gate to an existing receiver. That would test whether
 work can release a new ordinary world object into the established handoff
 language without inventory, objectives, capabilities or persistence. It is a
 recommendation only; do not treat it as an automatic roadmap item.
+
+## Calibrated Sample Return v1 — promoted 2026-09-06
+
+### Repository reality and creation result
+
+- Starting canonical remote-backed baseline: 36 browser assertion pages,
+  **1512/1512**, zero failures, Far-Side Maintenance / Delivery v1 at commit
+  `b866ca0a069a1920423c6cfbca83a7315104e4cd` and tag
+  `cyclops-far-side-maintenance-v1`.
+- One ordinary three-part sample is authored once beside the far-side relay.
+  A looping ambient Motion withholds it from initial PLAY presentation. An
+  interrupted service leaves it unavailable; successful explicit completion
+  replaces withholding with a bounded reveal. Repeated completion cannot
+  duplicate stable entity identity.
+- Existing translation-follow attaches that sample to the existing trolley.
+  The same sample reaches the closed gate, crosses only after real cargo/
+  controller reopening, survives interruption/Spatial Commit/resume, and is
+  explicitly handed to the existing near-side receiver. Arrival alone remains
+  non-acceptance; receiver Motion, Light and Surface response follow handoff.
+
+### Semantic delta
+
+None. Authored World identity plus existing Presentation withholding expresses
+the local availability transition. The finite Move Network expresses the
+exactly-one sequence; Scene conducts causes; Motion, Spatial Commit, Manaic,
+Light and Surface/Reflection retain ownership. No runtime creation occurs.
+
+### Important files
+
+Ordinary sample definitions are in `src/content/calibratedSampleContent.js`;
+the complete creation is in
+`src/content/seed/calibratedSampleReturnVignette.js`. Focused proof is
+`validation/calibrated-sample-return-v1.html` / `.js`; `validation/all.js`
+registers the assertion page.
+
+### Proof and promotion gate
+
+- Focused real authoring/runtime gate: **60/60**, zero failures.
+- Complete current browser suite: 37 pages, **1572/1572**, zero failures;
+  ZiloPlayer remains **295/295**.
+- Proven path: ordinary Compound selection/move → undo/redo → Surface
+  Inspector edit → save/reload → PLAY with one withheld identity →
+  full existing upstream/gate/trolley/relay chain → interrupted service/no
+  release → resume/success/exactly-one reveal → pickup/follow → closed-
+  gate rejection → genuine reopen → carried return interruption/commit/
+  resume → receiver arrival without acceptance → explicit handoff →
+  receiver domain response → bounded provenance → STOP/fresh PLAY →
+  byte-identical authored truth.
+- The visible Map was inspected in initial withheld and successful release
+  states, then left in Edit/STOP.
+
+### Pressure decisions and next creation
+
+- Runtime spawning: **NOT EARNED**.
+- General presence/availability semantics: **NOT EARNED**.
+- Exactly-once production semantics: **NOT EARNED**; stable authored identity
+  plus finite Move availability is sufficient for this real case.
+- Inventory: **NOT EARNED**.
+- Crafting/production abstraction: **NOT EARNED**.
+- Capability semantics: **NOT EARNED**.
+- Ownership: **NOT EARNED**.
+- Persistent object state beyond PLAY: **NOT EARNED**.
+
+The next recommended creation is a bounded receiver-side inspection/readout of
+the same accepted sample, testing whether a work-produced object can become an
+explicit new cause without being consumed or promoted into inventory,
+capability or persistence architecture. Recommendation only.

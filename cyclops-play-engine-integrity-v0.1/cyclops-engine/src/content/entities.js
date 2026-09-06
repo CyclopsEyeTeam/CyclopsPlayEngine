@@ -70,6 +70,9 @@ import './openGateTravellerContent.js?v=open-gate-traversal-v1-1';
 // Ordinary far-side calibration-relay geometry. Access, approach and useful
 // work remain authored through existing Scene/Move/Motion/Manaic language.
 import './farSideServiceContent.js?v=far-side-maintenance-v1-1';
+// One ordinary authored world object whose initial ambient Motion withholds it
+// until the calibrated-sample creation conducts a legitimate release.
+import './calibratedSampleContent.js?v=calibrated-sample-return-v1-1';
 // Side-effect import: registers Cyclops Audio's authored definitions. Map
 // needs the same registry data as runtime so an Audio Source Inspector
 // dropdown is discovered from real content, never a hand-written UI list.

@@ -2164,8 +2164,9 @@ Two-Station Spatial Continuity, Ordinary Cargo Handoff, Workshop Hoist Handoff,
 Ordinary Workshop Process, Downstream Delivery and Recipient Release / Outflow
 creation gates plus Outflow Pickup / Third-Mechanism Transfer v1, Processed
 Cargo Installation / Machine Activation v1, Open Gate Traversal v1 and
-Far-Side Maintenance / Delivery v1, the 1217 non-Zilo checks and 295 Zilo
-checks are green: current executable validation is **1512/1512**.
+Far-Side Maintenance / Delivery v1 and Calibrated Sample Return v1, the 1277
+non-Zilo checks and 295 Zilo checks are green: current executable validation
+is **1572/1572**.
 `validation/all.html` runs every assertion-bearing browser suite
 sequentially from one page.
 
@@ -2550,13 +2551,45 @@ trolley waiting at a legitimately unavailable return. Repositioning and
 reinstalling the exact cargo reopens the same gate and restores the existing
 return Move.
 
-Focused validation is **63/63** and the complete 36-page suite is
+Focused validation is **63/63** and the complete 36-page suite at that milestone was
 **1512/1512**, zero failures; ZiloPlayer remains **295/295**. It covers real
 Map authoring, undo/redo, save/reload, the full upstream cargo path, gate/open/
 cross/work/reblock/reopen/return, bounded provenance, fresh PLAY and byte-
 identical STOP. The full visible sequence was watched and left in Edit/STOP.
 Existing Cyclops composition remained sufficient; no new runtime seam was
 earned.
+
+### Calibrated Sample Return v1 — work produces an ordinary world thing
+
+`src/content/seed/calibratedSampleReturnVignette.js` extends the exact far-
+side world with one authored three-part calibrated sample Compound. The body,
+polished Surface shell and small Point Light core retain ordinary entity and
+domain ownership. The sample begins PLAY under a looping authored
+`visible:false` ambient Motion: its stable World identity exists once, but it
+is not presented or available to the Move progression before work succeeds.
+
+The original cargo opens the original gate, the existing trolley crosses and
+the gate closes, then explicit relay service begins. Interruption leaves the
+sample withheld. Successful completion replaces withholding with a short
+release Motion. Repeating completion can repeat that expression but cannot
+duplicate the sample because there is no runtime creation path.
+
+Explicit pickup establishes existing translation-follow relationships from
+the sample parts to the trolley. The trolley carries that same identity back
+to the closed gate, waits for the real cargo/controller to reopen it, and can
+be interrupted/resumed while crossing without spatial drift. Arrival beside
+the existing workshop receiver is not acceptance; only explicit handoff
+releases the relations and conducts receiver Motion plus one Manaic cause to
+the receiver's existing Light and Surface/Reflection owners. The sample
+remains present after handoff.
+
+Focused validation is **60/60** and the complete 37-page suite is
+**1572/1572**, zero failures; ZiloPlayer remains **295/295**. It covers Map
+selection and compound movement, Inspector authoring, undo/redo, save/reload,
+initial withholding, service interruption/resume, exactly-one release,
+pickup/follow, closed-gate rejection, genuine reopen, carried interruption/
+Spatial Commit/resume, explicit acceptance, domain provenance, clean restart
+and byte-identical STOP. No runtime seam was earned.
 
 Particle V0 and the later foundation gates are already included in the
 non-Zilo checks above. See `CYCLOPS-FOUNDATION-EXECUTION.md` for their audited

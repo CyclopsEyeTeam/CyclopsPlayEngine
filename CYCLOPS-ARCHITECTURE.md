@@ -631,7 +631,31 @@ collision or durable task result exists in World or MapData. The current Move
 and its explicit links are the entire concrete availability truth. PLAY owns
 that progression and STOP discards it with byte-identical authored restoration.
 `validation/far-side-maintenance-v1.html` is the focused 63-check proof; the
-complete current browser suite is 1512/1512 across 36 pages.
+complete browser suite at that milestone was 1512/1512 across 36 pages.
+
+Calibrated Sample Return v1 then proves a completed work cause can make one
+ordinary authored world thing available without runtime spawning. The sample
+is one three-child Compound whose ordinary body, Surface shell and Point Light
+core exist once in World. A looping ambient Motion with `visible:false`
+withholds Presentation at PLAY start; LightSystem independently omits that
+invisible core. Successful service completion replaces the ambient slot with a
+bounded reveal. A repeated completion can replay the reveal but cannot create
+another identity because no runtime creation path exists.
+
+Pickup establishes existing translation-follow relationships to the existing
+trolley. Spatial Commit advances the carrier and followers together through
+interruption/resume; the existing Move links keep the return unavailable until
+the real cargo/controller reopens the gate. Receiver arrival changes nothing.
+Explicit handoff releases the relationships, retains the sample in World and
+routes one Manaic impulse to the existing receiver's Light and Surface owners.
+Scene owns names/conduction, Motion owns performance, Spatial Commit owns
+disposable position/follow state, and the domain systems own expression.
+
+No sample, item, spawn, inventory, crafting, production, exactly-once,
+availability, capability, ownership or persistent-object system exists. The
+finite Move progression and the fact that one authored identity can only be
+revealed are sufficient local semantics. Focused validation is 60/60; the
+complete current browser suite is 1572/1572 across 37 pages.
 
 | System | Author (Map UI) | Save | Load | Play | Stop clean | Tested |
 |---|---|---|---|---|---|---|
@@ -650,6 +674,7 @@ complete current browser suite is 1512/1512 across 36 pages.
 | RANDOM Spiral v1 (28 segments + Surface core + Point Light + 4 performances) | ✅ (saved Map + existing Surface/Scene controls) | ✅ | ✅ | ✅ | ✅ (byte-identical) | ✅ `validation/random-spiral-production.html` (23/23) + family proof (11/11) |
 | Compound composition v1 (named anchor + ordinary child refs/local offsets) | ✅ (registry-backed palette; select/move as one; child Inspector remains normal) | ✅ | ✅ | ✅ (metadata clone; systems still consume children) | ✅ (byte-identical) | ✅ `validation/compound-composition.html` (50/50 across Eye/FAIR/RANDOM) |
 | Far-Side Maintenance / Delivery v1 (real gate enables explicit relay work) | ✅ (ordinary Compound/Scene/Move controls) | ✅ | ✅ | ✅ (Motion/Spatial Commit/Manaic/domain owners) | ✅ (byte-identical) | ✅ `validation/far-side-maintenance-v1.html` (63/63); complete suite 1512/1512 |
+| Calibrated Sample Return v1 (successful work reveals one stable ordinary sample) | ✅ (Compound/Surface/Light/Scene/Move controls) | ✅ | ✅ | ✅ (withhold/reveal/follow/commit/handoff through existing owners) | ✅ (byte-identical) | ✅ `validation/calibrated-sample-return-v1.html` (60/60); complete suite 1572/1572 |
 | World tiles | ✅ | ✅ | ✅ | ✅ | n/a (tiles aren't runtime-mutable) | ✅ `test_map.js` |
 
 See `CYCLOPS-HANDOFF.md` for the current debt register (what's

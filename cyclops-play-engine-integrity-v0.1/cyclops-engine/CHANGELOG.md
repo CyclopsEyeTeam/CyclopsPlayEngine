@@ -2,6 +2,36 @@
 
 ## Migration audit — 2026-09-06
 
+### Added — Installed Beam → Machine Consequence v1
+
+- Extended the exact Two-Hand Alignment creation without cloning or replacing
+  its three-part Calibration Alignment Beam or four-part receiving fixture.
+  The same beam identities are carried, explicitly seated, released, removed,
+  reseated and reused.
+- Added one ordinary eight-part calibration press and one ordinary six-part
+  access barrier. Finite Move links reject operation before seating; the
+  canonical `workshop.alignment.seat` cause and subsequent hand release make
+  one explicit `workshop.machine.operate` request legitimate.
+- Operation uses existing Scene, Motion and Spatial Commit semantics to lower
+  the press ram and raise the separate barrier by 78 pixels. The same cause
+  also reaches independent Light, Surface/Reflection and restrained Particle
+  receivers through Manaic. DrawPlayer owns none of the machine response.
+- Machine Motion can be interrupted, committed and resumed through the
+  existing playhead contract. Removal reacquires the same beam with the one
+  right-hand translation relationship, closes/resets the ordinary mechanism,
+  rejects operation again, and permits explicit reseat/reoperate without a
+  hidden one-shot.
+- Added `src/content/installedBeamMachineContent.js`,
+  `src/content/seed/installedBeamMachineConsequenceVignette.js`, and
+  `validation/installed-beam-machine-consequence.html`: **75/75** focused
+  checks. Complete validation is **1795/1795**, zero failures across 40
+  assertion pages; ZiloPlayer remains **295/295**.
+- Existing language remained sufficient. Installed-component, generalized
+  predicate, socket/local-anchor, persistent machine-state, capability,
+  power/resource and ownership/containment semantics remain **NOT EARNED**.
+  Real route dogfood also kept optional interruption links outside the saved
+  complete route so manual production playback cannot strand its route cursor.
+
 ### Added — DrawPlayer Mark III Two-Hand Workshop Alignment v1
 
 - Reused the exact 18-part Mark II/III body in a standalone 29-entity workshop

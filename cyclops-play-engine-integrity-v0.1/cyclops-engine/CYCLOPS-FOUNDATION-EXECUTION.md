@@ -1465,3 +1465,67 @@ The next recommended creation is a bounded receiver-side inspection/readout of
 the same accepted sample, testing whether a work-produced object can become an
 explicit new cause without being consumed or promoted into inventory,
 capability or persistence architecture. Recommendation only.
+
+## Installed Beam → Machine Consequence v1 — promoted 2026-09-06
+
+### Repository reality and creation result
+
+- Starting canonical remote-backed baseline: 39 browser assertion pages,
+  **1720/1720**, zero failures, Two-Hand Workshop Alignment v1 at commit
+  `62c18513157226c5c1e16e7fb34d950fc13fd378` and tag
+  `cyclops-drawplayer-two-hand-alignment-v1`.
+- The exact existing calibration beam and fixture remain unchanged. One
+  ordinary eight-part calibration press and one ordinary six-part access
+  barrier extend the authored workshop.
+- Before seating, operation is rejected. Explicit seat and right-hand release
+  make it available; operation lowers the ram and opens the separate barrier.
+  Removal uses the same beam identity, resets the mechanism, rejects operation
+  again, and explicit reseat/release permits reoperation.
+
+### Semantic delta
+
+None. Finite Move links own only request availability. Scene conducts explicit
+seat/operate/remove/reseat causes; Motion and Spatial Commit own performance
+and current positions; Manaic reaches the existing Light, Surface/Reflection
+and Particle owners. No installed-component, predicate, socket, persistent
+machine-state, capability, power or containment runtime was added.
+
+### Important files
+
+Ordinary mechanism definitions are in
+`src/content/installedBeamMachineContent.js`; the complete creation is in
+`src/content/seed/installedBeamMachineConsequenceVignette.js`. Focused proof
+is `validation/installed-beam-machine-consequence.html` / `.js`;
+`validation/all.js` registers the assertion page.
+
+### Proof and promotion gate
+
+- Focused real authoring/runtime gate: **75/75**, zero failures.
+- Complete current browser suite: 40 pages, **1795/1795**, zero failures;
+  ZiloPlayer remains **295/295**.
+- Proven path: exact beam acquisition/alignment → interrupted final alignment/
+  resume → pre-seat rejection → explicit seat → hand release → operation →
+  restrained domain response → operation interrupt/commit/resume → ram/barrier
+  arrival commit → same-beam removal/reset → operation rejection → return →
+  explicit reseat/release → reoperation → bounded provenance → STOP/fresh
+  PLAY → byte-identical authored truth.
+- The barrier position was tuned inward during real Map inspection so the
+  closed/open useful consequence remains fully legible. The full visible route
+  was watched and the saved Map was left in Edit/STOP.
+- Optional interruption branches remain independently tested and available,
+  while the saved complete route contains only completion-valid steps.
+
+### Pressure decisions and next creation
+
+- Installed-component semantics: **NOT EARNED**.
+- Generalized requirement/predicate semantics: **NOT EARNED**.
+- Socket/local-anchor semantics: **NOT EARNED**.
+- Persistent machine state: **NOT EARNED**.
+- Capability semantics: **NOT EARNED**.
+- Power/resource semantics: **NOT EARNED**.
+- Ownership/containment: **NOT EARNED**.
+
+Existing Cyclops language is sufficient. A useful next creation is one ordinary
+workshop participant using the newly opened access for a concrete downstream
+action. That should remain a creation recommendation, not permission to build
+gate predicates, capabilities or navigation.

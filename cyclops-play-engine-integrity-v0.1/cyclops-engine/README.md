@@ -2616,6 +2616,34 @@ carry/alignment interruption, sequential release, independent walk-away, real
 STOP during carry, clean restart and byte-identical authored restoration. No
 new runtime seam was earned.
 
+### Installed Beam → Machine Consequence v1 — the ordinary part matters
+
+`src/content/seed/installedBeamMachineConsequenceVignette.js` extends that
+exact saved creation. It retains every beam and fixture identity, then places
+one ordinary calibration press and one ordinary access barrier. Before the
+beam is seated, `workshop.machine.operate` has no valid Move link and is
+inspectably rejected. Position is still insufficient: only the canonical
+explicit `workshop.alignment.seat` cause, followed by the existing right-hand
+release, makes operation available.
+
+Operation lowers the press ram and raises the separate barrier by 78 pixels,
+opening visibly useful access. Scene conducts; existing Motion owns the two
+performances; Spatial Commit owns their disposable current positions; Manaic
+delivers the same explicit cause to independent Light, Surface/Reflection and
+restrained Particle receivers. The beam and DrawPlayer remain ordinary and
+independent once the hand relationship is released.
+
+The creation also interrupts/commits/resumes the machine performance, then
+reacquires and removes the same beam. Removal resets the ram/barrier and makes
+operation unavailable again. Returning and explicitly seating that same beam
+restores operation without a clone, hidden one-shot, installed-component
+record or persistent machine state. Focused validation is **75/75** and the
+complete 40-page suite is **1795/1795**, zero failures. The real Map path
+covers authoring, undo/redo, save/reload, the complete semantic chain, bounded
+provenance, byte-identical STOP and clean restart. No runtime seam was earned.
+Optional interruption links remain available outside the saved complete route;
+the route itself contains only completion-valid steps so it plays continuously.
+
 Particle V0 and the later foundation gates are already included in the
 non-Zilo checks above. See `CYCLOPS-FOUNDATION-EXECUTION.md` for their audited
 execution order and recovery record; their smaller milestone totals remain

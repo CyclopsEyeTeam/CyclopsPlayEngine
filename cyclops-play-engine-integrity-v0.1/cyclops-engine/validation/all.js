@@ -12,6 +12,7 @@ const suites = [
     'drawplayer-two-station-vignette.html',
     'drawplayer-mark-iii-systemic-world.html',
     'drawplayer-two-hand-alignment.html',
+    'installed-beam-machine-consequence.html',
     'cargo-handoff-v1.html',
     'workshop-hoist-v1.html',
     'workshop-process-v1.html',

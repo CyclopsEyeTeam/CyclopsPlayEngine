@@ -272,3 +272,25 @@ Focused evidence is **67/67**; the complete 39-page suite is **1720/1720**.
 No runtime seam was promoted. The critical result is that Cyclops did not need
 to understand “two hands”: two ordinary participants, one ordinary spatial
 relationship, Motion, Spatial Commit, Scene and Manaic were sufficient.
+
+## Installed Beam → Machine Consequence v1
+
+The exact alignment beam and fixture now cause one useful downstream operation.
+Before seating, the operation request is rejected. Explicit seat and release
+make it available; operation lowers an ordinary press ram and opens a separate
+access barrier. Interruption/resume, removal, rejection after removal, return,
+explicit reseat and reoperation all use existing authored semantics.
+
+| Pressure | Classification | Creation evidence | Result / decision |
+|---|---|---|---|
+| Installed-component semantics | **NOT REQUIRED** | The same beam identity is carried, seated, released, removed and reseated | Finite explicit Scene/Move causes preserve the truthful chain without a new component owner. **NOT EARNED.** |
+| General requirement/predicate semantics | **OBSERVED, non-blocking** | Operation must be unavailable before seat and after removal | Existing phase-aware links reject it precisely; no general query language is needed. **NOT EARNED.** |
+| Socket/local-anchor semantics | **NOT REQUIRED** | The existing final alignment resolves the beam to the fixture position | Current World position plus explicit seat is sufficient; no parenting or snap truth. **NOT EARNED.** |
+| Persistent machine state | **NOT REQUIRED** | Ram/barrier positions commit during PLAY and reset on removal/STOP | Disposable World positions and finite progression express the vignette. **NOT EARNED.** |
+| Capability semantics | **NOT REQUIRED** | Seating one ordinary beam enables one authored operation | Availability is local content, not a transferable beam capability. **NOT EARNED.** |
+| Power/resource semantics | **NOT REQUIRED** | The beam is a causal installed part, not consumed fuel | No quantity, depletion or energy truth exists. **NOT EARNED.** |
+| Ownership/containment | **NOT REQUIRED** | Beam remains independently selectable and no hand relation survives release | Fixture/machine never owns or contains it. **NOT EARNED.** |
+
+Focused evidence is **75/75**; complete validation is **1795/1795** across
+40 assertion pages. No runtime seam was promoted. A part changes what this
+authored world can do without becoming a special engine type.

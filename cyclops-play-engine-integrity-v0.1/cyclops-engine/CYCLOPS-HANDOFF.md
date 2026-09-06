@@ -1638,22 +1638,66 @@ Cyclops did not need to understand “two hands.” The finished creation is
 ordinary entities + one ordinary relationship + Motion + Spatial Commit +
 Scene semantics + Manaic/domain receivers. No runtime seam was promoted.
 
+## Installed Beam → Machine Consequence v1
+
+`src/content/seed/installedBeamMachineConsequenceVignette.js` continues the
+exact Two-Hand Map rather than copying its beam or fixture. One ordinary
+eight-part calibration press and one ordinary six-part access barrier form the
+smallest downstream mechanism. The barrier was authored inward from the right
+display edge so its full closed/open silhouette remains legible in the real
+logical display.
+
+The causal progression is explicit and inspectable:
+
+```text
+same beam carried/aligned → explicit seat → right-hand release
+  → explicit machine operation → press ram + useful barrier travel
+  → operation arrival/Spatial Commit
+  → remove same beam → reset + operation rejected
+  → return → explicit reseat/release → reoperate
+```
+
+Correct position alone cannot operate the machine. Before seat and after
+removal, the request is rejected by ordinary finite Move availability and
+causes no false Motion/Manaic response. Scene conducts operation, Motion owns
+ram/barrier performance, Spatial Commit owns their current runtime positions,
+and Manaic reaches independent Light, Surface/Reflection and Particle owners.
+Interruption commits the visible operation and resumes the existing playheads.
+The beam remains the same ordinary three entities throughout and no stale hand
+relationship survives release.
+
+Focused validation is **75/75**. Complete validation is **1795/1795**, zero
+failures across 40 assertion pages, including ZiloPlayer **295/295**. The real
+Map author/save/reload/PLAY/STOP path, continuous authored route, removal/
+reseat, bounded provenance, byte-identical authored restoration and clean
+restart are green. No engine file or runtime owner changed.
+Optional interrupt/resume branches remain independently requestable, but are
+not mandatory saved-route steps; real dogfood proved that keeping the complete
+route completion-only avoids stranding its manual cursor.
+
+Pressure decisions: installed-component semantics **NOT EARNED**; generalized
+requirements/predicates **NOT EARNED**; socket/local-anchor semantics **NOT
+EARNED**; persistent machine state **NOT EARNED**; capabilities **NOT EARNED**;
+power/resources **NOT EARNED**; ownership/containment **NOT EARNED**.
+
 ## First recommended action
 
 Continue with another real creation, not a pressure-driven subsystem. The
-strongest small follow-up is an **installed-beam workshop consequence**: let
-the seated ordinary beam make one existing machine operation visibly useful,
-then have the unchanged Mark III body verify/operate it through current finite
-Move links and the ordinary Scene → Manaic receiver path. The creation should
-be chosen for what it makes, not to force rotation, sockets or predicates.
+strongest small follow-up is to let one ordinary workshop participant use the
+newly opened access for a concrete downstream action. That would test whether
+the useful consequence composes beyond its own mechanism while reusing the
+existing traveller/Spatial Commit/finite Move language. Do not add a general
+gate condition, capability, navigation or access system unless that creation
+first proves the finite authored language insufficient.
 
-The current working baseline is **1720/1720** across 39 browser assertion
-pages. Preserve the Mark III milestone at commit
-`36676d4cc810ef7235f8bb599ae844190061fa7f` and tag
-`cyclops-drawplayer-mark-iii-v1`; the two-hand alignment creation is the clean
-working-tree slice on top of that milestone. Do not automatically start
-Influencer, mood, Move Network v2, IK, inventory, equipment or any pressure
-item above.
+The current working baseline is **1795/1795** across 40 browser assertion
+pages. Preserve the remote-backed Two-Hand milestone at commit
+`62c18513157226c5c1e16e7fb34d950fc13fd378` and tag
+`cyclops-drawplayer-two-hand-alignment-v1`; Installed Beam → Machine
+Consequence v1 is the clean working-tree slice on top of it. Do not
+automatically start an installed-component system, predicates, capabilities,
+power, sockets, ownership, Influencer, Move Network v2 or any other pressure
+item.
 
 ## Foundation Freeze decision
 

@@ -78,6 +78,10 @@ import './calibratedSampleContent.js?v=calibrated-sample-return-v1-1';
 // receiver data only; hands, carrying, alignment and seating remain composed
 // from Scene/Motion/Spatial Commit/Manaic in the authored vignette.
 import './drawplayerAlignmentContent.js?v=two-hand-alignment-v1-1';
+// Ordinary press and barrier geometry for the installed-beam consequence.
+// Explicit seating/operation remain Scene composition; these definitions add
+// no installation, requirement, capability, socket or power behaviour.
+import './installedBeamMachineContent.js?v=installed-beam-machine-v1-1';
 // Side-effect import: registers Cyclops Audio's authored definitions. Map
 // needs the same registry data as runtime so an Audio Source Inspector
 // dropdown is discovered from real content, never a hand-written UI list.

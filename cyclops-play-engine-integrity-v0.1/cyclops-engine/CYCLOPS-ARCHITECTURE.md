@@ -1435,6 +1435,47 @@ blend system was added. Runtime relationship, positions, move phase and
 receiver expression remain disposable PLAY truth; authored MapData restores
 byte-identically on STOP.
 
+### Installed beam consequence without installed-component truth
+
+The next creation preserves the exact calibration beam and fixture, and adds
+an ordinary calibration press plus an ordinary access barrier. The finite
+authored sequence is sufficient to express the causal situation without a new
+truth owner:
+
+```text
+one existing beam identity
+  → right-hand translation-follow + Motion + Spatial Commit
+  → explicit workshop.alignment.seat
+  → explicit right-hand release
+  → finite Move link makes workshop.machine.operate requestable
+  → Scene conducts existing Motion + Manaic
+  → press ram moves + independent access barrier opens
+  → Light / Surface / Reflection / Particles answer independently
+```
+
+The Move Network describes only which authored request may follow the last
+completed request. It does not store installation truth, infer position, run
+the machine or own a world condition. Before seat, operation has no link and
+is rejected without any Motion or Manaic effect. Position at the fixture is
+also insufficient; explicit seat remains the cause. After seat, the existing
+release leaves the beam at its current runtime World position and removes all
+hand relationships before the independent machine can act.
+
+The useful consequence is ordinary spatial work, not a status flag: Motion
+lowers one tagged ram and raises the separate barrier; an arrival event commits
+both samples through Spatial Commit. Interruption commits the visible samples,
+pauses their existing playheads and resumes them without a blend owner. Explicit
+removal temporarily re-establishes the same right-hand relationship, moves the
+same beam away, resets ram/barrier positions and releases the relationship.
+The finite sequence again rejects operation until the same beam is returned,
+explicitly reseated and released.
+
+Authored truth remains only entities, definitions, clips, bindings and finite
+links. Current positions, relationships, playheads, current Move, receiver
+expression and bounded provenance are disposable PLAY state. No installed-
+component, requirement/predicate, socket/local-anchor, persistent machine
+state, capability, power/resource or ownership/containment semantic was added.
+
 | System | Author (Map UI) | Save | Load | Play | Stop clean | Tested |
 |---|---|---|---|---|---|---|
 | Entity position/state (all types) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ current Map-backed validation suite |
@@ -1469,6 +1510,7 @@ byte-identically on STOP.
 | Open Gate Traversal v1 (independent seven-part traveller; closed/open passage consequence) | ✅ existing Compound/Move Network/Scene/Motion/Spatial Commit | ✅ closed rejection → real install/open → interrupted crossing/commit → close/reblock → reinstall/reopen → return | ✅ ordinary Compound move plus Scene/Move authoring, undo/redo and reload | ✅ traveller stays independent; no collision, navigation, predicate or capability owner | ✅ byte-identical; fresh closed route/current positions/playheads/history | ✅ `validation/open-gate-traversal-v1.html` (59/59; complete suite 1449/1449) |
 | DrawPlayer Mark III — Systemic World Participation v1 (same 18-part Mark II body; real workshop task) | ✅ existing Compound/Move Network/Scene/Motion/Spatial Commit/translation-follow/Manaic/domain receivers | ✅ closed-gate rejection → open/cross/work → right-hand pickup → carry/return → handoff/release/settle | ✅ whole body plus genuine hand/arm/sample/target editing; save/reload and bounded provenance | ✅ same general world paths as ordinary trolley/mechanisms; no character runtime or duplicate owner | ✅ byte-identical; fresh relation/position/playhead/route/history state | ✅ `validation/drawplayer-mark-iii-systemic-world.html` (81/81; complete suite 1653/1653) |
 | DrawPlayer Mark III — Two-Hand Workshop Alignment v1 (same body; ordinary beam + fixture) | ✅ existing Compound/Move Network/Scene/Motion/Spatial Commit/translation-follow/Manaic/domain receivers | ✅ approach/acquire/brace/carry/align/left-release/adjust/seat/right-release/walk-away; one truthful carrier | ✅ beam/fixture/hand selection, Compound movement, undo/redo, save/reload and bounded provenance | ✅ right hand carries; left hand performs; second-carrier probe rejects double ownership; no new runtime system | ✅ byte-identical; real STOP during carry and fresh relationship/position/playhead/history state | ✅ `validation/drawplayer-two-hand-alignment.html` (67/67; complete suite 1720/1720) |
+| Installed Beam → Machine Consequence v1 (same beam/fixture; ordinary press + access barrier) | ✅ existing Compound/Move Network/Scene/Motion/Spatial Commit/translation-follow/Manaic/domain receivers | ✅ pre-seat rejection → explicit seat/release → operate/open access → interrupt/resume → remove/reject → reseat/reoperate | ✅ press Compound movement, Scene edit, undo/redo, save/reload and bounded provenance | ✅ same beam remains ordinary; press/barrier act independently; no installed-component or machine runtime | ✅ byte-identical STOP/restart; no stale position, relation, playhead, Move or receiver history | ✅ `validation/installed-beam-machine-consequence.html` (75/75; complete suite 1795/1795) |
 | Movement source V0 (`movement:committed`) | ✅ (existing Manaic source selector; Movement itself has no effect UI) | ✅ (binding only; no past commit) | ✅ | ✅ (real Movement owner) | ✅ | ✅ `validation/movement-source-v0.html` (24/24) |
 | Reactive-world compound proof Map | ✅ (ordinary palette/Inspector/Particle/Manaic/Scene controls) | ✅ | ✅ | ✅ | ✅ (explicit owner cleanup; byte-identical) | ✅ `validation/reactive-world-compound-v0.html` (34/34) |
 | Perceptable-facing showcase Map | ✅ (ordinary paint/placement/Inspector/Particle/Manaic/Scene controls) | ✅ | ✅ | ✅ (clean pixels plus debug provenance) | ✅ (byte-identical) | ✅ `validation/perceptable-showcase-v0.html` (31/31) |

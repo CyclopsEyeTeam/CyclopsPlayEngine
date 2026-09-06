@@ -2,6 +2,30 @@
 
 ## Migration audit — 2026-09-06
 
+### Added — Processed Cargo Installation / Machine Activation v1
+
+- Continued the exact calibrated cargo into one ordinary two-compound
+  destination machine. Existing Move Network availability makes positioning
+  explicit and rejects `machine.install` both before docking and while the
+  docking move is incomplete; Scene remains the owner of the named cause.
+- Explicit installation activates existing Motion, Manaic, Light, Surface,
+  Reflection and Particle owners. The useful world result is an independently
+  authored access gate opening, not merely a status lamp. Interruption commits
+  the current actuator/gate presentation and resumes the same playheads.
+- Explicit removal settles the actuator, closes the access gate and returns
+  the same cargo to its preceding World position. Cargo remains an ordinary,
+  independently selectable Compound and can be installed again without stale
+  process state, containment, ownership or a translation-follow relationship.
+- Added `src/content/installationMachineContent.js`,
+  `src/content/seed/processedCargoInstallationVignette.js`, and
+  `validation/processed-cargo-installation-v1.html`: **68/68** focused checks.
+  Complete validation is **1390/1390**, zero failures across 34 assertion
+  pages; the visible lifecycle was watched through remove/reinstall.
+- Existing language remained sufficient. Object capability, installation,
+  socket/local-anchor, containment, ownership-transfer, persistent
+  process/object-state, power/resource and moves-with expansion semantics all
+  remain **NOT EARNED**.
+
 ### Added — Outflow Pickup / Third-Mechanism Transfer v1
 
 - Added one visually distinct seven-part low service sled as ordinary reusable

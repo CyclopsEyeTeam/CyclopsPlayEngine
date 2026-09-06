@@ -1209,3 +1209,64 @@ Current World position plus explicit Scene meaning is sufficient for a world
 thing to re-enter a temporary carrier relationship after an unrelated
 lifecycle. Continue from another concrete creation; do not promote ownership,
 inventory or capability architecture from this result.
+
+## Processed Cargo Installation / Machine Activation v1 — promoted 2026-09-06
+
+### Repository reality and creation result
+
+- Starting canonical remote-backed baseline: 33 browser assertion pages,
+  **1322/1322**, zero failures, Outflow Pickup / Third-Mechanism Transfer v1 at
+  commit `634399c750619dca6204e7e45fc7680ecd80fb54` and tag
+  `cyclops-outflow-third-mechanism-v1`.
+- The exact original cargo explicitly positions at one ordinary destination
+  machine. Premature installation is rejected before docking and while the
+  positioning move is incomplete.
+- Successful installation activates an ordinary actuator and opens a separate
+  access gate while existing Manaic, Light, Surface and Particle receivers
+  supply restrained local consequence. Removal closes the gate and returns the
+  same independently selectable cargo; reinstall succeeds with the same ids.
+
+### Semantic delta
+
+None. Existing Move Network supplies authored availability and deterministic
+rejection; Scene names install/remove causes; Motion and Spatial Commit own
+performance/current position; Manaic routes one impulse to existing domain
+owners. No relationship is established between cargo and machine.
+
+### Important files
+
+Ordinary part definitions are in `src/content/installationMachineContent.js`;
+the creation is in
+`src/content/seed/processedCargoInstallationVignette.js`. Focused proof is
+`validation/processed-cargo-installation-v1.html` / `.js`; `validation/all.js`
+registers the assertion page.
+
+### Proof and promotion gate
+
+- Focused real authoring/runtime gate: **68/68**, zero failures.
+- Complete current browser suite: 34 pages, **1390/1390**, zero failures.
+- Proven path: select/move → undo/redo → Scene edit → undo/redo → save/reload →
+  Play → full upstream cargo lifecycle → rejected premature install → partial
+  position/interrupt/resume/commit → explicit install → actuator and useful
+  gate activation → interrupt/commit/resume → domain receivers/provenance →
+  explicit removal/gate closure/cargo independence → reinstall same identity →
+  Stop → byte-identical authored truth → clean restart.
+- The visible Map sequence was watched through removal and reinstall and left
+  in Edit/STOP.
+
+### Pressure decisions and next dependency
+
+- Object capability semantics: **NOT EARNED**.
+- Installation abstraction: **NOT EARNED**.
+- Socket/local-anchor semantics: **NOT EARNED**.
+- Containment: **NOT EARNED**.
+- Ownership transfer: **NOT EARNED**.
+- Persistent process/object state: **NOT EARNED**.
+- Power/resource semantics: **NOT EARNED**.
+- Moves-with expansion: **NOT EARNED**.
+
+One object can matter to another through explicit Scene meaning without
+becoming part of its type system. The next recommended creation is an ordinary
+actor/mechanism traversing the access gate, proving that the installed cargo's
+useful consequence changes the world without pre-authorizing navigation,
+collision, power or capability architecture.

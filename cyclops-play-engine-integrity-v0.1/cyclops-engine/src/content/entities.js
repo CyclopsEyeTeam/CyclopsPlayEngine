@@ -59,6 +59,10 @@ import './downstreamRecipientContent.js?v=downstream-delivery-v1-1';
 // Third-Mechanism Transfer v1. Pickup/carry/release remain Scene + Motion +
 // Spatial Commit composition; these definitions provide no behaviour.
 import './outflowTransferSledContent.js?v=outflow-third-mechanism-v1-1';
+// Ordinary gate-controller and access-barrier geometry used by Processed
+// Cargo Installation / Machine Activation v1. These definitions own no
+// installation, capability, power or machine behaviour.
+import './installationMachineContent.js?v=processed-cargo-installation-v1-1';
 // Side-effect import: registers Cyclops Audio's authored definitions. Map
 // needs the same registry data as runtime so an Audio Source Inspector
 // dropdown is discovered from real content, never a hand-written UI list.

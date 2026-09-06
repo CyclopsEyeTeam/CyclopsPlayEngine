@@ -1,6 +1,6 @@
 # Play Engine Authoring Capability Matrix
 
-Repository reality after the Outflow Pickup / Third-Mechanism Transfer v1
+Repository reality after the Processed Cargo Installation / Machine Activation v1
 creation pass.
 “Runtime” means Cyclops can execute the capability. “Authorable” means a user
 can make or edit the relevant truth through the shipped Play Engine UI without
@@ -35,6 +35,7 @@ UI authoring.
 | Downstream Delivery v1 | ✅ same calibrated cargo moves again, interrupts/resumes, arrives quietly and is explicitly accepted by one ordinary recipient | ✅ ordinary Compound/Inspector plus existing ambient/transient Motion, Scene spatial commit and Manaic response controls; no recipient UI | ✅ cargo identity + ambient result → transient travel → commit/arrival → explicit accept → recipient Motion/Light/Surface | ✅ recipient, clips, receiver rules and Scene only; calibration, current position, acceptance and history remain transient | `validation/downstream-delivery-v1.html` 45/45; complete suite 1215/1215 |
 | Recipient Release / Outflow v1 | ✅ same accepted cargo is explicitly released, moves independently again, interrupts/resumes and arrives at an ordinary staging pad | ✅ existing Motion adoption and Scene motion/spatial response controls; no release/outflow/holder UI | ✅ accept → release → recipient settle; cargo Motion → commit → new World position; identity/result/relationship inspection remains separate | ✅ clips, Scene and ordinary destination only; release, result, playheads, positions and histories remain transient | `validation/recipient-release-outflow-v1.html` 47/47; complete suite 1262/1262 |
 | Outflow Pickup / Third-Mechanism Transfer v1 | ✅ one new independent sled approaches, explicitly picks up the same cargo, carries/interrupts/resumes, releases and departs alone | ✅ ordinary Compound/Inspector plus existing Motion adoption and Scene follow/carrier-id controls; no carrier/pickup UI | ✅ approach commit → pickup/follow → carrier Motion → carrier+cargo commit → release; cargo identity/result remain separate | ✅ sled/destination/clips/Scene only; relationship, current positions, playheads and lifecycle history remain transient | `validation/outflow-third-mechanism-v1.html` 60/60; complete suite 1322/1322 |
+| Processed Cargo Installation / Machine Activation v1 | ✅ same cargo explicitly docks, installs, activates an ordinary machine and opens an independent access gate; interruption/removal/reinstall are deterministic | ✅ existing Compound/Inspector/Scene/Choreography Web controls; no machine/install/socket/power UI | ✅ request/phase rejection → Scene cause → Motion/Spatial Commit + Manaic → domain receivers → gate consequence | ✅ machine/gate/clips/Scene/network only; installation, current moves/playheads/receivers/history remain transient | `validation/processed-cargo-installation-v1.html` 68/68; complete suite 1390/1390 |
 | PLAY / STOP isolation | ✅ | ✅ | ✅ live owner traces | ✅ authored truth only | All production creations; byte-identical gates |
 | General geometry/path construction | ◐ ordinary circle/rect recipes; no path authoring language | ◐ registered parts can be arranged, but arbitrary geometry parameters require content definitions | ✅ | ✅ existing recipes | Sufficient for current mechanisms; future creation must earn more |
 
@@ -157,6 +158,20 @@ Only `downstream.recipient.accept` performs the ordinary cradle Motion and
 routes a Manaic cause to local Light and Surface owners. The cargo is neither
 consumed nor contained. No capability, inventory, recipient, attachment,
 persistence or moves-with seam is earned.
+
+## Processed Cargo Installation / Machine Activation creation result
+
+The exact calibrated cargo positions at an ordinary machine through one
+existing Move Network definition. Availability, rather than proximity or a new
+type system, rejects install before positioning completes. Explicit Scene
+meaning then conducts actuator/gate Motion and one Manaic impulse; existing
+Light, Surface and Particle owners supply local response. Opening the separate
+access gate is the machine's useful world consequence.
+
+Removal closes the gate and moves the same independent cargo back; reinstall
+repeats cleanly. No translation-follow is used, and no installation, machine,
+socket, containment, ownership, object-state, power/resource or capability
+owner is promoted. The result is content expressed through existing language.
 
 ## Earned seams in the Production Authoring pass
 

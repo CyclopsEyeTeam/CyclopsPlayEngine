@@ -260,7 +260,7 @@ clean Stop, and identical resolution in Play Engine and ZiloPlayer. All prior
 This checkout has no Node test runner or `test_*.js` files. Earlier handoff
 revisions listed those historical commands, but they are not executable
 repository reality and must not be reported as current coverage. The current
-suite is the 33 assertion pages in `validation/`, served through the same
+suite is the 34 assertion pages in `validation/`, served through the same
 browser module path as the products:
 
 - packaged regression: Mechanical Eye 25, compound composition 50, FAIR 23,
@@ -270,7 +270,8 @@ browser module path as the products:
   Maintenance Vignette 43, Two-Station Spatial Continuity 51, Ordinary Cargo
   Handoff 40, Workshop Hoist Handoff 55, Ordinary Workshop Process 46,
   Downstream Delivery 45, Recipient Release / Outflow 47, Outflow Pickup /
-  Third-Mechanism Transfer 60 — **1048/1048**;
+  Third-Mechanism Transfer 60, Processed Cargo Installation / Machine
+  Activation 68 — **1116/1116**;
 - foundation gates: Particle authoring 21, planar Reflection 24, Manaic/Light
   34, Surface response 25, Influence 22, Manaic propagation 33, Movement
   source 24, reactive compound 34, Perceptable showcase 31 — **248/248**;
@@ -279,7 +280,7 @@ browser module path as the products:
 Each assertion page ends in `Failures: 0`. `willow-integration.html`,
 `light-integration.html`, `particle-integration.html`, and
 `surface-integration.html` are live visual harnesses rather than assertion
-suites; all four also boot and render. Current total: **1322/1322**.
+suites; all four also boot and render. Current total: **1390/1390**.
 
 ## Authoring workflow (Cyclops Map, in real UI terms)
 
@@ -1407,6 +1408,41 @@ expansion **NOT EARNED**; local-offset relationship **NOT EARNED**; rotation
 inheritance **NOT EARNED**; capability semantics **NOT EARNED**. Current World
 truth plus explicit Scene semantics remains sufficient.
 
+## Processed Cargo Installation / Machine Activation v1 — a thing can matter
+
+`src/content/seed/processedCargoInstallationVignette.js` continues the exact
+original cargo into one ordinary destination machine and one independently
+authored access gate. The machine and gate are reusable Compounds of ordinary
+entities registered by `src/content/installationMachineContent.js`; neither
+owns runtime behaviour.
+
+The existing Move Network is used only as authored availability. Cargo must
+first complete `machine.cargo.position`; `machine.install` is deliberately not
+linked from idle and is rejected while position is entering, active or
+exiting. A successful explicit install then conducts existing Motion and one
+Manaic impulse. The actuator moves, ordinary local Light/Surface/Particle
+receivers answer, and the separate gate opens to create a useful new passage.
+
+Interruption uses existing explicit Spatial Commit plus same-playhead resume.
+Explicit `machine.remove` settles the actuator, closes the gate and returns
+the same cargo to its prior World position. No translation-follow relation is
+created: the cargo remains independently selectable and movable throughout,
+keeps its held calibration response, and can be installed again as the same
+entity ids. STOP discards every current move, playhead, response and World
+position while leaving MapData byte-identical.
+
+Focused validation is **68/68** and the complete 34-page browser suite is
+**1390/1390**, zero failures. The real Map sequence was watched through the
+full upstream lifecycle, premature rejection, positioning, installation,
+activation interruption/resume, removal and reinstall.
+
+Pressure decisions: object capability **NOT EARNED**; installation abstraction
+**NOT EARNED**; socket/local-anchor semantics **NOT EARNED**; containment
+**NOT EARNED**; ownership transfer **NOT EARNED**; persistent process/object
+state **NOT EARNED**; power/resource semantics **NOT EARNED**; moves-with
+expansion **NOT EARNED**. Existing Scene, Move Network, Motion, Spatial Commit,
+Manaic and domain receivers express the creation without a new runtime seam.
+
 ## First recommended action
 
 Begin with creation, not another foundation subsystem. The canonical phases,
@@ -1422,8 +1458,9 @@ Proof v1 plus DrawPlayer Display Migration Passes 2–6 and the production-
 authoring pass plus DrawPlayer Mark I, Mark II, Move Network v1, Maintenance
 Vignette, Two-Station Spatial Continuity v1, Ordinary Cargo Handoff v1,
 Workshop Hoist Handoff v1, Ordinary Workshop Process v1 and Downstream Delivery
-v1, Recipient Release / Outflow v1 and Outflow Pickup / Third-Mechanism
-Transfer v1 are green at **1322/1322**.
+v1, Recipient Release / Outflow v1, Outflow Pickup / Third-Mechanism Transfer
+v1 and Processed Cargo Installation / Machine Activation v1 are green at
+**1390/1390**.
 Pass 7 is a green no-migration frontier audit; Pass 8 confirms that frontier at
 the same total and deliberately selects no Pass-9 candidate.
 The Cyclops foundation reconciliation found no duplicate World, clock, event
@@ -1439,6 +1476,10 @@ current position and interrupted same-playhead resume through the small
 explicit runtime commit bridge. The hoist adds only an explicit transient
 translation relationship; the subsequent process and downstream recipient use
 existing language unchanged and earn no process or capability abstraction.
+The next recommended creation is an ordinary passage consequence: let one
+independent actor or mechanism traverse the access gate that installation now
+opens. That would prove the useful world result changes what can happen,
+without presupposing collision, navigation, power or capability architecture.
 None of these creations grants permission
 to add blending,
 IK, a controller, persistent facing, route context, scoring, conditions,

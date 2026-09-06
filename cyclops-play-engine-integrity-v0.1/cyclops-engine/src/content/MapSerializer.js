@@ -29,7 +29,7 @@
 
 import { World, TILE_SIZE, TILE_KINDS, DEFAULT_TILE_KIND } from '../world/World.js';
 import { getEntityDefinition } from './ContentRegistry.js';
-import { createPlayer } from './entities.js?v=outflow-third-mechanism-v1-1';
+import { createPlayer } from './entities.js?v=processed-cargo-installation-v1-1';
 // Cyclops Integrity (this milestone): registering a map's own authored
 // SceneDefinition override on load (see World.js's `sceneDefinition` field)
 // is the ONE extra step needed for Scene bindings edited through Cyclops

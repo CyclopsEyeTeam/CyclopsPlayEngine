@@ -1314,6 +1314,28 @@ no duplicate offset accumulates. Release commits any remaining inherited delta
 before removing the relation. Previous hoists, recipient and event history are
 irrelevant; only current World entities and the explicit cause participate.
 
+Processed Cargo Installation / Machine Activation v1 composes the same current
+World truth with the existing Move Network availability seam. Positioning is a
+real Move; install is unavailable from idle and while positioning is
+incomplete. The explicit Scene cause then conducts ordinary systems:
+
+```text
+same cargo World identity → explicit positioning Move → Spatial Commit
+  → explicit machine.install → machine/gate Motion + Manaic Impulse
+  → Light / Surface / Particle receivers + useful access-gate opening
+  → interrupt/commit/resume
+  → explicit removal → gate close + cargo return → reinstall
+```
+
+The machine Compound owns arrangement only. It does not interpret cargo,
+power, installation or activation. The cargo never enters containment,
+ownership, a socket or a moves-with relationship; its existing ambient
+calibration remains a normal Presentation contribution. Move Network owns only
+truthful request availability and rejection, Scene owns named causes, Motion
+owns actuator/gate performance, Spatial Commit owns current World translation,
+Manaic owns impulse delivery and each receiver domain owns its response. All
+runtime state is discarded with the Play World.
+
 | System | Author (Map UI) | Save | Load | Play | Stop clean | Tested |
 |---|---|---|---|---|---|---|
 | Entity position/state (all types) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ current Map-backed validation suite |
@@ -1344,6 +1366,7 @@ irrelevant; only current World entities and the explicit cause participate.
 | Downstream Delivery v1 (same processed cargo; ordinary docking cradle) | ✅ existing ambient/transient Motion + Scene/Spatial Commit/Manaic/Light/Surface | ✅ calibration/travel/current position/acceptance provenance stay distinct | ✅ real Compound move plus Scene-form edit/undo/redo and reload | ✅ same cargo ids and held result; arrival quiet until explicit accept | ✅ byte-identical; fresh positions/slots/receivers/history empty | ✅ `validation/downstream-delivery-v1.html` (45/45; complete suite 1215/1215) |
 | Recipient Release / Outflow v1 (same accepted cargo; independent recipient) | ✅ existing Scene/Motion/Presentation/Spatial Commit + ordinary Surface/Light destination | ✅ accept → explicit release → recipient settle → independent outflow → commit | ✅ Scene-form edit/undo/redo and full save/reload | ✅ same cargo ids/result; recipient motion never controls cargo | ✅ byte-identical; fresh positions/slots/relationships/history empty | ✅ `validation/recipient-release-outflow-v1.html` (47/47; complete suite 1262/1262) |
 | Outflow Pickup / Third-Mechanism Transfer v1 (same cargo re-enters temporary follow) | ✅ existing Compound/Scene/Motion/Spatial Commit | ✅ independent approach → explicit pickup/follow → interrupted carry → explicit release/departure | ✅ Compound move and carrier-id Scene edit/undo/redo/reload | ✅ same cargo ids/result; carrier owns Motion, Spatial owns inherited translation | ✅ byte-identical; fresh positions/slots/relationships/history empty | ✅ `validation/outflow-third-mechanism-v1.html` (60/60; complete suite 1322/1322) |
+| Processed Cargo Installation / Machine Activation v1 (same cargo; ordinary destination machine and access gate) | ✅ existing Compound/Move Network/Scene/Motion/Spatial Commit/Manaic/domain receivers | ✅ position availability → explicit install → useful gate opening → interrupt/resume → remove/reinstall | ✅ Compound/Scene/Move authoring, undo/redo and reload | ✅ cargo remains independently selectable; no containment, ownership, socket or follow | ✅ byte-identical; fresh move/playhead/receiver/provenance state | ✅ `validation/processed-cargo-installation-v1.html` (68/68; complete suite 1390/1390) |
 | Movement source V0 (`movement:committed`) | ✅ (existing Manaic source selector; Movement itself has no effect UI) | ✅ (binding only; no past commit) | ✅ | ✅ (real Movement owner) | ✅ | ✅ `validation/movement-source-v0.html` (24/24) |
 | Reactive-world compound proof Map | ✅ (ordinary palette/Inspector/Particle/Manaic/Scene controls) | ✅ | ✅ | ✅ | ✅ (explicit owner cleanup; byte-identical) | ✅ `validation/reactive-world-compound-v0.html` (34/34) |
 | Perceptable-facing showcase Map | ✅ (ordinary paint/placement/Inspector/Particle/Manaic/Scene controls) | ✅ | ✅ | ✅ (clean pixels plus debug provenance) | ✅ (byte-identical) | ✅ `validation/perceptable-showcase-v0.html` (31/31) |

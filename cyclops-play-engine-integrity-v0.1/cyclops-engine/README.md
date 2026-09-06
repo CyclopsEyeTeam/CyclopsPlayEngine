@@ -2162,9 +2162,9 @@ library, playback-event, rendering, reload, and lifecycle proof. With the
 DrawPlayer Mark I, Mark II, Move Network v1, Maintenance Vignette and
 Two-Station Spatial Continuity, Ordinary Cargo Handoff, Workshop Hoist Handoff,
 Ordinary Workshop Process, Downstream Delivery and Recipient Release / Outflow
-creation gates plus Outflow Pickup / Third-Mechanism Transfer v1, the 1027
-non-Zilo checks and 295 Zilo checks are green: current executable validation
-is **1322/1322**.
+creation gates plus Outflow Pickup / Third-Mechanism Transfer v1 and Processed
+Cargo Installation / Machine Activation v1, the 1095 non-Zilo checks and 295
+Zilo checks are green: current executable validation is **1390/1390**.
 `validation/all.html` runs every assertion-bearing browser suite
 sequentially from one page.
 
@@ -2475,6 +2475,28 @@ before the empty sled departs; the cargo remains independently placed on the
 ordinary destination Surface. Focused validation is **60/60** and the complete
 33-page suite is **1322/1322**, with full authoring, reload, provenance,
 byte-identical STOP and clean restart green. No new runtime seam was earned.
+
+### Processed Cargo Installation / Machine Activation v1 — useful consequence
+
+`src/content/seed/processedCargoInstallationVignette.js` continues the exact
+same calibrated cargo into one ordinary destination machine and an independent
+access gate built from definitions in
+`src/content/installationMachineContent.js`. Existing Move Network
+availability requires a completed positioning Move before the explicit
+`machine.install` Scene cause can be accepted; premature requests are
+inspectably rejected.
+
+Install conducts ordinary Motion and Manaic responses. The actuator moves,
+local Light/Surface/Particle receivers answer, and the separate access gate
+opens as a useful world result. Interruption commits and resumes the same
+playheads. Explicit removal closes the gate and returns the same cargo to its
+prior World position; cargo stays independent and can be reinstalled without a
+socket, parent, ownership transfer or moves-with relationship.
+
+Focused validation is **68/68** and the complete 34-page suite is
+**1390/1390**, including real authoring, save/reload, full upstream continuity,
+premature rejection, activation interruption, remove/reinstall, provenance,
+byte-identical STOP and clean restart. No new runtime seam was earned.
 
 Particle V0 and the later foundation gates are already included in the
 non-Zilo checks above. See `CYCLOPS-FOUNDATION-EXECUTION.md` for their audited

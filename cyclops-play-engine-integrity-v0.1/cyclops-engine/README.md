@@ -2162,8 +2162,9 @@ library, playback-event, rendering, reload, and lifecycle proof. With the
 DrawPlayer Mark I, Mark II, Move Network v1, Maintenance Vignette and
 Two-Station Spatial Continuity, Ordinary Cargo Handoff, Workshop Hoist Handoff,
 Ordinary Workshop Process, Downstream Delivery and Recipient Release / Outflow
-creation gates, the 967 non-Zilo checks and 295 Zilo checks are green: current
-executable validation is **1262/1262**.
+creation gates plus Outflow Pickup / Third-Mechanism Transfer v1, the 1027
+non-Zilo checks and 295 Zilo checks are green: current executable validation
+is **1322/1322**.
 `validation/all.html` runs every assertion-bearing browser suite
 sequentially from one page.
 
@@ -2453,6 +2454,27 @@ Focused validation is **47/47** and the complete 32-page suite is
 **1262/1262**. Real Map authoring, save/reload, the full upstream lifecycle,
 release, recipient independence, interrupted outflow, provenance, byte-
 identical STOP and clean restart are green. No new runtime seam was earned.
+
+### Outflow Pickup / Third-Mechanism Transfer v1 — relationship re-entry
+
+`src/content/seed/outflowThirdMechanismVignette.js` introduces one new
+seven-part teal service sled built from ordinary definitions in
+`src/content/outflowTransferSledContent.js`. It begins elsewhere, approaches
+the staging pad under its own Motion, and commits beside the stationary cargo.
+Arrival has no pickup side effect.
+
+Explicit `outflow.sled.pickup` establishes the already-earned translation-
+only follow from the same cargo children to the sled deck. The relationship's
+sampled baseline is zero, so cargo neither teleports nor loses its local
+offset. Carry Motion remains owned by the sled; the cargo keeps its held
+calibration response and receives only Spatial Commit's resolved translation.
+
+Interruption advances carrier and cargo World positions exactly once and
+resumes the same carrier playhead. Explicit release removes every relation
+before the empty sled departs; the cargo remains independently placed on the
+ordinary destination Surface. Focused validation is **60/60** and the complete
+33-page suite is **1322/1322**, with full authoring, reload, provenance,
+byte-identical STOP and clean restart green. No new runtime seam was earned.
 
 Particle V0 and the later foundation gates are already included in the
 non-Zilo checks above. See `CYCLOPS-FOUNDATION-EXECUTION.md` for their audited

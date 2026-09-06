@@ -1293,6 +1293,27 @@ cargo can move again without any holder, parent, inventory or accepted-by
 state. Release/result/playheads/current positions remain disposable PLAY
 truth; MapData stores only the authored causes, clips and ordinary destination.
 
+Outflow Pickup / Third-Mechanism Transfer v1 proves relationship re-entry is
+already a composition, not a new semantic owner. An unrelated sled first moves
+and commits beside current cargo World truth. Explicit pickup then establishes
+the existing translation-follow with the carrier's current sample as baseline;
+zero inherited delta means pickup cannot teleport the follower or erase its
+local offset.
+
+```text
+independent sled Motion → explicit approach commit
+  → explicit pickup → Spatial translation-follow
+  → sled carry Motion → carrier + cargo Spatial Commit
+  → same-playhead resume → final commit
+  → explicit release → empty sled Motion + independent cargo
+```
+
+Carrier Motion is never copied to cargo. Spatial Commit advances both World
+positions when the carrier is committed and rebases the relationship once, so
+no duplicate offset accumulates. Release commits any remaining inherited delta
+before removing the relation. Previous hoists, recipient and event history are
+irrelevant; only current World entities and the explicit cause participate.
+
 | System | Author (Map UI) | Save | Load | Play | Stop clean | Tested |
 |---|---|---|---|---|---|---|
 | Entity position/state (all types) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ current Map-backed validation suite |
@@ -1322,6 +1343,7 @@ truth; MapData stores only the authored causes, clips and ordinary destination.
 | Ordinary Workshop Process v1 (released cargo; independent scanner) | ✅ existing Compound/Motion/Scene/Spatial Commit/Manaic/Light/Surface/Reflection/Particles | ✅ stage → mechanism Motion/commit → causal receivers → held cargo Presentation result | ✅ real Compound move plus Scene-form edit/undo/redo and reload | ✅ same cargo ids and World position; no moves-with or duplicate offset | ✅ byte-identical; fresh result/playheads/provenance empty | ✅ `validation/workshop-process-v1.html` (46/46; complete suite 1170/1170) |
 | Downstream Delivery v1 (same processed cargo; ordinary docking cradle) | ✅ existing ambient/transient Motion + Scene/Spatial Commit/Manaic/Light/Surface | ✅ calibration/travel/current position/acceptance provenance stay distinct | ✅ real Compound move plus Scene-form edit/undo/redo and reload | ✅ same cargo ids and held result; arrival quiet until explicit accept | ✅ byte-identical; fresh positions/slots/receivers/history empty | ✅ `validation/downstream-delivery-v1.html` (45/45; complete suite 1215/1215) |
 | Recipient Release / Outflow v1 (same accepted cargo; independent recipient) | ✅ existing Scene/Motion/Presentation/Spatial Commit + ordinary Surface/Light destination | ✅ accept → explicit release → recipient settle → independent outflow → commit | ✅ Scene-form edit/undo/redo and full save/reload | ✅ same cargo ids/result; recipient motion never controls cargo | ✅ byte-identical; fresh positions/slots/relationships/history empty | ✅ `validation/recipient-release-outflow-v1.html` (47/47; complete suite 1262/1262) |
+| Outflow Pickup / Third-Mechanism Transfer v1 (same cargo re-enters temporary follow) | ✅ existing Compound/Scene/Motion/Spatial Commit | ✅ independent approach → explicit pickup/follow → interrupted carry → explicit release/departure | ✅ Compound move and carrier-id Scene edit/undo/redo/reload | ✅ same cargo ids/result; carrier owns Motion, Spatial owns inherited translation | ✅ byte-identical; fresh positions/slots/relationships/history empty | ✅ `validation/outflow-third-mechanism-v1.html` (60/60; complete suite 1322/1322) |
 | Movement source V0 (`movement:committed`) | ✅ (existing Manaic source selector; Movement itself has no effect UI) | ✅ (binding only; no past commit) | ✅ | ✅ (real Movement owner) | ✅ | ✅ `validation/movement-source-v0.html` (24/24) |
 | Reactive-world compound proof Map | ✅ (ordinary palette/Inspector/Particle/Manaic/Scene controls) | ✅ | ✅ | ✅ | ✅ (explicit owner cleanup; byte-identical) | ✅ `validation/reactive-world-compound-v0.html` (34/34) |
 | Perceptable-facing showcase Map | ✅ (ordinary paint/placement/Inspector/Particle/Manaic/Scene controls) | ✅ | ✅ | ✅ (clean pixels plus debug provenance) | ✅ (byte-identical) | ✅ `validation/perceptable-showcase-v0.html` (31/31) |

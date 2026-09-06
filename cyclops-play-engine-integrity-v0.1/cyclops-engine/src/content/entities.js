@@ -55,6 +55,10 @@ import './workshopProcessContent.js?v=workshop-process-v1-1';
 // Acceptance remains an explicit Scene cause; these definitions contain no
 // cargo, inventory, containment or capability behaviour.
 import './downstreamRecipientContent.js?v=downstream-delivery-v1-1';
+// Visually distinct ordinary service-sled geometry used by Outflow Pickup /
+// Third-Mechanism Transfer v1. Pickup/carry/release remain Scene + Motion +
+// Spatial Commit composition; these definitions provide no behaviour.
+import './outflowTransferSledContent.js?v=outflow-third-mechanism-v1-1';
 // Side-effect import: registers Cyclops Audio's authored definitions. Map
 // needs the same registry data as runtime so an Audio Source Inspector
 // dropdown is discovered from real content, never a hand-written UI list.

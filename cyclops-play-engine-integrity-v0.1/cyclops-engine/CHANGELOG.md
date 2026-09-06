@@ -2,6 +2,28 @@
 
 ## Migration audit — 2026-09-06
 
+### Added — Outflow Pickup / Third-Mechanism Transfer v1
+
+- Added one visually distinct seven-part low service sled as ordinary reusable
+  Cyclops content. It approaches the already-staged original cargo, arrives
+  without implying pickup, and establishes translation-follow only through
+  explicit `outflow.sled.pickup`.
+- The sled carries the same cargo body/band/core entities through a partial
+  Spatial Commit, same-playhead interruption/resume and final arrival. Cargo
+  inherits only resolved translation; its existing ambient calibration result
+  survives and no carrier Motion is copied onto it.
+- Explicit `outflow.sled.release` removes all three transient relationships
+  before the empty sled begins its own departure. Cargo remains at its exact
+  World position while every prior hoist and recipient remains irrelevant.
+- Added `src/content/outflowTransferSledContent.js`,
+  `src/content/seed/outflowThirdMechanismVignette.js`, and
+  `validation/outflow-third-mechanism-v1.html`: **60/60** focused checks.
+  Complete validation is **1322/1322**, zero failures across 33 assertion
+  pages; the complete visible lifecycle was watched and returned to Edit/STOP.
+- Existing language remained sufficient. Relationship re-entry, ownership
+  history, containment, moves-with expansion, local-offset relationships,
+  rotation inheritance and capability semantics remain **NOT EARNED**.
+
 ### Added — Recipient Release / Outflow v1
 
 - Continued the exact accepted and calibrated cargo through explicit

@@ -260,7 +260,7 @@ clean Stop, and identical resolution in Play Engine and ZiloPlayer. All prior
 This checkout has no Node test runner or `test_*.js` files. Earlier handoff
 revisions listed those historical commands, but they are not executable
 repository reality and must not be reported as current coverage. The current
-suite is the 32 assertion pages in `validation/`, served through the same
+suite is the 33 assertion pages in `validation/`, served through the same
 browser module path as the products:
 
 - packaged regression: Mechanical Eye 25, compound composition 50, FAIR 23,
@@ -269,7 +269,8 @@ browser module path as the products:
   DrawPlayer Mark I 52, DrawPlayer Mark II 49, Move Network v1 45,
   Maintenance Vignette 43, Two-Station Spatial Continuity 51, Ordinary Cargo
   Handoff 40, Workshop Hoist Handoff 55, Ordinary Workshop Process 46,
-  Downstream Delivery 45, Recipient Release / Outflow 47 — **988/988**;
+  Downstream Delivery 45, Recipient Release / Outflow 47, Outflow Pickup /
+  Third-Mechanism Transfer 60 — **1048/1048**;
 - foundation gates: Particle authoring 21, planar Reflection 24, Manaic/Light
   34, Surface response 25, Influence 22, Manaic propagation 33, Movement
   source 24, reactive compound 34, Perceptable showcase 31 — **248/248**;
@@ -278,7 +279,7 @@ browser module path as the products:
 Each assertion page ends in `Failures: 0`. `willow-integration.html`,
 `light-integration.html`, `particle-integration.html`, and
 `surface-integration.html` are live visual harnesses rather than assertion
-suites; all four also boot and render. Current total: **1262/1262**.
+suites; all four also boot and render. Current total: **1322/1322**.
 
 ## Authoring workflow (Cyclops Map, in real UI terms)
 
@@ -959,8 +960,9 @@ independently earns one of those seams and can prove source-backed parity. The
 focused product gate is 295/295; with Production Authoring, DrawPlayer Mark
 I/II, Move Network v1, Maintenance Vignette, Two-Station Spatial Continuity,
 Ordinary Cargo Handoff, Workshop Hoist Handoff, Ordinary Workshop Process,
-Downstream Delivery and Recipient Release / Outflow creation gates the
-complete executable suite is **1262/1262**. Run every assertion page from
+Downstream Delivery, Recipient Release / Outflow and Outflow Pickup / Third-
+Mechanism Transfer creation gates the complete executable suite is
+**1322/1322**. Run every assertion page from
 `validation/all.html`.
 
 ## Production Authoring Dogfood — promoted
@@ -1371,6 +1373,40 @@ moves-with expansion **NOT EARNED**; persistent object-state abstraction
 **NOT EARNED**; capability semantics **NOT EARNED**. Explicit Scene meaning
 plus existing Motion/Presentation/Spatial Commit remain sufficient.
 
+## Outflow Pickup / Third-Mechanism Transfer v1 — relationship re-entry
+
+`src/content/seed/outflowThirdMechanismVignette.js` adds one independent
+seven-part low service sled using ordinary definitions from
+`src/content/outflowTransferSledContent.js`. It is visibly distinct from both
+hoists, begins elsewhere, approaches the outflow pad under its own `ambient`
+Motion and commits beside the cargo. Approach arrival alone establishes no
+relationship.
+
+Explicit `outflow.sled.pickup` establishes the existing transient translation-
+follow from each original cargo child to the sled deck. Spatial Commit samples
+the carrier at a zero baseline, so pickup preserves cargo World/presented
+position and its local vertical offset. The sled's carry clip remains its own;
+cargo retains the held calibration Motion in `ambient` and its completed
+outflow clip in `transient`, receiving only a resolved spatial translation.
+
+Mid-carry interruption commits every sled and cargo child exactly once, rebases
+inherited translation and pauses the one carrier playhead. The same carry event
+resumes from that playhead and final arrival commits the remaining delta.
+Explicit release removes every relationship before the empty sled begins its
+own departure, leaving cargo independently at the new ordinary Surface/Light
+destination. No prior hoist, scanner, recipient or semantic history is read.
+
+Focused validation is **60/60** and the complete 33-page browser suite is
+**1322/1322**, zero failures. The visible full lifecycle was watched and left
+in Edit/STOP. Save/reload, bounded Scene/Observation provenance, byte-identical
+STOP and fresh PLAY with empty relationships/playheads/results are green.
+
+Pressure decisions: relationship re-entry abstraction **NOT EARNED**;
+ownership history **NOT EARNED**; containment **NOT EARNED**; moves-with
+expansion **NOT EARNED**; local-offset relationship **NOT EARNED**; rotation
+inheritance **NOT EARNED**; capability semantics **NOT EARNED**. Current World
+truth plus explicit Scene semantics remains sufficient.
+
 ## First recommended action
 
 Begin with creation, not another foundation subsystem. The canonical phases,
@@ -1386,7 +1422,8 @@ Proof v1 plus DrawPlayer Display Migration Passes 2–6 and the production-
 authoring pass plus DrawPlayer Mark I, Mark II, Move Network v1, Maintenance
 Vignette, Two-Station Spatial Continuity v1, Ordinary Cargo Handoff v1,
 Workshop Hoist Handoff v1, Ordinary Workshop Process v1 and Downstream Delivery
-v1 and Recipient Release / Outflow v1 are green at **1262/1262**.
+v1, Recipient Release / Outflow v1 and Outflow Pickup / Third-Mechanism
+Transfer v1 are green at **1322/1322**.
 Pass 7 is a green no-migration frontier audit; Pass 8 confirms that frontier at
 the same total and deliberately selects no Pass-9 candidate.
 The Cyclops foundation reconciliation found no duplicate World, clock, event

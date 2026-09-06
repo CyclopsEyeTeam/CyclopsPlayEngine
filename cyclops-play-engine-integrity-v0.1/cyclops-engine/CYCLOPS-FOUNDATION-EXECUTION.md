@@ -1150,3 +1150,62 @@ added because the destination reuses ordinary Surface and Light content.
 Existing Cyclops language truthfully expresses acceptance, release and onward
 movement. Continue from another concrete creation; do not promote a generic
 holder, inventory, ownership or persistence model from this proof.
+
+## Outflow Pickup / Third-Mechanism Transfer v1 — promoted 2026-09-06
+
+### Repository reality and creation result
+
+- Starting canonical remote-backed baseline: 32 browser assertion pages,
+  **1262/1262**, zero failures, Recipient Release / Outflow v1 at commit
+  `cfc2141a59c7281c7af7303762b657197c8f3c47` and tag
+  `cyclops-recipient-release-outflow-v1`.
+- One visually distinct seven-part service sled approaches the outflow pad,
+  explicitly collects the exact original cargo, carries it diagonally through
+  interruption/resume, releases it at a new ordinary destination, and departs
+  independently.
+- Cargo body/band/core ids and the remainder-of-PLAY calibration result survive
+  unchanged. No previous lifecycle owner, recipient, hoist, scanner or history
+  is consulted.
+
+### Semantic delta
+
+None. Existing Motion and Spatial Commit move/commit the sled. Existing
+translation-follow is established only by explicit pickup, samples the current
+carrier motion as its zero baseline, and supplies only resolved translation to
+the same cargo entities. Carrier commit advances both World truths once;
+explicit release removes the relationship before empty departure Motion.
+
+### Important files
+
+Ordinary part definitions are in `src/content/outflowTransferSledContent.js`;
+creation composition is in
+`src/content/seed/outflowThirdMechanismVignette.js`. Focused proof is
+`validation/outflow-third-mechanism-v1.html` / `.js`; `validation/all.js`
+registers the new assertion page.
+
+### Proof and promotion gate
+
+- Focused real authoring/runtime gate: **60/60**, zero failures.
+- Complete current browser suite: 33 pages, **1322/1322**, zero failures.
+- Proven path: Compound selection/move → undo/redo → pickup carrier-id edit →
+  undo/redo → save/reload → Play → full prior lifecycle → independent approach
+  → approach commit → explicit pickup → zero-offset follow → carry → partial
+  carrier+cargo commit → same-playhead resume → final arrival → explicit
+  release → empty carrier departure → bounded provenance → Stop → byte-
+  identical authored truth → clean restart.
+- The visible Map sequence was watched in full and left in Edit/STOP.
+
+### Pressure decisions and next dependency
+
+- Relationship re-entry abstraction: **NOT EARNED**.
+- Ownership history: **NOT EARNED**.
+- Containment: **NOT EARNED**.
+- Moves-with expansion: **NOT EARNED**.
+- Local-offset relationship: **NOT EARNED**.
+- Rotation inheritance: **NOT EARNED**.
+- Capability semantics: **NOT EARNED**.
+
+Current World position plus explicit Scene meaning is sufficient for a world
+thing to re-enter a temporary carrier relationship after an unrelated
+lifecycle. Continue from another concrete creation; do not promote ownership,
+inventory or capability architecture from this result.

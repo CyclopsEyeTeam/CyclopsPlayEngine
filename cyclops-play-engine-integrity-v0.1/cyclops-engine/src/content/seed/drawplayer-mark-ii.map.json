@@ -1,0 +1,4483 @@
+{
+  "formatVersion": 1,
+  "size": {
+    "width": 20,
+    "height": 14
+  },
+  "tiles": [
+    [
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall"
+    ],
+    [
+      "wall",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "wall"
+    ],
+    [
+      "wall",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "wall"
+    ],
+    [
+      "wall",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "wall"
+    ],
+    [
+      "wall",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "wall"
+    ],
+    [
+      "wall",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "wall"
+    ],
+    [
+      "wall",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "wall"
+    ],
+    [
+      "wall",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "wall"
+    ],
+    [
+      "wall",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "wall"
+    ],
+    [
+      "wall",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "wall"
+    ],
+    [
+      "wall",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "wall"
+    ],
+    [
+      "wall",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "wall"
+    ],
+    [
+      "wall",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "wall"
+    ],
+    [
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall"
+    ]
+  ],
+  "playerSpawn": {
+    "x": 368,
+    "y": 250
+  },
+  "entities": [
+    {
+      "definition": "drawplayer-mark-i-core",
+      "id": "drawplayer-mark-i-core-1",
+      "position": {
+        "x": 370,
+        "y": 195.265625
+      },
+      "initialState": "NEUTRAL",
+      "params": {
+        "assemblyId": "drawplayer-mark-i-1",
+        "definitionId": "drawplayer-mark-i-core-surface",
+        "width": null,
+        "height": null,
+        "reflectivity": 0.36,
+        "roughness": 0.48,
+        "reflectionOpacity": null,
+        "distortionAmplitude": null,
+        "imageReflection": null
+      }
+    },
+    {
+      "definition": "drawplayer-mark-i-chest",
+      "id": "drawplayer-mark-i-chest-1",
+      "position": {
+        "x": 370,
+        "y": 196.265625
+      },
+      "initialState": "NEUTRAL",
+      "params": {
+        "assemblyId": "drawplayer-mark-i-1"
+      }
+    },
+    {
+      "definition": "drawplayer-mark-i-pelvis",
+      "id": "drawplayer-mark-i-pelvis-1",
+      "position": {
+        "x": 370,
+        "y": 241.265625
+      },
+      "initialState": "NEUTRAL",
+      "params": {
+        "assemblyId": "drawplayer-mark-i-1"
+      }
+    },
+    {
+      "definition": "drawplayer-mark-i-head",
+      "id": "drawplayer-mark-i-head-1",
+      "position": {
+        "x": 370,
+        "y": 133.265625
+      },
+      "initialState": "NEUTRAL",
+      "params": {
+        "assemblyId": "drawplayer-mark-i-1"
+      }
+    },
+    {
+      "definition": "drawplayer-mark-i-face",
+      "id": "drawplayer-mark-i-face-1",
+      "position": {
+        "x": 370,
+        "y": 134.265625
+      },
+      "initialState": "NEUTRAL",
+      "params": {
+        "assemblyId": "drawplayer-mark-i-1"
+      }
+    },
+    {
+      "definition": "drawplayer-mark-i-left-upper-arm",
+      "id": "drawplayer-mark-i-left-upper-arm-1",
+      "position": {
+        "x": 332,
+        "y": 183.265625
+      },
+      "initialState": "NEUTRAL",
+      "params": {
+        "assemblyId": "drawplayer-mark-i-1"
+      }
+    },
+    {
+      "definition": "drawplayer-mark-i-left-lower-arm",
+      "id": "drawplayer-mark-i-left-lower-arm-1",
+      "position": {
+        "x": 328,
+        "y": 223.265625
+      },
+      "initialState": "NEUTRAL",
+      "params": {
+        "assemblyId": "drawplayer-mark-i-1"
+      }
+    },
+    {
+      "definition": "drawplayer-mark-i-left-hand",
+      "id": "drawplayer-mark-i-left-hand-1",
+      "position": {
+        "x": 326,
+        "y": 250.265625
+      },
+      "initialState": "NEUTRAL",
+      "params": {
+        "assemblyId": "drawplayer-mark-i-1"
+      }
+    },
+    {
+      "definition": "drawplayer-mark-i-right-upper-arm",
+      "id": "drawplayer-mark-i-right-upper-arm-1",
+      "position": {
+        "x": 408,
+        "y": 183.265625
+      },
+      "initialState": "NEUTRAL",
+      "params": {
+        "assemblyId": "drawplayer-mark-i-1"
+      }
+    },
+    {
+      "definition": "drawplayer-mark-i-right-lower-arm",
+      "id": "drawplayer-mark-i-right-lower-arm-1",
+      "position": {
+        "x": 412,
+        "y": 223.265625
+      },
+      "initialState": "NEUTRAL",
+      "params": {
+        "assemblyId": "drawplayer-mark-i-1"
+      }
+    },
+    {
+      "definition": "drawplayer-mark-i-right-hand",
+      "id": "drawplayer-mark-i-right-hand-1",
+      "position": {
+        "x": 414,
+        "y": 250.265625
+      },
+      "initialState": "NEUTRAL",
+      "params": {
+        "assemblyId": "drawplayer-mark-i-1"
+      }
+    },
+    {
+      "definition": "drawplayer-mark-i-left-upper-leg",
+      "id": "drawplayer-mark-i-left-upper-leg-1",
+      "position": {
+        "x": 355,
+        "y": 276.265625
+      },
+      "initialState": "NEUTRAL",
+      "params": {
+        "assemblyId": "drawplayer-mark-i-1"
+      }
+    },
+    {
+      "definition": "drawplayer-mark-i-left-lower-leg",
+      "id": "drawplayer-mark-i-left-lower-leg-1",
+      "position": {
+        "x": 352,
+        "y": 321.265625
+      },
+      "initialState": "NEUTRAL",
+      "params": {
+        "assemblyId": "drawplayer-mark-i-1"
+      }
+    },
+    {
+      "definition": "drawplayer-mark-i-left-foot",
+      "id": "drawplayer-mark-i-left-foot-1",
+      "position": {
+        "x": 346,
+        "y": 352.265625
+      },
+      "initialState": "NEUTRAL",
+      "params": {
+        "assemblyId": "drawplayer-mark-i-1"
+      }
+    },
+    {
+      "definition": "drawplayer-mark-i-right-upper-leg",
+      "id": "drawplayer-mark-i-right-upper-leg-1",
+      "position": {
+        "x": 385,
+        "y": 276.265625
+      },
+      "initialState": "NEUTRAL",
+      "params": {
+        "assemblyId": "drawplayer-mark-i-1"
+      }
+    },
+    {
+      "definition": "drawplayer-mark-i-right-lower-leg",
+      "id": "drawplayer-mark-i-right-lower-leg-1",
+      "position": {
+        "x": 388,
+        "y": 321.265625
+      },
+      "initialState": "NEUTRAL",
+      "params": {
+        "assemblyId": "drawplayer-mark-i-1"
+      }
+    },
+    {
+      "definition": "drawplayer-mark-i-right-foot",
+      "id": "drawplayer-mark-i-right-foot-1",
+      "position": {
+        "x": 394,
+        "y": 352.265625
+      },
+      "initialState": "NEUTRAL",
+      "params": {
+        "assemblyId": "drawplayer-mark-i-1"
+      }
+    },
+    {
+      "definition": "drawplayer-mark-i-heart-light",
+      "id": "drawplayer-mark-i-heart-light-1",
+      "position": {
+        "x": 370,
+        "y": 199.265625
+      },
+      "initialState": "ON",
+      "params": {
+        "assemblyId": "drawplayer-mark-i-1",
+        "colorInfluence": "daylight",
+        "intensity": 0.48,
+        "range": 128,
+        "depthReach": null,
+        "manaicLightResponse": {
+          "id": "drawplayer-mark-i-heart-light-1:impact-light-v0",
+          "enabled": false,
+          "kinds": [
+            "impact"
+          ],
+          "intensityScale": 0.34,
+          "durationMs": 150,
+          "colorInfluence": "daylight"
+        }
+      }
+    },
+    {
+      "definition": "surface-hearth-stone",
+      "id": "surface-hearth-stone-1",
+      "position": {
+        "x": 500,
+        "y": 339.265625
+      },
+      "initialState": "ON",
+      "params": {
+        "definitionId": "hearth-stone",
+        "width": 150,
+        "height": 90,
+        "reflectivity": null,
+        "roughness": null,
+        "reflectionOpacity": null,
+        "distortionAmplitude": null,
+        "imageReflection": null,
+        "planarReflection": null,
+        "depth": 0,
+        "manaicSurfaceResponse": {
+          "id": "surface-hearth-stone-1:impact-surface-v0",
+          "enabled": true,
+          "kinds": [
+            "impact"
+          ],
+          "property": "reflectivity",
+          "peakContribution": 0.35,
+          "durationMs": 450
+        }
+      }
+    },
+    {
+      "definition": "light",
+      "id": "light-1",
+      "position": {
+        "x": 500,
+        "y": 264.265625
+      },
+      "initialState": "ON",
+      "params": {
+        "lightType": "point",
+        "colorInfluence": "ember",
+        "intensity": 0.72,
+        "range": 180,
+        "depthReach": null,
+        "flicker": true,
+        "manaicLightResponse": {
+          "id": "light-1:impact-light-v0",
+          "enabled": true,
+          "kinds": [
+            "impact"
+          ],
+          "intensityScale": 0.65,
+          "durationMs": 180,
+          "colorInfluence": "ember"
+        }
+      }
+    },
+    {
+      "definition": "emitter-campfire",
+      "id": "emitter-campfire-1",
+      "position": {
+        "x": 370,
+        "y": 359.265625
+      },
+      "initialState": "ON",
+      "params": {
+        "definitionId": "campfire-embers",
+        "depth": 0
+      }
+    }
+  ],
+  "sceneId": "drawplayer-mark-i-performance",
+  "sceneDefinition": {
+    "id": "drawplayer-mark-i-performance",
+    "label": "DrawPlayer Mark I — Performance Set",
+    "map": "drawplayer-mark-i",
+    "environment": {
+      "id": "drawplayer-mark-i-stage",
+      "ambientLightEntityId": null,
+      "continuousEmitterEntityIds": [],
+      "ambientAudio": []
+    },
+    "bindings": [
+      {
+        "event": "drawplayer.neutral",
+        "cooldownMs": 0,
+        "responses": [
+          {
+            "system": "motion",
+            "targetTag": "drawplayer-mark-i-part",
+            "motionClip": "drawplayer-mark-i-neutral",
+            "slot": "transient"
+          }
+        ]
+      },
+      {
+        "event": "drawplayer.attention",
+        "cooldownMs": 0,
+        "responses": [
+          {
+            "system": "motion",
+            "targetTag": "drawplayer-mark-i-attention-body",
+            "motionClip": "drawplayer-mark-i-attention-body",
+            "slot": "transient"
+          },
+          {
+            "system": "motion",
+            "targetTag": "drawplayer-mark-i-head-group",
+            "motionClip": "drawplayer-mark-i-attention-head",
+            "slot": "transient"
+          }
+        ]
+      },
+      {
+        "event": "drawplayer.step-left",
+        "cooldownMs": 0,
+        "responses": [
+          {
+            "system": "motion",
+            "targetTag": "drawplayer-mark-i-core-line",
+            "motionClip": "drawplayer-mark-i-step-left-core",
+            "slot": "transient"
+          },
+          {
+            "system": "motion",
+            "targetTag": "drawplayer-mark-i-left-leg",
+            "motionClip": "drawplayer-mark-i-step-left-left-leg",
+            "slot": "transient"
+          },
+          {
+            "system": "motion",
+            "targetTag": "drawplayer-mark-i-right-leg",
+            "motionClip": "drawplayer-mark-i-step-left-right-leg",
+            "slot": "transient"
+          },
+          {
+            "system": "motion",
+            "targetTag": "drawplayer-mark-i-arms",
+            "motionClip": "drawplayer-mark-i-step-left-arms",
+            "slot": "transient"
+          }
+        ]
+      },
+      {
+        "event": "drawplayer.step-right",
+        "cooldownMs": 0,
+        "responses": [
+          {
+            "system": "motion",
+            "targetTag": "drawplayer-mark-i-core-line",
+            "motionClip": "drawplayer-mark-i-step-right-core",
+            "slot": "transient"
+          },
+          {
+            "system": "motion",
+            "targetTag": "drawplayer-mark-i-left-leg",
+            "motionClip": "drawplayer-mark-i-step-right-left-leg",
+            "slot": "transient"
+          },
+          {
+            "system": "motion",
+            "targetTag": "drawplayer-mark-i-right-leg",
+            "motionClip": "drawplayer-mark-i-step-right-right-leg",
+            "slot": "transient"
+          },
+          {
+            "system": "motion",
+            "targetTag": "drawplayer-mark-i-arms",
+            "motionClip": "drawplayer-mark-i-step-right-arms",
+            "slot": "transient"
+          }
+        ]
+      },
+      {
+        "event": "drawplayer.reach",
+        "cooldownMs": 0,
+        "responses": [
+          {
+            "system": "motion",
+            "targetTag": "drawplayer-mark-i-core-line",
+            "motionClip": "drawplayer-mark-i-reach-core",
+            "slot": "transient"
+          },
+          {
+            "system": "motion",
+            "targetTag": "drawplayer-mark-i-left-arm",
+            "motionClip": "drawplayer-mark-i-reach-left-arm",
+            "slot": "transient"
+          },
+          {
+            "system": "motion",
+            "targetTag": "drawplayer-mark-i-right-upper-arm",
+            "motionClip": "drawplayer-mark-i-reach-right-upper",
+            "slot": "transient"
+          },
+          {
+            "system": "motion",
+            "targetTag": "drawplayer-mark-i-right-lower-arm",
+            "motionClip": "drawplayer-mark-i-reach-right-lower",
+            "slot": "transient"
+          },
+          {
+            "system": "motion",
+            "targetTag": "drawplayer-mark-i-right-hand",
+            "motionClip": "drawplayer-mark-i-reach-right-hand",
+            "slot": "transient"
+          }
+        ]
+      },
+      {
+        "event": "drawplayer.crouch",
+        "cooldownMs": 0,
+        "responses": [
+          {
+            "system": "motion",
+            "targetTag": "drawplayer-mark-i-upper-body",
+            "motionClip": "drawplayer-mark-i-crouch-upper",
+            "slot": "transient"
+          },
+          {
+            "system": "motion",
+            "targetTag": "drawplayer-mark-i-left-upper-leg-group",
+            "motionClip": "drawplayer-mark-i-crouch-left-upper",
+            "slot": "transient"
+          },
+          {
+            "system": "motion",
+            "targetTag": "drawplayer-mark-i-left-lower-leg-group",
+            "motionClip": "drawplayer-mark-i-crouch-left-lower",
+            "slot": "transient"
+          },
+          {
+            "system": "motion",
+            "targetTag": "drawplayer-mark-i-right-upper-leg-group",
+            "motionClip": "drawplayer-mark-i-crouch-right-upper",
+            "slot": "transient"
+          },
+          {
+            "system": "motion",
+            "targetTag": "drawplayer-mark-i-right-lower-leg-group",
+            "motionClip": "drawplayer-mark-i-crouch-right-lower",
+            "slot": "transient"
+          },
+          {
+            "system": "motion",
+            "targetTag": "drawplayer-mark-i-feet",
+            "motionClip": "drawplayer-mark-i-crouch-feet",
+            "slot": "transient"
+          }
+        ]
+      },
+      {
+        "event": "drawplayer.footfall-left",
+        "cooldownMs": 0,
+        "responses": [
+          {
+            "system": "manaic",
+            "effect": "drawplayer-footfall-v1",
+            "positionEntity": "drawplayer-mark-i-left-foot-1",
+            "params": {
+              "magnitude": 0.42
+            }
+          }
+        ]
+      },
+      {
+        "event": "drawplayer.footfall-right",
+        "cooldownMs": 0,
+        "responses": [
+          {
+            "system": "manaic",
+            "effect": "drawplayer-footfall-v1",
+            "positionEntity": "drawplayer-mark-i-right-foot-1",
+            "params": {
+              "magnitude": 0.42
+            }
+          }
+        ]
+      },
+      {
+        "event": "drawplayer.idle",
+        "cooldownMs": 0,
+        "responses": [
+          {
+            "system": "motion",
+            "params": {},
+            "motionClip": "drawplayer-mark-ii-idle",
+            "targetTag": "drawplayer-mark-i-part"
+          }
+        ]
+      },
+      {
+        "event": "drawplayer.walk-forward",
+        "cooldownMs": 0,
+        "responses": [
+          {
+            "system": "motion",
+            "params": {},
+            "motionClip": "drawplayer-mark-ii-walk-forward-core",
+            "targetTag": "drawplayer-mark-i-core-line"
+          },
+          {
+            "system": "motion",
+            "params": {},
+            "motionClip": "drawplayer-mark-ii-walk-forward-left-leg",
+            "targetTag": "drawplayer-mark-i-left-leg"
+          },
+          {
+            "system": "motion",
+            "params": {},
+            "motionClip": "drawplayer-mark-ii-walk-forward-right-leg",
+            "targetTag": "drawplayer-mark-i-right-leg"
+          },
+          {
+            "system": "motion",
+            "params": {},
+            "motionClip": "drawplayer-mark-ii-walk-forward-left-arm",
+            "targetTag": "drawplayer-mark-i-left-arm"
+          },
+          {
+            "system": "motion",
+            "params": {},
+            "motionClip": "drawplayer-mark-ii-walk-forward-right-arm",
+            "targetTag": "drawplayer-mark-i-right-arm"
+          }
+        ]
+      },
+      {
+        "event": "drawplayer.walk-backward",
+        "cooldownMs": 0,
+        "responses": [
+          {
+            "system": "motion",
+            "params": {},
+            "motionClip": "drawplayer-mark-ii-walk-backward-core",
+            "targetTag": "drawplayer-mark-i-core-line"
+          },
+          {
+            "system": "motion",
+            "params": {},
+            "motionClip": "drawplayer-mark-ii-walk-backward-left-leg",
+            "targetTag": "drawplayer-mark-i-left-leg"
+          },
+          {
+            "system": "motion",
+            "params": {},
+            "motionClip": "drawplayer-mark-ii-walk-backward-right-leg",
+            "targetTag": "drawplayer-mark-i-right-leg"
+          },
+          {
+            "system": "motion",
+            "params": {},
+            "motionClip": "drawplayer-mark-ii-walk-backward-left-arm",
+            "targetTag": "drawplayer-mark-i-left-arm"
+          },
+          {
+            "system": "motion",
+            "params": {},
+            "motionClip": "drawplayer-mark-ii-walk-backward-right-arm",
+            "targetTag": "drawplayer-mark-i-right-arm"
+          }
+        ]
+      },
+      {
+        "event": "drawplayer.turn-left",
+        "cooldownMs": 0,
+        "responses": [
+          {
+            "system": "motion",
+            "params": {},
+            "motionClip": "drawplayer-mark-ii-turn-left-core",
+            "targetTag": "drawplayer-mark-i-core-line"
+          },
+          {
+            "system": "motion",
+            "params": {},
+            "motionClip": "drawplayer-mark-ii-turn-left-near",
+            "targetTag": "drawplayer-mark-i-left-arm"
+          },
+          {
+            "system": "motion",
+            "params": {},
+            "motionClip": "drawplayer-mark-ii-turn-left-near",
+            "targetTag": "drawplayer-mark-i-left-leg"
+          },
+          {
+            "system": "motion",
+            "params": {},
+            "motionClip": "drawplayer-mark-ii-turn-left-far",
+            "targetTag": "drawplayer-mark-i-right-arm"
+          },
+          {
+            "system": "motion",
+            "params": {},
+            "motionClip": "drawplayer-mark-ii-turn-left-far",
+            "targetTag": "drawplayer-mark-i-right-leg"
+          }
+        ]
+      },
+      {
+        "event": "drawplayer.turn-right",
+        "cooldownMs": 0,
+        "responses": [
+          {
+            "system": "motion",
+            "params": {},
+            "motionClip": "drawplayer-mark-ii-turn-right-core",
+            "targetTag": "drawplayer-mark-i-core-line"
+          },
+          {
+            "system": "motion",
+            "params": {},
+            "motionClip": "drawplayer-mark-ii-turn-right-near",
+            "targetTag": "drawplayer-mark-i-right-arm"
+          },
+          {
+            "system": "motion",
+            "params": {},
+            "motionClip": "drawplayer-mark-ii-turn-right-near",
+            "targetTag": "drawplayer-mark-i-right-leg"
+          },
+          {
+            "system": "motion",
+            "params": {},
+            "motionClip": "drawplayer-mark-ii-turn-right-far",
+            "targetTag": "drawplayer-mark-i-left-arm"
+          },
+          {
+            "system": "motion",
+            "params": {},
+            "motionClip": "drawplayer-mark-ii-turn-right-far",
+            "targetTag": "drawplayer-mark-i-left-leg"
+          }
+        ]
+      },
+      {
+        "event": "drawplayer.stop",
+        "cooldownMs": 0,
+        "responses": [
+          {
+            "system": "motion",
+            "params": {},
+            "motionClip": "drawplayer-mark-ii-stop",
+            "targetTag": "drawplayer-mark-i-part"
+          }
+        ]
+      }
+    ],
+    "entry": {}
+  },
+  "particleDefinitions": [],
+  "manaicDefinition": {
+    "bindings": [],
+    "impulseProfiles": [
+      {
+        "id": "drawplayer-footfall-v1",
+        "kind": "impact",
+        "magnitudeScale": 1,
+        "radius": 480,
+        "deliveryMode": "propagating",
+        "propagationSpeed": 560
+      }
+    ],
+    "particleResponses": [
+      {
+        "id": "drawplayer-footfall-particles-v1",
+        "kind": "impact",
+        "definitionId": "spell-discharge",
+        "speedScale": 0.22,
+        "enabled": true
+      }
+    ]
+  },
+  "eyePerformanceDefinition": null,
+  "compoundDefinitions": [
+    {
+      "id": "drawplayer-mark-i",
+      "label": "DrawPlayer Mark I",
+      "children": [
+        {
+          "key": "drawplayer-mark-i-core-1",
+          "definition": "drawplayer-mark-i-core",
+          "offset": {
+            "x": 0,
+            "y": -44.33333333333334
+          },
+          "initialState": "NEUTRAL",
+          "params": {
+            "assemblyId": "",
+            "definitionId": "drawplayer-mark-i-core-surface",
+            "width": null,
+            "height": null,
+            "reflectivity": 0.36,
+            "roughness": 0.48,
+            "reflectionOpacity": null,
+            "distortionAmplitude": null,
+            "imageReflection": null
+          }
+        },
+        {
+          "key": "drawplayer-mark-i-chest-1",
+          "definition": "drawplayer-mark-i-chest",
+          "offset": {
+            "x": 0,
+            "y": -43.33333333333334
+          },
+          "initialState": "NEUTRAL",
+          "params": {
+            "assemblyId": ""
+          }
+        },
+        {
+          "key": "drawplayer-mark-i-pelvis-1",
+          "definition": "drawplayer-mark-i-pelvis",
+          "offset": {
+            "x": 0,
+            "y": 1.6666666666666572
+          },
+          "initialState": "NEUTRAL",
+          "params": {
+            "assemblyId": ""
+          }
+        },
+        {
+          "key": "drawplayer-mark-i-head-1",
+          "definition": "drawplayer-mark-i-head",
+          "offset": {
+            "x": 0,
+            "y": -106.33333333333334
+          },
+          "initialState": "NEUTRAL",
+          "params": {
+            "assemblyId": ""
+          }
+        },
+        {
+          "key": "drawplayer-mark-i-face-1",
+          "definition": "drawplayer-mark-i-face",
+          "offset": {
+            "x": 0,
+            "y": -105.33333333333334
+          },
+          "initialState": "NEUTRAL",
+          "params": {
+            "assemblyId": ""
+          }
+        },
+        {
+          "key": "drawplayer-mark-i-left-upper-arm-1",
+          "definition": "drawplayer-mark-i-left-upper-arm",
+          "offset": {
+            "x": -38,
+            "y": -56.33333333333334
+          },
+          "initialState": "NEUTRAL",
+          "params": {
+            "assemblyId": ""
+          }
+        },
+        {
+          "key": "drawplayer-mark-i-left-lower-arm-1",
+          "definition": "drawplayer-mark-i-left-lower-arm",
+          "offset": {
+            "x": -42,
+            "y": -16.333333333333343
+          },
+          "initialState": "NEUTRAL",
+          "params": {
+            "assemblyId": ""
+          }
+        },
+        {
+          "key": "drawplayer-mark-i-left-hand-1",
+          "definition": "drawplayer-mark-i-left-hand",
+          "offset": {
+            "x": -44,
+            "y": 10.666666666666657
+          },
+          "initialState": "NEUTRAL",
+          "params": {
+            "assemblyId": ""
+          }
+        },
+        {
+          "key": "drawplayer-mark-i-right-upper-arm-1",
+          "definition": "drawplayer-mark-i-right-upper-arm",
+          "offset": {
+            "x": 38,
+            "y": -56.33333333333334
+          },
+          "initialState": "NEUTRAL",
+          "params": {
+            "assemblyId": ""
+          }
+        },
+        {
+          "key": "drawplayer-mark-i-right-lower-arm-1",
+          "definition": "drawplayer-mark-i-right-lower-arm",
+          "offset": {
+            "x": 42,
+            "y": -16.333333333333343
+          },
+          "initialState": "NEUTRAL",
+          "params": {
+            "assemblyId": ""
+          }
+        },
+        {
+          "key": "drawplayer-mark-i-right-hand-1",
+          "definition": "drawplayer-mark-i-right-hand",
+          "offset": {
+            "x": 44,
+            "y": 10.666666666666657
+          },
+          "initialState": "NEUTRAL",
+          "params": {
+            "assemblyId": ""
+          }
+        },
+        {
+          "key": "drawplayer-mark-i-left-upper-leg-1",
+          "definition": "drawplayer-mark-i-left-upper-leg",
+          "offset": {
+            "x": -15,
+            "y": 36.66666666666666
+          },
+          "initialState": "NEUTRAL",
+          "params": {
+            "assemblyId": ""
+          }
+        },
+        {
+          "key": "drawplayer-mark-i-left-lower-leg-1",
+          "definition": "drawplayer-mark-i-left-lower-leg",
+          "offset": {
+            "x": -18,
+            "y": 81.66666666666666
+          },
+          "initialState": "NEUTRAL",
+          "params": {
+            "assemblyId": ""
+          }
+        },
+        {
+          "key": "drawplayer-mark-i-left-foot-1",
+          "definition": "drawplayer-mark-i-left-foot",
+          "offset": {
+            "x": -24,
+            "y": 112.66666666666666
+          },
+          "initialState": "NEUTRAL",
+          "params": {
+            "assemblyId": ""
+          }
+        },
+        {
+          "key": "drawplayer-mark-i-right-upper-leg-1",
+          "definition": "drawplayer-mark-i-right-upper-leg",
+          "offset": {
+            "x": 15,
+            "y": 36.66666666666666
+          },
+          "initialState": "NEUTRAL",
+          "params": {
+            "assemblyId": ""
+          }
+        },
+        {
+          "key": "drawplayer-mark-i-right-lower-leg-1",
+          "definition": "drawplayer-mark-i-right-lower-leg",
+          "offset": {
+            "x": 18,
+            "y": 81.66666666666666
+          },
+          "initialState": "NEUTRAL",
+          "params": {
+            "assemblyId": ""
+          }
+        },
+        {
+          "key": "drawplayer-mark-i-right-foot-1",
+          "definition": "drawplayer-mark-i-right-foot",
+          "offset": {
+            "x": 24,
+            "y": 112.66666666666666
+          },
+          "initialState": "NEUTRAL",
+          "params": {
+            "assemblyId": ""
+          }
+        },
+        {
+          "key": "drawplayer-mark-i-heart-light-1",
+          "definition": "drawplayer-mark-i-heart-light",
+          "offset": {
+            "x": 0,
+            "y": -40.33333333333334
+          },
+          "initialState": "ON",
+          "params": {
+            "assemblyId": "",
+            "colorInfluence": "daylight",
+            "intensity": 0.48,
+            "range": 128,
+            "depthReach": null,
+            "manaicLightResponse": {
+              "id": "drawplayer-mark-i-heart-light-1:impact-light-v0",
+              "enabled": false,
+              "kinds": [
+                "impact"
+              ],
+              "intensityScale": 0.34,
+              "durationMs": 150,
+              "colorInfluence": "daylight"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "motionClips": [
+    {
+      "id": "drawplayer-mark-i-neutral",
+      "label": "drawplayer-mark-i-neutral",
+      "duration": 840,
+      "loop": false,
+      "tracks": [
+        {
+          "property": "scale",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 1
+            },
+            {
+              "t": 420,
+              "value": 1.018,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 840,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "property": "brightness",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0.98
+            },
+            {
+              "t": 420,
+              "value": 1.055,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 840,
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-i-attention-body",
+      "label": "drawplayer-mark-i-attention-body",
+      "duration": 1050,
+      "loop": false,
+      "tracks": [
+        {
+          "property": "brightness",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 1,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 1.04,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 1.14,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 1,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "scale",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 1,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 1.012,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 1.035,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 1,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-i-attention-head",
+      "label": "drawplayer-mark-i-attention-head",
+      "duration": 1050,
+      "loop": false,
+      "tracks": [
+        {
+          "property": "offsetY",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": -2,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": -5,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "brightness",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 1,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 1.06,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 1.2,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 1,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-i-step-left-core",
+      "label": "drawplayer-mark-i-step-left-core",
+      "duration": 1050,
+      "loop": false,
+      "tracks": [
+        {
+          "property": "offsetX",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": -5,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": -12,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": -0.025,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": -0.065,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-i-step-left-left-leg",
+      "label": "drawplayer-mark-i-step-left-left-leg",
+      "duration": 1050,
+      "loop": false,
+      "tracks": [
+        {
+          "property": "offsetX",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": -8,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": -18,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": -0.18,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": -0.38,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-i-step-left-right-leg",
+      "label": "drawplayer-mark-i-step-left-right-leg",
+      "duration": 1050,
+      "loop": false,
+      "tracks": [
+        {
+          "property": "offsetX",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 3,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 7,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 0.07,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 0.14,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-i-step-left-arms",
+      "label": "drawplayer-mark-i-step-left-arms",
+      "duration": 1050,
+      "loop": false,
+      "tracks": [
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 0.07,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 0.15,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "offsetX",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": -3,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": -7,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-i-step-right-core",
+      "label": "drawplayer-mark-i-step-right-core",
+      "duration": 1050,
+      "loop": false,
+      "tracks": [
+        {
+          "property": "offsetX",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 5,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 12,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 0.025,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 0.065,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-i-step-right-left-leg",
+      "label": "drawplayer-mark-i-step-right-left-leg",
+      "duration": 1050,
+      "loop": false,
+      "tracks": [
+        {
+          "property": "offsetX",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": -3,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": -7,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": -0.07,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": -0.14,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-i-step-right-right-leg",
+      "label": "drawplayer-mark-i-step-right-right-leg",
+      "duration": 1050,
+      "loop": false,
+      "tracks": [
+        {
+          "property": "offsetX",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 8,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 18,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 0.18,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 0.38,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-i-step-right-arms",
+      "label": "drawplayer-mark-i-step-right-arms",
+      "duration": 1050,
+      "loop": false,
+      "tracks": [
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": -0.07,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": -0.15,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "offsetX",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 3,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 7,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-i-reach-core",
+      "label": "drawplayer-mark-i-reach-core",
+      "duration": 1050,
+      "loop": false,
+      "tracks": [
+        {
+          "property": "offsetX",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 2,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 5,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": -0.02,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": -0.055,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-i-reach-left-arm",
+      "label": "drawplayer-mark-i-reach-left-arm",
+      "duration": 1050,
+      "loop": false,
+      "tracks": [
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 0.02,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 0.08,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "offsetX",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": -1,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": -3,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-i-reach-right-upper",
+      "label": "drawplayer-mark-i-reach-right-upper",
+      "duration": 1050,
+      "loop": false,
+      "tracks": [
+        {
+          "property": "offsetX",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 7,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 13,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "offsetY",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": -7,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": -18,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": -0.55,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": -1.22,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-i-reach-right-lower",
+      "label": "drawplayer-mark-i-reach-right-lower",
+      "duration": 1050,
+      "loop": false,
+      "tracks": [
+        {
+          "property": "offsetX",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 21,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 43,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "offsetY",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": -23,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": -50,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": -0.62,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": -1.38,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-i-reach-right-hand",
+      "label": "drawplayer-mark-i-reach-right-hand",
+      "duration": 1050,
+      "loop": false,
+      "tracks": [
+        {
+          "property": "offsetX",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 35,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 67,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "offsetY",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": -38,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": -72,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "scale",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 1,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 1.04,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 1.13,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 1,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-i-crouch-upper",
+      "label": "drawplayer-mark-i-crouch-upper",
+      "duration": 1050,
+      "loop": false,
+      "tracks": [
+        {
+          "property": "offsetY",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 8,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 19,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "scale",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 1,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 0.995,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 0.975,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 1,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-i-crouch-left-upper",
+      "label": "drawplayer-mark-i-crouch-left-upper",
+      "duration": 1050,
+      "loop": false,
+      "tracks": [
+        {
+          "property": "offsetX",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": -4,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": -9,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "offsetY",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 4,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 10,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 0.18,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 0.42,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-i-crouch-left-lower",
+      "label": "drawplayer-mark-i-crouch-left-lower",
+      "duration": 1050,
+      "loop": false,
+      "tracks": [
+        {
+          "property": "offsetX",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": -6,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": -14,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "offsetY",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 8,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 18,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": -0.13,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": -0.31,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-i-crouch-right-upper",
+      "label": "drawplayer-mark-i-crouch-right-upper",
+      "duration": 1050,
+      "loop": false,
+      "tracks": [
+        {
+          "property": "offsetX",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 4,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 9,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "offsetY",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 4,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 10,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": -0.18,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": -0.42,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-i-crouch-right-lower",
+      "label": "drawplayer-mark-i-crouch-right-lower",
+      "duration": 1050,
+      "loop": false,
+      "tracks": [
+        {
+          "property": "offsetX",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 6,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 14,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "offsetY",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 8,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 18,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 0.13,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 0.31,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-i-crouch-feet",
+      "label": "drawplayer-mark-i-crouch-feet",
+      "duration": 1050,
+      "loop": false,
+      "tracks": [
+        {
+          "property": "offsetY",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 9,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 19,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "scale",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 1,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 1.01,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 1.06,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 1,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-ii-idle",
+      "duration": 1800,
+      "loop": true,
+      "previewAssetId": null,
+      "tracks": [
+        {
+          "property": "scale",
+          "keyframes": [
+            {
+              "id": "kf-1-sldis",
+              "t": 0,
+              "value": 1,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-2-e4hwo",
+              "t": 900,
+              "value": 1.009,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-3-9whry",
+              "t": 1800,
+              "value": 1,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "brightness",
+          "keyframes": [
+            {
+              "id": "kf-4-wti8b",
+              "t": 0,
+              "value": 0.99,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-5-hur8a",
+              "t": 900,
+              "value": 1.035,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-6-7b1b9",
+              "t": 1800,
+              "value": 0.99,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-ii-walk-forward-core",
+      "duration": 960,
+      "loop": true,
+      "previewAssetId": null,
+      "tracks": [
+        {
+          "property": "offsetY",
+          "keyframes": [
+            {
+              "id": "kf-7-g1wz4",
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-8-cyz8g",
+              "t": 240,
+              "value": -3,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-9-qs6rv",
+              "t": 480,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-10-2cqbt",
+              "t": 720,
+              "value": -3,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-11-t1d3g",
+              "t": 960,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "id": "kf-12-cl6rk",
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-13-s00sl",
+              "t": 240,
+              "value": -0.024,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-14-819it",
+              "t": 480,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-15-o5dei",
+              "t": 720,
+              "value": 0.024,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-16-w8te4",
+              "t": 960,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "scale",
+          "keyframes": [
+            {
+              "id": "kf-17-rrsbe",
+              "t": 0,
+              "value": 1,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-18-pftl9",
+              "t": 240,
+              "value": 1.008,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-19-ybxx4",
+              "t": 480,
+              "value": 1,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-20-9xvie",
+              "t": 720,
+              "value": 1.008,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-21-6668y",
+              "t": 960,
+              "value": 1,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-ii-walk-forward-left-leg",
+      "duration": 960,
+      "loop": true,
+      "previewAssetId": null,
+      "tracks": [
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "id": "kf-22-9piyx",
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-23-6itwh",
+              "t": 240,
+              "value": 0.24,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-24-35q5w",
+              "t": 480,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-25-ly337",
+              "t": 720,
+              "value": -0.28,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-26-zour8",
+              "t": 960,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "offsetY",
+          "keyframes": [
+            {
+              "id": "kf-27-uzo8s",
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-28-a9oyo",
+              "t": 240,
+              "value": -6,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-29-a00sf",
+              "t": 480,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-30-gv149",
+              "t": 720,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-31-aa0mw",
+              "t": 960,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "offsetX",
+          "keyframes": [
+            {
+              "id": "kf-32-jh1tr",
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-33-7qyt3",
+              "t": 240,
+              "value": -2,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-34-mu027",
+              "t": 480,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-35-4ngle",
+              "t": 720,
+              "value": 2,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-36-dnk2l",
+              "t": 960,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-ii-walk-forward-right-leg",
+      "duration": 960,
+      "loop": true,
+      "previewAssetId": null,
+      "tracks": [
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "id": "kf-37-7bcoc",
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-38-i50vx",
+              "t": 240,
+              "value": -0.28,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-39-88a2s",
+              "t": 480,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-40-baln5",
+              "t": 720,
+              "value": 0.24,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-41-mzlsz",
+              "t": 960,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "offsetY",
+          "keyframes": [
+            {
+              "id": "kf-42-h6got",
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-43-iwl2s",
+              "t": 240,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-44-3qh59",
+              "t": 480,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-45-hihsx",
+              "t": 720,
+              "value": -6,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-46-xxy1u",
+              "t": 960,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "offsetX",
+          "keyframes": [
+            {
+              "id": "kf-47-xo5gn",
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-48-f32lh",
+              "t": 240,
+              "value": 2,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-49-aujh2",
+              "t": 480,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-50-7bm5f",
+              "t": 720,
+              "value": -2,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-51-897fa",
+              "t": 960,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-ii-walk-forward-left-arm",
+      "duration": 960,
+      "loop": true,
+      "previewAssetId": null,
+      "tracks": [
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "id": "kf-52-lik8k",
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-53-2q6zv",
+              "t": 240,
+              "value": -0.18,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-54-uxjiz",
+              "t": 480,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-55-japve",
+              "t": 720,
+              "value": 0.2,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-56-88asw",
+              "t": 960,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "offsetY",
+          "keyframes": [
+            {
+              "id": "kf-57-6t8pl",
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-58-nznjf",
+              "t": 240,
+              "value": 1,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-59-2obhc",
+              "t": 480,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-60-7yi0e",
+              "t": 720,
+              "value": -1,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-61-wly7j",
+              "t": 960,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-ii-walk-forward-right-arm",
+      "duration": 960,
+      "loop": true,
+      "previewAssetId": null,
+      "tracks": [
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "id": "kf-62-pn3zm",
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-63-fr4id",
+              "t": 240,
+              "value": 0.2,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-64-8q9jq",
+              "t": 480,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-65-urexm",
+              "t": 720,
+              "value": -0.18,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-66-qfc39",
+              "t": 960,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "offsetY",
+          "keyframes": [
+            {
+              "id": "kf-67-d2s5p",
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-68-zg0k6",
+              "t": 240,
+              "value": -1,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-69-vozgr",
+              "t": 480,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-70-x3jav",
+              "t": 720,
+              "value": 1,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-71-ho356",
+              "t": 960,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-ii-walk-backward-core",
+      "duration": 960,
+      "loop": true,
+      "previewAssetId": null,
+      "tracks": [
+        {
+          "property": "offsetY",
+          "keyframes": [
+            {
+              "id": "kf-72-oourg",
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-73-3mxi5",
+              "t": 240,
+              "value": 2,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-74-hrliq",
+              "t": 480,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-75-jcr5z",
+              "t": 720,
+              "value": 2,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-76-x6yvr",
+              "t": 960,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "id": "kf-77-0wgmh",
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-78-vtwyg",
+              "t": 240,
+              "value": 0.018,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-79-4ylv8",
+              "t": 480,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-80-b1uge",
+              "t": 720,
+              "value": -0.018,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-81-15d14",
+              "t": 960,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "scale",
+          "keyframes": [
+            {
+              "id": "kf-82-k3cd7",
+              "t": 0,
+              "value": 1,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-83-e16f7",
+              "t": 240,
+              "value": 0.994,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-84-5a5zj",
+              "t": 480,
+              "value": 1,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-85-3mp21",
+              "t": 720,
+              "value": 0.994,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-86-cmqsu",
+              "t": 960,
+              "value": 1,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-ii-walk-backward-left-leg",
+      "duration": 960,
+      "loop": true,
+      "previewAssetId": null,
+      "tracks": [
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "id": "kf-87-6weaq",
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-88-iecfg",
+              "t": 240,
+              "value": -0.19,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-89-ies9u",
+              "t": 480,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-90-gi9yv",
+              "t": 720,
+              "value": 0.22,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-91-q6if8",
+              "t": 960,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "offsetY",
+          "keyframes": [
+            {
+              "id": "kf-92-84y2w",
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-93-bqe1e",
+              "t": 240,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-94-lzozr",
+              "t": 480,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-95-fc20x",
+              "t": 720,
+              "value": -4,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-96-hpelo",
+              "t": 960,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "offsetX",
+          "keyframes": [
+            {
+              "id": "kf-97-5az7q",
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-98-iqwdo",
+              "t": 240,
+              "value": 1,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-99-idvae",
+              "t": 480,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-100-61wrw",
+              "t": 720,
+              "value": -1,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-101-do3e0",
+              "t": 960,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-ii-walk-backward-right-leg",
+      "duration": 960,
+      "loop": true,
+      "previewAssetId": null,
+      "tracks": [
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "id": "kf-102-9mmek",
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-103-ccl76",
+              "t": 240,
+              "value": 0.22,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-104-e02n2",
+              "t": 480,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-105-jc23c",
+              "t": 720,
+              "value": -0.19,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-106-f1ss8",
+              "t": 960,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "offsetY",
+          "keyframes": [
+            {
+              "id": "kf-107-bkzes",
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-108-7qvaf",
+              "t": 240,
+              "value": -4,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-109-cbhlj",
+              "t": 480,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-110-36gly",
+              "t": 720,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-111-3vajx",
+              "t": 960,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "offsetX",
+          "keyframes": [
+            {
+              "id": "kf-112-8lit5",
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-113-kb5gi",
+              "t": 240,
+              "value": -1,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-114-rz72i",
+              "t": 480,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-115-2taqk",
+              "t": 720,
+              "value": 1,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-116-yv6ax",
+              "t": 960,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-ii-walk-backward-left-arm",
+      "duration": 960,
+      "loop": true,
+      "previewAssetId": null,
+      "tracks": [
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "id": "kf-117-g5q71",
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-118-g3lne",
+              "t": 240,
+              "value": 0.14,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-119-djcw3",
+              "t": 480,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-120-xwuvp",
+              "t": 720,
+              "value": -0.16,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-121-l4g2l",
+              "t": 960,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "offsetY",
+          "keyframes": [
+            {
+              "id": "kf-122-a6p55",
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-123-dn32o",
+              "t": 240,
+              "value": -1,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-124-474y3",
+              "t": 480,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-125-sz368",
+              "t": 720,
+              "value": 1,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-126-kitnv",
+              "t": 960,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-ii-walk-backward-right-arm",
+      "duration": 960,
+      "loop": true,
+      "previewAssetId": null,
+      "tracks": [
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "id": "kf-127-bgviw",
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-128-v6gp5",
+              "t": 240,
+              "value": -0.16,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-129-cf3dd",
+              "t": 480,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-130-fvfp3",
+              "t": 720,
+              "value": 0.14,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-131-0qe8a",
+              "t": 960,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "offsetY",
+          "keyframes": [
+            {
+              "id": "kf-132-gfwz9",
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-133-xvw2z",
+              "t": 240,
+              "value": 1,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-134-5cefd",
+              "t": 480,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-135-crupj",
+              "t": 720,
+              "value": -1,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-136-b8pyf",
+              "t": 960,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-ii-turn-left-core",
+      "duration": 800,
+      "loop": false,
+      "previewAssetId": null,
+      "tracks": [
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "id": "kf-137-8wk6m",
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-138-r8oya",
+              "t": 180,
+              "value": -0.05,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-139-apyji",
+              "t": 520,
+              "value": -0.16,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-140-yhg06",
+              "t": 800,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "offsetX",
+          "keyframes": [
+            {
+              "id": "kf-141-wy5y2",
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-142-hygep",
+              "t": 180,
+              "value": -3,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-143-ihosz",
+              "t": 520,
+              "value": -7,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-144-41pr8",
+              "t": 800,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-ii-turn-left-near",
+      "duration": 800,
+      "loop": false,
+      "previewAssetId": null,
+      "tracks": [
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "id": "kf-145-pixbo",
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-146-v9vtu",
+              "t": 180,
+              "value": -0.08,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-147-v3aig",
+              "t": 520,
+              "value": -0.22,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-148-hkmp7",
+              "t": 800,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "offsetX",
+          "keyframes": [
+            {
+              "id": "kf-149-un1w1",
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-150-r6w05",
+              "t": 180,
+              "value": -2,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-151-giemn",
+              "t": 520,
+              "value": -5,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-152-bm4cq",
+              "t": 800,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-ii-turn-left-far",
+      "duration": 800,
+      "loop": false,
+      "previewAssetId": null,
+      "tracks": [
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "id": "kf-153-s7uvj",
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-154-6i997",
+              "t": 180,
+              "value": -0.025,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-155-nx89e",
+              "t": 520,
+              "value": -0.09,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-156-eh284",
+              "t": 800,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "offsetX",
+          "keyframes": [
+            {
+              "id": "kf-157-uzfz1",
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-158-woukc",
+              "t": 180,
+              "value": 2,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-159-vxv2d",
+              "t": 520,
+              "value": 4,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-160-fjgca",
+              "t": 800,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-ii-turn-right-core",
+      "duration": 800,
+      "loop": false,
+      "previewAssetId": null,
+      "tracks": [
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "id": "kf-161-rcmk6",
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-162-r6dz2",
+              "t": 180,
+              "value": 0.05,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-163-fpuzr",
+              "t": 520,
+              "value": 0.16,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-164-18192",
+              "t": 800,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "offsetX",
+          "keyframes": [
+            {
+              "id": "kf-165-osvi4",
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-166-4h4dg",
+              "t": 180,
+              "value": 3,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-167-kfxia",
+              "t": 520,
+              "value": 7,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-168-286g1",
+              "t": 800,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-ii-turn-right-near",
+      "duration": 800,
+      "loop": false,
+      "previewAssetId": null,
+      "tracks": [
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "id": "kf-169-suf3j",
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-170-1dbxc",
+              "t": 180,
+              "value": 0.08,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-171-3pcoq",
+              "t": 520,
+              "value": 0.22,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-172-sg0ap",
+              "t": 800,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "offsetX",
+          "keyframes": [
+            {
+              "id": "kf-173-prete",
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-174-dklu8",
+              "t": 180,
+              "value": 2,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-175-q4xg7",
+              "t": 520,
+              "value": 5,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-176-9ocdw",
+              "t": 800,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-ii-turn-right-far",
+      "duration": 800,
+      "loop": false,
+      "previewAssetId": null,
+      "tracks": [
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "id": "kf-177-cjmc6",
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-178-naj18",
+              "t": 180,
+              "value": 0.025,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-179-gutqs",
+              "t": 520,
+              "value": 0.09,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-180-06g6x",
+              "t": 800,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "offsetX",
+          "keyframes": [
+            {
+              "id": "kf-181-op442",
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-182-ae4ev",
+              "t": 180,
+              "value": -2,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-183-xa53j",
+              "t": 520,
+              "value": -4,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-184-nijjm",
+              "t": 800,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-ii-stop",
+      "duration": 620,
+      "loop": false,
+      "previewAssetId": null,
+      "tracks": [
+        {
+          "property": "scale",
+          "keyframes": [
+            {
+              "id": "kf-185-t6ht1",
+              "t": 0,
+              "value": 1,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-186-h1txg",
+              "t": 150,
+              "value": 1.018,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-187-5ht8z",
+              "t": 380,
+              "value": 0.995,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-188-pf14a",
+              "t": 620,
+              "value": 1,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "brightness",
+          "keyframes": [
+            {
+              "id": "kf-189-rah69",
+              "t": 0,
+              "value": 1,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-190-l5h8p",
+              "t": 150,
+              "value": 1.065,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-191-protw",
+              "t": 380,
+              "value": 0.985,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-192-eny5s",
+              "t": 620,
+              "value": 1,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "offsetY",
+          "keyframes": [
+            {
+              "id": "kf-193-52brw",
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-194-kf68j",
+              "t": 150,
+              "value": 2,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-195-s6hpu",
+              "t": 380,
+              "value": -1,
+              "ease": "easeInOut"
+            },
+            {
+              "id": "kf-196-remfi",
+              "t": 620,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "moveNetworkDefinition": {
+    "id": "drawplayer-mark-ii-move-network",
+    "label": "DrawPlayer Mark II Movement Vocabulary",
+    "subject": {
+      "compoundId": "drawplayer-mark-i-1"
+    },
+    "initialMoveId": "idle",
+    "moves": [
+      {
+        "id": "idle",
+        "label": "Idle",
+        "kind": "looping",
+        "performance": { "sceneEvent": "drawplayer.idle" },
+        "entry": "standing-balanced",
+        "exit": "standing-balanced",
+        "phaseSource": { "entityId": "drawplayer-mark-i-core-1", "slot": "transient", "motionClipId": "drawplayer-mark-ii-idle" },
+        "phaseWindow": { "entryEnd": 0.18, "exitStart": 0.82 }
+      },
+      {
+        "id": "walk-forward",
+        "label": "Walk Forward",
+        "kind": "looping",
+        "performance": { "sceneEvent": "drawplayer.walk-forward" },
+        "entry": "standing-or-gait-ready",
+        "exit": "gait-cycle",
+        "phaseSource": { "entityId": "drawplayer-mark-i-core-1", "slot": "transient", "motionClipId": "drawplayer-mark-ii-walk-forward-core" },
+        "phaseWindow": { "entryEnd": 0.18, "exitStart": 0.82 }
+      },
+      {
+        "id": "walk-backward",
+        "label": "Walk Backward",
+        "kind": "looping",
+        "performance": { "sceneEvent": "drawplayer.walk-backward" },
+        "entry": "standing-or-gait-ready",
+        "exit": "gait-cycle",
+        "phaseSource": { "entityId": "drawplayer-mark-i-core-1", "slot": "transient", "motionClipId": "drawplayer-mark-ii-walk-backward-core" },
+        "phaseWindow": { "entryEnd": 0.18, "exitStart": 0.82 }
+      },
+      {
+        "id": "step-left",
+        "label": "Step Left",
+        "kind": "bounded",
+        "performance": { "sceneEvent": "drawplayer.step-left" },
+        "entry": "supported-stance",
+        "exit": "standing-balanced",
+        "phaseSource": { "entityId": "drawplayer-mark-i-core-1", "slot": "transient", "motionClipId": "drawplayer-mark-i-step-left-core" },
+        "phaseWindow": { "entryEnd": 0.18, "exitStart": 0.82 }
+      },
+      {
+        "id": "step-right",
+        "label": "Step Right",
+        "kind": "bounded",
+        "performance": { "sceneEvent": "drawplayer.step-right" },
+        "entry": "supported-stance",
+        "exit": "standing-balanced",
+        "phaseSource": { "entityId": "drawplayer-mark-i-core-1", "slot": "transient", "motionClipId": "drawplayer-mark-i-step-right-core" },
+        "phaseWindow": { "entryEnd": 0.18, "exitStart": 0.82 }
+      },
+      {
+        "id": "turn-left",
+        "label": "Turn Left",
+        "kind": "bounded",
+        "performance": { "sceneEvent": "drawplayer.turn-left" },
+        "entry": "supported-stance",
+        "exit": "standing-balanced",
+        "phaseSource": { "entityId": "drawplayer-mark-i-core-1", "slot": "transient", "motionClipId": "drawplayer-mark-ii-turn-left-core" },
+        "phaseWindow": { "entryEnd": 0.18, "exitStart": 0.82 }
+      },
+      {
+        "id": "turn-right",
+        "label": "Turn Right",
+        "kind": "bounded",
+        "performance": { "sceneEvent": "drawplayer.turn-right" },
+        "entry": "supported-stance",
+        "exit": "standing-balanced",
+        "phaseSource": { "entityId": "drawplayer-mark-i-core-1", "slot": "transient", "motionClipId": "drawplayer-mark-ii-turn-right-core" },
+        "phaseWindow": { "entryEnd": 0.18, "exitStart": 0.82 }
+      },
+      {
+        "id": "stop",
+        "label": "Stop",
+        "kind": "bounded",
+        "performance": { "sceneEvent": "drawplayer.stop" },
+        "entry": "moving-cycle",
+        "exit": "standing-balanced",
+        "phaseSource": { "entityId": "drawplayer-mark-i-core-1", "slot": "transient", "motionClipId": "drawplayer-mark-ii-stop" },
+        "phaseWindow": { "entryEnd": 0.2, "exitStart": 0.78 }
+      },
+      {
+        "id": "reach",
+        "label": "Reach",
+        "kind": "bounded",
+        "performance": { "sceneEvent": "drawplayer.reach" },
+        "entry": "upper-body-available",
+        "exit": "standing-balanced",
+        "phaseSource": { "entityId": "drawplayer-mark-i-core-1", "slot": "transient", "motionClipId": "drawplayer-mark-i-reach-core" },
+        "phaseWindow": { "entryEnd": 0.18, "exitStart": 0.82 }
+      },
+      {
+        "id": "crouch",
+        "label": "Crouch",
+        "kind": "bounded",
+        "performance": { "sceneEvent": "drawplayer.crouch" },
+        "entry": "supported-stance",
+        "exit": "standing-balanced",
+        "phaseSource": { "entityId": "drawplayer-mark-i-core-1", "slot": "transient", "motionClipId": "drawplayer-mark-i-crouch-upper" },
+        "phaseWindow": { "entryEnd": 0.18, "exitStart": 0.82 }
+      },
+      {
+        "id": "attention",
+        "label": "Attention",
+        "kind": "bounded",
+        "performance": { "sceneEvent": "drawplayer.attention" },
+        "entry": "body-available",
+        "exit": "standing-balanced",
+        "phaseSource": { "entityId": "drawplayer-mark-i-core-1", "slot": "transient", "motionClipId": "drawplayer-mark-i-attention-body" },
+        "phaseWindow": { "entryEnd": 0.18, "exitStart": 0.82 }
+      }
+    ],
+    "links": [
+      { "from": "idle", "to": "walk-forward", "compatibility": "clean" },
+      { "from": "idle", "to": "walk-backward", "compatibility": "clean" },
+      { "from": "idle", "to": "step-left", "compatibility": "clean" },
+      { "from": "idle", "to": "step-right", "compatibility": "clean" },
+      { "from": "idle", "to": "turn-left", "compatibility": "workable" },
+      { "from": "idle", "to": "turn-right", "compatibility": "workable" },
+      { "from": "idle", "to": "reach", "compatibility": "clean" },
+      { "from": "idle", "to": "crouch", "compatibility": "clean" },
+      { "from": "idle", "to": "attention", "compatibility": "workable" },
+
+      { "from": "walk-forward", "to": "walk-forward", "compatibility": "clean" },
+      { "from": "walk-forward", "to": "walk-backward", "compatibility": "workable", "phaseCompatibility": { "active": "rough", "exiting": "workable", "complete": "workable" } },
+      { "from": "walk-forward", "to": "stop", "compatibility": "workable" },
+      { "from": "walk-forward", "to": "reach", "compatibility": "workable" },
+      { "from": "walk-forward", "to": "crouch", "compatibility": "workable", "phaseCompatibility": { "entering": "rough", "active": "rough", "exiting": "workable" } },
+      { "from": "walk-forward", "to": "turn-left", "compatibility": "workable" },
+      { "from": "walk-forward", "to": "turn-right", "compatibility": "workable" },
+      { "from": "walk-forward", "to": "step-left", "compatibility": "clean", "phaseCompatibility": { "entering": "rough", "active": "invalid", "exiting": "clean", "complete": "clean" } },
+      { "from": "walk-forward", "to": "step-right", "compatibility": "clean", "phaseCompatibility": { "entering": "rough", "active": "invalid", "exiting": "clean", "complete": "clean" } },
+      { "from": "walk-forward", "to": "attention", "compatibility": "workable" },
+
+      { "from": "walk-backward", "to": "walk-backward", "compatibility": "clean" },
+      { "from": "walk-backward", "to": "walk-forward", "compatibility": "workable", "phaseCompatibility": { "active": "rough", "exiting": "workable", "complete": "workable" } },
+      { "from": "walk-backward", "to": "stop", "compatibility": "workable" },
+      { "from": "walk-backward", "to": "reach", "compatibility": "workable" },
+      { "from": "walk-backward", "to": "crouch", "compatibility": "workable", "phaseCompatibility": { "entering": "rough", "active": "rough", "exiting": "workable" } },
+      { "from": "walk-backward", "to": "turn-left", "compatibility": "workable" },
+      { "from": "walk-backward", "to": "turn-right", "compatibility": "workable" },
+      { "from": "walk-backward", "to": "attention", "compatibility": "workable" },
+
+      { "from": "step-left", "to": "walk-forward", "compatibility": "clean", "phaseCompatibility": { "entering": "rough", "active": "rough", "exiting": "clean", "complete": "clean" } },
+      { "from": "step-left", "to": "idle", "compatibility": "clean" },
+      { "from": "step-left", "to": "stop", "compatibility": "workable" },
+      { "from": "step-left", "to": "step-right", "compatibility": "workable" },
+      { "from": "step-right", "to": "walk-forward", "compatibility": "clean", "phaseCompatibility": { "entering": "rough", "active": "rough", "exiting": "clean", "complete": "clean" } },
+      { "from": "step-right", "to": "idle", "compatibility": "clean" },
+      { "from": "step-right", "to": "stop", "compatibility": "workable" },
+      { "from": "step-right", "to": "step-left", "compatibility": "workable" },
+
+      { "from": "turn-left", "to": "walk-forward", "compatibility": "workable", "phaseCompatibility": { "active": "rough", "exiting": "workable", "complete": "workable" } },
+      { "from": "turn-left", "to": "walk-backward", "compatibility": "workable", "phaseCompatibility": { "active": "invalid", "exiting": "rough", "complete": "workable" } },
+      { "from": "turn-left", "to": "reach", "compatibility": "workable", "phaseCompatibility": { "active": "invalid", "exiting": "workable", "complete": "workable" } },
+      { "from": "turn-left", "to": "stop", "compatibility": "workable" },
+      { "from": "turn-right", "to": "walk-forward", "compatibility": "workable", "phaseCompatibility": { "active": "rough", "exiting": "workable", "complete": "workable" } },
+      { "from": "turn-right", "to": "walk-backward", "compatibility": "workable", "phaseCompatibility": { "active": "invalid", "exiting": "rough", "complete": "workable" } },
+      { "from": "turn-right", "to": "reach", "compatibility": "workable", "phaseCompatibility": { "active": "invalid", "exiting": "workable", "complete": "workable" } },
+      { "from": "turn-right", "to": "stop", "compatibility": "workable" },
+
+      { "from": "stop", "to": "idle", "compatibility": "clean" },
+      { "from": "stop", "to": "walk-forward", "compatibility": "clean" },
+      { "from": "stop", "to": "walk-backward", "compatibility": "clean" },
+      { "from": "stop", "to": "reach", "compatibility": "clean" },
+      { "from": "stop", "to": "crouch", "compatibility": "clean" },
+      { "from": "stop", "to": "turn-left", "compatibility": "workable" },
+      { "from": "stop", "to": "turn-right", "compatibility": "workable" },
+
+      { "from": "reach", "to": "stop", "compatibility": "workable" },
+      { "from": "reach", "to": "idle", "compatibility": "clean" },
+      { "from": "reach", "to": "walk-forward", "compatibility": "workable", "phaseCompatibility": { "active": "rough", "exiting": "workable", "complete": "workable" } },
+
+      { "from": "crouch", "to": "step-left", "compatibility": "workable", "phaseCompatibility": { "active": "invalid", "exiting": "workable", "complete": "clean" } },
+      { "from": "crouch", "to": "step-right", "compatibility": "workable", "phaseCompatibility": { "active": "invalid", "exiting": "workable", "complete": "clean" } },
+      { "from": "crouch", "to": "walk-forward", "compatibility": "workable", "phaseCompatibility": { "active": "invalid", "exiting": "workable", "complete": "clean" } },
+      { "from": "crouch", "to": "idle", "compatibility": "clean" },
+
+      { "from": "attention", "to": "walk-forward", "compatibility": "workable", "phaseCompatibility": { "active": "rough", "exiting": "workable", "complete": "workable" } },
+      { "from": "attention", "to": "walk-backward", "compatibility": "workable", "phaseCompatibility": { "active": "rough", "exiting": "workable", "complete": "workable" } },
+      { "from": "attention", "to": "stop", "compatibility": "clean" },
+      { "from": "attention", "to": "idle", "compatibility": "clean" }
+    ],
+    "routes": [
+      {
+        "id": "mark-ii-station-to-reach",
+        "label": "Idle → Walk → Turn → Reach → Stop",
+        "moveIds": ["idle", "walk-forward", "turn-left", "reach", "stop"]
+      }
+    ]
+  },
+  "compounds": [
+    {
+      "id": "drawplayer-mark-i-1",
+      "definitionId": "drawplayer-mark-i",
+      "anchor": {
+        "x": 370,
+        "y": 239.59895833333334
+      },
+      "childIds": [
+        "drawplayer-mark-i-core-1",
+        "drawplayer-mark-i-chest-1",
+        "drawplayer-mark-i-pelvis-1",
+        "drawplayer-mark-i-head-1",
+        "drawplayer-mark-i-face-1",
+        "drawplayer-mark-i-left-upper-arm-1",
+        "drawplayer-mark-i-left-lower-arm-1",
+        "drawplayer-mark-i-left-hand-1",
+        "drawplayer-mark-i-right-upper-arm-1",
+        "drawplayer-mark-i-right-lower-arm-1",
+        "drawplayer-mark-i-right-hand-1",
+        "drawplayer-mark-i-left-upper-leg-1",
+        "drawplayer-mark-i-left-lower-leg-1",
+        "drawplayer-mark-i-left-foot-1",
+        "drawplayer-mark-i-right-upper-leg-1",
+        "drawplayer-mark-i-right-lower-leg-1",
+        "drawplayer-mark-i-right-foot-1",
+        "drawplayer-mark-i-heart-light-1"
+      ]
+    }
+  ]
+}

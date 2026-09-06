@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cyclops Art v0.1</title>
+    <link rel="icon" href="data:," />
+    <!-- The F3 debug overlay reuses style.css's .cyclops-debug-overlay
+         styling verbatim (see src/art/ui/ArtDebugOverlay.js) rather than
+         inventing a second look for the same kind of panel. -->
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="art-style.css" />
+</head>
+<body>
+    <div id="art-root">
+        <header id="art-header"></header>
+        <div id="art-toolbar"></div>
+        <div id="art-body">
+            <aside id="art-layers"></aside>
+            <div id="art-viewport">
+                <canvas id="art-canvas" width="256" height="256"></canvas>
+            </div>
+            <aside id="art-colorpanel"></aside>
+        </div>
+        <footer id="art-status"></footer>
+    </div>
+
+    <script type="module" src="src/art/main.js"></script>
+</body>
+</html>

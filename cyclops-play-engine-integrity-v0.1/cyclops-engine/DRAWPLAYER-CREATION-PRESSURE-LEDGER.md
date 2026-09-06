@@ -1,0 +1,248 @@
+# DrawPlayer Creation Pressure Ledger
+
+Current evidence: **DrawPlayer Mark I + Mark II + Move Network v1 + the
+Maintenance / Interaction Vignette v1 + Two-Station Spatial Continuity v1 +
+Ordinary Cargo Handoff v1**,
+authored and watched through the real
+Cyclops Motion → Map → PLAY path. This ledger records what creation made
+difficult and what each narrow seam actually resolved; it does not grant
+further roadmap permission. A pressure becomes architecture only after a real
+creation cannot remain understandable without the smallest general seam.
+
+## GENERAL CYCLOPS
+
+| Pressure | Creation evidence | Workaround attempted | Severity | Blocks useful creation? | Seam promoted? |
+|---|---|---|---|---|---|
+| Scene could conduct Motion but could not deliver a semantic performance beat to Manaic | Mark I footfall needed to reach the same independent Surface, Light and Particle receivers as other world causes | Direct Scene responses to each domain were rejected because they duplicated environmental orchestration and lost one-cause provenance | Blocking for the required environment proof | Yes | **Yes — small general `Scene → ManaicSystem.triggerImpulse` response route.** Manaic still owns profile lookup, spatial propagation, receiver delivery and provenance. |
+| Growing authoring palettes can shift synthetic pointer placement by fractions of a pixel | The preserved Perceptable showcase's exact authoring reconstruction changed by 0.171875px after Mark I added 18 placeable definitions | Relying on the old synthetic click coordinate remained brittle | Low; validation precision only | No | **No.** The proof now commits its source-backed exact coordinate through the existing Inspector. |
+
+## CHARACTER AUTHORING
+
+| Pressure | Creation evidence | Workaround attempted | Severity | Blocks useful creation? | Seam promoted? |
+|---|---|---|---|---|---|
+| Connected parts use independent world coordinates; there is no parent-relative transform chain | Reach and crouch required upper arm/lower arm/hand and upper leg/lower leg/foot to be authored together | Disciplined local arrangement, explicit role/group tags, and coordinated per-role Motion clips | High authoring effort | **No.** Six readable poses/moves and two sequences remain coherent | No transform hierarchy, skeleton or DrawPlayer-only attachment system was earned |
+| Part vocabulary currently comes from registered entity definitions | Mark I needed a disciplined machined part family before it could be assembled in Map | Registered 18 ordinary circle/rectangle/Light definitions, then built the actual reusable character in MapData | Medium | No | No geometry, limb or character subsystem promoted |
+| Re-authoring a pose across many parts is repetitive | Reach uses five coordinated responses; crouch uses six | Role tags collect existing entities into meaningful target groups | Medium | No | No pose asset or skeletal authoring format promoted |
+
+## MOTION
+
+| Pressure | Creation evidence | Workaround attempted | Severity | Blocks useful creation? | Seam promoted? |
+|---|---|---|---|---|---|
+| Multi-part movement requires several portable clips and Scene responses | STEP LEFT/RIGHT coordinate four response groups; REACH and CROUCH coordinate five/six | Existing Motion clips plus role-targeted Scene responses | Medium-high | No | No character animation editor, blend tree or animation graph promoted |
+| Entry/action/exit timing is convention rather than a named Motion construct | Mark I moves use 0/220/610/1050ms keyframes and return to neutral values | One consistent authored cadence across every action clip | Medium | No; it made the movements readable | No new phase/state type promoted |
+| Existing `transient` slots replace per entity, not per whole character | Chained moves can leave untouched limbs finishing the prior move until the next all-body neutral response | Each short sequence ends with `drawplayer.neutral`, which replaces all 18 transient slots | Medium | No for the two proved performances | No general blend stack or character slot owner promoted |
+
+## CHOREOGRAPHY
+
+| Pressure | Creation evidence | Workaround attempted | Severity | Blocks useful creation? | Seam promoted? |
+|---|---|---|---|---|---|
+| The Scene event chooser was disabled in PLAY, forcing STOP/rebuild between every movement preview | Neutral → Step → Reach → Neutral could not be watched as one authoring experiment | Stopping and restarting preserved truth but destroyed the live chain being evaluated | Blocking for real choreography dogfood | Yes | **Yes — event selection is now explicitly transient preview state and remains live in PLAY; every authored field remains locked.** |
+| Scene alone exposes semantic events without linked move availability | Mark I/II required the author to remember which request was sensible from a performed phase | Existing Scene triggers and bounded Motion-slot replacement proved execution but not availability | Blocking after recurrence in Mark II | Yes | **Yes — Move Network v1 authors explicit links and qualitative phase-aware availability.** It requests existing Scene events and adds no scheduler. |
+| Footfall timing is a separate semantic beat rather than embedded inside the Step clip | The author manually triggered `drawplayer.footfall-left/right` near the step action | Separate truthful Scene event preserved cause and provenance | Medium | No for the proof | No animation-event track promoted; another real performance must show this is recurring/blocking |
+| Compatibility between final pose and the next move was known only by watching | Step → Reach reads well; Crouch → Step Right needs deliberate neutral-return timing | Mark II's observation table became authored CLEAN/WORKABLE/ROUGH/INVALID links with optional phase overrides | Blocking for understandable manual traversal | Yes | **Yes — qualitative meaning only.** No numeric score, pose search, blend calculation or auto-routing was added. |
+
+## SELECTION
+
+| Pressure | Creation evidence | Workaround attempted | Severity | Blocks useful creation? | Seam promoted? |
+|---|---|---|---|---|---|
+| Dense overlapping parts make direct canvas picking ambiguous | Core, chest plate, heart and face/lens share nearby centres | Select exposed limb edges; Inspector always reveals the genuine child and its composition | Medium | No | No character selection mode, hierarchy tree or outline picker promoted |
+| Selecting a compound child moves the whole character, while child property editing remains direct | Body-part Inspector edits work, but changing a part's authored position intentionally also translates the full compound | Edit supported child properties directly; rebuild/ungroup would be needed for arrangement changes | Medium | No for Mark I's current workflow | No prefab override or internal-layout edit mode promoted |
+| Character-as-editor is only an initial foothold | Selecting an arm exposes its ordinary tags/components and the Motion/Scene tools can target its role | Existing Inspector + role tags + portable Motion | Medium-high product pressure | No; sufficient to test, not yet fluid | No DrawPlayer-specific editor promoted |
+
+## PRESENTATION
+
+| Pressure | Creation evidence | Workaround attempted | Severity | Blocks useful creation? | Seam promoted? |
+|---|---|---|---|---|---|
+| PLAY camera follows the ordinary Player, so character/stage framing depends on spawn position | Initial Mark I PLAY framing was off-centre | Authored Player spawn moved to the stage centre | Low | No | No character camera or presentation controller promoted |
+| Same-anchor ordering can hide thin layered parts | Chest/core and face/head use close positions | Tiny authored y offsets retain readable layering | Low, known | No | No layering/order system promoted |
+| A simple rectangular vocabulary limits more elaborate joint silhouettes | Mark I remains mechanically readable but deliberately block-built | Colour, proportion, visible gaps and subtle rotation distinguish articulation | Medium visual pressure | No | No path/curve or mesh subsystem promoted |
+
+## MARK II — RECURRENCE CLASSIFICATION
+
+| Pressure | Mark I | Mark II | Current evidence |
+|---|---:|---:|---|
+| Scene → Manaic semantic consequence | ✅ | reused | Mark I earned the route; Mark II alternates repeated left/right footfall sources through it without another seam |
+| Palette-induced synthetic pointer precision | ✅ | — | Validation-only pressure fixed in Mark I; not character pressure |
+| Independent world coordinates / no parent transform chain | ✅ | ✅ | Five simultaneously started clips are needed for each gait; turns coordinate core plus both limb sides manually |
+| Registered mechanical part vocabulary | ✅ | reused | Mark II deliberately evolves the same 18-part body |
+| Repeated multi-part pose/keyframe work | ✅ | ✅ | Mark I authored 202 keyframes; Mark II adds 196 (398 total) |
+| ENTRY / ACTION / EXIT as convention | ✅ | ✅ | Still useful for TURN, STOP, REACH and CROUCH; looping gait instead needs a repeated phase cadence |
+| Per-entity latest-request replacement | ✅ | ✅ | Deterministic in both; Mark II shows phase-dependent visible snaps under mid-cycle interruption |
+| Live event chooser in PLAY | ✅ | reused | Mark II's chained dogfood depends on the Mark-I-earned preview seam |
+| No linked move availability / move scheduling | ✅ | ✅ | **Linked availability is resolved by Move Network v1; scheduling remains deliberately absent.** The author still requests each move or each saved-route step manually. |
+| Semantic footfall timing separate from Motion | ✅ | ✅ | Alternating footfalls remain truthful and inspectable, but must still be triggered near the authored contact phase by hand |
+| Pose/move compatibility known only by watching | ✅ | ✅ | **Resolved narrowly:** the observed relationships are now explicit qualitative links, including phase overrides; visual continuity itself remains Motion pressure. |
+| Dense body-part picking | ✅ | ✅ | Leg/torso/arm are reachable and editable, but overlapping core/head layers remain friction |
+| Compound-child position edits move the assembly | ✅ | ✅ | Direct properties remain practical; internal arrangement still has no normal in-place edit mode |
+| Character as editing surface | ✅ | ✅ | Selecting leg, torso and arm remains useful but is not yet a fluid multi-part motion workflow |
+| Player-spawn camera framing | ✅ | reused | Mark I's stage-centred spawn remains sufficient |
+| Same-anchor layering | ✅ | ✅ | Existing tiny offsets remain sufficient; no new evidence earns a layer system |
+| Rect/circle silhouette limits | ✅ | ✅ | Mark II reads as a mechanical body; richer joints remain visual pressure only |
+| Sustained cycle phase / re-trigger continuity | — | ✅ | One loop sustains cleanly; reissuing a walk restarts all five clips at phase zero |
+| Persistent facing/orientation | — | ✅ | TURN reads as a bounded mechanical pivot but cannot leave a retained world-facing result because Motion owns expression, not transform truth |
+
+## MARK II — OBSERVED COMPATIBILITY
+
+| Exit → entry | Visual result | Evidence |
+|---|---|---|
+| IDLE → WALK FORWARD/BACKWARD | **clean** | All loops share a neutral first frame and start together |
+| WALK FORWARD → continued loop | **clean** | One 960ms clip family repeats without re-triggering or accumulating state |
+| WALK → STOP | **workable** | All 18 transient slots are replaced and the 620ms settle masks small phase-dependent discontinuity |
+| WALK → REACH | **workable** | Legs retain gait while the authored upper-body reach wins; after the reach exits, WALK must be reissued to restore whole-body rhythm |
+| WALK → CROUCH | **rough** mid-stride; **clean** near phase zero | CROUCH assumes its neutral entry and replaces the full moving body |
+| WALK → TURN → WALK | **workable** | The pivot is readable and exits neutral; continuing is an explicit second WALK request |
+| TURN → reverse direction mid-pivot | **rough** | Latest request is deterministic but the incoming gait cannot sample the interrupted pivot pose |
+| STEP → WALK | **clean** near STEP exit; **rough** mid-action | Both start from authored neutral rather than the current sampled part state |
+| CROUCH → STEP | **workable** after CROUCH exit; **rough** mid-action | Scene communicates neither current phase nor valid transition timing |
+| WALK → ATTENTION | **workable** | Upper-body attention can win while leg rhythm continues, but the body is intentionally split across response groups |
+
+## ENTRY / ACTION / EXIT reassessment
+
+ENTRY/ACTION/EXIT remains the right small authored cadence for bounded moves.
+It is not sufficient on its own for a gait with no natural EXIT, or for a
+request arriving at an arbitrary gait phase. Mark II did not add formal Motion
+states: it uses eleven looping clips for IDLE/forward/backward rhythm and the
+same bounded replacement rule for turns, stop, reach, crouch and lateral steps.
+
+## Motion authoring cost
+
+Mark I: **22 clips / 202 keyframes**. Mark II adds **18 clips / 196
+keyframes**, producing **40 clips / 398 keyframes** in the evolved creation.
+Forward and backward gait each require five coordinated clips. Left/right turn
+each require three clips dispatched to five target groups. The authored
+workaround is understandable, but the near-symmetry and the need to reissue a
+whole gait after contextual actions are now material duplication pressure.
+
+## Move Network v1 resolution
+
+**PROMOTED — linked availability only.**
+
+The Mark II creation now carries one named Move Network with eleven existing
+semantic moves and 61 explicit links. A Move stores identity, its existing
+Scene event, bounded/looping kind, qualitative entry/exit meaning, and a
+read-only reference to one existing Motion clip whose timing supplies
+ENTERING/ACTIVE/EXITING/COMPLETE. A Link records CLEAN, WORKABLE, ROUGH or
+INVALID, with optional phase-specific overrides. The system rejects INVALID
+manual requests before Scene, but every accepted request is still executed by
+Scene and existing Motion slots.
+
+The authoring surface is a compact Choreography Web, not a node graph or
+timeline. It exposes the selected character's network, relationships, current
+Motion phase, outgoing availability, and one saved manual route. Routes never
+advance themselves: the author explicitly requests the next step. WALK remains
+the existing looping Motion and is not repeatedly restarted by the network.
+
+The seam reduces three pressures:
+
+1. current outgoing moves are visible instead of being remembered;
+2. the phase-dependent quality observed in Mark II is durable authored truth;
+3. invalid requests are deterministically withheld before they disturb Scene.
+
+It does **not** solve phase-continuous replacement, visual snapping, blending,
+retained orientation, parent-relative transforms, repeated multi-part
+keyframes, automatic path search, scheduling, gameplay conditions, numeric
+compatibility scoring, Influencer, or mood. Those remain separate creation
+pressures. Move Network v2 is not earned.
+
+## Maintenance / Interaction Vignette v1 — spatial task evidence
+
+The requested production vignette now exists as one real saved-world recipe:
+Mark II approaches an ordinary three-child console composition, stops, turns,
+reaches its status control, fires exactly one `drawplayer.operate` cause, then
+turns, returns and settles. The saved route is only a ten-item list of Move
+IDs; every step and the operation remain explicit author requests. The console
+answers through existing Manaic → Light/Surface receivers. No pathfinding,
+scheduler, InteractionSystem or character controller was added.
+
+| Pressure | Classification | Creation evidence | Workaround/result | Current decision |
+|---|---|---|---|---|
+| World-position semantics | **NEW** | The body must visibly cross 48px of space while a genuine console remains fixed | One bounded `ambient` Motion offset carries all ordinary parts; authored World positions intentionally remain unchanged | Strong pressure, but **not promoted**. The vignette proves visual travel, not the correct contract for persistent locomotion. Early STOP also shows the independent carrier finishing after gait stops. |
+| Persistent orientation | **RECURRING** (Mark II → vignette) | TURN makes a readable pivot but cannot leave Mark II structurally facing the console or home | Fixed authored staging and a side reach preserve visual meaning | **Not promoted.** Repeated pressure is real, but one fixed target does not yet resolve the owning semantics cleanly. |
+| Task sequencing | **NEW** | A ten-beat maintenance task must be performed in order | Saved Move-ID route exposes the intended order; the author advances it manually | Useful without a scheduler. **No automatic sequencing promoted.** |
+| Route usefulness | **NEW** | The author otherwise has to recall approach/stop/turn/reach/return ordering | Choreography Web exposes route, cursor and next explicit request | Move Network v1 is materially useful; route remains guidance, not authority or autoplay. |
+| Interaction requirements | **NEW** | Reach must result in one meaningful target response | A single Scene `drawplayer.operate` event causes one target-positioned Manaic Impulse; existing Light and Surface receivers answer | Sufficient for this task. **No generalized condition or InteractionSystem promoted.** |
+| Interruption | **RECURRING** | ATTENTION/resume, early STOP, turn reversal, early REACH, mid-step CROUCH and interrupted REACH were stressed | Existing phase links reject invalid requests; latest accepted request replaces deterministically; explicit STOP → REACH → operate resumes | Network meaning helps, but visual continuity and the independent travel carrier remain honest pressure. |
+| Compatibility | **RECURRING** | REACH is wrong before arrival; reverse turn is wrong mid-pivot; CROUCH remains rough mid-step | Existing phase-specific INVALID/ROUGH/WORKABLE/CLEAN links express the observed facts | Existing qualitative model remains sufficient; **no numeric scoring promoted.** |
+| Snapping/blending | **RECURRING** | Mid-step CROUCH and interruption still enter from authored clip values | Restrained authored neutral cadence and latest-request replacement | Deterministic and usable, not always smooth. **No blend stack promoted.** |
+| Scene-held visual travel | **NEW; BLOCKING and resolved narrowly** | Approach must finish at the console while a transient gait/gesture can replace independently | Scene now forwards Presentation's existing `slot`/`hold` instruction; the Scene form exposes only the already-supported `ambient`/`transient` slots and final-sample hold | **Promoted only as an authoring/conduction seam.** Presentation still owns sampling and final-value hold; World is never mutated. |
+
+### Post-vignette promotion decisions
+
+- **Numeric compatibility scoring: NO.** Qualitative, phase-aware links remain
+  sufficient and more legible for this real task.
+- **General animation blending: NO.** Rough transitions remain visible, but the
+  task is coherent without another animation owner.
+- **Automatic route scheduling: NO.** Manual route advancement is part of the
+  proven product behavior and kept interruption responsive.
+- **Persistent orientation: NO for promotion now.** This is recurring, stronger
+  pressure, not a resolved semantic contract. A future creation requiring
+  structural facing after a turn must identify the smallest rightful owner.
+- **Generalized interaction conditions: NO.** Phase-aware Move availability plus
+  one explicit semantic operation is sufficient; proximity/facing are not
+  falsely claimed as World truth.
+
+Move Network benefit is now concrete: it makes the task vocabulary, valid
+arrival timing, interruption choices, and manual route position visible while
+leaving Scene and Motion in charge of execution. Its main pain is equally
+concrete: availability can describe when an authored visual performance is
+safe, but it cannot make visual translation into persistent World position,
+retain orientation, cancel an independent ambient carrier, or decide that an
+interaction condition is physically true. Those are separate pressure points,
+not Move Network v2 requirements.
+
+## Two-Station Spatial Continuity v1 — cumulative task evidence
+
+The second task places ordinary Station A and Station B 320px apart and makes
+Mark II travel origin → A → B → centre settle. STOP and ATTENTION interrupt the
+same A → B carrier at different times; explicit resume continues the existing
+Motion playhead from the newly committed current World position. A right-hand
+reach operates A and an independently authored left-hand reach operates B.
+Each explicit operation produces one local Scene → Manaic → Light/Surface
+response. The full task remains a manually advanced fifteen-Move-ID route.
+
+| Pressure | Classification | Creation evidence | Workaround/result | Current decision |
+|---|---|---|---|---|
+| Current runtime spatial position | **RECURRING; BLOCKING** | A second destination must start from A, and early STOP/resume must start from the stopped pixels rather than authored origin | Presentation-only accumulation either resets or leaves an unstoppable carrier; explicit rebase + runtime World delta keeps presented pixels continuous | **EARNED and promoted narrowly:** `SpatialCommitSystem` commits one sampled Motion-slot translation to ordinary runtime entity positions. No continuous locomotion system. |
+| Authored/current/presented distinction | **EARNED inspection need** | During travel all three positions intentionally differ; after commit current/presented agree while authored remains the serialized start | `SpatialCommitSystem.inspect` reports all three plus slot/clip/paused state | Runtime-only and bounded; no transient value enters MapData. |
+| STOP/resume | **RESOLVED for authored carriers** | STOP halfway to A and halfway A → B, plus ATTENTION during A → B | Commit, pause and rebase the existing carrier; explicit matching request resumes the same Motion playhead | No special maintenance code, second clock or animation stack. Paused Motion is not an active Move Network observation. |
+| Persistent facing/orientation | **RECURRING but non-blocking** | A uses a right-facing cue/right reach; B uses a left-facing cue/left reach | Separate authored turn and opposite-side reach performances make both operations visually truthful | **NOT EARNED.** No structural facing state, transform hierarchy or orientation commit was needed. |
+| Route context beyond Move IDs | **OBSERVED, non-blocking** | Repeated STOP has different useful outgoing moves at A/B/settle | The saved route cursor plus contextual travel Move identities provide sufficient author guidance | **NOT EARNED.** No coordinates/destinations enter Move Network; outside a chosen route the author still owns contextual choice. |
+| Operation conditions | **OBSERVED, non-blocking** | REACH/REACH LEFT must not occur during travel or turn | Existing phase-aware movement availability rejects premature operation choreography; operation itself remains an explicit unconditional Scene cause after contact is authored | No generalized gameplay-condition framework promoted. |
+| Blending / phase-continuous replacement | **RECURRING, non-blocking** | Travel gait restarts after STOP/ATTENTION; turn interruption remains visibly discrete | Restrained core rhythm plus deterministic slot replacement | **NOT EARNED.** No blend stack. |
+| Numeric compatibility scoring | **NOT REQUIRED** | Every tested interruption is meaningfully CLEAN/WORKABLE/ROUGH/INVALID | Existing qualitative phase links remain legible | **NOT EARNED.** |
+| Automatic routing | **NOT REQUIRED** | Fifteen-step route, early interruption and explicit recovery all work manually | Author requests every route step; latest valid request remains deterministic | **NOT EARNED.** |
+
+### Two-station ownership decision
+
+```text
+authored Motion clip + existing playhead
+  → Presentation samples current translation
+  → explicit Scene spatial-commit response
+  → SpatialCommitSystem rebases that same slot
+  → disposable runtime World owns the committed entity position
+  → Presentation continues from zero relative offset
+```
+
+Compound still owns arrangement only. Move Network still owns availability
+only. Scene still conducts. `SpatialCommitSystem` has no per-frame update,
+destination, route, facing, speed, collision, path or authored state. It was
+also exercised unchanged on an ordinary Surface entity. Full focused evidence
+is **51/51**; complete browser validation is **1029/1029**.
+
+### Ordinary cargo generality evidence
+
+The non-character cargo module uses the same explicit translation commit on
+three ordinary tagged children. SOURCE → CHECKPOINT is horizontal;
+CHECKPOINT → DESTINATION is vertical. Both legs survive half-travel STOP and
+same-playhead resume, and matching Compound anchor/current entity positions
+advance together without double displacement. STOP still discards the runtime
+World and restores authored MapData byte-identically.
+
+This resolves the remaining generality question: Spatial Commit is not a
+DrawPlayer-only seam. Shared content tags are sufficient to address the cargo
+composition through the existing Scene response shape, so direct Compound
+targeting is only potential authoring convenience, not earned architecture.
+Repeated leg names and handoff events remain understandable authored content;
+destination bookkeeping, rotation/scale commit, path authoring and automatic
+routing remain **NOT EARNED**. Focused evidence is **40/40**; current complete
+browser validation is **1069/1069**.

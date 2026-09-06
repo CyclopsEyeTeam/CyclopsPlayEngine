@@ -1,0 +1,1234 @@
+# Cyclops Play Engine — Architecture
+
+This document describes what Cyclops actually IS, as built, after the
+**Cyclops Integrity v0.1** consolidation pass. It is written against the
+real source in `src/` and the real automated test results in the project's
+own validation scripts — never against an idealized or planned design. Where
+this document and the source ever disagree, the source and its tests win;
+fix this document, not your understanding of the code (see
+`CYCLOPS-HANDOFF.md`'s "what to trust" ordering).
+
+## What Cyclops is
+
+Cyclops Play Engine is a small 2D top-down engine built around one
+discipline: **authoritative gameplay state is simple, and everything visible
+or audible is a separate, non-authoritative EXPRESSION of that state.** The
+World never contains a color, a particle, a sound, or a screen effect — it
+contains positions, states (`'ON'`/`'OFF'`, `'CLOSED'`/`'OPEN'`,
+`'AVAILABLE'`/`'DEPLETED'`, ...), tags, and small components. Everything a
+player sees or hears is computed fresh, every frame or every event, from
+that authoritative truth, by a set of independent EXPRESSION systems that
+never talk to each other directly and never mutate World state.
+
+Cyclops Map is the same engine's own content editor — it authors the exact
+`World`/`Entity`/definition classes the runtime uses (never a converted or
+approximated format), and its PLAY mode runs the exact same systems the
+standalone runtime demo does.
+
+## Rule Zero and the other protected principles
+
+These are restated here, not re-derived — they are the invariants every
+system in this document is built to honor, and `CYCLOPS-HANDOFF.md` repeats
+them as "do not break" items:
+
+- **Rule Zero** — responsiveness is a feature. Input handling and
+  acknowledgment must never wait on any expression system. When a budget
+  must be spent, decoration loses first, in this order: input > world/
+  gameplay > core presentation > motion/depth > light > important audio
+  events > particle quantity > reflection quality > ambient detail.
+- **Rule One** — every visible property is live, recomputed from current
+  state, never cached as "the way it used to look."
+- **Rule Two** — every meaningful expression has structured meaning
+  (Observation), not just pixels/sound with no semantic record.
+- **Depth** — 2D truth, dimensional expression: World positions are 2D;
+  Depth/elevation/shadow are a presentation-time illusion over that truth.
+- **Creative** — author once, use directly: an authored Asset/Definition is
+  consumed as-is at runtime, never converted into a second internal format.
+- **Colour** — identity + influence + expression: a base colour identity is
+  never overwritten, only influenced, and influence composes.
+- **Light** — light changes perception, it does not change what exists.
+- **Particle** — particles are transient expression, never authoritative
+  entities with gameplay identity.
+- **Surface** — a surface describes how visual material responds; it does
+  not duplicate what it reflects.
+- **Reflection** — reflection re-expresses presentation, it does not
+  duplicate World truth (a reflected Player is the real Player's own
+  resolved state, referenced, not rebuilt).
+- **Audio** — sound expresses an occurrence, it does not create the
+  occurrence (Audio never gates gameplay).
+- **Scene** — Scene conducts, the systems perform. Scene binds a cause to
+  systems' own existing trigger APIs; it never reimplements what a system
+  already does.
+- **Integrity** (this milestone) — authored meaning must survive the round
+  trip: AUTHOR → SAVE → RELOAD → PLAY must reproduce what was authored,
+  never a byte-identical requirement, but never a silently-dropped one
+  either.
+
+## Ownership map
+
+**Authoritative Play** (World truth — the only things that are real):
+- `src/world/World.js`, `src/world/Entity.js` — entities, tiles, tags,
+  components, `sceneId`/`sceneDefinition` (Cyclops Scene/Integrity's own
+  small map-level pointers — see below).
+- `src/interaction/`, `src/intent/`, `src/action/`, `src/effects/` —
+  what an entity can be interacted with for, what the player intends, what
+  actually happens, and the resulting World mutation.
+- `src/movement/`, `src/input/` — player movement and raw input →
+  Intent.
+
+**Expression** (never authoritative, always recomputed):
+- `src/presentation/PresentationSystem.js` — the central resolver: combines
+  a content-authored response, Motion, Infinite Colour influence, and Depth
+  into one `PresentationState` per entity per frame/read.
+- `src/art/`, `src/color/` — Cyclops Art's Asset model and Infinite Colour's
+  OKLCH-based composition library.
+- `src/motion/` — MotionClip authoring/registry/playback.
+- `src/eye/` — the optional Mechanical Eye semantic performer. It maps
+  authored source bindings into transient performance presence, resolves the
+  bounded LOOK/BLINK/PUPIL channels, and delegates expression to existing
+  Motion/Presentation. It does not own source meaning, animation data,
+  rendering, or authoritative Eye state.
+- `src/presentation/DepthSystem.js` — draw order, elevation, shadow.
+- `src/presentation/LightSystem.js` — world/screen light influence,
+  lightning/flash transient events.
+- `src/presentation/ParticleSystem.js` — pooled, transient particle
+  emitters/bursts.
+- `src/surface/`, `src/presentation/ReflectionSystem.js` — Surface
+  definitions and the Reflection runtime that re-expresses existing
+  presentation over a reflective Surface, including a bounded planar view
+  derived from current Surface/Camera state. This is also the repository's
+  current Surface/material runtime owner: it can apply one optional temporary
+  per-entity reflectivity contribution without mutating authored/shared state.
+- `src/audio/` — AudioAsset/AudioDefinition/AudioEffect content model,
+  AudioRegistry, and AudioSystem (Web Audio voices/buses).
+
+**Composition**:
+- `src/scene/` — SceneDefinition (authored bindings), SceneRegistry, and
+  SceneSystem (the runtime that binds one CAUSE to several systems'
+  existing APIs).
+
+**Environmental orchestration**:
+- `src/manaic/` — optional authored event→Impulse translation plus spatial
+  routing to explicit response capabilities. Delivery is either legacy
+  instant or a bounded radial time-of-flight instance. Manaic owns arrival
+  timing, not the source event or Particle/Light/Surface response. It retains
+  bounded active/recent inspection state; runtime Impulses are never World or
+  save data.
+
+**Generic runtime value resolution**:
+- `src/influence/ScalarInfluenceTarget.js` owns only identified scalar
+  contribution storage and deterministic additive resolution over a caller-
+  supplied current base. Domains retain property meaning, validation, clamps,
+  timelines, authoring, and cleanup decisions. Influence data is runtime-only.
+
+**Authoring**:
+- `src/map/` — Cyclops Map's own composition root (`main.js`), undo/redo
+  (`CommandHistory.js`/`commands.js`), input (`EditorInput.js`), PLAY/STOP
+  (`PlayMode.js`), and UI (`ui/Palette.js`, `ui/Inspector.js`,
+  `ui/ScenePanel.js`, `ui/Chrome.js`).
+- `src/content/MapSerializer.js`, `src/map/MapStorage.js` — the
+  World ⇄ MapData round trip and its localStorage/file persistence.
+- `src/map/ui/ParticlePanel.js` — a deliberately small authored
+  ParticleDefinition seam. It edits data and invokes a preview callback; all
+  simulation and rendering remain owned by ParticleSystem/CanvasRenderer.
+- `src/map/ui/ManaicPanel.js` — authors the small optional impact rule and
+  delivery mode/speed, and invokes a labelled preview Impulse. It contains no
+  attenuation, wavefront, response, Light, Surface, Particle, or rendering
+  mathematics. Its live trace reads Manaic inspection only.
+- `src/map/ui/EyePerformancePanel.js` — authors optional semantic bindings,
+  performance lifetime, channel, priority, and registered Motion references.
+  Preview injects at the semantic boundary and its trace reads
+  EyePerformanceSystem inspection; the panel contains no animation or
+  conflict-resolution mathematics.
+- `src/content/ContentRegistry.js` and every `src/content/*Seed.js` file —
+  registered, placeable content definitions.
+
+**Meaning**:
+- `src/events/EventBus.js` carries decoupled internal semantic occurrences,
+  including a real Action-produced `world:impact` and Movement-produced
+  `movement:committed`; they remain valid with no expression/Manaic
+  subscriber. Movement alone decides whether a requested semantic move
+  actually committed.
+- `src/observation/ObservationSystem.js` is the observer-facing structured
+  record of meaningful expression. Per-frame response details never become
+  duplicate semantic occurrences.
+
+**Output**:
+- `src/rendering/CanvasRenderer.js`, `src/rendering/Camera.js` — the one
+  place PresentationState/Depth/Light/Particles/Reflection actually become
+  pixels.
+- `src/audio/AudioSystem.js` (also listed under Expression) — the one place
+  a Voice actually reaches the AudioContext destination.
+
+## Primary data flow
+
+```
+Input --> InputSystem --> Intent --> ActionSystem --> Effects --> World mutation
+                                                             |
+                                                             v
+World state -----> PresentationSystem.getState(entity) -----> PresentationState
+   |                    ^        ^        ^        ^
+   |                 Motion   Colour   Depth   content-authored response
+   |
+   +--> DepthSystem (draw order/shadow) --> CanvasRenderer
+   +--> LightSystem (influence) ----------> CanvasRenderer / PresentationState
+   +--> ParticleSystem (transient fx) ----> CanvasRenderer
+   +--> ReflectionSystem (re-expresses the above over a Surface) --> CanvasRenderer
+   +--> AudioSystem (Voices on Web Audio buses) --> speakers
+
+One World mutation / one Scene event
+        |
+        v
+ObservationSystem.emit(one structured record) --> any subscriber (debug UI today; a future Bind observer could be one more)
+
+Scene: content-authored {event, cooldownMs, responses[]} ---triggerEvent(event)---> SceneSystem
+        dispatches each response through the TARGET system's own real, pre-existing API:
+        Light.fireLightning / Particles.triggerBurst / Presentation.fireResponse|playMotion /
+        Reflection.triggerDisturbance / Audio.trigger|startLoop
+
+Action completes Mine --> EventBus `world:impact` (valid with no listener)
+                              |
+                              v optional authored binding
+          ManaicSystem derives one spatial Impulse and owns arrival time
+                         /                         \
+                        v                           v
+          ParticleSystem temporary burst    Light/Surface response APIs
+                        \                           /
+                         +--> current World presentation --> Reflection normally sees it
+
+Direct semantic move --> MovementSystem changes authoritative position
+                              |
+                              v only after real successful arrival
+                EventBus `movement:committed` (valid with no listener)
+                              |
+                              v optional authored binding
+                the same Manaic/response flow above
+
+Semantic event/state --> optional EyePerformanceSystem binding
+                              |
+                              v
+                  present Eye performance instance
+                              |
+                              v per-channel deterministic resolution
+                     LOOK / BLINK / PUPIL winners
+                              |
+                              v
+            existing MotionClip + PresentationSystem --> CanvasRenderer
+```
+
+## The clocks that actually exist
+
+Cyclops does not have one universal clock — it has a small number of real,
+independent ones, and every system above is explicit about which one drives
+it:
+
+1. **Simulation / fixed-step** (`src/engine/GameLoop.js`'s sim tick,
+   `Engine.update`) — World mutation: movement, interaction, effects. This
+   is the only clock authoritative state moves on.
+2. **Presentation / render** (`requestAnimationFrame`, driving
+   `PresentationSystem.update`, `DepthSystem`, `LightSystem`,
+   `ParticleSystem.update`, `ReflectionSystem.update`, `SceneSystem.update`,
+   `EyePerformanceSystem.update`, `AudioSystem.update`, and
+   `CanvasRenderer.renderFrame`) — every
+   EXPRESSION system reads World state fresh on this clock; none of them
+   own a second copy of it.
+3. **AudioContext's own clock** (`context.currentTime`) — AudioSystem
+   schedules voice start/stop/fade times against this clock directly
+   (`_playDefinitionVoice`, `_stopVoice`), not against `performance.now()`,
+   because Web Audio scheduling must be sample-accurate; `AudioSystem.update`
+   on the render clock only re-pans/re-attenuates already-playing world
+   voices.
+4. **Scene's own event/schedule clock** — `SceneSystem.triggerEvent` is
+   event-driven (called by input, a debug key, or another system), not
+   polled; `update(nowMs)` only resets the per-frame event budget. A
+   binding's `cooldownMs` is measured against `performance.now()` at
+   trigger time, not the render clock's frame count, so cooldown behavior
+   doesn't depend on framerate.
+5. **Observation is event-driven, not clocked at all** — `emit()` is called
+   exactly when something meaningful happens; there is no periodic
+   "publish current state" tick, which is what keeps it cheap regardless of
+   subscriber count (a `Set` of callbacks, a bounded ring buffer, nothing
+   more).
+
+Cyclops Map's Edit mode deliberately runs NONE of the gameplay/simulation
+clock (spec: "the editor does not need the entire gameplay simulation
+running continuously while in Edit mode") — only its own small render loop
+for pointer feedback, camera, and the Palette/Inspector/Scene panel's
+editor-only reactive presentation.
+
+## Definition / Instance / (Transient) Expression
+
+Every content system in Cyclops follows the same three-tier pattern:
+
+- **Definition** — authored once, registered by id, shared, and never
+  mutated by anything at runtime (`SurfaceDefinition`, `EmitterDefinition`,
+  `MotionClip`, `AudioDefinition`/`AudioEffect`, `SceneDefinition`,
+  entity `ContentRegistry` definitions).
+- **Instance** — one placed/created use of a Definition, with its own
+  identity, position, and small instance-level overrides
+  (a placed Light's `intensity`/`range`, a placed Surface's
+  `reflectivity`, a Scene binding's authored responses).
+- **(Transient) Expression / Voice** — purely internal runtime bookkeeping
+  that exists only while something is actively happening, and is NEVER
+  exported as authored data: a particle's live position/velocity, an Audio
+  Voice's Web Audio nodes, a Reflection frame's resolved sources, a Scene
+  instance's cooldown timestamps and event trace.
+
+Concretely: `entities.js`'s `light` ContentRegistry definition (Definition)
++ a placed Light entity's `components.light` (Instance, with its own
+`intensity`/`range`/`colorInfluence` — see the round-trip fix below) +
+`LightSystem`'s per-frame resolved light influence for a given receiver
+(Expression, recomputed every frame, never stored). Or: `AudioDefinition`
+`'campfire-crackle'` (Definition) + `AudioSystem`'s currently-playing loop
+Voice for it (Expression — a `GainNode`/`AudioBufferSourceNode` pair that
+exists only while the loop plays, tracked in `AudioSystem._voices`, never
+serialized).
+
+## The AUTHOR → SAVE → RELOAD → PLAY → STOP round-trip contract
+
+`src/content/MapSerializer.js` is the ONE place a live `World` and a plain
+JSON `MapData` meet. The contract, unchanged in shape since Cyclops Map v0.1
+but repaired in substance this milestone:
+
+- `serializeWorld(world)` saves tile kinds, the optional Map-authored
+  `particleDefinitions` asset list, and per entity: its
+  `definition` id, `id`, `position`, `initialState`, and
+  `definition.extractParams?.(entity)` — an OPTIONAL, per-definition hook
+  that captures whatever INSTANCE-level state that definition's `create()`
+  can't invent on its own. `MapSerializer` itself never special-cases any
+  one content type here — the hook is what stays generic.
+- The same MapData document optionally carries `manaicDefinition` and
+  `eyePerformanceDefinition`. These are authored rule documents only. Active
+  Impulses, Eye performance instances, channel winners, source traces, and
+  Motion playheads never serialize.
+- `buildWorldFromMapData(mapData)` rebuilds a fresh `World`+`Player` by
+  installing those normalized authored ParticleDefinitions and calling
+  `definition.create(position, id, params)` for every saved entry. Runtime
+  particle pools, expression ids, spawn timers, and random-stream state never
+  enter MapData. Legacy maps without the optional list load unchanged.
+- **The historical debt this milestone actually repaired**: Cyclops
+  Light's own `entities.js` registration used to (a) never pass `params`
+  through to `create()` at all, and (b) have no `extractParams` — so a
+  placed Light's custom `colorInfluence`/`intensity`/`range`/`depthReach`/
+  `flicker` silently reverted to definition defaults on every SAVE →
+  RELOAD, while position/state happened to survive (they're handled
+  generically, outside `params`). Fixed by threading `params` through
+  `create` and adding a real `extractParams` (see `src/content/entities.js`'s
+  `light` registration) — verified with a real Playwright round-trip test
+  exercising the actual Inspector UI, a real JSON `stringify`/`parse` pass,
+  and a repeated-round-trip drift check (`test_integrity_roundtrip.js`).
+- **The `Infinity` ⇄ `null` edge case**: `JSON.stringify(Infinity)` produces
+  `null`. `LightSystem`'s own `light.depthReach ?? DEFAULT_DEPTH_REACH`
+  pattern (`DEFAULT_DEPTH_REACH = Infinity`) already handles a round-tripped
+  `null` correctly via `??` (which only falls through on `null`/`undefined`,
+  never on `0` or other falsy-but-meaningful values) — verified, not
+  re-fixed, since it was already correct.
+- **What this milestone deliberately did NOT build**: a universal/
+  reflection-based serialization framework, a schema compiler, or an ORM.
+  Every other content system audited this pass (Particles' placed Emitter
+  presets, Surface instances, Scene bindings — see below) was found to
+  already have adequate, deliberately small `extractParams` coverage for
+  the instance-level state Cyclops Map actually lets an author change.
+  Post-freeze creation work closed Audio's placed-instance gap with a small
+  `audioSource` Entity component, registry-backed Inspector fields, and the
+  same `extractParams` round-trip pattern. Audio Definitions/Effects remain
+  code-authored; Map authors their placed use, not waveform internals.
+- **Cyclops Scene bindings now ALSO round-trip** (new this milestone — see
+  the Scene binding authoring section below): `World.sceneDefinition`, an
+  optional plain object, is saved/reloaded by `MapSerializer` exactly like
+  every other authored field, and re-registered into `SceneRegistry` on
+  load so PLAY resolves to the freshly-loaded, author-edited bindings
+  rather than a stale in-memory registry entry.
+
+STOP's own contract is unchanged and re-verified: `PlayMode.stop()` disposes
+every Play-session-only system instance (`world`/`engine`/`presentation`/
+`depth`/`light`/`particles`/`reflection`/`scene`/`audio` all nulled) and
+never writes back into the authored editor World — PLAY always starts from
+a fresh `buildWorldFromMapData(serializeWorld(editorWorld))`, so a Play
+session's own gameplay/runtime mutations (a chopped Tree, a fired Voice, a
+Scene's activated environment) can never contaminate authored data. This is
+proven, not assumed: the current browser validation gates exercise
+byte-identical editor World/MapData before and after Play across Audio,
+campfire, Reflection, compound assets, every later foundation phase, and the
+Eye semantic performer.
+
+## ONE CAUSE → MANY EXPRESSIONS (bind the cause, let systems propagate)
+
+A Scene binding fires ONE named `event` into however many DIRECT
+`responses` are authored for it (`{system, ...opaque per-system fields}`).
+`SceneSystem._dispatchResponse` is the only place a response's `system`
+field is interpreted, and it always calls into that system's own
+already-existing public trigger API — `lightSystem.fireLightning`,
+`particleSystem.triggerBurst`, `presentationSystem.fireResponse`/
+`playMotion`, `reflectionSystem.triggerDisturbance`,
+`audioSystem.trigger`/`startLoop`, or `manaicSystem.triggerImpulse`. For the
+last route Scene supplies only an authored semantic cause, source position and
+requested profile; Manaic still owns Impulse construction, magnitude/radius
+interpretation, propagation, receiver delivery, lifetime and provenance. This
+file never calculates light, never animates, never plays a sound directly, and
+never performs environmental response mathematics.
+
+**Why downstream natural composition beats redundant Scene bindings**: when
+`environment.lightning` fires an authored Light flash, Water's own
+`reflectionTint` response to that flash happens automatically through
+`ReflectionSystem`'s existing `lightSystem.sampleAt` seam — a real,
+already-working consequence of the SAME cause, with ZERO additional Scene
+binding. Living Scene 01's own binding (`src/content/sceneSeed.js`)
+deliberately binds only Light + Motion + Audio directly, and documents in
+its own header why Surface/Reflection is NOT a fourth direct binding. The
+rule of thumb for anyone authoring a new binding: if a system would already
+react on its own once its real inputs (Light, a nearby Particle, a moved
+Entity) change, don't ALSO bind it directly — that's duplicated authority
+over the same consequence, and it's the first thing that goes stale when
+the direct binding's assumptions and the downstream system's actual
+behavior drift apart.
+
+## The semantic / Observation flow
+
+`ObservationSystem.emit(record)` is the ONLY thing that gets to say "this
+meaningful thing happened." A few hard rules, all verified by automated
+tests:
+
+- **One cause, one Observation** — regardless of how many systems a Scene
+  binding fans out to, `SceneSystem.triggerEvent` emits exactly ONE
+  `scene.event` record per fired cause (never one per dispatched response,
+  never one per rendered frame). This milestone added the mandated
+  automated COUNT proof (not just a single-fire example): the original
+  integrity milestone exercised repeated real `SceneSystem` triggers. The
+  current provenance and compound browser gates retain the one-cause route;
+  the historical standalone stress script is not present in this checkout.
+- **Observation stays cheap regardless of subscriber count** —
+  `ObservationSystem` is a `Set` of callbacks plus a small bounded ring
+  buffer (`RECENT_BUFFER_SIZE = 24`); `emit()` does not degrade with zero,
+  one, or several subscribers. The buffer cap remains structural source truth;
+  its historical standalone stress script is not present in this checkout.
+- **Debug info stays out of Observation** — voice counts, particle counts,
+  reflection source counts, dispatch timing, and Scene's own bounded
+  "recent events" trace (`SceneSystem.getRecentEvents`, distinct from
+  `ObservationSystem`) all live in debug-only accessors
+  (`getDebugState()`/`getBudget()` on each system, surfaced by the F3
+  overlay) — never inside an emitted Observation record. This separation
+  was already correctly established by the Scene/Audio milestones; this
+  pass re-verified it (grep-audited every `observationSystem.emit(...)`
+  call site) rather than finding anything to repair.
+- **Event storms stay bounded** — `SceneSystem`'s own
+  `EVENT_BUDGET_PER_FRAME` (16) and re-entrancy guard mean a burst of
+  triggers within one frame deterministically fires up to the budget and
+  blocks the rest (recorded in the debug trace, never silently dropped,
+  never a freeze). The historical standalone storm script is not present in
+  this checkout; current provenance gates cover the visible bounded route.
+
+## Presentation provenance and receptor-ready seams
+
+**"Sightability follows provenance"**: where Cyclops already knows the
+mathematical relationship used to construct an expression, that
+relationship is preserved as a real reference, not flattened into a
+pixel/sample before it is used. The Integrity milestone first documented
+the seams that already existed. Creation-first use after Foundation Freeze
+then exposed one small ownership gap: Reflection could be inspected through
+real references, while Particle and Audio provenance remained trapped
+inside private runtime records. The engine now exposes narrow, opt-in,
+read-only provenance views for those two tracks. **No Cyclops Bind, no Zilo,
+no observer system, no second camera or renderer, and no machine-perception
+frame stream were built**; a future receptor remains a consumer of the
+existing reality, never a justification for touching Rule Zero.
+
+Four concrete, source-verified examples:
+
+1. **An ordinary Entity (a Tree)**: `PresentationSystem.getState(entity, nowMs)`
+   resolves directly from the live `entity` object — its Art asset,
+   Motion, Colour influence, and Depth are all read from real, referenced
+   Definitions, never copied into a second "renderable" shadow object.
+   `CanvasRenderer` consumes that SAME resolved `PresentationState`.
+2. **A reflected Entity (the Player in Water)**: `ReflectionSystem._collectSources`
+   (see `src/presentation/ReflectionSystem.js`) returns `{entity, state, dist}`
+   for each reflected source, where `entity` is a **direct reference to the
+   real `world.getEntity(...)` object** (not a copy, not a second identity)
+   and `state` is the exact same `PresentationSystem.getState()` result
+   ordinary rendering uses. A reflected Player traces back to the real
+   Player with zero pixel analysis and zero second World.
+3. **A ParticleEffect**: every emitter runtime carries `definitionId`,
+   `sourceEntityId`, and `cause`. `ParticleSystem.getEmitterProvenance()`
+   exposes those relationships plus direct references to the normalized
+   emitter Definition and, when present, the real source Entity. The
+   renderer-ready particle record retains the same three provenance keys,
+   so one expression can be traced after simulation without pixel analysis.
+   This deliberately does **not** give individual particles gameplay/global
+   identity (spec: "particles stay cheap").
+4. **An Audio source (the Campfire)**: every `AudioSystem` Voice carries
+   `definitionId` (and, for a layered occurrence, `effectId`/
+   `effectInstanceId`) plus `positionEntityId` when spatial.
+   `AudioSystem.getVoiceProvenance()` exposes those authored identifiers,
+   the normalized Definition, cause, resolved position, and a direct
+   reference to the real position Entity. It deliberately excludes Web
+   Audio nodes and mutable gain/panner implementation state.
+
+**Cost check** (spec: "any provenance-preservation code changes must be
+proven cheap"): the new records are constructed only when a caller invokes
+the provenance methods; ordinary update/render/audio paths allocate no
+observer frames. The particle renderer records add three already-owned
+scalar references, not identities or duplicate state. Validation reads
+provenance before and after runtime counts and proves that inspection changes
+neither particle ownership nor Audio voice ownership. The structured
+Observation check also proves that an existing semantic record is forwarded
+by reference rather than translated into a second reality. See
+`validation/provenance-readiness.html`.
+
+## How to add a new clean-track system (checklist)
+
+1. Give it a `Definition` (authored, registered, immutable) if it has
+   reusable authored content; give placed uses their own `Instance`
+   component on the Entity.
+2. Never let it mutate World truth. Read World/other systems' PUBLIC state;
+   never reach into another system's internals.
+3. Decide its clock explicitly (render? simulation? its own, like
+   AudioContext?) — don't assume "whatever frame it's convenient to update
+   on."
+4. Give it a real public trigger API (`fireX`/`triggerX`) so Scene (or
+   anything else) can bind a cause to it without Scene reimplementing your
+   math.
+5. Add `extractParams`/`create(position, id, params)` to its
+   ContentRegistry definition the moment it gains ANY instance-level
+   authorable state — this is the #1 way round-trip bugs are introduced
+   (see the Light bug this milestone fixed).
+6. Emit Observation records for MEANING only, one per real occurrence —
+   never per frame, never for internal bookkeeping.
+7. Own your own runtime cleanup: if Scene or anything else starts your
+   transient state, accept an `owner` tag and provide a
+   `stopAllForOwner`/equivalent so the starter can cancel you — never
+   assume another system will clean up after you (see Ownership Matrix).
+8. Add a debug accessor (`getDebugState()`/`getBudget()`) rather than
+   folding cost/count info into your Observation records.
+9. If Cyclops Map should let an author edit it, add the SMALLEST Inspector
+   section that makes sense (see `Inspector.js`'s `LIGHT_FIELDS`/
+   `SURFACE_FIELDS` pattern) and route every edit through the EXISTING
+   `CommandHistory` — never a parallel undo mechanism (see
+   `commands.js`'s `SetComponentPropertyCommand`, generalized this
+   milestone specifically so the next system doesn't need its own
+   near-duplicate Command class).
+10. Write a round-trip test with a NON-DEFAULT authored value, not just
+    defaults — a defaults-only test cannot detect a lossy `extractParams`.
+
+## Anti-patterns (do not do these)
+
+- Do not make Scene render, animate, or calculate anything itself — it
+  only calls other systems' existing APIs.
+- Do not make Reflection duplicate World entities — it references the real
+  ones.
+- Do not make Particles full Entities with gameplay identity or
+  interaction capability.
+- Do not make Audio authoritative — a missing/failed Audio effect must
+  never block or change gameplay.
+- Do not emit a semantic Observation per frame, per dispatched response, or
+  per internal implementation step — one per real occurrence.
+- Do not serialize runtime/transient expression state (a Voice, a live
+  particle, a resolved reflection frame, Scene's cooldown timestamps) —
+  only authored intent.
+- Do not block input for decoration — see Rule Zero's priority order.
+- Do not build a second undo/redo mechanism for a new Cyclops Map authoring
+  surface — extend `commands.js`/reuse `CommandHistory`.
+- Do not populate an authoring dropdown from a hand-typed list when a real
+  registry (`list*()`) already exists — see `ScenePanel.js`'s system/effect
+  dropdowns, all sourced from `RESPONSE_SYSTEMS`/`listEmitterDefinitions`/
+  `listMotionClips`/`listAudioTargets`.
+- Do not silently swap a stale/missing authored reference to some other
+  real value in an authoring UI — show it as missing (see `ScenePanel.js`'s
+  "⚠ not found" option handling).
+
+## Cyclops Scene binding authoring (this milestone's one authoring addition)
+
+`src/map/ui/ScenePanel.js` is Cyclops Map's new Scene panel — a small,
+structured form, deliberately NOT a node graph/Blueprint/scripting IDE. It
+edits the exact same `{event, cooldownMs, responses[]}` shape
+`SceneDefinition.js` already normalizes and `SceneSystem.js` already
+dispatches; it never invents a second binding format.
+
+- **Where the data lives**: `World.sceneDefinition` — an optional, plain,
+  JSON-safe object, this specific Map's own authored override of a
+  registered Scene's bindings. `MapSerializer` saves/reloads it exactly
+  like every other authored field; on load, it is re-registered into
+  `SceneRegistry` so PLAY (and the panel itself) resolve to the freshest
+  authored version.
+- **One undo-worthy command, reused for every edit**: `commands.js`'s
+  `SetSceneDefinitionCommand` snapshots the WHOLE `SceneDefinition` per
+  finished edit (a field commit, an add, a remove) — the same "one
+  committed command per finished user action" discipline every other
+  Cyclops Map command already follows, just applied to a structure too
+  nested to cleanly decompose into per-field commands. It runs through
+  Cyclops Map's OWN existing `CommandHistory` — there is no
+  `SceneBindingUndo`.
+- **Registry-driven, never hardcoded**: the "system" dropdown comes from
+  `SceneSystem.RESPONSE_SYSTEMS` (exported from the SAME file whose
+  dispatch `switch` defines real capability, so it cannot silently drift);
+  the "effect/definition" dropdown per system comes from
+  `listEmitterDefinitions()`/`listMotionClips()`/`listAudioTargets()`.
+  Light's own effect list is a genuine one-entry list (`'lightning-flash'`)
+  because that really is the only effect `_dispatchLight` recognizes in
+  v0.1 — not a stand-in hardcode.
+- **Missing references are shown, never silently swapped**: if an authored
+  response's effect/definition id doesn't match anything currently
+  registered, the dropdown shows it as a distinct "⚠ ... (not found)"
+  option, selected — never silently defaulting to some other real entry.
+- **Live preview**: editing happens in Edit mode (the panel is disabled
+  during PLAY, same discipline as the Inspector); because `PlayMode.start()`
+  always rebuilds its World fresh from the CURRENT editor state
+  (`serializeWorld` → `buildWorldFromMapData`), an edited binding is
+  already live the next time PLAY is pressed. The panel's own "Trigger"
+  button fires the event against the REAL running `SceneSystem`
+  (`playMode.scene`) for instant feedback without leaving Play mode.
+- **A found-and-fixed bug along the way**: the Inspector's (and now
+  ScenePanel's) "commit on native `change`, undo via `CommandHistory`"
+  discipline had a real, reproducible bug — undoing two back-to-back field
+  edits on the same entity only reverted one of them. Root cause: a
+  focused number input still has the BROWSER'S OWN pending native `change`
+  tracking even after a synthetic `dispatchEvent('change')` already
+  committed that value; rebuilding the Inspector DOM on undo (to refresh
+  displayed values) implicitly blurs that field, which fires the browser's
+  delayed native `change` AFTER the model was already reverted, silently
+  re-committing the just-undone value. Fixed by flushing (blurring) any
+  focused field BEFORE performing the mutation, not after — see
+  `Inspector.js`/`ScenePanel.js`'s `flushPendingEdits()` and `main.js`'s
+  `doUndo`/`doRedo`. Covered by `test_integrity_roundtrip.js`.
+
+## ZiloPlayer as the final evolving product
+
+`zilo.html` is directly descended from the original working DrawPlayer
+document, not a newly designed shell. Its class/ID structure and the base of
+`zilo-style.css` come from that source, so the three-column composition,
+recessed display, matte/acid language, responsive behavior, and interaction
+placement remain implementation truth. Only explicit Zilo changes sit on top:
+product naming, RANDOM, honest VIBE, presentation, and fullscreen.
+
+Product behavior was migrated behind those original selectors into
+`ZiloLibrary`, `ZiloShuffle`, `ZiloVibeContinuityMemory`,
+`ZiloProductMemory`, and `main.js`. These own local playback, transport,
+traversal, likes/history, continuity evidence, preferences, and fullscreen.
+
+Zilo Session Flow v1 remains inside that product boundary. `main.js` owns one
+bounded runtime record of genuine PLAYING/PAUSED/COMPLETED/SKIPPED outcomes and
+the frozen DIRECT/PREVIOUS/NEXT/FAIR/RANDOM/VIBE cause for each play. The
+Recent / Now / Possible Next UI is only a projection of that record. FAIR and
+VIBE expose read-only previews; RANDOM correctly exposes no future choice.
+Preview cannot commit traversal, increment play counts, or mutate continuity
+evidence. Mode changes therefore affect future selection only.
+
+The user-confirmed richer DrawPlayer centre display is now source-preserved in
+`src/zilo/drawplayer-source/`. Its former product-control head is excluded, but
+its logical room, geometry, light, reflective surfaces, movement, colour,
+pointer response, display phrases, and audio-reactive rendering are the one
+visible canvas implementation. A tiny adapter gives it the existing audio
+element, track identity, and on/off lifecycle. This is an incremental
+source-preservation boundary: it does not pretend that the large historical
+display runtime has already been rewritten into current Cyclops systems.
+
+`src/zilo/ZiloCyclopsDisplay.js` remains the current semantic owner on a
+detached canvas, but its selected authored mechanism is now a real input to the
+visible composition. `CanvasRenderer` can optionally produce a transparent,
+tile-free frame; the Zilo instance withholds its duplicate room picture through
+existing Presentation presence and the recovered DrawPlayer renderer composites
+the finished mechanism pixels inside its `WORLD_CONTENT` layer. The same World,
+three registered CompoundDefinitions, Scene/Motion/Eye semantics, promoted
+presentation owners, MapData interchange, and clean Stop/restart path remain.
+
+The boundary is deliberately narrow:
+
+```
+Zilo library / browser playback / traversal intent
+        ├── session VIBE continuity memory (observed evidence only)
+        │       └── bounded decision provenance → track transition
+        ├── session flow (genuine media outcomes + frozen selection cause)
+        │       └── Recent / Now / truthful uncommitted Possible Next
+        ├── library arrival record (session-local product truth)
+        │       └── available → selected → loaded → playing → outcome
+        ├── VIBE attention mapping (genuine product state only)
+        │       └── existing Eye LOOK / BLINK / PUPIL → Motion
+        ├── one audio element + track/display lifecycle
+        │       ↓
+        │   source-backed DrawPlayer renderer → visible 987 × 610 logical display
+        │       └── measured overall/low/mid/high snapshot (one existing graph)
+        │                       ↓
+        │               Zilo audio-expression bridge
+        │
+        └── genuine media/mode/audio-expression event
+                ↓
+            ZiloCyclopsDisplay
+                ↓
+            CompoundInstance + authored room + promoted system output
+                ↓ transparent CanvasRenderer receptor
+            source display `WORLD_CONTENT` composition
+```
+
+Zilo product code never draws the room or inspects compound child counts. The
+source-backed renderer owns its recovered display calculations and receives an
+already-rendered transparent Cyclops frame containing the authored room plus
+only the selected mechanism. Living Display v2 uses the same receptor first
+proved by the mechanism-only slice; it changes placement blending from additive
+screen to source-over so dark resolved Surfaces can form a physical recess. The
+receptor still interprets no entity, material, Light, Reflection, Motion,
+Particle, or colour meaning. A mode change selects a named compound and enters
+its existing SceneDefinition. The generic sustained `withheld` presentation
+response remains the mechanism-presence allocation seam; systems consume
+resolved visibility without mutating or serializing World truth. Transparent,
+tile-free CanvasRenderer output is still the only creation-earned renderer
+option and adds no product-specific drawing or subsystem interpretation.
+
+DrawPlayer display → Cyclops Migration Proof v1 promotes exactly one visual
+responsibility through that receptor: the embedded ceiling point field. Four
+ordinary `ceiling-point` entities now provide authored placement/depth,
+structured Infinite Colour, and tiny Point Lights; selected points receive
+measured high detail through the existing EventBus → Manaic → Influence/Light
+route. The shipping source renderer no longer draws its procedural star field.
+The explicit `drawplayerReference=ceiling-stars` comparison route restores the
+historical owner while withholding the four Cyclops points, so either path has
+one owner and comparison state never enters World, MapData, or product memory.
+Every other recovered display responsibility remains source-owned.
+
+DrawPlayer Display Migration Pass 2 applies the same boundary to one isolated
+overlap: the floor/ceiling horizon bridge. The shipping source render plan no
+longer calls `drawHorizonBridge`; one existing authored `horizon-bridge` entity
+is the production owner. Its renderable/Surface state preserves the 987 × 610
+span, depth, opacity, and structured Infinite Colour identity. One restrained
+Point Light and existing Manaic bindings let measured structure and track
+HANDOFF/ARRIVE meaning reach it without moving light, colour, transition, or
+rendering interpretation into Zilo or the recovered source renderer.
+
+`drawplayerReference=horizon-bridge` is a mutually exclusive A/B path: it
+restores the historical draw call and withholds the Cyclops entity (therefore
+also its light contribution). Shipping does the inverse. Comparison state is
+runtime-only, so MapData and product memory retain no migration switch. No new
+system, renderer path, event family, or generalized migration framework was
+created; all remaining ledger responsibilities retain their previous owner.
+
+DrawPlayer Display Migration Pass 3 promotes the next isolated overlap: the
+historical ambient-floor colour field. Shipping no longer calls
+`drawAmbientFloorHue`. Existing authored floor/threshold entities receive one
+named sustained presentation response, while two invisible ordinary Point
+Lights at the lower room flanks supply restrained spatial colour. Existing
+measured presence and track HANDOFF/ARRIVE events reach those lights through
+Manaic; LightSystem retains falloff and colour ownership, and CanvasRenderer
+only consumes the resolved result.
+
+`drawplayerReference=ambient-floor` restores only the preserved historical
+field and withholds both the Cyclops response and sources. Shipping reverses
+that choice, comparison state never persists, save/reload reconstructs the
+authored response through entity definitions, and Stop/restart restores the
+single owner with byte-identical World truth. No floor renderer, transition
+path, colour calculation, or new foundation seam was added.
+
+DrawPlayer Display Migration Pass 4 promotes the isolated historical
+edge-vibrance layer. Shipping no longer calls `drawEdgeVibrance`. Four existing
+room fixtures—the ceiling rail, both uprights, and the threshold line—carry one
+named sustained Presentation response, structured Infinite Colour, and a very
+small ordinary Point Light each. Only the existing broad measured-presence
+Impulse kind is authored on them; LightSystem owns spatial response and
+CanvasRenderer consumes the resolved result.
+
+`drawplayerReference=edge-vibrance` restores only the preserved historical
+layer while applying `withheld` to those four Cyclops owners. Shipping reverses
+that selection. This keeps A/B mutually exclusive, leaves the recovered
+projection and every other historical render-plan entry untouched, and does
+not serialize comparison or response runtime. Quiet and AMBIENT-fullscreen
+inspection preserve the enclosure role without a new edge renderer, per-band
+analysis, transition timeline, or foundation seam.
+
+DrawPlayer Display Migration Pass 5 promotes the newly isolated ambient
+side-colour field. Shipping no longer calls `drawAmbientSideHue`. The two
+existing side Surfaces carry one named structured-colour Presentation response,
+while two invisible authored upper-flank fixtures contribute restrained Point
+Lights. Genuine measured presence may lift those sources through Manaic;
+LightSystem owns falloff and colour reception, Surface owns material meaning,
+and CanvasRenderer consumes the resolved result.
+
+`drawplayerReference=side-ambience` restores only the preserved historical
+field, disables the two Surface responses, and withholds the two dedicated
+Light sources. Shipping reverses the selection. Quiet/windowed and
+AMBIENT-fullscreen comparison preserves the broad left/right enclosure role
+with slightly calmer output. The route is transient; save/reload reconstructs
+authored state and Stop/restart restores one owner without changing MapData.
+
+DrawPlayer Display Migration Pass 6 promotes exactly the passive atmospheric
+enclosure. Shipping no longer calls `drawPassiveMusicAtmosphere`; the existing
+ambient Light and bounded room-mote Emitter are the single owner through
+Presentation, Manaic, LightSystem, ParticleSystem, structured Infinite Colour,
+and CanvasRenderer. No historical gradient or band calculation moved into
+Cyclops.
+
+`drawplayerReference=passive-atmosphere` restores only the preserved source
+layer and withholds exactly those two Cyclops entities. Shipping reverses that
+selection. The resulting atmosphere is slightly calmer but retains passive
+enclosure, depth, quiet settling, and sparse motion. Comparison state and
+particle runtime never serialize. The adjacent opaque backdrop remains
+DrawPlayer-owned: the current flattened Cyclops canvas is composited after
+historical foreground work, so an opaque replacement would overpaint it. That
+is an observed coupling pressure, not a new compositor architecture.
+
+DrawPlayer Display Migration Pass 7 reaches the present migration frontier.
+The one attempted responsibility, `logicalRenderPlan.particles` →
+`drawParticleField`, remains DrawPlayer-owned. Its render entry is isolatable,
+but its role is a coupled visual contract: historical FIELD-lane participation,
+formation spread, perspective approach, projected tails, and measured
+per-particle colour/scale. ParticleSystem already owns ordinary bounded
+particle simulation and CanvasRenderer owns its rendering; neither owns the
+source composition or a projected-trail primitive. Existing ambient motes and
+detail glints therefore cannot provide source-backed parity, and adding the
+missing semantics solely to continue migration would violate creation-first.
+No alternate owner or dormant A/B path was added. This is classified as
+AUTHORING/CAPABILITY plus composition COUPLING pressure, not a promoted
+architecture item.
+
+Zilo Presence Choreography v1 authors three subtle compound homes within this
+same room: FAIR at `(304,176)`, RANDOM at `(336,176)`, and VIBE at `(320,170)`.
+All three CompoundInstances remain Available as ordinary World entities. The
+selected one becomes Present; playback may make it focal; unselected mechanisms
+are withheld through the existing Presentation response. A mode request changes
+product and Scene authority immediately, then uses only two replaceable timers:
+the incoming mechanism is revealed after 90 ms and the settling mechanism is
+withheld after 260 ms. A generation token makes rapid replacement latest-wins
+and explicitly returns a superseded, never-revealed arrival to `withheld`.
+
+The status names `arriving`, `resting`, `focal`, `settling`, and `withheld` are
+inspection/composition language, not a new state owner. Scene/Motion performs
+the mechanism vocabulary; Presentation resolves visibility; Light and
+Reflection consume that resolved result. The Eye may use its existing
+focus-left/focus-right LOOK clips to acknowledge FAIR/RANDOM homes. Track
+Transition Performance remains semantically separate and never initiates a
+mode handoff. The 24-entry trace and both timers are runtime-only and are
+cleared on Stop; authored World/MapData does not contain presence state.
+
+Library Presence & Track Arrival v1 remains product integration, not another
+Cyclops system. ZiloPlayer owns a bounded arrival record with the actual local
+track key, frozen selection reason, selected/loaded/playing timestamps, session
+history link, listening outcome, measured-path snapshot after genuine playback,
+and the existing VIBE evidence summary. AVAILABLE is library membership;
+SELECTED changes the product's current identity; LOADED follows assignment to
+the media element; PLAYING exists only after the browser's real `playing`
+event. PAUSED, COMPLETED, and SKIPPED update that same arrival. Rapid selection
+before a genuine play is REPLACED, never misreported as a skip.
+
+The source-backed display receives distinct selection/load/play signals and the
+existing shell relates the current Library row to Now Playing with restrained
+state accents. Only genuine playing emits an authored
+`zilo:track-arrival.playing` impulse: existing Manaic routes it to the ambient
+Light and floor Surface, and Reflection reads the resolved surface response.
+No arrival renderer, particles, loading scene, fabricated audio values, or
+metadata drawing exists. Search and intake change only Library availability;
+they do not reset current presentation. Prior listening is exposed as factual
+inspection (`known-through-listening` or `insufficient-evidence`) but creates no
+theme, ranking, colour, or inferred musical identity. The 24-record/16-phase
+trace is runtime-only and never enters authored World/MapData.
+
+Zilo Direct Presence v1 is another product composition over existing owners,
+not a new input domain. The recovered DrawPlayer display already listens for
+pointer entry/movement/leave and owns the authoritative contain-fit projection.
+It publishes one read-only sample containing display-local pixels and the
+resulting 987 × 610 logical point. `ZiloCyclopsDisplay` passes that logical point
+through its existing `Camera.screenToWorld`, then may request one semantic Eye
+LOOK state only while VIBE is Present.
+
+The request is deliberately sparse: 240 ms entry delay, 92 logical-pixel
+movement threshold, 720 ms reacquisition cadence, and 760 ms self-settle. Its
+LOOK priority 46 is higher than calm VIBE listening (40) but lower than
+CONSIDERING/FOUND/UNCERTAIN (72+). Track transition phases clear the request
+and create a bounded 560 ms semantic hold; audio continues independently in its
+own channels. FAIR/RANDOM, Manaic, Light, Surface, Reflection, and Particles
+receive no pointer mapping. The 24-entry provenance trace and timers are
+transient, Stop-cleared, and never enter authored MapData.
+
+Zilo Durable Memory & Resume v1 sits entirely on the product side of this
+boundary. `ZiloProductMemory` owns one local JSON record with schema
+`ZILO_DURABLE_PRODUCT_MEMORY_V1`, explicit version 1, and bounded tracks/history.
+It may retain explicit preferences, path/name + size + modified-time identity,
+likes, genuine playback outcomes, FAIR counts by identity, and factual VIBE
+evidence. It owns no media: `File` objects, object URLs, file permissions,
+playback position, and media-element state remain current-access/runtime truth.
+On restart the Library is empty and the display dormant; an exact re-import
+creates fresh access and reconnects evidence without autoplay. Similar titles
+do not reconnect. The prior preference key is a one-off compatibility input;
+malformed or unsupported state falls back to defaults.
+
+The durable record cannot carry active audio values, transition/arrival state,
+VIBE decisions, Eye winners, pointer presence, Manaic/Particle/Light response,
+or runtime presentation. An unfinished play is normalized only to a factual
+`INTERRUPTED` history outcome. The recovered display's independent
+`drawplayer.zilo.v1` visual cache is unchanged. Neither product store is an
+authored World/MapData serializer.
+
+Zilo Track Identity v1 remains on the same product side. `ZiloTrackIdentity`
+uses the exact collision-safe local key as a deterministic seed for one of two
+authored spatial arrangements. An unheard/currently under-sampled track keeps
+the neutral room. At eight genuine samples, the existing factual
+overall/low/mid/high summary may select balanced, low, mid, or high authored
+response data without assigning musical semantics. The product selects only a
+response name; PresentationSystem resolves brightness and structured Infinite
+Colour, while LightSystem and Surface/Reflection remain the existing consumers.
+Transition SETTLE clears the outgoing response and ARRIVE commits the prepared
+incoming one. Presentation winners are transient; only the pre-existing factual
+signature may survive in durable Zilo memory. Stop/reset clears all active
+identity response state and exact reconnection deterministically recomputes it.
+
+Zilo Environmental Memory v1 is a creation-local composition over that same
+boundary, not another memory or rendering system. At transition SETTLE, a
+genuinely played outgoing track with at least eight measured samples may fire
+one of eight faint, authored timed responses. Only the room ambient/left/right
+Lights and floor/threshold Surfaces receive it. PresentationSystem owns the
+1.8-second decay; Infinite Colour, Light, Surface, Reflection, and
+CanvasRenderer consume the ordinary resolved state. Current Track Identity and
+the incoming genuine measured signal remain separate and authoritative.
+
+Rapid replacement earned one small general seam:
+`PresentationSystem.clearResponse(entityId, name)` removes only that named
+sustained/timed entry without touching unrelated presentation. Zilo clears the
+previous trace before firing the latest, so active capacity is one; the
+inspection trail is capped at 12. No Eye state, mechanism winner, audio value,
+particle burst, or traversal decision is retained. Natural expiry, Stop,
+restart, and Map reload return to authored neutral truth, and neither durable
+product memory nor MapData carries the trace.
+
+Zilo AMBIENT Surround Reception v1 closes the product's outer-presentation
+ownership gap without making browser chrome a second renderer. After
+Presentation, Infinite Colour, Light, Surface, Reflection, Motion, Scene, and
+the current presence allocation have resolved the Cyclops frame,
+`ZiloCyclopsDisplay` samples only the genuinely presented room ceiling, floor,
+mechanism accent, and already-resolved Light output. It publishes three
+pixel-ready hues, one clamped presence scalar, active/settled state, and concise
+provenance. World, entities, compound children, raw colour recipes, receiver
+arrays, raw audio, and render internals do not cross the boundary.
+
+`ZiloAmbientSurroundReceptor` is product code. It knows the selected
+CLEAN/DEPTH/AMBIENT preference and the existing four DrawPlayer edge variables;
+it performs no colour or light interpretation. Only AMBIENT applies a valid
+active descriptor. CLEAN and DEPTH remove every dynamic variable. Publication
+is cadence- and material-change-bounded, producer/receptor histories are capped,
+and Stop sends a zero settled descriptor before clearing runtime history. No
+descriptor or receptor state can enter World, MapData, or durable Zilo memory.
+
+Track Identity and Environmental Memory therefore need no product-specific
+edge mappings: their ordinary resolved room contribution naturally appears in
+the descriptor. Track-transition changes are received from the changing world,
+not replayed through an independent CSS timeline. Fullscreen uses the same
+descriptor only in otherwise-unused surrounding space; the authored 987 × 610
+logical display and contain-fit projection remain authoritative.
+
+The v2 room itself is content: ordinary registered backplane, side, circular
+recess, floor, and threshold Surfaces; fixtures positioned into background,
+midground, and foreground; one ambient, three bounded room Point Lights, four
+tiny ceiling Point Lights, one restrained horizon Point Light, and one 20-slot
+continuous emitter. ReflectionSystem
+resolves rough low-opacity floor/
+threshold response and ordinary material response for vertical sides, which do
+not opt into the current horizontal image-flip path. Only the ambient Light is
+eligible for measured broad presence. Save/reload reconstructs the same entries
+through MapSerializer; Stop clears only system-owned expression.
+
+Loading a track has no play meaning. The browser's `playing` signal records one
+session traversal and history entry, then drives the selected mechanism through
+existing Scene/Motion or Eye semantic performance. The recovered source display
+already owns a real Web Audio graph. Its measured overall/low/mid/high values
+leave that graph only as one cached, bounded, attack/release-smoothed snapshot.
+A creation-local bridge emits cadence-bounded body/detail meaning; existing
+Manaic, Influence/Light, Particle, Scene/Motion, and Eye owners decide the
+visible expression and retain receiver/winner provenance. There is no second
+analyser, fake tempo, mood, energy label, or second semantic system. Stopping discards presentation,
+Scene, Eye, Particle, Light, and Reflection runtime state while the serialized
+World remains byte-identical.
+
+VIBE Continuity Memory v1 is deliberately outside Cyclops World. ZiloPlayer
+records only genuine playback starts, completions, interrupted departures,
+session likes, successful previous→next playback, recent path, and rolling
+overall/low/mid/high averages from the same cached measured signal. Its compact
+deterministic score can prefer prior successful continuity, good completion
+outcomes, a modest like, and close measured profiles. Without discriminating
+evidence it explicitly falls back to forward library order. Current/recent
+tracks are withheld and ties follow forward order; FAIR and RANDOM are
+unchanged. Decisions, candidates, histories, and per-track samples are bounded.
+The selected evidence snapshot crosses only the existing track-transition and
+Eye presentation seams. Factual per-track outcomes/transitions/four-band
+summaries may be exported by ZiloPlayer's durable product memory; active play,
+pending departure, and decisions remain session-only. Nothing enters MapData.
+
+VIBE Attention Performance v1 stays in the same product adapter. ZiloPlayer
+names the factual attention condition—IDLE, LISTENING, CONSIDERING, FOUND,
+UNCERTAIN, or HANDOFF—and submits an authored semantic input. The existing
+EyePerformanceSystem resolves its normal LOOK/BLINK/PUPIL channels; Scene and
+Presentation/Motion perform the existing neutral/open/close/focus clips. A
+playback signal is required for LISTENING, the VIBE candidate request causes
+CONSIDERING, real decision confidence distinguishes FOUND from honest fallback,
+and Track Transition Performance supplies HANDOFF/arrival. Pause, direct or
+Previous replacement, mode change, and Stop use existing reset/retrigger rules
+to prevent stale performance. No Eye state enters World, MapData, or continuity
+selection, and Observation's existing 24-entry ring is the only history.
+
+When complete authored MapData is loaded, the same boundary also carries the
+optional Eye semantic definition. `ZiloCyclopsDisplay` constructs the same
+EyePerformanceSystem used by Map PLAY over the same EventBus, ordinary Eye
+children, Motion registry, and PresentationSystem. Zilo adds no alternate
+channel resolver and no Eye-specific drawing path.
+
+The CLEAN/DEPTH/AMBIENT levels remain shell presentation only. CSS may present
+the canvas as a more physical object, but the canvas's authored resolution
+remains 987 × 610 in windowed, resized, and fullscreen contexts. The one
+AMBIENT receptor is strictly world-to-chrome and resolved/read-only; no chrome
+state can influence Cyclops.
+
+## Ownership matrix (who starts it / who owns its lifetime / who stops it)
+
+| Transient state | Started by | Owned/tracked by | Stopped by |
+|---|---|---|---|
+| A pending semantic movement commit | Direct Move Intent asks Movement to move with commit metadata | `MovementSystem`, until successful arrival; recent completed commits are bounded to 16 for inspection | Successful publication consumes it; stop/blocked/cancelled movement removes it; session reset/discard clears the owner |
+| An Eye semantic performance instance/channel winner | A real EventBus binding or explicitly labelled preview/state input | `EyePerformanceSystem`; PresentationSystem owns only the resulting bounded Motion slot | Event duration expiry, source-state removal, retrigger replacement, invalid safe-skip, `EyePerformanceSystem.reset()`/`dispose()`, or session discard |
+| A Scene-triggered AudioEffect Voice | `SceneSystem._dispatchAudio` | `AudioSystem._voices`, tagged `owner: sceneInstance` | `SceneSystem.exit()`/`reset()` → `audioSystem.stopAllForOwner(instance)` |
+| A Scene environment ambient loop | `SceneSystem._applyEnvironment` (on enter) | `AudioSystem._voices` + `_activeLoopsByKey`, tagged by owner | Same `stopAllForOwner` call on exit |
+| A local (non-Scene) one-shot Voice (e.g. Tree impact) | `PresentationSystem`'s own `visual.audio` response dispatch | `AudioSystem._voices`, untagged/global owner | Plays to completion, or stolen under voice-budget pressure |
+| A Scene-triggered particle burst | `SceneSystem._dispatchParticles` → `particleSystem.triggerBurst` | `ParticleSystem._burstRuntimes` | Self-expires (`burstFired && activeCount===0`); never Scene's job to track |
+| A Scene-triggered Manaic Impulse | `SceneSystem._dispatchManaic` → `manaicSystem.triggerImpulse` with truthful cause/position/profile | `ManaicSystem` bounded recent/propagating records; existing Particle/Light/Surface owners receive independently | Normal propagation completion, `ManaicSystem.reset()`/`dispose()`, or Play-session discard; never persisted |
+| A continuous placed Emitter | Its own placed Entity + `ParticleSystem` reading `entity.state` | `ParticleSystem._placedRuntimes`, keyed by `sourceEntityId` | Entity's own `state` toggled `'OFF'`, or the runtime World being discarded on STOP |
+| A Manaic Impulse inspection record | One matching real EventBus occurrence, or an explicitly labelled editor preview | `ManaicSystem` bounded recent trace | `ManaicSystem.reset()`/`dispose()` or Play-session discard; never persisted |
+| A propagating Manaic Impulse | An authored propagating profile translates one source occurrence | `ManaicSystem` bounded active list plus snapshotted static arrival geometry/delivery flags | Completes at max radius, deterministic drop-new at cap, or `reset()`/`dispose()` on Stop; never persisted |
+| A Manaic Particle response | `ManaicSystem` calls `ParticleSystem.respondToManaicImpulse` | `ParticleSystem` temporary burst runtime; authored definition is unchanged | Normal particle expiry or `ParticleSystem.reset()` |
+| A Manaic Light response | `ManaicSystem` calls an opted-in Light's response API | Light owns pulse time/meaning and feeds its current scalar into a per-Light `ScalarInfluenceTarget` | Light-owned decay removes the identified contribution; `LightSystem.reset()` or session discard clears the target |
+| A Manaic Surface response | `ManaicSystem` calls an opted-in Surface's response API | Surface/Reflection owns pulse time/meaning and feeds its current scalar into a per-Surface `ScalarInfluenceTarget` | Surface-owned decay removes the identified contribution; `ReflectionSystem.reset()` or session discard clears the target |
+| A Reflection frame's resolved sources | `ReflectionSystem.update()` (every render frame) | `ReflectionSystem._lastFrame` (recomputed, replaced wholesale each frame) | Nothing to "stop" — it's recomputed, never accumulated |
+| A Scene binding's cooldown timestamp | First successful `triggerEvent` for that binding | `SceneSystem.instance.cooldowns` (a `Map`, keyed by the binding object) | Discarded wholesale on `exit()`/`reset()` — never persisted |
+| A Play session's whole system stack | `PlayMode.start()` | `PlayMode`'s own fields (`this.world`/`this.audio`/etc.) | `PlayMode.stop()` — every field explicitly disposed/nulled |
+| A Zilo VIBE listening observation/decision | Genuine browser playback, completion/departure, like, measured sample, or VIBE request | `ZiloVibeContinuityMemory`; bounded factual track evidence plus session-only active/decision provenance | Zilo product memory may restore factual evidence by exact track identity; active/pending/decisions restart clean; never persisted to MapData |
+| A Zilo current-track identity presentation | Current track preparation plus sufficient genuine four-band evidence; committed only at arrival | `ZiloTrackIdentity` owns the transient authored-choice record; Presentation/Infinite Colour/Light/Surface/Reflection own the selected visible response | Transition settle, display Stop/reset, or replacement clears it; exact re-import may recompute it from durable factual evidence; never persisted to World/MapData |
+| A Zilo recent environmental trace | Transition SETTLE after genuine playback of a sufficiently measured outgoing track | One named, timed Presentation response across three ordinary Lights and two Surfaces; `ZiloCyclopsDisplay` retains at most 12 causal inspection records | 1.8-second decay, latest-wins named-response replacement, display Stop/restart, or Map reload; never durable product memory or World/MapData |
+| A Zilo listening/history record | Genuine browser `playing`, `pause`, `ended`, or a real replacement after playback began | Zilo product state in `main.js`; at most 30 entries with immutable selection reason | Clear History removes it; product restart restores only finalized outcomes, normalizing an unfinished play to `INTERRUPTED`; never World/MapData |
+| Zilo durable product memory | Explicit preference change or genuine track import/like/playback evidence | `ZiloProductMemory`; one bounded versioned local JSON record | Missing/corrupt/unsupported data defaults safely; no media access or runtime presentation is restored; never Cyclops World/MapData |
+
+The compound proof and Perceptable-facing showcase are content through this
+matrix, not new rows. Their checked-in MapData composes existing owners. Play
+Stop explicitly calls the existing Manaic, Particle, Light, Reflection, and
+Presentation cleanup seams before discarding the runtime clone; no showcase
+or compound object owns transient response state.
+
+The worked example the spec itself calls out — Scene triggers an
+AudioEffect, Audio owns the resulting Voices' runtime lifetime, Scene exit
+provides owner-based cancellation, Audio performs the actual node
+stop/disconnect — is the `SceneSystem`/`AudioSystem` row above, verified
+by the original integrity milestone: exiting a Scene mid-flight of a layered
+Thunder effect's still-scheduled body/tail layers cancels them before they can
+start. That standalone historical script is not present in this checkout;
+current Play/Stop gates cover owner cleanup across the live product path.
+
+One measurement note from that same stress pass, worth keeping in mind
+when writing a similar test: a stopped Voice fades out over
+`STEAL_FADE_MS` (25ms) and only actually leaves `AudioSystem._voices` when
+its `AudioBufferSourceNode`'s `onended` fires — a zero-real-delay stress
+loop (calling `reset()` ten times back-to-back with no `await` between
+them) will show `activeVoices` climbing, because none of those fades have
+had real wall-clock time to complete. That is a measurement artifact of an
+unrealistically tight loop, not a leak — confirmed clean (bounded,
+non-growing) once the same loop is given ~80ms of real spacing between
+iterations.
+
+## Final round-trip matrix
+
+Populated from the real automated test suites this project's development
+process runs (Playwright scripts driving the real pages — see
+`CYCLOPS-HANDOFF.md` for how to run them yourself). No aspirational
+checkmarks: a ✅ here means an automated test currently asserts it.
+
+Post-freeze Surface dogfooding did not earn a new material subsystem: the
+existing registered SurfaceDefinition, placed SurfaceInstance overrides,
+ReflectionSystem interpretation, LightSystem sampling, and CanvasRenderer
+drawing already provide the required clean ownership chain. The added
+`hearth-stone` preset is content through that chain. Its structured Infinite
+Colour base survives Map serialization, while a nearby Point Light affects
+its runtime presentation without the editor calculating or duplicating the
+response. `validation/campfire-map-composition.html` is the packaged
+production-composition proof.
+
+The following Reflection-authoring pass likewise did not earn a new system.
+Map owns only edits to the placed Surface component, routed through the
+existing command history. ReflectionSystem alone resolves the definition and
+instance overrides, selects and caps real source references, samples Light,
+composes Infinite Colour, and emits a render descriptor. CanvasRenderer owns
+the Canvas clip/transform/paint operations and does not select sources or
+interpret authored reflection meaning. Hearth Stone remains image-reflection
+off by default; opting in permits at most two nearby World sources at low
+effective opacity. Structured base colour stays authored on the Entity and is
+resolved by ReflectionSystem only into the transient pixel-ready descriptor.
+See `validation/reflection-map-authoring.html` for the packaged 18-check proof.
+
+The first production-asset pass exercises that ownership chain rather than
+adding another one. `mechanicalEyeSeed.js` registers eight ordinary primitive
+parts, a lens SurfaceDefinition, six MotionClips, and a SceneDefinition. The
+checked-in `mechanical-eye-v1.map.json` composes those parts with an ordinary
+Point Light. Scene conducts named performances; Presentation/Motion resolve
+live state; Light and Reflection interpret their own authored components;
+CanvasRenderer only paints the resulting descriptors. Stable
+`mechanicalEye.assetId/assemblyId/role` metadata identifies the composition;
+rendering and Motion do not branch on it. The later optional semantic
+performer targets the existing authored role tags, resolves only present
+performance/channel ownership, and delegates back to Motion. It does not
+replace the asset's proven Scene path. The saved Map remains the reusable v1
+asset format.
+
+Creation first revealed two general seams: compound placement, and explicit
+authored layer ordering at an identical ground anchor. The Eye, FAIR, and
+RANDOM then reproduced only the first strongly enough to earn implementation.
+Same-anchor ordering remains content-authored through tiny Y offsets; no new
+renderer or Depth ownership was introduced.
+
+FAIR Infinity and RANDOM Spiral then reproduced the composition pressure with
+24 and 28 independently authored segment Entities, plus a Surface core and
+Point Light in each saved Map. Their shared `cyclopsSymbol` metadata
+(`family/assetId/assemblyId/role/index/phase`) is identity only; no runtime
+system reads it. Four phase tags let Scene conduct travelling brightness/scale
+through ordinary Motion clips. The result preserves clean ownership while
+making the placement cost concrete: the Maps contain 26 and 30 entries.
+
+`CompoundRegistry` is the deliberately small answer. A
+`CompoundDefinition` owns only a name, ordinary entity-definition references,
+and local offsets. A placed instance adds plain authored metadata to
+`World.compounds`: `{id, definitionId, anchor, childIds}`. The children still
+live in `World.entities`, serialize through their own ContentDefinitions, and
+are interpreted directly by Scene, Motion, LightSystem, ReflectionSystem,
+Surface/Infinite Colour, and CanvasRenderer. Map's place/move/delete commands
+operate on the instance and its child references as one undoable authoring
+action; PLAY clones the same metadata alongside the same ordinary entities.
+There is no compound renderer, update loop, transform hierarchy, nesting,
+inheritance, override propagation, rotation, or scale in v1. Scene selection
+also remains independent Map composition rather than hidden compound behavior.
+
+The canonical compound proof and product-facing showcase deliberately add no
+new architecture. `reactive-world-compound-v0.map.json` combines one real
+Movement commit with the existing Manaic propagation and independent response
+owners. `perceptable-reactive-world-showcase-v0.map.json` changes only authored
+room tiles, material instances, Light influences/strengths, Particle content,
+and spatial timing. F3 reads the same bounded Movement/Manaic/domain provenance
+that produced the visible result; the clean canvas has no debug dependency.
+Both MapData documents run unchanged through Play Engine and ZiloPlayer.
+
+DrawPlayer Mark I is the next creation proof, not a new character domain. Its
+saved MapData owns one 18-child CompoundDefinition/instance, 22 ordinary Motion
+clips, eight Scene bindings and one authored Manaic profile. Each body part is
+still a normal Entity; Compound owns only whole-placement arrangement, Scene
+conducts semantic movement names, Presentation/Motion owns the bounded
+per-entity performance slots, and Surface/Light/Particles/Manaic retain their
+existing responsibilities. The Map keeps the selected event chooser live in
+PLAY because that choice is transient preview state; all controls that mutate
+authored Scene truth remain disabled. Six useful poses/moves and two chained
+performances were achieved without a transform hierarchy, skeleton, IK, blend
+tree or character controller. Move Network v1 was later earned by the second
+locomotion workload, not assumed by the first.
+
+DrawPlayer Mark II keeps that ownership and evolves the same saved body. Its
+MapData adds ordinary looping/bounded Motion clips and six Scene bindings; it
+does not add an update loop, controller, state machine, transform hierarchy or
+renderer. A sustained gait is simply a looping clip in each targeted entity's
+existing bounded `transient` slot. STOP, turns and actions replace that slot
+through the same latest-request rule. Scene still only conducts event → target
+tag → Motion clip; it does not know a character pose, gait phase or facing.
+
+That simplicity became evidence as well as architecture. Move Network v1 now
+adds the narrowly earned meaning between authored choice and execution:
+
+```text
+Map Move/Link truth
+  → MoveNetworkSystem availability (qualitative + observed Motion phase)
+  → accepted existing Scene event
+  → existing Scene responses
+  → existing Presentation/Motion slots
+```
+
+A Move contains identity, its existing Scene event, bounded/looping kind,
+semantic entry/exit descriptions and one read-only Motion phase source. A Link
+contains CLEAN/WORKABLE/ROUGH/INVALID meaning and optional phase overrides.
+Motion remains the sole clock/playhead/performance owner; Scene remains the
+semantic conductor. Move Network neither advances Motion nor supplies
+keyframes, rendering, transforms, movement, poses, blending, scheduling or
+automatic routing. Its current Move, observed phase, manual-route cursor and
+bounded provenance are session state only.
+
+Phase-continuous replacement, parent-relative transforms, repeated multi-part
+authoring and retained world orientation remain separate pressure and are not
+smuggled into that decision.
+
+The Mark II Maintenance / Interaction Vignette v1 proves the boundary against
+a real task rather than another isolated move. Two contextual Moves—approach
+console and return home—join the same network, and a saved ten-step Move-ID
+route exposes the intended order while requiring an explicit author request for
+every advance. The operation itself is not a Move or automatic condition:
+`drawplayer.operate` is one explicit Scene cause routed as one Manaic Impulse
+to ordinary Light and Surface receivers on an ordinary console composition.
+
+```text
+manual Move/route request
+  → Move Network availability + observed Motion phase
+  → accepted Scene event
+  → Presentation/Motion performance
+
+explicit drawplayer.operate
+  → Scene
+  → Manaic Impulse
+  → ordinary console Light + Surface receivers
+```
+
+The visual approach/return uses Presentation's two established base conflict
+slots, not a new animation layer model: a held `ambient` translation coexists
+with replaceable `transient` gait/turn/reach. Scene now forwards the existing
+`hold` option, and its authoring form exposes only `ambient`/`transient` plus
+final-sample hold. Presentation owns sampling and held state. World owns the
+unchanged authored position. This deliberately does not define persistent
+locomotion or facing, which remain creation pressure.
+
+The two-station creation resolves only the location half of that pressure.
+When Scene explicitly requests `commit-motion-translation`,
+`SpatialCommitSystem` samples the current relative translation from one
+Presentation slot, rebases/optionally pauses that same Motion entry, and adds
+the delta to the ordinary entities in the disposable runtime World. Thus the
+pixels immediately before and after commit are identical, while subsequent
+movement begins from the new current World position.
+
+```text
+Motion (one authored clip + one playhead)
+  → Presentation (current relative sample)
+  → explicit Scene response
+  → SpatialCommitSystem (one rebase + delta commit)
+  → World (current runtime entity position)
+```
+
+Authored MapData remains the starting truth; Play/Zilo build a runtime clone,
+and STOP discards the clone. SpatialCommitSystem has no update loop,
+destination, velocity, route, facing, controller, collision, physics or
+navigation meaning. Move Network ignores a paused carrier for current-Move
+observation and otherwise remains unchanged. Opposite turn/reach performances
+make facing visually meaningful at both stations without claiming persistent
+orientation truth.
+
+| System | Author (Map UI) | Save | Load | Play | Stop clean | Tested |
+|---|---|---|---|---|---|---|
+| Entity position/state (all types) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ current Map-backed validation suite |
+| Ground Item (itemId/amount) | ✅ | ✅ | ✅ | ✅ | ✅ | historical coverage only; no dedicated current gate |
+| Point Light (position/state/colorInfluence/intensity/range; deeper fields preserved) | ✅ (registry/data-backed Inspector) | ✅ | ✅ | ✅ (real LightSystem falloff) | ✅ | ✅ `validation/campfire-map-composition.html` + historical `test_integrity_roundtrip.js` |
+| Emitter preset (definitionId/depth) | placement only, no live fields | ✅ | ✅ | ✅ | ✅ | ✅ `validation/particle-authoring.html` plus visual harness |
+| Surface / Reflection (identity/position/state/reflectivity/roughness/reflectionOpacity/distortionAmplitude/imageReflection/planarReflection; optional impact reflectivity response; structured base colour preserved) | ✅ | ✅ (configuration only) | ✅ | ✅ (bounded local sources plus one derived-camera current-World view, current Motion/Particles/Light and temporary per-entity material result, depth/occlusion) | ✅ | ✅ `validation/surface-response-v0.html` (25/25) + `validation/reflection-v0.html` (24/24) + prior Surface suites |
+| Motion (authored clips) | ✅ via Motion tool; saved clips are registry-discovered and adopted into Map | ✅ full adopted definition | ✅ | ✅ | ✅ | ✅ production-asset gates + `validation/production-authoring.html` |
+| Audio Source instance (loop definition/gain/state/position) | ✅ (registry-backed Inspector) | ✅ | ✅ | ✅ (real spatial Voice) | ✅ (AudioContext disposed; authored World unchanged) | ✅ `validation/audio-map-authoring.html` |
+| AudioAsset/Definition/Effect content | code-authored, not Map-authored | n/a | n/a | ✅ | ✅ | current Audio Map/campfire/provenance product gates; deeper definition coverage is historical |
+| Scene bindings (event/cooldown/responses; Motion base slot/hold/resume; explicit spatial commit) | ✅ (ScenePanel; existing ambient/transient plus the earned options only) | ✅ | ✅ | ✅ | ✅ (runtime cooldowns/trace/paused samples/commits never written back) | ✅ `validation/integrity-scene-panel.html` + maintenance/two-station gates |
+| Scene environment (ambient light/emitter/audio) | id-list only, authored in `sceneSeed.js`, not the Map UI | ✅ (as part of sceneDefinition when overridden) | ✅ | ✅ | ✅ | ✅ Scene panel/provenance/compound product gates |
+| Mechanical Eye v1 composition (8 geometry/Surface parts + Point Light + 6 performances) | ✅ (ordinary parts can be placed, collected into a user-created reusable composition, and bound through Motion/Scene) | ✅ | ✅ | ✅ (real Motion/Light/Reflection/Scene stack) | ✅ (byte-identical) | ✅ `validation/mechanical-eye-production.html` (25/25) + production-authoring gate |
+| Eye Semantic Performance V0 (optional event/state bindings + LOOK/BLINK/PUPIL channels) | ✅ (small Eye panel; registered Motion references; normal undo/redo) | ✅ (rules only) | ✅ (instances empty) | ✅ (real EventBus/Action input + existing Motion/Presentation; same MapData in Zilo) | ✅ (instances/channel owners cleared; byte-identical rules) | ✅ `validation/eye-semantic-performance-v0.html` (26/26) |
+| ZiloPlayer evolving product (confirmed DrawPlayer source UI/display + transparent Cyclops room/mechanism composition) | product UI owns files/search/transport/FAIR-RANDOM traversal, VIBE evidence, genuine attention meaning, truthful outcomes/previews, current-track authored-choice identity, one bounded recent environmental trace, mode presence, Library/track-arrival truth, physical-pointer intake, durable product memory, and CLEAN/DEPTH/AMBIENT outer presentation; recovered renderer owns the remaining historical world roles plus logical projection; Cyclops owns the room, mechanisms, migrated ceiling points, horizon bridge, ambient-floor field, edge-vibrance enclosure, ambient side field, passive atmospheric enclosure, and read-only AMBIENT descriptor | versioned Zilo memory retains preferences, bounded identity descriptors, likes, outcomes, FAIR counts and factual VIBE evidence; local handles/object URLs, session counters, presence/arrival/direct-presence/environmental-trace/ambient-receptor/migration-comparison state, current identity choice, measurements and winners remain transient; recovered display memory stays separately owned | ✅ exact re-import → evidence reconnection → deterministic identity recomputation; outgoing identity → bounded trace → resolved Cyclops presentation → three hues/one presence scalar → AMBIENT chrome; measured high detail → Manaic/Influence/Light → migrated ceiling points; measured structure/transition → Manaic/Light → migrated horizon bridge; measured presence/transition → Manaic/Light → migrated ambient-floor field; measured presence → Manaic/Light → migrated enclosure edge; measured presence → Manaic/Light/Surface → migrated side field; measured presence → Manaic/Light → migrated ambient atmosphere; bounded room emitter → ParticleSystem → sparse motes; measurement → authored response → Presentation/Infinite Colour/Light/Surface/Reflection; measurement → bridge response → Manaic receiver / Eye winner; physical pointer → logical/Camera point → semantic LOOK; VIBE winner → attention/transition; Library item → selected/loaded/genuine playing → outcome/evidence; all provenance remains inspectable | ✅ (one media path; product receptor adds no renderer, colour, light, or runtime owner; existing Manaic/Influence/Light/Particles/Surface/Reflection/Scene/Eye perform authored expression) | ✅ (CLEAN/DEPTH isolation; AMBIENT/trace settle; restart has no media access or stale runtime/migration state; malformed memory defaults; collision-safe reconnection; World/MapData byte-identical; display Stop/restart remains clean) | ✅ `validation/ziloplayer-integration.html` (295/295; complete suite 760/760) |
+| FAIR Infinity v1 (24 segments + Surface core + Point Light + 4 performances) | ✅ (ordinary segment/core placement, user-created reusable composition, existing Surface/Scene controls) | ✅ | ✅ | ✅ | ✅ (byte-identical) | ✅ `validation/fair-infinity-production.html` (23/23) + production-authoring gate |
+| RANDOM Spiral v1 (28 segments + Surface core + Point Light + 4 performances) | ✅ (ordinary segment/core placement, user-created reusable composition, existing Surface/Scene controls) | ✅ | ✅ | ✅ | ✅ (byte-identical) | ✅ `validation/random-spiral-production.html` (23/23) + family/production-authoring gates |
+| Compound composition v1 (named anchor + ordinary child refs/local offsets) | ✅ registry placement **and** collect selections → name → reusable Palette entry; child Inspector remains normal | ✅ definition + instance | ✅ | ✅ (metadata clone; systems still consume children) | ✅ (byte-identical) | ✅ `validation/compound-composition.html` (50/50) + `validation/production-authoring.html` (29/29) |
+| Production authoring dogfood (Eye + FAIR + RANDOM + living environment + Manaic) | ✅ actual Map/Motion/Scene UI, no bespoke creation script | ✅ | ✅ semantic/Manaic/owner provenance | ✅ real reload | ✅ byte-identical | ✅ `validation/production-authoring.html` (29/29; complete suite 789/789) |
+| DrawPlayer Mark I (18 ordinary parts, 22 Motion clips, six poses/moves, two chains, one footfall relationship) | ✅ real Map-authored reusable composition and child Inspector editing | ✅ MapData owns arrangement/Motion/Scene/Manaic rules | ✅ Scene/Motion part targets plus footfall/Impulse/receiver provenance | ✅ real reload | ✅ byte-identical; fresh restart empty | ✅ `validation/drawplayer-mark-i.html` (52/52; complete suite 841/841) |
+| DrawPlayer Mark II (same body, 40 total clips, sustained gait/turn/stop/interruption, repeated footfalls) | ✅ Motion authoring → Map adoption → Scene form; ordinary leg/torso/arm editing | ✅ MapData only; no pose/phase runtime truth | ✅ event → clip/part winner and footfall → Impulse → receiver | ✅ real reload | ✅ byte-identical; fresh restart empty | ✅ `validation/drawplayer-mark-ii.html` (49/49; complete suite 890/890) |
+| Move Network v1 (11 existing Moves, 61 links, one manual route) | ✅ compact Choreography Web; character-as-editor connection | ✅ relationship definition only; no current move/phase/route/history | ✅ request → quality/phase → accepted/rejected → Scene event; bounded history | ✅ real reload | ✅ byte-identical; fresh initial Move, empty route/history | ✅ `validation/move-network-v1.html` (45/45; complete suite 935/935) |
+| Maintenance / Interaction Vignette v1 (13 Moves, 78 links, ten-step manual route, one ordinary console) | ✅ existing Motion/Map/Scene/Choreography/Inspector; Scene exposes base slot + hold | ✅ target, clips, Scene/Manaic/network definitions only; no sampled offset/operation/route cursor | ✅ Move/phase/link → request → Scene/Motion and operate → Manaic → Light/Surface | ✅ real reload | ✅ byte-identical; restart at IDLE with empty route/operation history | ✅ `validation/drawplayer-maintenance-vignette.html` (43/43; complete suite 978/978) |
+| Two-Station Spatial Continuity v1 (15-Move-ID manual route; two ordinary stations) | ✅ existing Map/Motion/Scene/Choreography plus explicit spatial commit/resume authoring | ✅ authored/current/presented position separated; current commits exist only in runtime World | ✅ Move/phase → Scene → Motion sample → spatial delta → World; operation → Manaic → local owners | ✅ real reload | ✅ byte-identical; fresh origin, empty commit/route history | ✅ `validation/drawplayer-two-station-vignette.html` (51/51; complete suite 1029/1029) |
+| Ordinary Cargo Handoff v1 (three-part non-character Compound; three stations) | ✅ existing Map/Compound/Motion/Scene plus unchanged spatial commit/resume | ✅ authored/current/presented position and grouped commit provenance | ✅ Scene → Motion sample → spatial delta → World; explicit handoff → Manaic → local Light/Surface | ✅ real reload | ✅ byte-identical; fresh source, empty playhead/commit history | ✅ `validation/cargo-handoff-v1.html` (40/40; complete suite 1069/1069) |
+| Movement source V0 (`movement:committed`) | ✅ (existing Manaic source selector; Movement itself has no effect UI) | ✅ (binding only; no past commit) | ✅ | ✅ (real Movement owner) | ✅ | ✅ `validation/movement-source-v0.html` (24/24) |
+| Reactive-world compound proof Map | ✅ (ordinary palette/Inspector/Particle/Manaic/Scene controls) | ✅ | ✅ | ✅ | ✅ (explicit owner cleanup; byte-identical) | ✅ `validation/reactive-world-compound-v0.html` (34/34) |
+| Perceptable-facing showcase Map | ✅ (ordinary paint/placement/Inspector/Particle/Manaic/Scene controls) | ✅ | ✅ | ✅ (clean pixels plus debug provenance) | ✅ (byte-identical) | ✅ `validation/perceptable-showcase-v0.html` (31/31) |
+| World tiles | ✅ | ✅ | ✅ | ✅ | n/a (tiles aren't runtime-mutable) | ✅ reactive compound and Perceptable Map gates |
+
+See `CYCLOPS-HANDOFF.md` for the current debt register (what's intentionally
+out of scope vs. what's a real known gap) and the authoritative inventory of
+current browser validation gates. The concise runtime→authoring truth is kept in
+`PLAY-ENGINE-AUTHORING-CAPABILITY-MATRIX.md`.

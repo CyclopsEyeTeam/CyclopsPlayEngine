@@ -1,0 +1,216 @@
+// main.js — the composition root that actually launches the game.
+//
+// This file is the seam between engine/simulation (Engine.js, and
+// everything it wires together) and the browser (Canvas, DOM, input
+// events). It is deliberately the only place that imports both a content
+// module (testWorld.js) and the rendering/input/UI/presentation/
+// observation modules.
+
+import { createTestWorld } from './content/testWorld.js';
+import { Engine } from './engine/Engine.js';
+import { GameLoop } from './engine/GameLoop.js';
+import { Camera } from './rendering/Camera.js';
+import { CanvasRenderer } from './rendering/CanvasRenderer.js';
+import { PresentationSystem } from './presentation/PresentationSystem.js';
+import { DepthSystem } from './presentation/DepthSystem.js';
+import { startAmbientMotion } from './presentation/ambientMotion.js';
+import { ObservationSystem } from './observation/ObservationSystem.js';
+import { InputSystem } from './input/InputSystem.js';
+import { ContextMenu } from './ui/ContextMenu.js';
+import { DebugOverlay } from './ui/DebugOverlay.js';
+import { InventoryPanel } from './ui/InventoryPanel.js';
+import { Toast } from './ui/Toast.js';
+
+const { world, player } = createTestWorld();
+const engine = new Engine(world);
+
+const gameRoot = document.getElementById('game-root');
+const canvas = document.getElementById('game-canvas');
+
+const camera = new Camera({ viewportWidth: canvas.width, viewportHeight: canvas.height, smoothing: 0 });
+const renderer = new CanvasRenderer(canvas);
+
+// ObservationSystem is the semantic-twin channel a future non-human
+// observer (an AI actor, accessibility tooling, automated tests — NOT
+// implemented here) could subscribe to. PresentationSystem is both the
+// thing that decides what things look like AND the thing that publishes
+// the structured "what just meaningfully happened" record — on purpose,
+// per the same-event-feeds-both-paths principle (see PresentationSystem.js
+// header and README "Semantic twins"). Neither lives inside Engine: World
+// and ActionSystem have no idea either of these exists.
+const observationSystem = new ObservationSystem();
+const presentationSystem = new PresentationSystem(engine.eventBus, observationSystem, world);
+
+// Cyclops Motion: start any content-authored AMBIENT clip already present
+// in the world at launch (see ambientMotion.js's own header — this is a
+// no-op for the current test world, since nothing in it sets
+// `renderable.ambientMotion` today; it only matters for content, like the
+// "willow" seed entity, that a Cyclops Map author actually places).
+startAmbientMotion(world, presentationSystem);
+
+// Cyclops Depth (src/presentation/DepthSystem.js) — sits beside
+// PresentationSystem, reads World read-only, writes only to
+// PresentationSystem. The Player is the one entity whose readability
+// reactive occlusion protects (Cyclops still has only one human actor —
+// see README "Known simplifications").
+const depthSystem = new DepthSystem({ world, presentationSystem, getFocusEntityId: () => player.id });
+
+const contextMenu = new ContextMenu(gameRoot);
+const toast = new Toast(gameRoot);
+const debugOverlay = new DebugOverlay(document.body);
+new InventoryPanel(gameRoot, player.components.inventory, engine.eventBus);
+
+const inputSystem = new InputSystem(canvas, {
+    world,
+    getPlayer: () => player,
+    camera,
+    interactionSystem: engine.interactionSystem,
+    intentSystem: engine.intentSystem,
+    eventBus: engine.eventBus,
+    onDismissContextMenu: () => contextMenu.hide(),
+    onRequestContextMenu: ({ target, screen, discovered }) => {
+        const items = discovered.map((d) => ({ id: d.id, label: d.label, available: d.available }));
+        items.push({ id: 'cancel', label: 'Cancel', available: true });
+        contextMenu.show({ screen, title: target.type.toUpperCase(), items }, (chosenId) => {
+            if (chosenId === 'cancel') {
+                engine.intentSystem.setIntent(player.id, { type: 'cancel' });
+                return;
+            }
+            engine.intentSystem.setIntent(player.id, { type: 'interact', targetId: target.id, interactionId: chosenId });
+        });
+    },
+});
+inputSystem.attach();
+
+engine.eventBus.on('interaction:inspected', (payload) => {
+    toast.show(`${payload.targetType} — ${payload.state}`);
+});
+engine.eventBus.on('action:failed', (payload) => {
+    toast.show(`Can't do that (${payload.reason})`);
+});
+
+window.addEventListener('keydown', (event) => {
+    if (event.code === 'F3') {
+        event.preventDefault();
+        debugOverlay.toggle();
+    }
+    if (event.code === 'Space') {
+        event.preventDefault();
+        // A visual-only jump (Cyclops Depth) — proves and validates the
+        // elevation mechanism. This is NOT a gameplay action: it never
+        // touches Intent, ActionSystem, or player.position, so it can't
+        // interrupt movement/interaction and has no cooldown/gameplay
+        // logic of its own. See PresentationState.js's `visualJump`.
+        presentationSystem.fireResponse(player.id, 'visualJump', { cause: 'input' });
+    }
+});
+
+function serializeEntityForDebug(entity, nowMs) {
+    return {
+        authoritative: {
+            id: entity.id,
+            type: entity.type,
+            position: { x: Math.round(entity.position.x), y: Math.round(entity.position.y) },
+            state: entity.state,
+            tags: [...entity.tags],
+            components: Object.keys(entity.components),
+        },
+        presentation: roundPresentationState(presentationSystem.getState(entity, nowMs)),
+        activeResponses: presentationSystem.getActiveResponseNames(entity.id),
+        availableInteractions: engine.interactionSystem
+            .discover(player, entity, world)
+            .map((d) => `${d.label}${d.available ? '' : ' (unavailable)'}`),
+    };
+}
+
+function roundPresentationState(state) {
+    const round = (n) => Math.round(n * 1000) / 1000;
+    return {
+        scale: round(state.scale),
+        rotation: round(state.rotation),
+        opacity: round(state.opacity),
+        brightness: round(state.brightness),
+        offset: { x: round(state.offsetX), y: round(state.offsetY) },
+        // Cyclops Depth: shown separately from `authoritative.position`
+        // above on purpose — F3 is the direct, literal proof that
+        // elevation/depth are presentation numbers, never gameplay ones.
+        visualElevation: round(state.elevation),
+        visualDepth: round(state.depth),
+        tint: state.tint ? { color: state.tint.color, alpha: round(state.tint.alpha) } : null,
+        outlineCount: state.outlines.length,
+        visible: state.visible,
+    };
+}
+
+let fps = 60;
+
+const gameLoop = new GameLoop({
+    step: 1 / 60,
+    update: (dt) => engine.update(dt),
+    render: () => {
+        const nowMs = performance.now();
+        camera.follow(player.position, 1 / 60);
+
+        const presentationStart = performance.now();
+        presentationSystem.update(nowMs); // presentation ticks on the render clock, not the sim step
+        depthSystem.update(); // reactive occlusion — cheap geometry, no allocations, no world/entity writes
+        const presentationTime = performance.now() - presentationStart;
+
+        const currentAction = engine.actionSystem.getCurrentAction(player.id);
+        const activeTarget = currentAction
+            ? {
+                targetId: currentAction.targetId,
+                interactionId: currentAction.interactionId,
+                state: currentAction.state,
+                progress: currentAction.progress,
+                duration: currentAction.duration,
+            }
+            : null;
+        renderer.renderFrame({ world, camera, activeTarget, presentationSystem, nowMs });
+        gameLoop.lastActiveTarget = currentAction;
+        gameLoop.lastPresentationTime = presentationTime;
+    },
+    onStats: (stats) => {
+        const instantFps = 1000 / Math.max(stats.frameTime, 0.001);
+        fps = fps * 0.9 + instantFps * 0.1;
+
+        const observationsThisFrame = observationSystem.emittedThisFrame;
+        observationSystem.resetFrameCounter();
+
+        if (!debugOverlay.isVisible) return;
+
+        const nowMs = performance.now();
+        const hoveredEntity = inputSystem.hoveredEntityId ? world.getEntity(inputSystem.hoveredEntityId) : null;
+        const currentAction = gameLoop.lastActiveTarget;
+        const intent = engine.intentSystem.getIntent(player.id);
+
+        debugOverlay.update({
+            fps,
+            frameTime: stats.frameTime,
+            simTime: stats.simTime,
+            renderTime: stats.renderTime,
+            presentationTime: gameLoop.lastPresentationTime ?? 0,
+            activeResponseCount: presentationSystem.getActiveResponseCount(),
+            observationsThisFrame,
+            observationSubscriberCount: observationSystem.subscriberCount,
+            timestamps: {
+                input: inputSystem.lastInputTimestamp,
+                intent: intent?.timestamp ?? 0,
+                sim: engine.lastSimTimestamp,
+                frame: performance.now(),
+            },
+            intent,
+            action: currentAction,
+            entity: hoveredEntity ? serializeEntityForDebug(hoveredEntity, nowMs) : null,
+            acknowledgeLatencyMs: presentationSystem.lastAcknowledgeLatencyMs,
+            recentObservations: observationSystem.getRecent(12),
+        });
+    },
+});
+
+gameLoop.start();
+
+// Expose minimal read/debug access for manual console poking and for the
+// project's own automated smoke test. Not part of the engine's
+// architecture — purely a convenience hook, same spirit as the F3 overlay.
+window.__cyclops = { world, player, engine, camera, presentationSystem, observationSystem, depthSystem };

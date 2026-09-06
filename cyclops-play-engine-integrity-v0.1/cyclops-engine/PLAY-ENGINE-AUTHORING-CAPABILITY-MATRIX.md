@@ -1,0 +1,132 @@
+# Play Engine Authoring Capability Matrix
+
+Repository reality after the Ordinary Cargo Handoff v1 creation pass.
+“Runtime” means Cyclops can execute the capability. “Authorable” means a user
+can make or edit the relevant truth through the shipped Play Engine UI without
+editing source or JSON. Seeded content is evidence only; it is not counted as
+UI authoring.
+
+| Capability | Runtime | Authorable in Play Engine | Inspectable | Serializable | Production proof |
+|---|---:|---:|---:|---:|---|
+| Map tiles / current-map editing | ✅ | ✅ paint/erase; no separate blank-map wizard | ✅ | ✅ | Reactive World + Perceptable maps |
+| Ordinary entity placement / select / move / delete | ✅ | ✅ | ✅ | ✅ | Eye, FAIR, RANDOM, workshop environment |
+| Entity state and supported instance properties | ✅ | ✅ Inspector | ✅ | ✅ | Complete Map-backed suites |
+| Structured Infinite Colour | ✅ | ◐ choose registered influences/structured content; no arbitrary recipe builder | ✅ component/provenance | ✅ preserved structurally | Eye, symbols, Light/Surface proofs |
+| Point Light | ✅ | ✅ position, state, influence, intensity, range | ✅ resolved influence | ✅ | Workshop environment + campfire |
+| Surface / Reflection | ✅ | ✅ supported scalar/eligibility fields | ✅ source/receiver/derived-view provenance | ✅ | Workshop hearth + reflection suites |
+| Particles | ✅ | ✅ placed emitters and Map-authored burst definitions | ✅ bounded metrics/provenance | ✅ definitions only | Workshop embers + Reactive World |
+| Spatial Audio Source | ✅ | ✅ loop, gain, state, position | ✅ | ✅ source config only | Workshop campfire + audio suite |
+| MotionClip | ✅ | ✅ in Cyclops Motion; saved clips can now be adopted into Map | ✅ tracks/playback | ✅ full adopted clip | `authoring-mechanism-arrive` |
+| Scene semantic bindings | ✅ | ✅ event, cooldown, receiver, registered effect/clip, Motion slot/hold/resume, explicit spatial commit | ✅ trigger result/provenance | ✅ | `authoring.mechanism-arrive` → Eye focus; two-station commit/resume |
+| Compound placement | ✅ | ✅ registered and Map-authored definitions | ✅ anchor/children/owner | ✅ definition + instance | Workshop Eye/FAIR/RANDOM |
+| Create reusable composition from ordinary entities | ✅ | ✅ collect selections → name → create reusable | ✅ children stay ordinary | ✅ local offsets/params | Workshop Eye/FAIR/RANDOM |
+| Compound nesting / overrides / rotation / scale | — | — intentionally unsupported | — | — | Rejected as unearned |
+| Manaic source/profile and receiver opt-in | ✅ | ✅ source/profile panel plus Light/Surface receiver fields | ✅ event → Impulse → receivers → influence | ✅ authored rules only | Workshop hearth + light; focused multi-receiver gate |
+| Eye semantic LOOK / BLINK / PUPIL | ✅ | ✅ optional Eye panel using registered Motion | ✅ winners/suppression/source | ✅ rules only | Mechanical Eye + semantic suite |
+| DrawPlayer Mark I mechanical character | ✅ ordinary 18-part reusable composition + 22 portable Motion clips + 8 Scene events | ✅ whole-character placement/move and genuine child Inspector editing | ✅ event → Scene → clip/part; footfall → Impulse → receiver | ✅ complete saved MapData | `validation/drawplayer-mark-i.html` 52/52; complete suite 841/841 |
+| DrawPlayer Mark II locomotion/interruption | ✅ evolves the same body with 18 Motion-authored clips (40 total), 14 Scene events, repeated forward/backward gait, pivots, stop and aggressive interruption | ✅ clips created in Motion, adopted in Map, bound in Scene; leg/torso/arm remain ordinary Inspector targets | ✅ event → grouped clips/current winner; alternating footfall → Impulse → receiver | ✅ `drawplayer-mark-ii.map.json`; no pose/playhead/interruption runtime | `validation/drawplayer-mark-ii.html` 49/49; complete suite 890/890 |
+| Move Network v1 linked availability | ✅ observes one existing Motion clip's phase and requests existing Scene events; no second playhead, scheduler, blending or movement owner | ✅ compact Choreography Web authors named moves, links, qualitative phase overrides and manually advanced saved routes | ✅ request → phase/compatibility → accepted/rejected → Scene event; bounded 24-entry history | ✅ authored definition only; current move/phase/route cursor/history remain transient | `validation/move-network-v1.html` 45/45; complete suite 935/935 |
+| Mark II Maintenance / Interaction Vignette v1 | ✅ visual approach → stop/turn/reach → one operation → return/settle against an ordinary three-part console | ✅ existing Motion adoption, Scene form (including existing slot/hold), Choreography Web, Compound and Inspector controls; canonical composition recipe is content, not a new tool | ✅ Move/phase/link → request → Scene/Motion → `drawplayer.operate` → Manaic → Light/Surface | ✅ one MapData document; no route cursor, sampled travel, operation or receiver runtime | `validation/drawplayer-maintenance-vignette.html` 43/43; complete suite 978/978 |
+| Two-Station Spatial Continuity v1 | ✅ cumulative origin → A → B → settle, STOP/ATTENTION commit + same-playhead resume, opposite-side operations | ✅ existing Motion/Scene/Choreography controls plus one spatial-commit response and Motion resume checkbox | ✅ authored/current/presented position; commit cause/entity delta; Move request/phase; operation → Impulse → local receivers | ✅ authored stations/clips/Scene/network only; current positions, paused carriers, commit/route histories stay transient | `validation/drawplayer-two-station-vignette.html` 51/51; complete suite 1029/1029 |
+| Ordinary Cargo Handoff v1 | ✅ one non-character Compound travels SOURCE → CHECKPOINT → DESTINATION across horizontal and vertical legs with two interrupted same-playhead resumes | ✅ ordinary entity/Compound, Motion and Scene controls; no cargo UI or Move Network | ✅ authored/current/presented positions; Scene → sample → commit → World and handoff → Impulse → local receivers | ✅ cargo/stations/clips/Scene only; committed positions, paused playheads and histories stay transient | `validation/cargo-handoff-v1.html` 40/40; complete suite 1069/1069 |
+| PLAY / STOP isolation | ✅ | ✅ | ✅ live owner traces | ✅ authored truth only | All production creations; byte-identical gates |
+| General geometry/path construction | ◐ ordinary circle/rect recipes; no path authoring language | ◐ registered parts can be arranged, but arbitrary geometry parameters require content definitions | ✅ | ✅ existing recipes | Sufficient for current mechanisms; future creation must earn more |
+
+## Earned seams in the Mark I pass
+
+1. **Scene → Manaic semantic response.** Scene can now conduct one authored
+   performance beat through `ManaicSystem.triggerImpulse`. Scene supplies the
+   truthful cause and position; Manaic still owns profile interpretation,
+   spatial propagation, independent receiver delivery, lifetime and
+   provenance. No character-specific environmental code was added.
+2. **Live chained-event preview.** The currently viewed Scene event is editor
+   preview state, so its chooser remains available during PLAY. Every field
+   that mutates authored Scene truth remains disabled. This makes real movement
+   chains watchable without creating a sequencer or animation graph.
+
+Mark I did **not** earn a parent transform, skeleton, IK, Move Network, blend
+stack, character controller or character-specific editor. Mark II still adds
+none of those systems: it uses ordinary Motion loops and Scene replacement.
+Its second, materially different workload does earn a future narrow Move
+Network v1 experiment because move availability, exit conditions, manual
+transition management and contextual duplication now recur. It does not earn
+implementation during Mark II. See `DRAWPLAYER-CREATION-PRESSURE-LEDGER.md`
+for the compatibility evidence and exact boundary.
+
+## Earned seam in the Move Network v1 pass
+
+**Linked availability above Motion and before Scene execution.** A Move points
+to an existing Scene event and observes an existing Motion clip for qualitative
+ENTERING/ACTIVE/EXITING/COMPLETE availability. A Link stores only
+CLEAN/WORKABLE/ROUGH/INVALID meaning, optionally by phase. The Play Engine can
+author, undo/redo, save/reload and manually traverse those relationships. Scene
+still conducts the accepted semantic event; Motion still owns clip timing and
+performance. There is no second playhead, scheduler, pose solver, auto route,
+numeric score, blend stack or character controller.
+
+## Earned seam in the Maintenance Vignette pass
+
+**Author the two bounded Presentation options Scene already conducts.** The
+real spatial task needs a long-lived visual travel carrier in `ambient` while
+ordinary gait/turn/reach requests continue replacing `transient`. Scene now
+forwards the existing `hold` flag to `PresentationSystem.playMotion`, and its
+small form exposes only the two already-supported base slots plus final-sample
+hold. This adds no slot, playhead, sampler, blend rule or World transform.
+Presentation remains the owner of sampling/hold; Scene remains the conductor;
+authored World position remains unchanged.
+
+## Earned seam in the Two-Station Spatial Continuity pass
+
+**Explicitly commit one presented Motion translation into current runtime World
+position.** Production creation proved that Presentation-only hold could not
+honestly compose multiple destinations or early STOP/resume. Scene can now
+author one `commit-motion-translation` response. `SpatialCommitSystem` asks
+Presentation to sample/rebase one existing slot, adds only that delta to the
+ordinary entities in the disposable Play World, updates a matching Compound
+anchor when every child moved together, and records bounded provenance.
+
+Motion retains the single playhead and may resume the matching paused clip;
+Presentation retains sampling; World retains current spatial truth. There is
+no update loop, destination, speed, controller, path, navigation, physics,
+facing, second World or second clock. Authored starting positions remain
+serializable and STOP discards all committed runtime state byte-identically.
+
+Ordinary Cargo Handoff v1 then used this seam unchanged on a three-part
+non-character Compound across two differently directed legs and two
+interrupt/resume cycles. Its shared entity tag is authored content, not a
+runtime owner. No additional seam was promoted; this is the independent
+generality evidence the original DrawPlayer task could not provide alone.
+
+## Earned seams in the Production Authoring pass
+
+1. **Author-created reusable compositions.** The user collects existing placed
+   ordinary entities, names their local arrangement, and immediately receives a
+   reusable Palette entry. The composition owns arrangement only. V1 still
+   forbids nesting, inheritance, variants, rotation, scale, and overrides.
+2. **Portable Motion adoption.** Cyclops Motion remains the animation authoring
+   tool. A saved clip can be adopted into the current Map so Scene can discover
+   it and the complete definition travels through save, reload, PLAY, and Zilo
+   interchange. Runtime playheads never enter MapData.
+3. **Intrinsic timeline pointing.** Motion timeline pointer coordinates now map
+   CSS display pixels back to the canvas’s intrinsic authored time/track plane.
+
+## Remaining pressure, not roadmap
+
+- Dense compositions still make manual child selection and repeated placement
+  slower than ideal. Reusable collection resolves the blocking part; box/multi-
+  selection is convenience pressure only.
+- Infinite Colour and arbitrary geometry are runtime/data-capable beyond what
+  their current authoring controls expose. A real creation must specify the
+  smallest missing operation before either seam expands.
+- Same-anchor ordering, nested compositions, prefab overrides, and a general
+  animation blend stack remain deliberately unearned.
+- Mark I/II prove mechanical character performance without a new character
+  runtime. Move Network v1 now resolves explicit linked availability, but
+  multi-part pose authoring, action-timed semantic beats, dense child selection,
+  phase-continuous replacement, visual snapping and retained orientation remain
+  observed pressures—not roadmap permission.
+- The maintenance vignette proves a manual route and one explicit operation are
+  enough for a coherent task. Persistent World locomotion, retained orientation
+  and cancelling an independently-held travel carrier are now concrete pressure,
+  but scoring, blending, scheduling and generalized interaction conditions are
+  still unearned.

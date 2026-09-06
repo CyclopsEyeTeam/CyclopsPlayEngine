@@ -1,0 +1,1316 @@
+# Cyclops Play Engine — Handoff
+
+**Milestone:** Cyclops Integrity v0.1 ("Foundation Consolidation & Work
+Handoff")
+**Status:** Foundation Freeze — **DECLARED** (see "Foundation Freeze
+decision" below for the full acceptance-criteria walkthrough; this is not a
+rubber stamp, read that section before relying on the word).
+**Date:** 2026-09-05
+
+This document is written for whoever (human or another Claude session)
+picks this project up next, with zero prior context. It is deliberately
+self-contained: you should not need to re-read the original milestone specs
+to get productive. Where it summarizes something, `CYCLOPS-ARCHITECTURE.md`
+has the full detail; where the two ever disagree, re-run the tests below
+and trust those.
+
+## What to trust, in order
+
+1. **The real source in `src/`** and what the app actually does when you
+   run it.
+2. **The automated test scripts** in the project (see "How to run
+   everything" below) and their actual current output.
+3. `CYCLOPS-ARCHITECTURE.md` (explains the "why" behind what the source
+   does, written against real test results).
+4. This document (process/status/debt summary).
+5. `README.md` / `CHANGELOG.md` (user-facing narrative, milestone history).
+
+If any of 3–5 ever claims something the source/tests contradict, the
+source/tests win — fix the doc, not your understanding of the code.
+
+## Repo structure
+
+```
+cyclops-engine/
+  index.html, map.html, art.html, motion.html, scene.html   # entry points
+  style.css, map-style.css, art-style.css, motion-style.css # chrome-only CSS
+  src/
+    world/          World, Entity (authoritative state)
+    interaction/, intent/, action/, effects/                # gameplay pipeline
+    movement/, input/                                       # player movement, raw input
+    presentation/    PresentationSystem, DepthSystem, LightSystem, ParticleSystem, ReflectionSystem
+    art/, color/     Cyclops Art asset model, Infinite Colour (OKLCH)
+    motion/          MotionClip authoring/registry/playback
+    surface/         SurfaceDefinition/SurfaceRegistry
+    audio/           AudioAsset/Definition/Effect, AudioRegistry, AudioSystem
+    scene/           SceneDefinition, SceneRegistry, SceneSystem
+    manaic/          authored Impact rules + optional event→Impulse routing
+    eye/             optional semantic bindings + LOOK/BLINK/PUPIL resolver
+    observation/     bounded observer-facing structured meaning record
+    content/         ContentRegistry + *Seed.js authored content, MapSerializer,
+                     DrawPlayer Mark I parts + Mark I/II saved MapData
+    map/             Cyclops Map: main.js, CommandHistory/commands, EditorInput,
+                      PlayMode, ui/Palette.js, ui/Inspector.js, ui/ScenePanel.js,
+                      ui/ParticlePanel.js, ui/ManaicPanel.js,
+                      ui/EyePerformancePanel.js, ui/Chrome.js
+    engine/          GameLoop, Engine composition
+    rendering/       CanvasRenderer, Camera
+    zilo/            ZiloCyclopsDisplay adapter, ZiloShuffle behavior, player composition
+  validation/        (older ad-hoc validation notes/scripts from earlier milestones)
+  zilo.html, zilo-style.css  # one final evolving ZiloPlayer
+  CYCLOPS-ARCHITECTURE.md   # architecture, as-built
+  CYCLOPS-HANDOFF.md        # this file
+  README.md, CHANGELOG.md
+```
+
+There is no build step and no bundler. Everything is plain ES modules
+loaded directly by the browser (`<script type="module">`).
+
+## How to run everything
+
+Serve the repo root over HTTP (module imports need a real origin, not
+`file://`):
+
+```
+cd cyclops-engine
+python3 -m http.server 8000
+```
+
+Then open, in a browser:
+- `http://localhost:8000/index.html` — the standalone runtime demo
+- `http://localhost:8000/map.html` — Cyclops Map (editor + PLAY/STOP)
+- `http://localhost:8000/art.html`, `motion.html`, `scene.html` — the
+  content tools
+
+### Automated tests
+
+The Integrity development workspace used Playwright Node scripts (not a
+test *runner* — each file was a self-contained script with `console.log`
+`[PASS]`/`[FAIL]` lines and a final `Failures: N` count, run directly with
+`node`). They drove the real pages above via a real Chromium instance
+against the HTTP server — never a mocked DOM.
+
+**Packaging note (verified 2026-09-04):** the scripts named below are not
+present in this extracted repository or in its accompanying
+`cyclops-play-engine-integrity-v0.1.zip`. The results later in this handoff
+are therefore the producing session's historical record, not a suite that
+can currently be rerun from this package. Restore the scripts from the
+development workspace before treating these as executable commands here.
+
+One post-freeze regression is packaged and runnable without dependencies:
+open `validation/integrity-scene-panel.html`. It drives the real
+`map.html` in an iframe and checks visible unresolved-map-reference
+warnings, Edit/PLAY ownership, live Scene triggering, and STOP restoration.
+Its clean result is eight `[PASS]` lines and `Failures: 0`.
+
+A second packaged regression, `validation/provenance-readiness.html`, drives
+the real Living Scene 01 and checks the receptor-ready provenance seams. Its
+ten checks prove direct real-Entity references for ordinary presentation,
+Reflection, Particle, and Audio; Particle definition/source/cause retention;
+identity-free particles; private Audio implementation nodes; non-mutating
+provenance reads; and Observation forwarding without translation. The clean
+result is ten `[PASS]` lines and `Failures: 0`.
+
+`validation/audio-map-authoring.html` is the third packaged regression. It
+drives the real Map and proves that a registry-discovered Audio Source can
+be Inspector-authored with a non-default gain, serialized, JSON-reloaded,
+played through the real AudioSystem at the real Entity position, and stopped
+without changing authored truth. Its clean result is eight `[PASS]` lines
+and `Failures: 0`.
+
+`validation/campfire-map-composition.html` is the fourth packaged
+regression. It uses the real Map UI to place a Hearth Stone Surface,
+Campfire Embers, a Campfire Audio Source, and a Point Light as four
+independent Entities; authors non-default Surface response plus the Light's
+existing Infinite Colour influence/intensity/range; exercises undo/redo and
+JSON reload; then proves Point Light reaches the Surface through the real
+Light/Reflection ownership while Audio and Particles coexist in PLAY. STOP
+restores byte-identical authored truth. Its clean result is fifteen
+`[PASS]` lines and `Failures: 0`.
+
+`validation/reflection-map-authoring.html` is the fifth packaged regression.
+It authors Hearth Stone's existing image-reflection eligibility and restrained
+response through the real Map Inspector, exercises undo/redo and JSON reload,
+then proves ReflectionSystem collects a nearby real World source with a direct
+Entity reference while structured Infinite Colour, Light, Audio, and Particles
+remain independent. It also proves no reflected Entity is created and STOP
+restores byte-identical authored truth. Its clean result is eighteen `[PASS]`
+lines and `Failures: 0`.
+
+`validation/mechanical-eye-production.html` is the sixth packaged regression
+and the first production-asset proof. It constructs the Mechanical Cyclops Eye
+from eight ordinary Map entities plus one ordinary Point Light, authors the
+lens through the existing Surface Inspector, exercises undo/redo and JSON
+reload, then enters the real `mechanical-eye-performance` Scene. Twenty-five
+checks cover all six Motion performances, structured Infinite Colour, real
+LightSystem and ReflectionSystem response, stable assembly/role identity, no
+Eye-specific runtime or renderer ownership, and byte-identical STOP
+restoration. Its clean result is twenty-five `[PASS]` lines and `Failures: 0`.
+
+Two focused symbol regressions follow the same real-Map lifecycle:
+`validation/fair-infinity-production.html` and
+`validation/random-spiral-production.html`. Each has twenty-three passing
+checks covering native construction, recognisable silhouette, structured
+Infinite Colour, Surface editing, undo/redo, save/reload, four Scene-conducted
+Motion performances, real Light/Reflection response, clean ownership, and
+byte-identical STOP. `validation/shuffle-symbol-family.html` adds eleven
+passing checks proving Eye/FAIR/RANDOM share one primitive, colour, light,
+surface, reflection, and motion language without shared special-case runtime
+code.
+
+`validation/compound-composition.html` adds fifty checks over the real Map
+page. It places Eye, FAIR, and RANDOM from the registry, verifies local
+arrangement, whole selection/translation, child Inspector editing,
+undo/redo, serialization/reload, independent PLAY clones, existing
+Scene/Motion/Light/Reflection ownership, and byte-identical STOP. Current
+packaged total: **191/191**.
+
+`validation/ziloplayer-integration.html` adds thirty-two checks for the first
+ZiloPlayer consumer slice. It proves product identity, basic controls, honest
+FAIR/RANDOM/VIBE traversal, all three real compound identities, ordinary child
+ownership, structured Infinite Colour, real Light/Reflection response,
+Scene-conducted Motion, one existing CanvasRenderer, fixed 987 × 610 logical
+resolution, presentation preferences across reload, and byte-identical World
+truth after display STOP. Packaged total at that milestone: **223/223**.
+
+`validation/particle-authoring.html` is the first canonical-foundation gate
+added after the repository audit. Its twenty-one checks drive the real Map UI
+through point-burst definition creation/tuning, undo/redo, ordinary emitter
+placement, MapData/localStorage reload, real ParticleSystem Play, controlled
+seed reproducibility, capacity pressure/provenance, ZiloPlayer interchange,
+and byte-identical Stop restoration. The prior 223 checks remain green, for a
+current packaged total of **244/244**.
+
+`validation/reflection-v0.html` is the next canonical-foundation gate. Its
+twenty-four checks prove ordinary Surface capability authoring, undo/redo,
+save/reload, a current-transform plane, a derived Camera, one same-World
+render-only pass, current Motion/Particles/Light/material response,
+depth/occlusion clipping, resource-failure fallback, structured provenance,
+bounded measured cost, one-sided skipping, ZiloPlayer parity, target cleanup,
+and byte-identical Stop. The prior 244 checks remain green, for a current
+packaged total of **268/268**.
+
+`validation/manaic-v0.html` is the current canonical-foundation gate. Its
+thirty-four checks prove a real Mine-produced `world:impact`, optional
+authored event→Impulse translation, current-World radius query and linear
+attenuation, temporary Particle speed/direction modulation, explicit Light
+response/decay, failure isolation, emergent Reflection, structured
+provenance, authoring preview, undo/redo, save/reload, Play/Stop, ZiloPlayer
+parity, and legacy opt-out. The prior 268 checks remain green, for a current
+packaged total of **302/302**. The four older visual integration harnesses
+also continue to load and render cleanly.
+
+`validation/surface-response-v0.html` is the next canonical-foundation gate.
+Its twenty-five checks prove the smallest honest response over the existing
+reflectivity scalar: explicit authoring, undo/redo, real editor preview, a
+live base/contribution/expressed trace, shared-definition isolation, live-base
+editing, expiry without restore writes, save/reload of configuration only,
+real Mine→Manaic→Surface/Particle execution, current planar Reflection,
+failure isolation, Play/Stop cleanup, ZiloPlayer parity, and legacy opt-out.
+All prior checks remain green, for a current packaged total of **327/327**.
+
+`validation/influence-v0.html` is the current canonical-foundation gate. Its
+twenty-two checks prove the earned domain-neutral scalar extraction: zero,
+one, and multiple order-independent contributions; independent removal; live
+base; invalid/signed values; metrics; source neutrality; preserved Light and
+Surface semantics; generic-versus-domain inspection; no direct authoring or
+persistence; real Play; ZiloPlayer parity; and clean Stop. The prior 327 checks
+remain green, for a current packaged total of **349/349**.
+
+`validation/manaic-propagation-v0.html` is the current canonical-foundation
+gate. Its thirty-three checks prove legacy instant compatibility; authored
+mode/speed with undo/redo and save/reload; bounded long-lived radial delivery;
+static near/far arrival without early/repeat delivery; unchanged falloff and
+speed/strength independence; live response lookup; safe deletion/failure;
+multi-wave Light/Surface Influence overlap and Particle budgeting; structured
+inspection plus editor-only debug rendering; cleanup; Reflection observation
+without advancement; Play/Zilo parity; and byte-identical Stop. The prior 349
+checks remain green, for a current packaged total of **382/382**.
+
+`validation/movement-source-v0.html` proves the smallest source-independent
+movement semantic: one successful direct move publishes exactly one commit at
+Movement-owned completion; input/Intent/blocked/zero-distance/interaction-
+approach movement do not. Optional Manaic binding, complete provenance,
+save/reload, clean Stop, and exact Zilo parity are green in 24 checks. Total:
+**406/406**.
+
+`validation/reactive-world-compound-v0.html` loads the checked-in, normally
+authored `src/content/seed/reactive-world-compound-v0.map.json` and proves one
+movement cause across independent Particle, Light, Surface/Influence,
+Reflection, Scene/Motion, and Zilo paths. Its 34 checks bring the total to
+**440/440**.
+
+`validation/perceptable-showcase-v0.html` is the product-facing content proof.
+It authors a tiny room through normal Map controls, verifies near/far canvas
+changes without debug UI and full provenance with inspection, and runs the
+exact same saved MapData in ZiloPlayer. Its 31 checks establish the pre-Eye
+promoted total of **471/471**. The saved content is
+`src/content/seed/perceptable-reactive-world-showcase-v0.map.json`; it adds no
+Perceptable-specific engine architecture.
+
+`validation/eye-semantic-performance-v0.html` closes the final audited
+semantic-performer gap without replacing the Eye's existing Scene/Motion
+path. Its 26 checks cover optional authoring, normal undo/redo and MapData
+round trip, real ActionSystem input, event/state lifetime, sparse
+LOOK/BLINK/PUPIL coexistence, deterministic priority/ties, inspectable
+suppression, no-expression-debt fallthrough, retriggering, safe invalid data,
+clean Stop, and identical resolution in Play Engine and ZiloPlayer. All prior
+471 checks remain green: **497/497** foundation baseline.
+
+This checkout has no Node test runner or `test_*.js` files. Earlier handoff
+revisions listed those historical commands, but they are not executable
+repository reality and must not be reported as current coverage. The current
+suite is the 28 assertion pages in `validation/`, served through the same
+browser module path as the products:
+
+- packaged regression: Mechanical Eye 25, compound composition 50, FAIR 23,
+  RANDOM 23, shared family 11, ZiloPlayer 295, Audio Map 8, campfire 15, Scene
+  panel 8, provenance 10, Reflection Map 18, production authoring 29,
+  DrawPlayer Mark I 52, DrawPlayer Mark II 49, Move Network v1 45,
+  Maintenance Vignette 43, Two-Station Spatial Continuity 51, Ordinary Cargo
+  Handoff 40 — **795/795**;
+- foundation gates: Particle authoring 21, planar Reflection 24, Manaic/Light
+  34, Surface response 25, Influence 22, Manaic propagation 33, Movement
+  source 24, reactive compound 34, Perceptable showcase 31 — **248/248**;
+- Eye Semantic Performance: **26/26**.
+
+Each assertion page ends in `Failures: 0`. `willow-integration.html`,
+`light-integration.html`, `particle-integration.html`, and
+`surface-integration.html` are live visual harnesses rather than assertion
+suites; all four also boot and render. Current total: **1069/1069**.
+
+## Authoring workflow (Cyclops Map, in real UI terms)
+
+1. Open `map.html`. The Palette (left) lists placeable content —
+   entities, tile-paint tools, Emitter presets.
+2. Click a palette entry, then click the canvas to place/paint. Click an
+   already-placed entity to select it; the Inspector (right) shows its
+   editable fields (Light/Surface entities get live numeric/text fields
+   there; edits apply immediately and are undo-able).
+3. **Make Reusable Composition** can collect successive ordinary selections,
+   name their local arrangement, and add it directly to the Palette. It saves
+   definition metadata plus normal child entities; it does not create a
+   renderer object or permit nested compositions.
+4. **Motion Assets** discovers clips saved through `motion.html`; Adopt into
+   Map carries the complete clip through interchange and exposes it to Scene.
+5. The **Scene panel** (bottom) lets you pick the
+   Scene bound to this map, add/edit/remove event bindings (a name, a
+   cooldown, and one or more responses targeting Light/Motion/Particles/
+   Surface/Audio — each response's own fields are populated from that
+   system's real registry, never hand-typed), and fire a "Trigger" button
+   to test a binding live once you're in PLAY mode.
+6. The **Manaic V0** section authors the optional real-impact or direct-
+   movement-commit rule and can
+   preview one clearly labelled Impulse at the selection/view centre. Point
+   Lights expose their explicit response opt-in, strength, and lifetime in
+   the Inspector. Preview never creates a fake world ImpactEvent.
+7. Selecting a Mechanical Eye part exposes the optional **Eye semantic
+   performance** panel. It binds an event or explicit state to existing
+   registered Motion clips over LOOK/BLINK/PUPIL channels; preview enters at
+   that semantic boundary and the trace names the winning route.
+8. Ctrl+Z / Ctrl+Shift+Z (or the toolbar buttons) undo/redo — one step per
+   finished user action, whether it touched the canvas, the Inspector, or
+   either authoring panel.
+9. Save writes the current World (including portable composition/Motion and
+   authored Scene/Eye bindings)
+   to a downloadable JSON file / localStorage; Load rebuilds a fresh World
+   from that JSON — this is the exact same path a save/reload in the field
+   would take.
+10. PLAY builds a **fresh, separate** runtime World from the current
+   authored state (`serializeWorld` → `buildWorldFromMapData`) and runs the
+   real Engine/PresentationSystem/DepthSystem/LightSystem/ParticleSystem/
+   ReflectionSystem/SceneSystem/AudioSystem/ManaicSystem/EyePerformanceSystem
+   stack against it — nothing here is a preview approximation. STOP disposes
+   that whole stack and returns you to the untouched authored World; nothing
+   a Play session did can leak back into what you're editing.
+
+## System status
+
+Full architectural detail for every system below lives in
+`CYCLOPS-ARCHITECTURE.md`. One line each here, for orientation:
+
+- **Core (World/Entity/Interaction/Intent/Action/Effects)** — stable since
+  v0.1.0. No changes this milestone.
+- **Reactive Presentation / Observation (v0.1.1)** — stable. Semantic
+  separation (debug info never in an Observation record) re-verified this
+  milestone.
+- **Cyclops Map (editor)** — stable core; extended this milestone with the
+  Scene panel and a shared `flushPendingEdits()` undo-safety fix.
+- **Cyclops Depth, Art, Motion, Infinite Colour** — stable since their own
+  milestones. No changes this milestone.
+- **Cyclops Light** — stable at runtime; its Map round-trip was **broken
+  and is now fixed** this milestone (see below).
+- **Cyclops Particles** — the original runtime remains intact and now has the
+  smallest earned Map definition-authoring/interchange seam. Its focused
+  21-check gate and the prior suite are green: 244/244 total.
+- **Surface/Reflection** — the compatible local Surface-echo behaviour remains
+  green, and the missing planar reflected-camera/current-world path is now
+  promoted. ReflectionSystem derives one bounded view and provenance;
+  CanvasRenderer owns its transient target and shared render path. Stop
+  releases it. The focused gate plus prior suite are green at 268/268.
+- **Manaic / Light Response** — one optional real-impact orchestration path is
+  promoted. Manaic owns event→Impulse translation and spatial routing;
+  Particle/Light own expression and lifetime; Reflection sees their current-
+  world result normally. The focused gate plus prior suite are green at
+  302/302.
+- **Surface Response** — one optional `impact` response over the already-real
+  reflectivity scalar is promoted. The existing Surface/Reflection owner keeps
+  per-entity temporary state and material meaning; authored/shared truth stays
+  unchanged. The focused gate plus prior suite are green at 327/327.
+- **Influence V0** — the duplicated Light/Surface live-base resolution pattern
+  is now one small scalar runtime mechanism. Domains still own all meaning,
+  timing, clamps, and authoring. The focused gate plus prior suite are green at
+  349/349.
+- **Manaic Propagation V0** — the existing Impulse profile now optionally
+  owns bounded time-of-flight delivery. Source truth remains immediate;
+  Manaic owns arrival time only; Light/Surface/Particles own response and
+  overlap. Static receiver geometry is snapshotted, response meaning is live
+  at arrival, editor debug is non-product, and Play/Zilo/Stop/interchange are
+  green at 382/382.
+- **Movement Source V0** — direct Movement alone owns one optional successful
+  `movement:committed` occurrence. It remains valid without Manaic and gains no
+  presentation fields. Play/Zilo/Stop/interchange are green at 406/406.
+- **Reactive World Compound Proof V0** — one normal MapData composition proves
+  the complete independent-owner chain, bounded cost/provenance, failure
+  isolation, and explicit cleanup at 440/440.
+- **Perceptable Reactive-World Showcase V0** — style remains authored content:
+  a small room makes one movement response visibly travel through contrasting
+  ordinary surfaces/lights/particles and a restrained current-world mirror.
+  Normal pixels, inspection, save/Stop, and Zilo parity establish the 471/471
+  pre-Eye baseline.
+- **Eye Semantic Performance V0** — optional Map-authored event/state
+  bindings create session-only performances over three bounded channels.
+  EyePerformanceSystem owns presence/conflict/inspection and delegates all
+  animation to existing Motion/Presentation. Legacy Scene performances remain
+  intact; real Action input, authoring, invalid fallback, Stop, and Play/Zilo
+  parity establish the 497/497 foundation baseline.
+- **Cyclops Scene** — stable runtime since its own milestone; gained a
+  real Map authoring UI (ScenePanel) and round-trip this milestone.
+- **Cyclops Audio** — stable runtime since its own milestone. Post-freeze
+  creation added the small missing Map instance-authoring seam for looping
+  definition identity and gain, with packaged round-trip/PLAY proof.
+- **Mechanical Eye production asset** — authored and packaged as
+  `src/content/seed/mechanical-eye-v1.map.json`. It is content composed through
+  existing Entity/Map/Surface/Light/Motion/Scene/Reflection ownership, not a
+  new system. The focused 25-check proof and all five prior packaged
+  regressions are green (84/84 runnable checks on 2026-09-05).
+- **FAIR Infinity + RANDOM Spiral** — authored and packaged as saved Maps.
+  FAIR uses 24 loop segments plus a Surface core; RANDOM uses 28 expanding
+  spiral segments plus a Surface core. Each composes an ordinary Point Light
+  and four Scene/Motion performances. With their focused and family proofs
+  plus the focused compound-placement suite, all packaged validation is green
+  at 191/191 on 2026-09-05.
+- **ZiloPlayer source-display correction** — the user-confirmed DrawPlayer DOM,
+  CSS, and richer centre-display source are now the implementation baseline,
+  not design inspiration for a rebuilt shell. Product behavior remains behind
+  the original controls; the recovered display body supplies the one visible
+  canvas. The first real-playback pass now composites the selected transparent
+  Cyclops mechanism inside that display instead of leaving the semantic donor
+  invisible. The genuine-audio pass now exposes the existing Web Audio graph's
+  bounded overall/low/mid/high measurements through one cached read-only
+  snapshot. A cadence-bounded bridge lets existing Manaic/Influence/Light,
+  Surface/Reflection, Particles, Scene/Motion, and Eye owners perform four
+  selectively authored roles without changing traversal or World truth.
+  Expression Composition v1 maps overall/low/mid/high to restrained
+  presence/weight/structure/detail. Track Transition Performance v1 gives
+  every genuine track change a bounded SETTLE → HANDOFF → ARRIVE performance.
+  Direct/Next/Previous reasons remain explicit; natural completion preserves
+  its FAIR/RANDOM/VIBE selector. It reuses Scene/Motion, Eye, EventBus/Manaic,
+  Light, Surface/Reflection and presence ownership, with two replaceable timers
+  for interruption and a 1.2-second maximum wait for genuine autoplay arrival.
+  VIBE Continuity Memory v1 now learns only from genuine session plays,
+  completion/interruption, likes, successful transitions, recent path, and
+  bounded overall/low/mid/high averages. Its deterministic winner explanation
+  enters the existing transition/Eye path; insufficient evidence reports a
+  forward-order fallback. Factual evidence may now survive product restart by
+  exact track identity; active play and prior decisions remain session-only and
+  nothing enters MapData.
+  VIBE Attention Performance v1 adds only authored product-to-Eye mappings:
+  IDLE, LISTENING, CONSIDERING, FOUND, UNCERTAIN, and HANDOFF reuse the existing
+  Scene/Motion clips and LOOK/BLINK/PUPIL resolver. Direct/Previous replacement,
+  pause, mode change, and Stop cancel stale cues through existing reset/retrigger
+  semantics; Observation retains the bounded causal trace. Living Display v2
+  then promotes the existing room through the same transparent receptor: real
+  Surfaces, four Lights, restrained Reflection, 20 bounded ambient motes, and
+  ordinary fixtures form background enclosure, mechanism recess, and foreground
+  floor/threshold. The receptor uses source-over only to place the already-
+  resolved frame and owns no rendering semantics. Session Flow v1 now projects
+  genuine browser outcomes as Recent / Now / Possible Next: FAIR may expose
+  uncommitted eligibility, RANDOM remains unknown until traversal, and VIBE only
+  previews an evidence-backed candidate. History retains frozen DIRECT,
+  PREVIOUS, NEXT, FAIR, RANDOM, or VIBE provenance and is bounded. Finalized
+  outcomes may now survive restart; current-session counters remain transient.
+  Presence Choreography v1 places FAIR left, RANDOM right, and VIBE centrally
+  within the same room. Mode changes reuse generic `withheld` plus a 90 ms
+  incoming reveal and 260 ms outgoing settle; rapid requests replace those two
+  timers through a generation token. Existing Scene/Motion, Eye LOOK,
+  Presentation, Light, and Reflection owners perform the visible handoff.
+  Presence history is bounded to 24 and cleared on Stop; no presence state is
+  serialized.
+  Library Presence & Track Arrival v1 now records the genuine Zilo-owned path
+  AVAILABLE → SELECTED → LOADED → PLAYING → PAUSED/COMPLETED/SKIPPED, with
+  REPLACED reserved for a rapid pre-play supersession. It freezes the true
+  DIRECT/PREVIOUS/NEXT/FAIR/RANDOM/VIBE cause, links successful playback to the
+  session history and existing VIBE evidence, and attributes the one measured
+  signal only after real `playing`. The source display receives distinct
+  selection/load/play signals; only genuine playing emits the small authored
+  Manaic arrival received by the existing ambient Light and floor Surface/
+  Reflection owners. Import/search never reset current presence. The trace is
+  capped at 24 arrivals and 16 phases each, stays session-only, and creates no
+  media database, metadata service, theme generator, or Cyclops LibrarySystem.
+  Zilo Direct Presence v1 then reuses the recovered display's existing pointer
+  listener and contain-fit 987 × 610 projection. One thin callback carries the
+  logical sample through the existing Camera into the semantic Eye LOOK
+  channel. Entry delay, material movement, cadence, and self-settle limits make
+  the acknowledgement sparse; product/VIBE meaning and track transitions win,
+  while audio continues independently. FAIR/RANDOM receive no pointer response.
+  The bounded trace is transient and Stop-cleared; no pointer state reaches
+  MapData and no input, gaze, interaction, camera, or environment system was
+  added.
+  Durable Memory & Resume v1 adds one versioned Zilo-owned local JSON record.
+  It remembers explicit preferences, bounded track descriptors, likes,
+  finalized/interrupted listening history, FAIR counts by track identity, and
+  factual VIBE outcomes/transitions/four-band summaries. The playable Library
+  remains empty after restart: no `File`, object URL, permission, audio state,
+  position, transition, Eye/pointer state, or Cyclops runtime is restored. Exact
+  path/name + size + modified-time re-import reconnects evidence without
+  autoplay; title collisions remain unrelated. Malformed/old state defaults
+  safely and the former preference key is adopted once. This is product memory,
+  never World/MapData, and no database/cloud/filesystem service was added.
+  Zilo Track Identity v1 now turns the exact collision-safe track key and, once
+  eight genuine samples exist, the existing factual four-band signature into
+  one of eight restrained authored room responses. New/unheard tracks stay
+  neutral. The product chooses the response name only; Presentation, structured
+  Infinite Colour, Light, Surface, Reflection, and CanvasRenderer retain their
+  existing ownership. SETTLE clears the outgoing identity, ARRIVE presents the
+  incoming identity, and measurements may refine a pending arrival without
+  presenting it early. Choices/winners stay transient; exact re-import
+  recomputes the same known identity from durable evidence. Real-music dogfood
+  used four stereo MP3s (62–120 minutes) with nine spaced playback samples each.
+  All four honestly measured low-dominant in this related corpus, so no forced
+  mid/high variety was fabricated; left/right alternatives kept variation
+  slight.
+  Zilo Environmental Memory v1 leaves one faint 1.8-second trace when a
+  genuinely played, sufficiently measured track reaches transition SETTLE.
+  The trace reuses eight authored Track Identity alternatives on only three
+  ordinary Lights and two reflective Surfaces. Presentation's existing decay
+  envelope removes it; Infinite Colour, Light, Surface, Reflection, and the
+  renderer keep their existing interpretation ownership. A new transition
+  explicitly clears/replaces the prior named response, so rapid skips retain at
+  most one trace. Current Track Identity and genuine measured expression remain
+  authoritative; Eye attention, particles, traversal decisions, transitions,
+  and audio measurements never linger. The causal record is capped at 12,
+  Stop/reload clears it, and neither durable Zilo memory nor MapData can contain
+  it. Real-player dogfood across four long stereo MP3s, all three modes, direct
+  changes, rapid skips, pause/silence, and natural completion found the effect
+  subtle enough to improve continuity without accumulating or obscuring the
+  current track. Focused result: **242/242**; complete suite: **707/707**.
+  Zilo AMBIENT Surround Reception v1 then replaces only the recovered display's
+  direct dynamic-edge writer. Cyclops publishes a bounded resolved descriptor
+  containing ceiling/floor/accent hues, one presence scalar, settled state, and
+  concise current mechanism / Track Identity / Environmental Memory provenance.
+  A tiny Zilo product receptor applies that result to the four existing edge
+  variables in AMBIENT only. CLEAN/DEPTH isolate completely; Stop settles to
+  zero and clears both capped histories. Publication is cadence/material-change
+  bounded and no World/entity/receiver/raw-audio/colour recipe crosses the
+  boundary. Four real stereo MP3s, all modes, transitions, pause/silence,
+  window/fullscreen, and contain-fit projection produced a faint ~0.030–0.041
+  edge instead of the historical direct ~0.229 value. Focused result:
+  **254/254**; complete suite: **719/719**.
+  DrawPlayer display → Cyclops Migration Proof v1 then audits the recovered
+  render plan by responsibility and promotes only its embedded ceiling
+  star/point-light field. The 52 historical procedural points are inactive in
+  shipping; four ordinary Cyclops `ceiling-point` entities now use authored
+  position/depth, structured Infinite Colour, tiny Point Lights, and selective
+  high-detail response through existing Manaic/Influence/Light ownership. The
+  `drawplayerReference=ceiling-stars` A/B path restores the historical owner and
+  withholds the Cyclops points, preserving a single owner. No comparison state
+  enters MapData or product memory, and all other historical display roles
+  remain untouched. Focused result: **261/261**; complete suite: **726/726**.
+  DrawPlayer Display Migration Pass 2 then promotes exactly one further
+  overlapping responsibility: the floor/ceiling horizon bridge. Shipping
+  retires only `drawHorizonBridge`; the existing authored `horizon-bridge`
+  Surface/renderable becomes the production owner with structured Infinite
+  Colour, a restrained Point Light, and selective measured-structure plus
+  HANDOFF/ARRIVE response through existing Presentation, Manaic, LightSystem,
+  and CanvasRenderer ownership. `drawplayerReference=horizon-bridge` reverses
+  only those owners for a mutually exclusive A/B comparison. The 987 × 610
+  seam, enclosure depth, AMBIENT restraint, and contain-fit projection remain
+  coherent; comparison state never persists and every other historical role
+  remains untouched. Focused result: **268/268**; complete suite: **733/733**.
+  DrawPlayer Display Migration Pass 3 promotes exactly the historical ambient
+  floor colour field. Shipping retires `drawAmbientFloorHue`; authored
+  floor/threshold Presentation and two lower-flank Point Lights now own it
+  through existing Infinite Colour, Manaic, LightSystem, and CanvasRenderer.
+  `drawplayerReference=ambient-floor` reverses only those owners for A/B. The
+  response survives save/reload, receives measured presence plus
+  HANDOFF/ARRIVE, remains transient where appropriate, and restores cleanly on
+  Stop. Focused result: **275/275**; complete suite: **740/740**.
+  DrawPlayer Display Migration Pass 4 promotes exactly the isolated historical
+  edge-vibrance layer. Shipping retires `drawEdgeVibrance`; the existing
+  ceiling rail, side uprights, and threshold line own the role through
+  Presentation, structured Infinite Colour, restrained Point Lights, Manaic,
+  LightSystem, and CanvasRenderer. `drawplayerReference=edge-vibrance` restores
+  only the source layer while withholding all four Cyclops owners. Quiet and
+  AMBIENT-fullscreen A/B, measured presence, modes, transitions, save/reload,
+  and Stop remain green. Focused result: **282/282**; complete suite:
+  **747/747**.
+  DrawPlayer Display Migration Pass 5 re-audits the remaining ledger and
+  promotes exactly `logicalRenderPlan.ambient` → `drawAmbientSideHue`.
+  Shipping retires only that historical output. Two existing side Surfaces
+  plus two invisible authored upper-flank Point Lights now preserve its broad
+  left/right colour role through Presentation, Infinite Colour, Manaic,
+  LightSystem, and CanvasRenderer. `drawplayerReference=side-ambience`
+  restores only the preserved source field while disabling/withholding those
+  Cyclops contributions. Quiet and controlled measured-presence A/B,
+  FAIR/RANDOM/VIBE, windowed/AMBIENT fullscreen, save/reload, and Stop remain
+  green. Focused result: **289/289**; complete suite: **754/754**.
+  DrawPlayer Display Migration Pass 6 then promotes exactly the passive
+  atmospheric enclosure. Shipping retires `drawPassiveMusicAtmosphere`; the
+  already-authored ambient Light and bounded room-mote Emitter are its single
+  owner through existing Presentation, Manaic, LightSystem, ParticleSystem,
+  Infinite Colour, and CanvasRenderer behavior.
+  `drawplayerReference=passive-atmosphere` restores only the historical layer
+  while withholding those two entities. Quiet/measured A/B plus three long
+  stereo MP3s and the short PCM source, FAIR/RANDOM/VIBE, transitions,
+  windowed/AMBIENT fullscreen, save/reload, provenance, and Stop remain green.
+  The opaque base backdrop was not forced:
+  the current late flattened Cyclops canvas cannot place an opaque backplane
+  beneath historical foreground work. Focused result: **295/295**; complete
+  suite: **760/760**.
+
+## Archived test status (producing session's recorded results)
+
+The entries below preserve evidence from the earlier producing session. Their
+standalone scripts are absent from this checkout, so these numbers were not
+re-run during the current foundation execution and are not included in the
+current 760-check executable suite:
+
+- `test_light_integration.js`: **12/12 pass**, 0 console errors, 0 page
+  errors. (Its round-trip assertion — TEST 12 — was rewritten this
+  milestone to assert the CORRECT post-fix behavior; see
+  `CYCLOPS-ARCHITECTURE.md`'s round-trip section for exactly what changed
+  and why the old assertion was itself testing a bug.)
+- `test_integrity_roundtrip.js`: **13/13 pass**, 0/0 errors (Light
+  round-trip repair + the Inspector/ScenePanel undo-ordering fix).
+- `test_scene_binding_authoring.js`: **20/20 pass**, 0/0 errors (the new
+  ScenePanel authoring UI, driven entirely through the real UI — no source
+  edits mid-test).
+- `test_integrity_stress.js`: **all parts (A-G) pass** after one TEST
+  fix (not a production fix) — an initial run showed apparent monotonic
+  Audio voice-count growth under a zero-delay repeated-reset loop; this
+  was a measurement artifact of not giving Web Audio's async
+  fade-then-`onended` cleanup any real wall-clock time, not a leak. Fixed
+  by spacing iterations ~80ms apart; voice counts then oscillate cleanly
+  at 0/1 across all 10 resets. See `CYCLOPS-ARCHITECTURE.md`'s Ownership
+  Matrix for the measurement note.
+- Every pre-existing suite (`test_map.js`, `test_map_surface.js`,
+  `test_depth.js`, `test_art.js`, `test_motion.js`, `test_ring_color.js`,
+  `test_ripple.js`, `test_completed_flash.js`, `test_feedback.js`,
+  `test_willow_integration.js`, `test_particle_integration.js`,
+  `test_surface_integration.js`, `test_scene_integration.js`,
+  `test_audio_integration.js`): re-run this milestone as regression, **all
+  pass**, 0/0 console/page errors. (Two of these initially reported
+  `exit=124` in a batch run under a tight 60s harness timeout — not real
+  failures; both pass cleanly with a longer timeout, since they were never
+  hung, just slower than the arbitrary batch cap.)
+
+At the time of that archived run no suite was red. Current executable truth is
+the 23 browser assertion gates listed above, all freshly green.
+
+## Round-trip status summary
+
+See `CYCLOPS-ARCHITECTURE.md`'s "Final round-trip matrix" for the complete
+per-system table. In one sentence: every system with a Map authoring
+surface now correctly survives AUTHOR → SAVE → RELOAD → PLAY → STOP,
+including a genuinely non-default authored value (not just defaults) —
+Light's round trip was the one real bug found and fixed this milestone;
+everything else audited (Particles, Surface, Scene) was already correct.
+The post-freeze Audio Source extension now has the same non-default-value
+round-trip proof via `validation/audio-map-authoring.html`.
+
+## Performance baseline summary
+
+The following are archived measurements from `test_integrity_stress.js` and
+the individual systems' earlier stress runs. The scripts are absent here, so
+treat these as historical relative baselines, not fresh measurements or
+absolute guarantees:
+
+- 300 rapid Light property edits + recomputes: ~6ms.
+- 60 frames of 25 overlapping Lights × dozens of receivers: ~30-55ms
+  total.
+- 500 rapid Observation emits: recent-buffer stays at its 24-item cap,
+  never grows.
+- 40 Scene triggers fired within a single simulated frame: budget-capped
+  at 16 dispatched, remainder deterministically deferred/logged, no
+  freeze.
+- A layered Thunder Audio effect's mid-flight cancellation on Scene exit:
+  correctly cancels not-yet-started scheduled layers (verified via
+  `AudioSystem.getDebugState()`, not just "it didn't crash").
+- Living Scene 01 itself, used as the combined-load benchmark per the
+  spec's explicit instruction not to build a separate benchmark scene:
+  runs its full stack (Light+Particles+Surface/Reflection+Motion+Audio+
+  Scene) without a measured regression against each system's own
+  standalone baseline.
+
+## Debt register
+
+Categorized honestly — "intentional and documented" vs. "a real gap
+someone should eventually close." Nothing here blocks Foundation Freeze;
+see the Freeze decision section for why.
+
+**ROUND-TRIP**
+- None known. The one real round-trip bug found this milestone (Cyclops
+  Light) is fixed and covered by an automated non-default-value test.
+
+**AUTHORING**
+- Compound placement is now closed at the smallest earned scope.
+  `CompoundRegistry` definitions name ordinary entity definitions and local
+  offsets; `World.compounds` stores only instance id, definition id, anchor,
+  and child ids. Map can place, select, translate, delete, undo/redo, save,
+  reload, PLAY, and STOP the arrangement as one authored mechanism while each
+  child remains an ordinary Entity. Eye, FAIR, and RANDOM are migrated.
+  V1 deliberately has no nesting, inheritance, variants, override syncing,
+  rotation, or scale, and Scene selection remains independent.
+- Same-anchor Surface/entity ordering recurred only at each small core. Tiny
+  authored Y offsets remained clear and stable, so an explicit renderer layer
+  authoring seam is still a pressure point, not yet an earned extension.
+- Cyclops Audio Definitions/Effects remain code-authored content, but the
+  former placed-instance gap is closed: Map now offers a registry-backed
+  Campfire Audio Source with loop-definition and gain Inspector fields.
+  This is intentionally instance authoring, not a waveform/synthesis tool.
+- Point Light Map authoring is complete for what the current renderer
+  genuinely supports: ordinary position and ON/OFF state plus
+  Infinite-Colour influence, intensity, and range. Do not add Spot or
+  Directional controls for symmetry; neither has an earned rendering model.
+- Surface instance authoring is complete for the renderer's existing
+  semantics: registered identity, position/state, reflectivity, roughness,
+  reflection opacity, distortion amplitude, and image-reflection choice.
+  Definition-level light/environment response and structured Infinite Colour
+  data remain registered content rather than fake per-instance controls.
+  `surface-hearth-stone` is the production dogfood proof. It defaults to a
+  highlight-only stone response but can opt into a faint image reflection
+  capped at two nearby World sources through the existing checkbox. Do not
+  grow this into a node material editor without creation pressure.
+- Cyclops Scene's "environment" (which Light/Emitter/Audio entities
+  activate on ENTER) is authored as an id-list in `sceneSeed.js`, not
+  through the ScenePanel UI. The panel authors event **bindings**, not
+  environment membership. *Deliberate v0.1 scope boundary — the spec for
+  this milestone asked for binding authoring, not full Scene authoring.*
+- ScenePanel is a structured form, not a node graph — multi-step/branching
+  cause→effect logic beyond "one event → several direct responses" isn't
+  expressible yet. *Deliberate, matches the spec's explicit "not a
+  scripting IDE" instruction.*
+
+**PERFORMANCE**
+- No known regressions. Numbers above are baselines, not load-tested at
+  scale far beyond Living Scene 01's own footprint — a much larger
+  scene (hundreds of simultaneous Lights/Emitters/Voices) has not been
+  measured and might reveal new priority-budget tuning needs, per Rule
+  Zero's existing decoration-loses-first ordering.
+
+**OWNERSHIP**
+- No known leaks. One measurement-methodology pitfall is documented (Web
+  Audio's async fade-then-`onended` cleanup needs real wall-clock time in
+  a stress loop) so a future test author doesn't misdiagnose the same
+  artifact as a leak again.
+
+**TESTING**
+- All tests are hand-written Playwright scripts with manual PASS/FAIL
+  logging, not a formal test framework (no `describe`/`it`, no CI
+  integration, no coverage tooling). This is consistent with the whole
+  project's style since v0.1.0 and was not changed this milestone.
+- No visual-regression (pixel-diff) testing exists beyond the specific
+  pixel-sampling assertions individual tests already make (e.g. Light's
+  Willow-canopy-pixel-changes assertion).
+
+**DOCUMENTATION**
+- `validation/` contains older, pre-Integrity ad-hoc notes from earlier
+  milestones that were not rewritten this pass (out of scope: this
+  milestone's mandate was repair + the two new top-level docs, not a
+  rewrite of every historical note). They are harmless leftover context,
+  not something currently relied on.
+
+**FUTURE CAPABILITY (explicitly NOT built this milestone, by design)**
+- Cyclops Bind or another observer-perception system. The Presentation
+  Provenance section of `CYCLOPS-ARCHITECTURE.md` documents the source-
+  identity seams a future receptor could use. ZiloPlayer now exists as a
+  thin product consumer, but it is not such a perception system and no
+  generalized Bind layer was invented for it.
+- A universal/reflection-based serialization framework or schema
+  compiler for `MapSerializer` — deliberately not built; the small
+  per-definition `extractParams` hook pattern was judged sufficient and
+  is easier to reason about per system.
+
+## "Do not break" invariants
+
+These are the properties every future change must preserve — restated
+from `CYCLOPS-ARCHITECTURE.md`'s "Rule Zero and the other protected
+principles" section, as a scannable checklist:
+
+- Input handling/acknowledgment never waits on any expression system
+  (Rule Zero's priority order: input > world/gameplay > core presentation
+  > motion/depth > light > important audio > particle quantity >
+  reflection quality > ambient detail).
+- Every visible/audible property is recomputed live, never cached as
+  stale "how it used to look."
+- Every meaningful expression has a structured Observation — one per real
+  occurrence, never per frame, never per internal step.
+- World state stays 2D and free of colors/particles/sounds/screen
+  effects; Depth/Light/Particles/Surface/Audio are presentation-only
+  illusions over that truth.
+- An authored Definition/Asset is consumed as-is at runtime — never
+  converted into a second internal format.
+- A base colour identity is never overwritten, only influenced;
+  influences compose.
+- Particles never gain gameplay identity or interaction capability.
+- Reflection references the real source Entity/PresentationState; it
+  never duplicates or rebuilds them.
+- Audio never gates or creates gameplay occurrences — a missing/failed
+  Audio effect must never block or change gameplay.
+- Scene only calls other systems' own existing public trigger APIs — it
+  never renders, animates, or calculates anything itself.
+- A new authoring surface always reuses `CommandHistory`/`commands.js` —
+  never a parallel undo mechanism.
+- A new authoring dropdown is always sourced from a real registry
+  (`list*()` / an exported constant) — never hand-typed.
+- A missing/stale authored reference is shown as visibly missing in an
+  authoring UI — never silently substituted.
+- AUTHOR → SAVE → RELOAD → PLAY must reproduce what was authored (see the
+  round-trip contract) — test with a non-default value, not just
+  defaults.
+- STOP always disposes the entire Play-session system stack and never
+  writes back into the authored editor World.
+
+## Zilo readiness checkpoint
+
+If a future milestone ever wants a "Cyclops Bind"-style observer (a
+system that perceives/reasons about the world's presentation rather than
+just rendering it), `CYCLOPS-ARCHITECTURE.md`'s "Presentation provenance
+and receptor-ready seams" section documents the four clean tracks available
+to it: ordinary Entity presentation, reflected Entity references,
+`ParticleSystem.getEmitterProvenance()` plus renderer particle provenance,
+and `AudioSystem.getVoiceProvenance()`. These reads point to the real World
+and real authored Definitions; they do not create a second model or repeat
+calculations. Read that section and run
+`validation/provenance-readiness.html` first, but treat the seams as inputs
+for creation-first experiments, not as a mandate to build Zilo, Bind, an
+observer frame, or another foundational subsystem.
+
+## ZiloPlayer final product merge
+
+ZiloPlayer remains the player/product identity; DrawPlayer and the thin first
+slice are archived reference, not competing shipping paths. `zilo.html`
+starts from the original working player's actual document structure, and
+`zilo-style.css` begins with its exact two stylesheets. The matte three-column
+layout, complete local-library interaction surface, living-display frame,
+responsive rules, and restrained acid-lime language are source-preserved.
+The richer centre display is also sourced from the confirmed DrawPlayer
+`app.js` and its exact supporting modules. Product behavior remains behind the
+original IDs in `ZiloLibrary`, `ZiloShuffle`, and `main.js`.
+See `ORIGINAL-DRAWPLAYER-MIGRATION.md` for the untouched source location,
+recorded hashes, source-level diff boundary, and validation evidence.
+
+The confirmed DrawPlayer runtime owns the visible centre display: its room,
+reflective sides, lighting, geometry, motion, colour, pointer response, and
+audio-reactive expression are not approximated. Its former monolithic
+file/library/shuffle/transport head is excluded so Zilo still has one product
+owner and one audio element. `ZiloCyclopsDisplay` runs on a detached canvas and
+now supplies the selected authored compound as transparent renderer output to
+the recovered display's `WORLD_CONTENT` layer. It retains the ordinary
+Compound/Scene/Motion/Eye/Light/Surface/Reflection/Particle owners and engine
+interchange proofs; neither the product nor recovered renderer reinterprets its
+children. The boundary remains transitional—do not claim the rest of the
+historical display internals have already been promoted into Cyclops.
+
+FAIR is least-played and RANDOM is honest and immediate-repeat-safe. VIBE
+Continuity Memory v1 uses only observed session evidence: successful playback,
+completion or interruption, likes, genuine previous→next playback, recent
+path, and rolling averages of the existing overall/low/mid/high measurements.
+The small deterministic score and every winner are inspectable. When evidence
+cannot distinguish candidates, VIBE explicitly reports LEARNING and follows
+forward library order. Recent tracks are withheld and neutral ties stay in
+order. No duplicate graph, tempo, mood, genre, key, emotion, AI, or musical
+understanding is invented.
+
+Only a successful browser `playing` signal starts a listening record and drives
+Scene/Motion or Eye semantic performance; loading is silent. VIBE state belongs
+to ZiloPlayer, remains bounded and session-only, and never enters World or
+MapData. Display Stop/start keeps the listening session; page reload starts
+clean. The chosen evidence snapshot follows the winner into Track Transition
+Performance and the normal engine card shows one concise reason. The Eye reuses
+LOOK/BLINK/PUPIL; it does not represent cognition.
+
+Track Transition Performance v1 gives each genuine selection a short SETTLE →
+HANDOFF → ARRIVE progression. Natural completion preserves the active mode as
+selector; direct, Next and Previous remain explicit reasons. Existing
+Scene/Motion, Eye, EventBus/Manaic, Light, Surface/Reflection and presence
+owners perform it. Two replaceable timers make rapid input latest-request-wins;
+autoplay arrival waits for genuine `playing` only up to a 1.2-second bound.
+Stop clears the bounded transition trace and no runtime phase enters MapData.
+
+Zilo Living Display v2 makes the existing Cyclops-authored room visible through
+that same transparent receptor. Registered Surfaces and fixtures form a quiet
+enclosure, central recess, and foreground floor/threshold; one ambient, three
+local Point Lights, four tiny ceiling Point Lights, and one restrained horizon
+Point Light provide restrained illumination; rough low-opacity reflection
+and a 20-particle ambient cap preserve depth without spectacle. FAIR, RANDOM,
+and VIBE keep the same compounds and system owners in one shared room. No layer
+stack, new renderer, PBR, post-processing, camera rewrite, or room intelligence
+was added.
+
+Zilo Session Flow v1 is product-owned continuity over the real media events,
+not a SessionSystem. The preserved right panel shows Recent, Now, and a
+truthful Possible Next. A successful `playing` begins one history entry, pause
+updates that entry, `ended` completes it, and a genuine replacement after play
+marks it skipped. Resume does not double-count. FAIR preview is least-played
+eligibility, RANDOM has no preview, and VIBE preview is read-only and withheld
+until observed evidence distinguishes a candidate. Mode changes never relabel
+history. The ring is capped at 30 entries and stays with files, likes, and VIBE
+evidence in runtime-only session state; only mode, presentation, volume, and
+display preference persist as product settings. The recovered display keeps its
+existing separate bounded visual cache; it is not session history or VIBE
+evidence. No session or preview state enters MapData.
+
+Zilo Presence Choreography v1 keeps all three canonical CompoundInstances
+Available while deliberately moving Present attention between their authored
+homes. FAIR occupies the left balance cradle, RANDOM the right turning cradle,
+and VIBE the central observer cradle. The selected mechanism is `resting` when
+quiet and `focal` during genuine playback. A mode handoff briefly stages
+`settling` and `arriving` before returning the old mechanism to the generic
+`withheld` response. The product/Scene mode changes immediately; the two
+presentation timers do not delay playback or metadata. A superseded arrival is
+explicitly withheld, so rapid changes are latest-wins. The Eye uses only its
+existing focus-left/focus-right LOOK vocabulary to acknowledge FAIR/RANDOM.
+Track transitions remain a different semantic performance. Light, Reflection,
+Motion, and audio expression continue to follow resolved presence through
+their existing owners.
+
+Library Presence & Track Arrival v1 is the product seam between the preserved
+Library and that room. ZiloPlayer—not World—owns the bounded arrival record.
+AVAILABLE is membership; SELECTED is current product identity; LOADED follows
+media source assignment; PLAYING follows only the browser's real event. Pause,
+completion, and genuine skipped departures update the same record. Distinct
+source-display signals and restrained Library/Now Playing/display-edge accents
+make the machine continuous without a new loading scene. Only genuine playing
+uses existing EventBus/Manaic to let ambient Light and the floor Surface/
+Reflection acknowledge receipt. Known-through-listening is factual inspection
+from prior starts/measured samples, never a visual rank or generated theme.
+Search and new intake leave current playback authoritative. Arrival data is
+session-only, bounded to 24 records × 16 phases, and absent from MapData.
+
+ZiloPlayer Durable Memory & Resume v1 keeps four truths separate: authored
+Cyclops content, durable product facts, current media access, and transient
+runtime expression. `ZiloProductMemory` stores an explicit version-1 bounded
+record for preferences, identity descriptors, likes, playback outcomes, FAIR
+counts, and factual VIBE evidence. Restart restores those facts but no media:
+the Library/audio source is empty and the display dormant until a matching
+local file is re-added. The existing path/name + size + modified-time identity
+reconnects exact files; title alone never does. The prior preference key is
+adopted once, corrupt/unsupported state defaults safely, and `blob:` URLs,
+handles, positions, audio values, transitions, Eye/pointer state, and Cyclops
+runtime never enter the record or MapData.
+
+CLEAN/DEPTH/AMBIENT and fullscreen change the surround, never the authoritative
+987 × 610 logical composition. AMBIENT now receives only the current resolved
+Cyclops descriptor; CLEAN and DEPTH remain isolated. DrawPlayer display →
+Cyclops Migration Proof v1 retires only the historical embedded ceiling field
+in favor of four ordinary Cyclops point-light fixtures; its reference query
+reverses those owners for A/B inspection. DrawPlayer Display Migration Pass 2
+then retires only the historical floor/ceiling horizon bridge in favor of one
+ordinary authored Cyclops horizon fixture; its reference query likewise
+reverses only those owners. Pass 3 retires only the ambient-floor colour field
+in favor of authored floor/threshold response and two ordinary Point Lights;
+its reference query again reverses exactly those owners. Pass 4 retires only
+the source edge-vibrance layer in favor of four existing authored enclosure
+rails; its reference query reverses only those owners. Pass 5 retires only the
+ambient side-colour field in favor of two side Surfaces and two bounded Point
+Lights; its reference query again reverses exactly those contributions. Pass 6
+retires only the passive atmosphere in favor of the existing ambient Light and
+bounded room-mote Emitter; its reference query reverses those two owners. Pass
+7 attempts exactly the source particle field but does not migrate it:
+current ParticleSystem authoring cannot preserve the field's learned
+participation, perspective approach, projected tails, formation relationship,
+and per-particle measured response without new semantics, and an ambient-mote
+substitute would weaken the historical visual identity without removing the
+composition bridge. `drawParticleField` remains the single production owner;
+the current migration frontier is recorded in
+`ORIGINAL-DRAWPLAYER-MIGRATION.md`.
+
+Pass 8 is the audit-only frontier confirmation. Six responsibilities were
+migrated tonight and exactly six historical shipping owners were retired:
+ceiling points, horizon bridge, ambient floor, edge vibrance, ambient side and
+passive atmosphere. Twenty-one historical render-plan entries remain active or
+gated, followed by the source-owned main-expression/free-draw phase. The
+two-runtime boundary is still one transparent Cyclops canvas composited into
+DrawPlayer's `WORLD_CONTENT`; DrawPlayer retains the logical stage, source
+composition and foreground while Cyclops owns its authored room, mechanisms
+and promoted environmental roles. Live comparison with the preserved
+DrawPlayer page confirms the shell, depth, hierarchy and rich source foreground
+remain intact, with clearer authored mechanism/environment structure.
+
+No next migration candidate is selected. Backdrop needs interleaved render
+ordering; reflective sides need side-projected surface semantics; floor/ceiling
+families depend on source timing/procedural composition; particles need
+projected trails plus independent presence meaning. These are creation
+pressures, not roadmap permissions. Resume migration only after a real creation
+independently earns one of those seams and can prove source-backed parity. The
+focused product gate is 295/295; with Production Authoring, DrawPlayer Mark
+I/II, Move Network v1, Maintenance Vignette, Two-Station Spatial Continuity
+and Ordinary Cargo Handoff creation gates the complete executable suite is
+**1069/1069**. Run every assertion page from
+`validation/all.html`.
+
+## Production Authoring Dogfood — promoted
+
+Cyclops has now been used through its real Map, Motion, and Scene interfaces to
+make and save three user-authored reusable mechanisms plus a small living
+environment. `Workshop Eye` collects nine ordinary Eye/Light entities;
+`Workshop FAIR` and `Workshop RANDOM` collect their ordinary core/segment/Light
+arrangements. Their children remain normal entities owned by Motion, Light,
+Surface, Reflection, Infinite Colour, and Scene.
+
+Creation proved two blocking authoring gaps and earned only two small seams:
+
+- `CompoundPanel` collects successive real selections, derives local offsets
+  and existing entity params, and saves one-level `compoundDefinitions` with
+  the Map. The definition appears immediately in the ordinary Palette. No
+  nesting, inheritance, variants, overrides, rotation, scale, renderer, update
+  loop, or compound behaviour was added.
+- `MotionLibraryPanel` discovers clips saved by the existing Cyclops Motion
+  tool and adopts the full clip into MapData. The Scene panel then discovers
+  that same registry entry. The dogfood clip
+  `authoring-mechanism-arrive` drives ordinary Eye focus parts from the custom
+  semantic event `authoring.mechanism-arrive`.
+
+The workshop environment independently authors a Hearth Surface with restrained
+planar response, an Ember Point Light, Campfire particles and spatial Audio, and
+a reusable Eye. Existing Manaic authoring binds one real source/profile to
+independently opted-in Light and Surface receivers. Runtime Impulses,
+contributions, particles, voices, playheads, winners, and traces never enter
+MapData. Save → reload → PLAY → Scene trigger → STOP is clean, and the focused
+29-check lifecycle gate plus every prior gate are green.
+
+One precision issue was also fixed inside the already-existing Motion authoring
+surface: timeline pointer coordinates now map CSS pixels to the canvas's
+intrinsic time/track plane. It did not earn a new animation system.
+
+The current authoring truth, including partial/runtime-only areas and explicit
+pressure, is in `PLAY-ENGINE-AUTHORING-CAPABILITY-MATRIX.md`. Same-anchor
+ordering, nested compounds, prefab overrides, arbitrary geometry/path tooling,
+general Infinite Colour recipe construction, box selection, and a general
+animation blend stack remain unpromoted. Mark I/II later proved basic
+mechanical character performance without promoting those seams; Move Network
+v1 now resolves only linked availability. Richer character authoring remains
+evidence-led product pressure, not automatic Play Engine work.
+
+## DrawPlayer Mark I — first character creation promoted
+
+`src/content/seed/drawplayer-mark-i.map.json` is the real reusable creation.
+It carries an 18-child ordinary-Entity compound, 22 portable Motion clips,
+eight Scene events, restrained structured Infinite Colour, one core Surface,
+one heart Point Light, and a small independent stage Surface/Light/Emitter.
+`src/content/drawplayerMarkI.js` registers the ordinary placeable part
+definitions needed to reconstruct those saved entities; the finished runtime
+path consumes the saved MapData and there is no
+DrawPlayer renderer, character runtime or skeleton owner.
+
+Mark I visibly performs NEUTRAL, ATTENTION, STEP LEFT, STEP RIGHT, REACH and
+CROUCH. Two real authoring sequences were watched in one PLAY session:
+Neutral → Step Left → Reach → Neutral and Neutral → Crouch → Step Right →
+Neutral. The consistent 0/220/610/1050ms action clips made ENTRY/ACTION/EXIT
+useful as an authoring cadence, but did not require a new Motion type. Existing
+per-entity `transient` replacement plus a final all-part Neutral response kept
+both sequences coherent.
+
+Creation earned exactly two small general seams:
+
+- `SceneSystem` can dispatch a response to public
+  `ManaicSystem.triggerImpulse`. Scene supplies truthful cause/position/profile;
+  Manaic retains profile, propagation, receiver, lifetime and provenance
+  ownership. Mark I uses this for one footfall relationship that reaches the
+  independent stage Particle, Light and Surface receivers.
+- The Scene event chooser is explicitly preview state and remains enabled in
+  PLAY so an author can trigger several real events in sequence. Every control
+  that changes authored Scene truth remains disabled.
+
+Whole-character placement/movement works through the existing compound anchor;
+selecting a limb still exposes the genuine child and its generic Inspector
+properties. That is a useful beginning of “character as editor,” but dense
+selection, repeated multi-part pose work, manually timed footfall semantics and
+pose-to-move compatibility remain pressure. No parent transform, skeleton, IK,
+animation graph, blend stack, character controller, Move Network, Influencer
+or mood system was added. The evidence, workaround, severity and promotion
+decision for every observation is maintained in
+`DRAWPLAYER-CREATION-PRESSURE-LEDGER.md`.
+
+`validation/drawplayer-mark-i.html` adds 52 focused checks for the complete
+author → select/move/edit → undo/redo → save/reload → PLAY → both chains →
+footfall/provenance → STOP/restart path. It and all existing gates are green:
+**841/841**.
+
+## DrawPlayer Mark II — locomotion/interruption creation promoted
+
+`src/content/seed/drawplayer-mark-ii.map.json` is the real evolved creation.
+It reuses Mark I's 18 ordinary part entities and compound arrangement, then
+adds 18 clips authored in Cyclops Motion, adopted into MapData and bound with
+the normal Scene form. The result carries 40 total portable Motion clips, 14
+Scene bindings and 398 total keyframes. Mark II adds IDLE, sustained WALK
+FORWARD/BACKWARD, bounded TURN LEFT/RIGHT and STOP while retaining the existing
+STEP, REACH, CROUCH, ATTENTION and alternating footfall language.
+
+The repeated gait runs indefinitely in one bounded replaceable slot per part.
+Direction changes, turns, reach/crouch from movement, lateral steps, semantic
+attention and rapid mixed interruption were watched through the real live
+Scene chooser. Latest request remains deterministic and bounded, but the
+visual assessment is intentionally not all “clean”: mid-gait CROUCH and
+mid-turn reversal are rough because a replacement begins from the incoming
+clip's neutral frame rather than the interrupted sampled pose. WALK → STOP and
+WALK → REACH are workable; settled transitions are clean. Turning is a
+readable bounded pivot, not retained world orientation.
+
+Mark II promotes **no engine seam**. It reuses Scene, Motion, Compound,
+Manaic, Particles, Light, Surface and Reflection with existing ownership.
+Repeated left/right footfalls preserve source identity and bounded provenance;
+STOP rebuilds byte-identical authored truth and restart has no stale gait,
+interruption or Impulse state.
+
+`validation/drawplayer-mark-ii.html` reconstructs the checked-in map through
+the Motion/Map/Scene authoring commands and adds 49 focused checks. Complete
+validation is **890/890**.
+
+The second workload changes the evidence decision: **Move Network v1 is now
+earned as a future narrow move-link/availability experiment, but remains
+unimplemented.** Recurring entry/exit conditions, incompatible mid-phase
+transitions, manual STOP/wait/reissue sequencing, Scene's lack of availability
+meaning, and 196 new keyframes satisfy that gate. This does not earn blending,
+IK, a skeleton, a character controller, pathfinding, automatic transition
+search, percentage compatibility or retained orientation. See
+`DRAWPLAYER-CREATION-PRESSURE-LEDGER.md` for the exact compatibility table.
+
+## DrawPlayer Move Network v1 — linked availability promoted
+
+The Mark II MapData now owns one `moveNetworkDefinition` around its eleven
+existing semantic moves. A Move names the existing Scene event and observes one
+existing Motion clip for ENTERING/ACTIVE/EXITING/COMPLETE. A Link records only
+CLEAN/WORKABLE/ROUGH/INVALID meaning, with optional phase overrides. This is
+authored relationship truth, not a duplicate pose, keyframe, playhead or
+movement state.
+
+`MoveNetworkSystem` owns only availability interpretation. It reads Motion's
+current clip and timing through Presentation, rejects INVALID manual requests,
+and asks the existing `SceneSystem` to conduct accepted events. It does not
+render, calculate a pose, advance Motion, schedule a route, mutate transforms,
+or choose gameplay behavior. Direct Scene/Motion changes remain observable, so
+the network recovers current move/phase without becoming authoritative over the
+performance.
+
+The Map now docks a compact **Move Network · Choreography Web** beside Scene.
+The author can create/edit the named network, Moves, Links, phase overrides and
+saved route lists through the ordinary CommandHistory. In PLAY it shows current
+move/phase and outgoing availability; saved routes advance only when the author
+requests the next step. Selecting a Mark II part reveals the subject connection
+without replacing ordinary Inspector editing.
+
+The checked-in Mark II network contains 11 Moves, 61 Links and the manual route
+IDLE → WALK FORWARD → TURN LEFT → REACH → STOP. Looping WALK is not restarted by
+an internal clock. Runtime current move, observed phase, route cursor and the
+bounded 24-entry inspection history never enter MapData. STOP discards the
+session and restores byte-identical authored truth; restart begins from the
+authored initial Move with no stale route or history.
+
+`validation/move-network-v1.html` performs real panel edits, undo/redo,
+save/reload, every compatibility class, phase-aware requests, looping gait,
+interruption, manual route traversal, provenance and STOP/restart in 45 checks.
+The complete suite is **935/935**.
+
+This promotion reduces availability recall and makes compatibility meaning
+durable. It does not reduce phase-continuity/snapping, blending, persistent
+orientation, repeated multi-part keyframes, automatic path search/scheduling,
+numeric scoring, Influencer or mood pressure. No Move Network v2 is earned. The
+next creation should be a short Mark II maintenance/interaction vignette using
+this network against a real world target, with deliberate interruption, before
+any of those larger seams are considered.
+
+## DrawPlayer Mark II Maintenance / Interaction Vignette v1 — promoted
+
+`src/content/seed/drawplayerMaintenanceVignette.js` creates one standalone
+MapData document from canonical Mark II without mutating the source. The old
+test-stage campfire is replaced by a real ordinary maintenance console
+composition: Surface body, Point Light status control and Surface plinth. The
+character visibly approaches 48px, stops, turns, reaches the status control,
+performs exactly one `drawplayer.operate` cause, turns back, returns and settles.
+
+The Move Network grows only from 11 to 13 Moves and 61 to 78 explicit Links.
+Its ten-step `maintenance-console-round-trip` route is a saved list of Move IDs
+and never advances itself. Move Network still owns availability only. Accepted
+requests go to Scene; Scene dispatches ordinary Motion; a separate explicit
+operation goes Scene → Manaic and reaches the console's existing Light and
+Surface receivers. There is no pathfinder, scheduler, InteractionSystem,
+locomotion controller, AI or automatic condition evaluation.
+
+The creation earned one narrower seam than any of those systems. Scene now
+passes an authored Motion response's existing `hold` instruction into
+Presentation, and the Scene form exposes Presentation's already-supported
+`ambient`/`transient` slots plus final-sample hold. The travel carrier can
+therefore coexist with replaceable gait/turn/reach performances. Presentation
+still owns sampling and hold; World position never changes. The visible route
+is honest presentation travel, not a claim of persistent locomotion truth.
+
+Interruption dogfood is explicit: approach → ATTENTION → resume works; an early
+STOP ends gait but the independent travel carrier still reaches its held final
+sample; turn reversal and REACH-before-ready are rejected while active;
+mid-step CROUCH is accepted as ROUGH; interrupted REACH commits no operation
+and explicit STOP → REACH → operate resumes cleanly. This makes persistent
+World position/orientation and carrier cancellation stronger pressure, not
+permission for Move Network v2 or a blend stack.
+
+`validation/drawplayer-maintenance-vignette.html` adds 43 checks over the real
+Map/Scene/Choreography/PLAY path: target placement/editing, undo/redo,
+slot/hold authoring, serialization/reload, complete route, spatial hand/target
+alignment, one operation, receiver/provenance truth, interruption, runtime
+exclusion, byte-identical STOP and clean restart. Complete validation is
+**978/978**.
+
+Post-creation decisions are all explicit: numeric compatibility scoring **NO**;
+general animation blending **NO**; automatic route scheduling **NO**;
+persistent orientation promotion **NO for now** (recurring pressure, semantic
+owner still unproved); generalized interaction conditions **NO**. See
+`DRAWPLAYER-CREATION-PRESSURE-LEDGER.md` for the evidence table.
+
+## DrawPlayer Mark II Two-Station Spatial Continuity v1 — promoted
+
+`src/content/seed/drawplayerTwoStationVignette.js` authors two materially
+separated ordinary maintenance stations and a fifteen-step manual route:
+origin → A → operate A → Station B → operate B → centre settle. Station A uses
+a right-turn/right-hand relationship; Station B uses a left-turn/left-hand
+relationship. Both explicit operations remain Scene → Manaic causes delivered
+only to their local existing Light and Surface receivers.
+
+The task proved the prior Presentation carrier pressure blocking. A held
+offset could show one trip, but it could not honestly establish the current
+starting location for a second destination or stop/resume midway. The smallest
+general seam is `src/spatial/SpatialCommitSystem.js`: an explicit request
+samples one existing Motion slot, asks Presentation to rebase/pause that same
+playhead, and applies only the sampled translation to ordinary positions in
+the disposable runtime World. It owns no update loop, destination, velocity,
+facing, navigation, controller, route, physics, second World or clock.
+
+Scene exposes the single `commit-motion-translation` response and Motion's
+matching-clip resume flag. Move Network ignores paused carriers when observing
+the current Move; it still owns only authored availability. STOP discards the
+runtime clone, committed positions and bounded commit history, leaving authored
+MapData byte-identical. The seam also works unchanged on an ordinary Surface.
+
+Focused validation is **51/51**; its then-current full validation was
+**1029/1029** and the cargo generality pass below brings the current total to
+**1069/1069**. Current decisions: runtime spatial position **EARNED**;
+persistent facing, route context
+beyond Move IDs, general blending, numeric scoring and automatic routing **NOT
+EARNED**. The pressure ledger contains the full evidence.
+
+## Ordinary Cargo Handoff v1 — Spatial Commit generality proven
+
+`src/content/seed/cargoHandoffVignette.js` creates one reusable three-part
+mechanical cargo Compound plus ordinary SOURCE, CHECKPOINT and DESTINATION
+stations. Two authored Motion clips carry the object horizontally and then
+vertically. Each leg is stopped halfway, explicitly committed, and resumed on
+the same existing playhead before its station handoff.
+
+The creation uses the promoted seam unchanged: Scene conducts; Motion owns
+relative displacement and time; Presentation owns the live sample;
+`SpatialCommitSystem` rebases it into the disposable runtime World; Manaic
+routes explicit release/handoff/place causes to the local existing Light and
+Surface owners. There is no Move Network or DrawPlayer dependency and no
+CargoSystem, controller, destination, navigation, physics, rotation or scale
+commit.
+
+Focused validation is **40/40** and complete validation is **1069/1069**.
+Authoring, undo/redo, save/reload, cumulative multi-axis travel, two
+interrupt/resume cycles, bounded provenance, zero double displacement,
+byte-identical STOP and clean restart are green. Spatial Commit is therefore
+proven as general Cyclops runtime spatial language, not character-specific
+machinery. Shared authored tags solved compound response targeting cleanly;
+no additional architecture was earned.
+
+## First recommended action
+
+Begin with creation, not another foundation subsystem. The canonical phases,
+the Reactive World proof, the Perceptable-facing showcase, and Eye Semantic
+Performance V0 remain promoted; the source-backed Zilo merge and genuine
+measured-audio Expression Composition v1 plus Track Transition Performance v1,
+VIBE Continuity Memory v1, VIBE Attention Performance v1, and Zilo Living
+Display v2, Zilo Session Flow v1, Zilo Presence Choreography v1, Library
+Presence & Track Arrival v1, Zilo Direct Presence v1, and ZiloPlayer Durable
+Memory & Resume v1, Zilo Track Identity v1, Zilo Environmental Memory v1,
+Zilo AMBIENT Surround Reception v1, and DrawPlayer display → Cyclops Migration
+Proof v1 plus DrawPlayer Display Migration Passes 2–6 and the production-
+authoring pass plus DrawPlayer Mark I, Mark II, Move Network v1, Maintenance
+Vignette, Two-Station Spatial Continuity v1 and Ordinary Cargo Handoff v1 are
+green at **1069/1069**.
+Pass 7 is a green no-migration frontier audit; Pass 8 confirms that frontier at
+the same total and deliberately selects no Pass-9 candidate.
+The Cyclops foundation reconciliation found no duplicate World, clock, event
+queue, Motion format, or material owner. The source-preservation bridge now
+deliberately retains every unmigrated DrawPlayer display responsibility beside
+the transparent Cyclops room and mechanism receptor; one ceiling, one horizon,
+one ambient-floor, one edge-vibrance, one ambient-side, and one passive-
+atmosphere responsibility have been promoted, not the renderer as a whole.
+Preserve the explicit
+deferred boundaries below and let a real creation demonstrate each migration
+seam. The two-station task and independent cargo handoff now prove cumulative
+current position and interrupted same-playhead resume through the small
+explicit runtime commit bridge. They do not grant permission to add blending,
+IK, a controller, persistent facing, route context, scoring, conditions,
+destination logic, rotation/scale commit or automatic routing. A next useful
+creation could make an ordinary workshop hoist exchange this cargo with a
+second mechanism, using present language first; do not automatically build a
+new subsystem or Move Network v2.
+
+## Foundation Freeze decision
+
+Per the originating spec, Foundation Freeze may be declared only if all of
+the following are genuinely true — not aspirational. Each is checked
+against this session's actual, just-run results:
+
+1. **Core tests pass, or failures are explicitly documented** — ✅ every
+   current browser assertion gate is green (see the current validation
+   inventory above); zero undocumented failures.
+2. **Round-trip guarantees are established** — ✅ the one real bug found
+   (Light) is fixed and covered by a non-default-value automated test;
+   every other system audited was already correct. Post-freeze Audio Source
+   authoring now carries its own packaged non-default round-trip proof too.
+3. **Scene bindings are authorable through the supported UI** — ✅
+   ScenePanel, verified end-to-end (author → save → real page reload →
+   verify → PLAY → trigger → undo/redo → trigger again) with zero source
+   edits mid-test.
+4. **Combined systems coexist** — ✅ Living Scene 01 runs its full stack
+   (Light+Particles+Surface/Reflection+Motion+Audio+Scene) without a
+   measured regression against standalone baselines; the mandated
+   semantic-count, bounded-buffer, and event-storm-budget tests all pass. The
+   optional Eye performer also composes simultaneous LOOK/BLINK/PUPIL Motion
+   without taking ownership from Scene, Action, or Presentation.
+5. **Runtime cleanup works** — ✅ Scene-owned Audio Voices are correctly
+   cancelled on Scene exit, including mid-flight scheduled layers; PLAY→
+   STOP disposes the entire session stack, including Eye instances/channel
+   owners, and never contaminates the authored World (byte-identical-before-
+   and-after assertions across the real browser suites).
+6. **Rule Zero remains healthy** — ✅ nothing this milestone added new
+   per-frame cost to input handling; the one new authoring surface
+   (ScenePanel) runs only in Edit mode, disabled during PLAY, on the
+   editor's own lightweight render loop, not the gameplay clock.
+7. **Architecture is documented** — ✅ `CYCLOPS-ARCHITECTURE.md`.
+8. **Handoff is complete** — ✅ this document.
+
+**Foundation Freeze is DECLARED for Cyclops Integrity v0.1.** The
+foundation — World/Entity/Interaction pipeline, Presentation/Observation,
+Depth, Art/Motion/Infinite Colour, Light, Particles, Surface/Reflection,
+Scene, Audio, optional Eye semantic performance, and Cyclops Map's authoring
+surface for all of the above —
+is consolidated, round-trip-correct where it claims to be, and documented
+honestly, including its real remaining gaps (see Debt register). "Freeze"
+here means: safe to build the next real milestone or creation-earned
+authoring extension on top of this
+without first re-litigating whether the foundation itself is sound — it
+does not mean no future bug will ever be found, and it does not mean any
+item in the Debt register above is now silently promoted to "fixed."

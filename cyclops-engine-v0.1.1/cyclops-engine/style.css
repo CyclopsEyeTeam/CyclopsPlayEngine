@@ -1,0 +1,179 @@
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 16px;
+    background: #12151a;
+    color: #e4e7eb;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.cyclops-header {
+    text-align: center;
+}
+
+.cyclops-header h1 {
+    margin: 0;
+    font-size: 20px;
+    letter-spacing: 0.06em;
+}
+
+.cyclops-header h1 span {
+    color: #66bb6a;
+    font-weight: normal;
+}
+
+.cyclops-header p {
+    margin: 4px 0 0;
+    color: #9aa4af;
+    font-size: 13px;
+}
+
+#game-root {
+    position: relative;
+    line-height: 0;
+    border: 2px solid #33393f;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+#game-canvas {
+    display: block;
+    cursor: crosshair;
+    image-rendering: pixelated;
+}
+
+.cyclops-help {
+    font-size: 12px;
+    color: #9aa4af;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.cyclops-help strong {
+    color: #e4e7eb;
+}
+
+/* --- Context menu --- */
+
+.cyclops-context-menu {
+    position: absolute;
+    z-index: 20;
+    background: #1e242b;
+    border: 1px solid #3a4552;
+    border-radius: 4px;
+    min-width: 120px;
+    padding: 4px;
+    line-height: 1.4;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.cyclops-context-menu__title {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: #7f8a97;
+    padding: 4px 8px;
+}
+
+.cyclops-context-menu__item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    color: #e4e7eb;
+    padding: 6px 8px;
+    font-size: 13px;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.cyclops-context-menu__item:hover:not(:disabled) {
+    background: #2d3742;
+}
+
+.cyclops-context-menu__item:disabled {
+    color: #5a6472;
+    cursor: default;
+}
+
+/* --- Toast --- */
+
+.cyclops-toast {
+    position: absolute;
+    left: 50%;
+    bottom: 12px;
+    transform: translateX(-50%);
+    background: rgba(20, 24, 29, 0.9);
+    border: 1px solid #3a4552;
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-size: 13px;
+    line-height: 1.4;
+    z-index: 15;
+    pointer-events: none;
+}
+
+/* --- Inventory --- */
+
+.cyclops-inventory {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: rgba(20, 24, 29, 0.75);
+    border: 1px solid #3a4552;
+    border-radius: 4px;
+    padding: 6px 10px;
+    font-size: 12px;
+    line-height: 1.5;
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* --- Debug overlay --- */
+
+.cyclops-debug-overlay {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    width: 300px;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    background: rgba(12, 15, 18, 0.92);
+    border: 1px solid #3a4552;
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 11px;
+    line-height: 1.5;
+    font-family: 'SF Mono', Menlo, Consolas, monospace;
+    z-index: 30;
+}
+
+.cyclops-debug-overlay__section {
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #262c33;
+}
+
+.cyclops-debug-overlay__section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.cyclops-debug-overlay pre {
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 4px 0 0;
+    color: #b8c2cc;
+}
+
+.cyclops-debug-overlay em {
+    color: #7f8a97;
+    font-style: normal;
+    display: block;
+    margin-bottom: 4px;
+}

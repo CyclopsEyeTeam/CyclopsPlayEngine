@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cyclops Play Engine v0.1</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header class="cyclops-header">
+        <h1>CYCLOPS ENGINE <span>v0.1.1</span></h1>
+        <p>Interaction-first world design, extreme responsiveness &amp; a reactive presentation layer.</p>
+    </header>
+
+    <div id="game-root">
+        <canvas id="game-canvas" width="480" height="360"></canvas>
+    </div>
+
+    <div class="cyclops-help">
+        <strong>Controls</strong>
+        <div>WASD / Arrow keys — move directly</div>
+        <div>Left click — move, or perform the default interaction</div>
+        <div>Right click — show available interactions</div>
+        <div>F3 — toggle debug overlay</div>
+    </div>
+
+    <script type="module" src="src/main.js?v=reactive-compound-v0-1"></script>
+</body>
+</html>

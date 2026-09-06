@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101116" />
+  <meta name="description" content="ZiloPlayer — local-first music with Fair, Random and Vibe traversal." />
+  <title>ZiloPlayer — intelligent shuffle player</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="zilo-style.css?v=library-track-arrival-v1" />
+</head>
+<body>
+  <main class="shell" id="ziloShell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="ZiloPlayer home"><span>ZILO</span><strong>PLAYER</strong></a>
+      <div class="top-actions"><button type="button" class="ghost-button" id="addMusicTop" aria-label="Add audio files">＋ ADD FILES</button><button type="button" class="ghost-button accent-button" id="addFolderTop" aria-label="Add a music folder">▣ ADD FOLDER</button></div>
+    </header>
+
+    <section class="player-grid">
+      <aside class="library-panel panel">
+        <div class="section-head">
+          <div><p class="eyebrow">YOUR SOUND</p><h1>Library</h1></div>
+          <div class="library-actions"><label class="icon-button" role="button" tabindex="0" aria-label="Add audio files" title="Add audio files"><span aria-hidden="true">＋</span><input id="fileInput" type="file" accept="audio/*" multiple hidden /></label><label class="folder-button" role="button" tabindex="0" aria-label="Add a music folder" title="Add a music folder"><span aria-hidden="true">▣</span><input id="folderInput" type="file" accept="audio/*" webkitdirectory directory multiple hidden /></label></div>
+        </div>
+        <label class="search"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search local tracks" aria-label="Search local tracks" /></label>
+        <div class="track-list" id="trackList" aria-live="polite"></div>
+        <div class="drop-zone" id="dropZone" role="button" tabindex="0" aria-labelledby="dropZoneTitle" aria-describedby="dropStatus">
+          <span class="drop-icon" aria-hidden="true">↥</span><strong id="dropZoneTitle">Drop audio files or a folder here</strong><small id="dropStatus" role="status" aria-live="polite" aria-atomic="true">Folders are scanned for audio files · files stay on this device</small>
+        </div>
+      </aside>
+
+      <section class="stage panel">
+        <div class="stage-meta"><span class="live-dot"></span><span id="engineLabel">FAIR SHUFFLE</span><button class="text-button" id="displayToggle" type="button">LOGICAL DISPLAY UNIT: ON</button></div>
+        <div class="display-unit" id="displayUnit" data-presentation="clean"><canvas id="visualCanvas" width="987" height="610" aria-label="Source-backed DrawPlayer living display in ZiloPlayer"></canvas><button class="draw-options-toggle" id="drawOptionsToggle" type="button" aria-expanded="false" aria-controls="drawOptions" aria-label="Show display options" title="Display options">•••</button><div class="display-options" id="drawOptions" hidden><div class="lane-controls" aria-label="Display interaction lanes"><button class="lane-toggle active" data-lane="field" type="button">FIELD</button><button class="lane-toggle active" data-lane="depth" type="button">DEPTH</button><button class="lane-toggle active" data-lane="geometry" type="button">GEOMETRY</button><button class="cache-button" id="cacheModeButton" type="button">CACHE: OVERALL</button><button class="form-reset-button" id="resetMainForms" type="button" title="Invite three new lead geometries without clearing learned knowledge">RESET FORM</button></div><div class="sensor-controls" aria-label="Open input focus lanes"><button class="sensor-button active" data-sensor="0" type="button">BASS FOCUS</button><button class="sensor-button active" data-sensor="1" type="button">MIDS FOCUS</button><button class="sensor-button active" data-sensor="2" type="button">TREBLE FOCUS</button><button class="sensor-button active" data-sensor="3" type="button">FULL FOCUS</button></div><div class="presentation-controls" role="radiogroup" aria-label="Presentation"><button class="presentation-button active" data-presentation="clean" role="radio" aria-checked="true">CLEAN</button><button class="presentation-button" data-presentation="depth" role="radio" aria-checked="false">DEPTH</button><button class="presentation-button" data-presentation="ambient" role="radio" aria-checked="false">AMBIENT</button><button class="fullscreen-button" id="fullscreenButton" type="button">FULLSCREEN</button></div></div><div class="display-label"><span id="displayPhrase">LIGHT WAITS FOR THE BEAT</span></div></div>
+        <div class="now-playing">
+          <div class="song-copy"><p class="eyebrow">NOW PLAYING</p><h2 id="title">Drop in your music</h2><p id="artist">Local files only</p></div>
+          <button class="heart" id="heartButton" type="button" aria-label="Like track">♡</button>
+        </div>
+        <div class="timeline"><span id="elapsed">0:00</span><input id="seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek"><span id="duration">0:00</span></div>
+        <div class="transport">
+          <button id="previous" type="button" aria-label="Previous track">│◀</button>
+          <button class="play-button" id="play" type="button" aria-label="Play">▶</button>
+          <button id="next" type="button" aria-label="Next track">▶│</button>
+        </div>
+        <div class="volume-row"><span aria-hidden="true">−</span><input id="volume" type="range" min="0" max="1" step="0.01" value="0.72" aria-label="Playback volume"><span aria-hidden="true">＋</span><output id="volumeValue" for="volume">72%</output></div>
+        <p class="visually-hidden" id="playbackStatus" role="status" aria-live="polite" aria-atomic="true">Playback ready.</p>
+      </section>
+
+      <aside class="engine-panel panel">
+        <p class="eyebrow">SHUFFLE ENGINE</p><h2>Choose the logic</h2>
+        <div class="engine-tabs" role="tablist">
+          <button class="engine-tab active" data-engine="fair" role="tab" aria-selected="true"><span class="engine-number">01</span><span><strong>Fair</strong><small>Plays every track equally</small></span></button>
+          <button class="engine-tab" data-engine="random" role="tab" aria-selected="false"><span class="engine-number">02</span><span><strong>Random</strong><small>Honest random traversal</small></span></button>
+          <button class="engine-tab" data-engine="vibe" role="tab" aria-selected="false"><span class="engine-number">03</span><span><strong>Vibe</strong><small>Remembers observed continuity</small></span></button>
+        </div>
+        <div class="engine-card" id="engineCard">
+          <div class="meter-title"><span id="engineMetric">PLAY BALANCE</span><strong id="metricValue">100%</strong></div>
+          <div class="bar"><i id="metricBar"></i></div>
+          <p id="engineDescription">Maintains a play count for every track and chooses from the least-played pool.</p>
+        </div>
+        <div class="history-block"><div class="section-head compact"><div><p class="eyebrow">SESSION FLOW</p><h3>Recent · Now · Next</h3></div><button class="text-button" id="clearHistory" type="button">CLEAR</button></div><div class="session-flow" id="sessionFlow" aria-label="Session continuity"><div><span>RECENT</span><strong id="sessionRecent">Session beginning</strong><small id="sessionRecentMeta">Nothing behind you yet</small></div><div><span>NOW</span><strong id="sessionNow">Room quiet</strong><small id="sessionNowMeta">WAITING</small></div><div><span>POSSIBLE NEXT</span><strong id="sessionNext">No track yet</strong><small id="sessionNextMeta">Add local music</small></div></div><p class="history-label">PLAYBACK HISTORY</p><ol id="historyList"><li class="empty-history">Nothing played yet</li></ol></div>
+      </aside>
+    </section>
+    <footer><span>ZILOPLAYER / LOCAL SESSION</span><span>3 MODES · 1 LIVING DISPLAY · CYCLOPS POWERED</span></footer>
+  </main>
+  <audio id="audio" preload="metadata"></audio>
+  <script type="module" src="src/zilo/main.js?v=drawplayer-mark-i-1"></script>
+</body>
+</html>

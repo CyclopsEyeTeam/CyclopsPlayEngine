@@ -1,0 +1,576 @@
+/* map-style.css — Cyclops Map's own chrome. Loaded after style.css (see
+   map.html), which still supplies the context menu/toast/inventory panel
+   styles Play mode reuses verbatim. Everything below is editor-only. */
+
+body {
+    padding: 0;
+    display: block;
+    align-items: stretch;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#map-root {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* --- Header --- */
+
+.cyclops-map-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px;
+    background: #181c22;
+    border-bottom: 1px solid #2c333b;
+    flex: 0 0 auto;
+}
+
+.cyclops-map-header__title {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+}
+
+.cyclops-map-header__actions {
+    display: flex;
+    gap: 6px;
+}
+
+.cyclops-map-btn {
+    background: #232a32;
+    border: 1px solid #3a4552;
+    color: #e4e7eb;
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.cyclops-map-btn:hover:not(:disabled) {
+    background: #2d3742;
+}
+
+.cyclops-map-btn:disabled {
+    color: #5a6472;
+    cursor: default;
+    opacity: 0.6;
+}
+
+.cyclops-map-btn.active {
+    background: #29506b;
+    border-color: #4ea3d8;
+}
+
+.cyclops-map-btn--play {
+    background: #2e6b32;
+    border-color: #4caf50;
+}
+
+.cyclops-map-btn--stop,
+.cyclops-map-btn--play.cyclops-map-btn--stop {
+    background: #7a2e2e;
+    border-color: #e57373;
+}
+
+.cyclops-map-upload-label {
+    display: inline-flex;
+    align-items: center;
+}
+
+/* --- Body layout --- */
+
+#map-body {
+    flex: 1 1 auto;
+    display: flex;
+    /* Cyclops Integrity finding: with the new Scene panel docked below
+       #map-body (see .cyclops-map-scene-panel), a `min-height: 0` here let
+       flex-shrinking squeeze this row shorter than the canvas's own fixed
+       480px height on an ordinary ~800px-tall window — the canvas (a fixed
+       size, centered by #map-viewport's flexbox) then overflowed its
+       container both above AND below, and #map-viewport's `overflow:
+       hidden` silently clipped/hit-test-blocked the canvas's own top
+       ~12px, so a click there actually landed on the header behind it
+       (found by test_scene_integration.js's own "click #map-canvas at
+       (5,5) during PLAY" case once the Scene panel had real content to
+       show). The canvas must always get the room it declares; the Scene
+       panel is what shrinks/scrolls under real space pressure instead. */
+    min-height: 500px;
+}
+
+#map-viewport {
+    position: relative;
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #101317;
+    overflow: hidden;
+}
+
+#map-canvas {
+    display: block;
+    cursor: crosshair;
+    image-rendering: pixelated;
+}
+
+/* --- Palette (left) --- */
+
+.cyclops-map-palette {
+    flex: 0 0 220px;
+    overflow-y: auto;
+    background: #14181d;
+    border-right: 1px solid #2c333b;
+    padding: 10px;
+}
+
+.cyclops-map-palette__section {
+    margin-bottom: 14px;
+}
+
+.cyclops-map-palette__section strong {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: #7f8a97;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+}
+
+.cyclops-map-palette__section .cyclops-map-btn,
+.cyclops-map-palette__section .cyclops-map-swatch {
+    display: block;
+    width: 100%;
+    margin-bottom: 4px;
+    text-align: left;
+}
+
+.cyclops-map-particle-panel {
+    padding-top: 10px;
+    border-top: 1px solid #2c333b;
+}
+
+.cyclops-map-particle-panel > select,
+.cyclops-map-particle-panel > input[type="text"],
+.cyclops-map-compound-panel > input[type="text"],
+.cyclops-map-motion-library > select {
+    box-sizing: border-box;
+    width: 100%;
+    margin-bottom: 5px;
+    padding: 4px 5px;
+    border: 1px solid #3a4552;
+    border-radius: 3px;
+    background: #1e242b;
+    color: #e4e7eb;
+    font-size: 11px;
+}
+
+.cyclops-map-compound-panel,
+.cyclops-map-motion-library {
+    padding-top: 10px;
+    border-top: 1px solid #2c333b;
+}
+
+.cyclops-map-compound-panel > .cyclops-map-btn,
+.cyclops-map-motion-library > .cyclops-map-btn {
+    display: block;
+    width: 100%;
+    margin: 4px 0;
+    text-align: left;
+}
+
+.cyclops-map-particle-panel__field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin: 4px 0;
+    color: #9aa4af;
+    font-size: 11px;
+}
+
+.cyclops-map-particle-panel__field input {
+    width: 72px;
+    padding: 3px 4px;
+    border: 1px solid #3a4552;
+    border-radius: 3px;
+    background: #1e242b;
+    color: #e4e7eb;
+}
+
+.cyclops-map-particle-panel__status {
+    margin: 5px 0 0;
+    color: #7f8a97;
+    font-size: 10px;
+    line-height: 1.35;
+}
+
+.cyclops-map-eye-panel__performance {
+    margin: 8px 0;
+    padding: 7px;
+    border: 1px solid #303943;
+    border-radius: 4px;
+    background: #181d23;
+}
+
+.cyclops-map-eye-panel__contribution {
+    margin: 6px 0;
+    padding-top: 5px;
+    border-top: 1px solid #2c333b;
+}
+
+.cyclops-map-eye-panel select,
+.cyclops-map-eye-panel input[type="text"] {
+    max-width: 128px;
+    background: #1e242b;
+    border: 1px solid #3a4552;
+    color: #e4e7eb;
+    border-radius: 3px;
+    padding: 3px 4px;
+    font-size: 10px;
+}
+
+.cyclops-map-swatch {
+    border: 1px solid #3a4552;
+    border-radius: 4px;
+    padding: 6px 10px;
+    font-size: 12px;
+    color: #12151a;
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.25);
+    cursor: pointer;
+}
+
+.cyclops-map-swatch.active {
+    outline: 2px solid #29b6f6;
+    outline-offset: 1px;
+}
+
+.cyclops-map-checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    margin-bottom: 6px;
+    cursor: pointer;
+}
+
+/* --- Inspector (right) --- */
+
+.cyclops-map-inspector {
+    flex: 0 0 260px;
+    overflow-y: auto;
+    background: #14181d;
+    border-left: 1px solid #2c333b;
+    padding: 12px;
+    font-size: 12px;
+}
+
+.cyclops-map-inspector h3 {
+    margin: 0 0 10px;
+    font-size: 14px;
+    text-transform: capitalize;
+}
+
+.cyclops-map-inspector__empty {
+    color: #7f8a97;
+}
+
+.cyclops-map-inspector__row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.cyclops-map-inspector__label {
+    flex: 0 0 62px;
+    color: #7f8a97;
+}
+
+.cyclops-map-inspector__row input[type="number"],
+.cyclops-map-inspector__row input[type="text"] {
+    width: 74px;
+    background: #1e242b;
+    border: 1px solid #3a4552;
+    color: #e4e7eb;
+    border-radius: 3px;
+    padding: 3px 5px;
+    font-size: 12px;
+}
+
+.cyclops-map-inspector__components {
+    margin-top: 6px;
+}
+
+.cyclops-map-inspector__component {
+    margin-bottom: 8px;
+}
+
+.cyclops-map-inspector__component-name {
+    color: #90caf9;
+    font-size: 11px;
+    letter-spacing: 0.03em;
+}
+
+.cyclops-map-inspector__component pre {
+    margin: 2px 0 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: #b8c2cc;
+    font-family: 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 11px;
+}
+
+/* --- Scene panel (Cyclops Integrity: Scene binding authoring) --- */
+
+#map-authoring-dock {
+    flex: 0 1 250px;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(360px, 0.9fr) minmax(520px, 1.1fr);
+    background: #14181d;
+    border-top: 1px solid #2c333b;
+}
+
+.cyclops-map-scene-panel {
+    /* Shrinkable (not `0 0 auto`) so #map-body's canvas gets priority on a
+       short window — see that rule's own comment for the incident this
+       fixes — while still never growing past its own content's needs. */
+    min-width: 0;
+    max-height: 250px;
+    overflow-y: auto;
+    background: #14181d;
+    padding: 10px 14px;
+    font-size: 12px;
+}
+
+.cyclops-map-scene-panel h3 {
+    margin: 0 0 8px;
+    font-size: 13px;
+}
+
+.cyclops-map-scene-panel strong {
+    display: block;
+    margin: 8px 0 4px;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    color: #7f8a97;
+    text-transform: uppercase;
+}
+
+.cyclops-map-scene-panel__row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+}
+
+.cyclops-map-scene-panel select,
+.cyclops-map-scene-panel input[type="text"],
+.cyclops-map-scene-panel input[type="number"] {
+    background: #1e242b;
+    border: 1px solid #3a4552;
+    color: #e4e7eb;
+    border-radius: 3px;
+    padding: 3px 5px;
+    font-size: 12px;
+}
+
+.cyclops-map-scene-panel input[type="number"] {
+    width: 70px;
+}
+
+.cyclops-map-scene-panel__empty {
+    color: #7f8a97;
+    margin: 4px 0;
+}
+
+.cyclops-map-scene-panel__response {
+    border: 1px solid #2c333b;
+    border-radius: 4px;
+    padding: 6px 8px;
+    margin-bottom: 6px;
+    background: #181c22;
+}
+
+.cyclops-map-scene-panel__field {
+    color: #9aa4af;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.cyclops-map-scene-panel__warning {
+    color: #ffb74d;
+    font-size: 11px;
+}
+
+.cyclops-map-scene-panel__reference-warnings {
+    margin: 6px 0 8px;
+    padding: 6px 8px;
+    border: 1px solid #6d5127;
+    border-radius: 4px;
+    background: #2a2116;
+    color: #ffc56b;
+}
+
+.cyclops-map-scene-panel__reference-warnings strong {
+    margin-top: 0;
+    color: #ffc56b;
+}
+
+.cyclops-map-scene-panel__reference-warnings ul {
+    margin: 4px 0 0;
+    padding-left: 18px;
+}
+
+.cyclops-map-scene-panel__trigger {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed #2c333b;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.cyclops-map-scene-panel__result {
+    margin: 0;
+    color: #90caf9;
+    font-family: 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 11px;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+/* --- Move Network / Choreography Web v1 --- */
+
+.cyclops-map-move-network-panel {
+    min-width: 0;
+    max-height: 250px;
+    overflow: auto;
+    border-left: 1px solid #2c333b;
+    padding: 10px 14px;
+    font-size: 12px;
+    background: #12171d;
+}
+
+.cyclops-map-move-network-panel h3 {
+    margin: 0 0 3px;
+    font-size: 13px;
+}
+
+.cyclops-map-move-network-panel strong {
+    display: block;
+    margin: 4px 0 6px;
+    color: #9fb2c5;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.cyclops-map-move-network-panel__hint,
+.cyclops-map-move-network-panel__empty,
+.cyclops-map-move-network-panel__selection {
+    margin: 2px 0 7px;
+    color: #7f8a97;
+}
+
+.cyclops-map-move-network-panel__selection {
+    color: #7fb8cf;
+}
+
+.cyclops-map-move-network-panel__row,
+.cyclops-map-move-network-panel__link,
+.cyclops-map-move-network-panel__web {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+}
+
+.cyclops-map-move-network-panel__box {
+    margin: 6px 0;
+    padding: 7px;
+    border: 1px solid #29333d;
+    border-radius: 4px;
+    background: #171d24;
+}
+
+.cyclops-map-move-network-panel input,
+.cyclops-map-move-network-panel select {
+    min-width: 90px;
+    max-width: 230px;
+    background: #1e242b;
+    border: 1px solid #3a4552;
+    color: #e4e7eb;
+    border-radius: 3px;
+    padding: 3px 5px;
+    font-size: 11px;
+}
+
+.cyclops-map-move-network-panel__destination {
+    min-width: 130px;
+    color: #c7d4df;
+}
+
+.cyclops-map-move-network-panel__phase {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    color: #657585;
+    font-size: 10px;
+}
+
+.cyclops-map-move-network-panel__phase select {
+    min-width: 72px;
+}
+
+.cyclops-map-move-network-panel__current {
+    margin: 6px 0;
+    padding: 7px 9px;
+    border-left: 3px solid #65a9c7;
+    background: #19252d;
+    color: #c8e5f2;
+}
+
+.cyclops-map-move-network-panel__request--clean { border-color: #4d9b69; }
+.cyclops-map-move-network-panel__request--workable { border-color: #8b844b; }
+.cyclops-map-move-network-panel__request--rough { border-color: #a76545; }
+.cyclops-map-move-network-panel__request--invalid { border-color: #704646; }
+
+.cyclops-map-move-network-panel__result {
+    max-height: 58px;
+    overflow: auto;
+    margin: 5px 0 0;
+    color: #8ebad0;
+    font: 10px/1.35 'SF Mono', Menlo, Consolas, monospace;
+    white-space: pre-wrap;
+}
+
+@media (max-width: 1050px) {
+    #map-authoring-dock {
+        grid-template-columns: 1fr;
+        overflow-y: auto;
+    }
+    .cyclops-map-scene-panel,
+    .cyclops-map-move-network-panel {
+        max-height: none;
+    }
+    .cyclops-map-move-network-panel { border-left: 0; border-top: 1px solid #2c333b; }
+}
+
+/* --- Status bar --- */
+
+.cyclops-map-status {
+    flex: 0 0 auto;
+    padding: 6px 14px;
+    font-size: 12px;
+    color: #9aa4af;
+    background: #181c22;
+    border-top: 1px solid #2c333b;
+}

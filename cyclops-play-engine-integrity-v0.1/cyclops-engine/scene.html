@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cyclops Scene v0.1 — Living Scene 01</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header class="cyclops-header">
+        <h1>CYCLOPS SCENE <span>v0.1</span></h1>
+        <p>Living Scene 01 — a forest clearing. Scene conducts, the systems perform.</p>
+    </header>
+
+    <div id="game-root">
+        <canvas id="game-canvas" width="480" height="360"></canvas>
+    </div>
+
+    <div class="cyclops-help">
+        <strong>Controls</strong>
+        <div>WASD / Arrow keys — move directly</div>
+        <div>Left click — move, or perform the default interaction (chop the Trees, mine the Rock, open the Door)</div>
+        <div>Right click — show available interactions</div>
+        <div>G — trigger the Scene's `environment.lightning` event</div>
+        <div>R — Reset Scene (discard runtime mutations, rebuild the World fresh from authored data)</div>
+        <div>F3 — toggle debug overlay (includes the Cyclops Scene panel)</div>
+    </div>
+
+    <script type="module" src="src/scene/main.js?v=reactive-compound-v0-1"></script>
+</body>
+</html>

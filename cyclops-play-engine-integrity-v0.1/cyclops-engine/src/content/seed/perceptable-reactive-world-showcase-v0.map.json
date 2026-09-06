@@ -1,0 +1,170 @@
+{
+  "formatVersion": 1,
+  "size": { "width": 20, "height": 15 },
+  "tiles": [
+    ["grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass"],
+    ["grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass"],
+    ["grass", "grass", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "grass", "grass"],
+    ["grass", "grass", "wall", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "wall", "grass", "grass"],
+    ["grass", "grass", "wall", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "wall", "grass", "grass"],
+    ["grass", "grass", "wall", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "wall", "grass", "grass"],
+    ["grass", "grass", "wall", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "wall", "grass", "grass"],
+    ["grass", "grass", "wall", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "wall", "grass", "grass"],
+    ["grass", "grass", "wall", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "wall", "grass", "grass"],
+    ["grass", "grass", "wall", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "wall", "grass", "grass"],
+    ["grass", "grass", "wall", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "wall", "grass", "grass"],
+    ["grass", "grass", "wall", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "stone", "wall", "grass", "grass"],
+    ["grass", "grass", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "grass", "grass"],
+    ["grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass"],
+    ["grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass", "grass"]
+  ],
+  "playerSpawn": { "x": 144, "y": 240 },
+  "entities": [
+    {
+      "definition": "light",
+      "id": "mechanical-eye-v1-1--light",
+      "position": { "x": 420, "y": 157 },
+      "initialState": "ON",
+      "params": {
+        "lightType": "point",
+        "colorInfluence": "daylight",
+        "intensity": 0.42,
+        "range": 118,
+        "depthReach": null,
+        "flicker": false,
+        "manaicLightResponse": { "id": "mechanical-eye-v1-1--light:impact-light-v0", "enabled": false, "kinds": ["impact"], "intensityScale": 0.65, "durationMs": 180, "colorInfluence": "ember" }
+      }
+    },
+    { "definition": "mechanical-eye-housing", "id": "mechanical-eye-v1-1--housing", "position": { "x": 420, "y": 158 }, "initialState": "NEUTRAL", "params": { "assemblyId": "mechanical-eye-v1-1" } },
+    { "definition": "mechanical-eye-lens", "id": "mechanical-eye-v1-1--lens", "position": { "x": 420, "y": 159 }, "initialState": "NEUTRAL", "params": { "assemblyId": "mechanical-eye-v1-1", "definitionId": "mechanical-eye-lens", "width": null, "height": null, "reflectivity": 0.34, "roughness": null, "reflectionOpacity": null, "distortionAmplitude": null, "imageReflection": null } },
+    { "definition": "mechanical-eye-aperture-0", "id": "mechanical-eye-v1-1--aperture-0", "position": { "x": 420, "y": 160 }, "initialState": "NEUTRAL", "params": { "assemblyId": "mechanical-eye-v1-1" } },
+    { "definition": "mechanical-eye-aperture-45", "id": "mechanical-eye-v1-1--aperture-45", "position": { "x": 420, "y": 160 }, "initialState": "NEUTRAL", "params": { "assemblyId": "mechanical-eye-v1-1" } },
+    { "definition": "mechanical-eye-aperture-90", "id": "mechanical-eye-v1-1--aperture-90", "position": { "x": 420, "y": 160 }, "initialState": "NEUTRAL", "params": { "assemblyId": "mechanical-eye-v1-1" } },
+    { "definition": "mechanical-eye-aperture-135", "id": "mechanical-eye-v1-1--aperture-135", "position": { "x": 420, "y": 160 }, "initialState": "NEUTRAL", "params": { "assemblyId": "mechanical-eye-v1-1" } },
+    { "definition": "mechanical-eye-iris", "id": "mechanical-eye-v1-1--iris", "position": { "x": 420, "y": 160 }, "initialState": "NEUTRAL", "params": { "assemblyId": "mechanical-eye-v1-1" } },
+    { "definition": "mechanical-eye-pupil", "id": "mechanical-eye-v1-1--pupil", "position": { "x": 420, "y": 160 }, "initialState": "NEUTRAL", "params": { "assemblyId": "mechanical-eye-v1-1" } },
+    {
+      "definition": "light",
+      "id": "light-1",
+      "position": { "x": 222, "y": 240 },
+      "initialState": "ON",
+      "params": {
+        "lightType": "point",
+        "colorInfluence": "daylight",
+        "intensity": 0.24,
+        "range": 150,
+        "depthReach": null,
+        "flicker": true,
+        "manaicLightResponse": { "id": "light-1:impact-light-v0", "enabled": true, "kinds": ["impact"], "intensityScale": 0.52, "durationMs": 1350, "colorInfluence": "ember" }
+      }
+    },
+    {
+      "definition": "light",
+      "id": "light-2",
+      "position": { "x": 318, "y": 240 },
+      "initialState": "ON",
+      "params": {
+        "lightType": "point",
+        "colorInfluence": "night",
+        "intensity": 0.16,
+        "range": 170,
+        "depthReach": null,
+        "flicker": true,
+        "manaicLightResponse": { "id": "light-2:impact-light-v0", "enabled": true, "kinds": ["impact"], "intensityScale": 0.34, "durationMs": 1650, "colorInfluence": "ember" }
+      }
+    },
+    {
+      "definition": "surface-polished-metal",
+      "id": "surface-polished-metal-1",
+      "position": { "x": 254, "y": 240 },
+      "initialState": "ON",
+      "params": {
+        "definitionId": "polished-metal", "width": 34, "height": 46, "reflectivity": 0.26, "roughness": null, "reflectionOpacity": null, "distortionAmplitude": null, "imageReflection": null, "planarReflection": null, "depth": 0,
+        "manaicSurfaceResponse": { "id": "surface-polished-metal-1:impact-surface-v0", "enabled": true, "kinds": ["impact"], "property": "reflectivity", "peakContribution": 0.5, "durationMs": 1050 }
+      }
+    },
+    {
+      "definition": "surface-polished-metal",
+      "id": "surface-polished-metal-2",
+      "position": { "x": 254, "y": 294 },
+      "initialState": "ON",
+      "params": {
+        "definitionId": "polished-metal", "width": 34, "height": 46, "reflectivity": 0.24, "roughness": null, "reflectionOpacity": null, "distortionAmplitude": null, "imageReflection": null, "planarReflection": null, "depth": 0,
+        "manaicSurfaceResponse": { "id": "surface-polished-metal-2:impact-surface-v0", "enabled": false, "kinds": ["impact"], "property": "reflectivity", "peakContribution": 0.35, "durationMs": 450 }
+      }
+    },
+    {
+      "definition": "surface-hearth-stone",
+      "id": "surface-hearth-stone-1",
+      "position": { "x": 350, "y": 240 },
+      "initialState": "ON",
+      "params": {
+        "definitionId": "hearth-stone", "width": 150, "height": 90, "reflectivity": 0.18, "roughness": null, "reflectionOpacity": null, "distortionAmplitude": null, "imageReflection": null, "planarReflection": null, "depth": 0,
+        "manaicSurfaceResponse": { "id": "surface-hearth-stone-1:impact-surface-v0", "enabled": true, "kinds": ["impact"], "property": "reflectivity", "peakContribution": 0.24, "durationMs": 1750 }
+      }
+    },
+    {
+      "definition": "surface-dark-mirror",
+      "id": "surface-dark-mirror-1",
+      "position": { "x": 420, "y": 326 },
+      "initialState": "ON",
+      "params": {
+        "definitionId": "dark-mirror", "width": 60, "height": 96, "reflectivity": 0.64, "roughness": null, "reflectionOpacity": null, "distortionAmplitude": null, "imageReflection": true, "planarReflection": true, "depth": 0,
+        "manaicSurfaceResponse": { "id": "surface-dark-mirror-1:impact-surface-v0", "enabled": false, "kinds": ["impact"], "property": "reflectivity", "peakContribution": 0.35, "durationMs": 450 }
+      }
+    },
+    {
+      "definition": "surface-water",
+      "id": "surface-water-1",
+      "position": { "x": 250, "y": 187.375 },
+      "initialState": "ON",
+      "params": {
+        "definitionId": "water", "width": 150, "height": 70, "reflectivity": 0.48, "roughness": null, "reflectionOpacity": null, "distortionAmplitude": null, "imageReflection": null, "planarReflection": null, "depth": 0,
+        "manaicSurfaceResponse": { "id": "surface-water-1:impact-surface-v0", "enabled": true, "kinds": ["impact"], "property": "reflectivity", "peakContribution": 0.28, "durationMs": 1500 }
+      }
+    }
+  ],
+  "sceneId": "mechanical-eye-performance",
+  "sceneDefinition": null,
+  "particleDefinitions": [
+    {
+      "id": "authored-particle-1",
+      "label": "Perceptable Energy Flecks",
+      "space": "world",
+      "shape": "point",
+      "shapeSize": { "width": 0, "height": 0 },
+      "screenArea": { "x": 0, "y": 0, "width": 1, "height": 0.05 },
+      "emission": { "mode": "burst", "rate": 10, "burstCount": 22 },
+      "previewSeed": 1,
+      "maxParticles": 64,
+      "lifetimeMs": [280, 620],
+      "speed": [65, 135],
+      "angleDeg": [-155, -25],
+      "size": [2, 4],
+      "gravity": { "x": 0, "y": 140 },
+      "visualDepth": 0,
+      "depthJitter": 0,
+      "color": { "base": "cyan", "influence": { "lightness": 0.04 } },
+      "opacityStops": [{ "t": 0, "value": 1 }, { "t": 1, "value": 0 }],
+      "scaleStops": [{ "t": 0, "value": 1 }, { "t": 1, "value": 0.65 }],
+      "emissive": false,
+      "blend": "normal",
+      "renderShape": "circle",
+      "assetId": null
+    }
+  ],
+  "manaicDefinition": {
+    "bindings": [{ "id": "impact-binding-v0", "event": "movement:committed", "profileId": "impact-v0", "enabled": true }],
+    "impulseProfiles": [{ "id": "impact-v0", "kind": "impact", "magnitudeScale": 0.78, "radius": 230, "deliveryMode": "propagating", "propagationSpeed": 145 }],
+    "particleResponses": [{ "id": "impact-particles-v0", "kind": "impact", "definitionId": "authored-particle-1", "speedScale": 0.7, "enabled": true }]
+  },
+  "eyePerformanceDefinition": null,
+  "compounds": [
+    {
+      "id": "mechanical-eye-v1-1",
+      "definitionId": "mechanical-eye-v1",
+      "anchor": { "x": 420, "y": 160 },
+      "childIds": ["mechanical-eye-v1-1--light", "mechanical-eye-v1-1--housing", "mechanical-eye-v1-1--lens", "mechanical-eye-v1-1--aperture-0", "mechanical-eye-v1-1--aperture-45", "mechanical-eye-v1-1--aperture-90", "mechanical-eye-v1-1--aperture-135", "mechanical-eye-v1-1--iris", "mechanical-eye-v1-1--pupil"]
+    }
+  ]
+}

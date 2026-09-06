@@ -1,0 +1,264 @@
+// PresentationSystem — the reactive presentation layer (v0.1.1).
+//
+// This is the evolution of v0.1.0's FeedbackSystem, generalized from "a
+// few hardcoded ring/flash pulses" into the full architecture the
+// v0.1.1 "Reactive Presentation Foundation" milestone asks for. Every
+// guarantee FeedbackSystem made still holds here:
+//   - instantiated beside rendering/input in main.js, NOT inside Engine —
+//     World and ActionSystem still have no idea this exists (Rule: the
+//     Renderer/presentation layer must never leak into simulation truth).
+//   - driven by the RENDER clock (update(nowMs) called from GameLoop's
+//     render callback), not the fixed simulation step — so an
+//     acknowledgement can appear on the very next painted frame.
+//   - bounded, lightweight response lists — never unbounded growth.
+//   - the measured "Intent→acknowledged" latency the debug overlay shows.
+//
+// What's new for v0.1.1:
+//   - A generic PresentationState per entity (scale/rotation/opacity/
+//     brightness/shake-offset/tint/outlines) computed by the pure
+//     PresentationState.computeState(), not ad-hoc per-kind logic here.
+//   - Content-declared `presentation.responses` (see src/content/entities.js)
+//     can override any response's visuals AND its semantic meaning.
+//   - A raw "press" reaction fires the instant input lands on an entity —
+//     BEFORE intent is even formed, let alone validated — satisfying
+//     "immediate visual acknowledgement must not wait for gameplay
+//     resolution" (spec section 8) as literally as possible.
+//   - Every meaningful response also emits its "semantic twin" through
+//     ObservationSystem: ONE structured, compact observation per event,
+//     never one per animation frame (see ObservationSystem.js).
+//
+// What every trigger means, generically (content gives them their look,
+// this file never branches on entity.type):
+//   hover         sustained  — pointer is over this entity
+//   press         transient  — this entity was just pressed (any button)
+//   acknowledge   transient  — an intent was just formed targeting this
+//                              entity (or, for a move, a world position)
+//   targeted      sustained  — this entity is the target of the actor's
+//                              current action (from the moment it's
+//                              selected, even while still approaching)
+//   actionActive  sustained  — the actor is actively performing an
+//                              interaction on this entity right now
+//   actionStarted transient  — the interaction's active phase just began
+//   actionCompleted/Cancelled/Failed  transient — how the action ended
+//   stateChanged  transient  — this entity's AUTHORITATIVE state changed
+//                              (Tree -> DEPLETED, Door -> OPEN, ...) —
+//                              the presentation reaction to world truth,
+//                              not the truth itself (see README section
+//                              "Simulation state vs presentation state").
+
+import { computeState, resolveResponseDefinition } from './PresentationState.js';
+
+const MAX_TIMED_PER_KEY = 4; // bounded — presentation must stay lightweight, see spec section 18
+
+export class PresentationSystem {
+    constructor(eventBus, observationSystem, world) {
+        this.world = world;
+        this.observationSystem = observationSystem;
+
+        /** @type {Map<string, Map<string, {definition:object, sustained:true}>>} entityId -> name -> entry */
+        this._sustained = new Map();
+        /** @type {Map<string, {definition:object, sustained:false, startedAt:number, durationMs:number, direction:number}[]>} */
+        this._timed = new Map();
+        /** @type {{position:{x:number,y:number}, definition:object, startedAt:number, durationMs:number}[]} */
+        this._positional = [];
+
+        // Measurable, per Rule Zero: real milliseconds from "intent set" to
+        // "first rendered frame carrying the acknowledgement."
+        this._pendingAcknowledgeSince = null;
+        this.lastAcknowledgeLatencyMs = null;
+
+        eventBus.on('input:hover', (p) => this._onHoverChanged(p));
+        eventBus.on('input:pressed', (p) => this._onPressed(p));
+        eventBus.on('intent:changed', (p) => this._onIntentChanged(p));
+        eventBus.on('action:started', (p) => this._onActionStarted(p));
+        eventBus.on('action:completed', (p) => this._onActionEnded(p, 'actionCompleted'));
+        eventBus.on('action:cancelled', (p) => this._onActionEnded(p, 'actionCancelled'));
+        eventBus.on('action:failed', (p) => this._onActionEnded(p, 'actionFailed'));
+        eventBus.on('entity:stateChanged', (p) => this._onStateChanged(p));
+    }
+
+    // ---- event handlers: EVENT-driven (this is the only place responses
+    // are triggered or observations emitted — never from update()) --------
+
+    _onHoverChanged({ entityId, previousEntityId }) {
+        if (previousEntityId) this._setSustained(previousEntityId, 'hover', false);
+        if (entityId) {
+            this._setSustained(entityId, 'hover', true);
+            this._observe({ category: 'input', type: 'hover', entityId });
+        }
+    }
+
+    _onPressed({ entityId, button }) {
+        this._triggerTimed(entityId, 'press');
+        this._observe({ category: 'input', type: 'press', entityId, button });
+        this._emitPresentationTwin(entityId, 'press', { cause: 'input' });
+    }
+
+    _onIntentChanged({ intent }) {
+        // Immediate acknowledgement of INTENT — fires whether or not the
+        // interaction turns out to be valid, in range, or ever completes.
+        if (intent.type === 'interact' && intent.targetId) {
+            this._triggerTimed(intent.targetId, 'acknowledge');
+            this._observe({ category: 'interaction', type: 'acknowledge', entityId: intent.targetId, interactionId: intent.interactionId });
+        } else if (intent.type === 'move' && intent.position) {
+            this._triggerPositional(intent.position, 'acknowledge');
+            this._observe({ category: 'interaction', type: 'move', position: intent.position });
+        }
+        this._pendingAcknowledgeSince = performance.now();
+    }
+
+    _onActionStarted({ targetId, interactionId, actorId, state }) {
+        this._setSustained(targetId, 'targeted', true);
+        this._observe({ category: 'action', type: 'started', entityId: targetId, interactionId, actorId, state });
+        if (state === 'ACTIVE') {
+            this._setSustained(targetId, 'actionActive', true);
+            this._triggerTimed(targetId, 'actionStarted');
+            this._emitPresentationTwin(targetId, 'actionStarted', { cause: interactionId });
+        }
+    }
+
+    _onActionEnded({ targetId, interactionId, actorId, reason }, pulseName) {
+        if (!targetId) return;
+        this._setSustained(targetId, 'targeted', false);
+        this._setSustained(targetId, 'actionActive', false);
+        this._triggerTimed(targetId, pulseName);
+        const eventType = pulseName === 'actionCompleted' ? 'completed' : pulseName === 'actionCancelled' ? 'cancelled' : 'failed';
+        this._observe({ category: 'action', type: eventType, entityId: targetId, interactionId, actorId, reason });
+        this._emitPresentationTwin(targetId, pulseName, { cause: interactionId ?? reason });
+    }
+
+    _onStateChanged({ entityId, previous, next }) {
+        this._triggerTimed(entityId, 'stateChanged');
+        this._observe({ category: 'world', type: 'stateChanged', entityId, previous, next });
+        this._emitPresentationTwin(entityId, 'stateChanged', { cause: next });
+    }
+
+    // ---- triggering ---------------------------------------------------------
+
+    _setSustained(entityId, name, on) {
+        if (!entityId) return;
+        let map = this._sustained.get(entityId);
+        if (on) {
+            if (!map) { map = new Map(); this._sustained.set(entityId, map); }
+            const definition = resolveResponseDefinition(this.world.getEntity(entityId), name);
+            if (definition) map.set(name, { definition, sustained: true });
+        } else if (map) {
+            map.delete(name);
+            if (map.size === 0) this._sustained.delete(entityId);
+        }
+    }
+
+    _triggerTimed(entityId, name) {
+        if (!entityId) return;
+        const definition = resolveResponseDefinition(this.world.getEntity(entityId), name);
+        if (!definition) return;
+        let list = this._timed.get(entityId);
+        if (!list) { list = []; this._timed.set(entityId, list); }
+        list.push({
+            name,
+            definition,
+            sustained: false,
+            startedAt: performance.now(),
+            durationMs: definition.durationMs ?? 300,
+            direction: Math.random() < 0.5 ? -1 : 1,
+        });
+        if (list.length > MAX_TIMED_PER_KEY) list.shift(); // bounded — never grows without limit
+    }
+
+    _triggerPositional(position, name) {
+        // Positional (non-entity) feedback has no content to override — an
+        // acknowledgement ripple on open ground is always the plain engine default.
+        const definition = resolveResponseDefinition(undefined, name);
+        if (!definition) return;
+        this._positional.push({ position: { x: position.x, y: position.y }, definition, startedAt: performance.now(), durationMs: definition.durationMs ?? 300 });
+        if (this._positional.length > MAX_TIMED_PER_KEY) this._positional.shift();
+    }
+
+    /** Emit the semantic twin for a resolved response — compact, structured, ONE event. */
+    _emitPresentationTwin(entityId, responseName, { cause }) {
+        const definition = resolveResponseDefinition(this.world.getEntity(entityId), responseName);
+        if (!definition) return;
+        const intensity = definition.visual?.shake
+            ? Math.min(1, definition.visual.shake / 10)
+            : definition.visual?.tintAlpha ?? null;
+        this._observe({
+            category: 'presentation',
+            type: 'presentation.response',
+            entityId,
+            response: definition.semantic?.meaning ?? responseName,
+            cause: cause ?? null,
+            intensity,
+            durationMs: definition.durationMs ?? null,
+        });
+    }
+
+    _observe(observation) {
+        this.observationSystem.emit(observation);
+    }
+
+    // ---- per-frame update (RENDER clock, not sim step) ---------------------
+
+    update(nowMs) {
+        for (const [entityId, list] of this._timed) {
+            const remaining = list.filter((entry) => nowMs - entry.startedAt < entry.durationMs);
+            if (remaining.length === 0) this._timed.delete(entityId);
+            else this._timed.set(entityId, remaining);
+        }
+        this._positional = this._positional.filter((entry) => nowMs - entry.startedAt < entry.durationMs);
+
+        if (this._pendingAcknowledgeSince !== null) {
+            this.lastAcknowledgeLatencyMs = nowMs - this._pendingAcknowledgeSince;
+            this._pendingAcknowledgeSince = null;
+        }
+    }
+
+    // ---- read side, for CanvasRenderer / DebugOverlay ------------------------
+
+    /** Every entity's fully-resolved, renderer-ready PresentationState. */
+    getState(entity, nowMs) {
+        const base = entity.components.presentation?.base;
+        const entries = this._activeEntries(entity.id);
+        return computeState(base, entries, nowMs);
+    }
+
+    /** Currently active response names, for debug inspection (e.g. ["hover", "targeted"]). */
+    getActiveResponseNames(entityId) {
+        const names = [];
+        const sustainedMap = this._sustained.get(entityId);
+        if (sustainedMap) names.push(...sustainedMap.keys());
+        const timed = this._timed.get(entityId);
+        if (timed) names.push(...timed.map((entry) => entry.name));
+        return names;
+    }
+
+    _activeEntries(entityId) {
+        const entries = [];
+        const sustainedMap = this._sustained.get(entityId);
+        if (sustainedMap) for (const entry of sustainedMap.values()) entries.push(entry);
+        const timed = this._timed.get(entityId);
+        if (timed) entries.push(...timed);
+        return entries;
+    }
+
+    getPositionalRipples(nowMs) {
+        return this._positional.map((entry) => ({
+            position: entry.position,
+            state: computeState(undefined, [entry], nowMs),
+        }));
+    }
+
+    getBarColor(entity, isActive) {
+        const definition = resolveResponseDefinition(entity, isActive ? 'actionBarActive' : 'actionBarMoving');
+        return definition?.visual?.barColor ?? '#66bb6a';
+    }
+
+    /** Total active response count across every entity — a cheap, measurable size (spec section 20/18). */
+    getActiveResponseCount() {
+        let count = 0;
+        for (const map of this._sustained.values()) count += map.size;
+        for (const list of this._timed.values()) count += list.length;
+        count += this._positional.length;
+        return count;
+    }
+}
+

@@ -1,0 +1,42 @@
+{
+  "formatVersion": 1,
+  "size": { "width": 18, "height": 13 },
+  "tiles": [
+    ["grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass"],
+    ["grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass"],
+    ["grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass"],
+    ["grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass"],
+    ["grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass"],
+    ["grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass"],
+    ["grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass"],
+    ["grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass"],
+    ["grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass"],
+    ["grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass"],
+    ["grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass"],
+    ["grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass"],
+    ["grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass","grass"]
+  ],
+  "playerSpawn": { "x": 80, "y": 240 },
+  "entities": [
+    {
+      "definition": "light",
+      "id": "light-1",
+      "position": { "x": 336, "y": 237 },
+      "initialState": "ON",
+      "params": { "lightType": "point", "colorInfluence": "daylight", "intensity": 0.42, "range": 118, "depthReach": null, "flicker": false }
+    },
+    { "definition": "mechanical-eye-housing", "id": "mechanical-eye-housing-1", "position": { "x": 336, "y": 238 }, "initialState": "NEUTRAL", "params": { "assemblyId": "mechanical-eye-1" } },
+    { "definition": "mechanical-eye-lens", "id": "mechanical-eye-lens-1", "position": { "x": 336, "y": 239 }, "initialState": "NEUTRAL", "params": { "assemblyId": "mechanical-eye-1", "definitionId": "mechanical-eye-lens", "width": null, "height": null, "reflectivity": 0.34, "roughness": null, "reflectionOpacity": null, "distortionAmplitude": null, "imageReflection": null } },
+    { "definition": "mechanical-eye-aperture-0", "id": "mechanical-eye-aperture-0-1", "position": { "x": 336, "y": 240 }, "initialState": "NEUTRAL", "params": { "assemblyId": "mechanical-eye-1" } },
+    { "definition": "mechanical-eye-aperture-45", "id": "mechanical-eye-aperture-45-1", "position": { "x": 336, "y": 240 }, "initialState": "NEUTRAL", "params": { "assemblyId": "mechanical-eye-1" } },
+    { "definition": "mechanical-eye-aperture-90", "id": "mechanical-eye-aperture-90-1", "position": { "x": 336, "y": 240 }, "initialState": "NEUTRAL", "params": { "assemblyId": "mechanical-eye-1" } },
+    { "definition": "mechanical-eye-aperture-135", "id": "mechanical-eye-aperture-135-1", "position": { "x": 336, "y": 240 }, "initialState": "NEUTRAL", "params": { "assemblyId": "mechanical-eye-1" } },
+    { "definition": "mechanical-eye-iris", "id": "mechanical-eye-iris-1", "position": { "x": 336, "y": 240 }, "initialState": "NEUTRAL", "params": { "assemblyId": "mechanical-eye-1" } },
+    { "definition": "mechanical-eye-pupil", "id": "mechanical-eye-pupil-1", "position": { "x": 336, "y": 240 }, "initialState": "NEUTRAL", "params": { "assemblyId": "mechanical-eye-1" } }
+  ],
+  "compounds": [
+    { "id": "mechanical-eye-1", "definitionId": "mechanical-eye-v1", "anchor": { "x": 336, "y": 240 }, "childIds": ["light-1", "mechanical-eye-housing-1", "mechanical-eye-lens-1", "mechanical-eye-aperture-0-1", "mechanical-eye-aperture-45-1", "mechanical-eye-aperture-90-1", "mechanical-eye-aperture-135-1", "mechanical-eye-iris-1", "mechanical-eye-pupil-1"] }
+  ],
+  "sceneId": "mechanical-eye-performance",
+  "sceneDefinition": null
+}

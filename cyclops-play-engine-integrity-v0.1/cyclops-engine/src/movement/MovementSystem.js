@@ -1,0 +1,145 @@
+// MovementSystem — simple grid-aware movement toward a target point.
+//
+// This is deliberately NOT a pathfinding system. Entities move in a
+// straight line toward their movement target, with minimal axis-sliding
+// so they don't get stuck dead against a corner. That's enough for the
+// v0.1 test world's open layout (per spec: "simple grid movement/
+// pathfinding is acceptable... do not build a huge navigation system").
+//
+// `arrivalRadius` is what makes this system reusable for both "walk to
+// this exact point" (small radius) and "walk to interaction range of that
+// entity" (radius = the interaction's range) — the same mechanism, driven
+// by whoever calls moveTo().
+//
+// A direct semantic move may also request one commit occurrence. Movement
+// owns that fact because only Movement knows whether position really changed
+// and the target was genuinely reached. Raw input, Intent, blocked movement,
+// interaction-approach movement, and zero-distance requests stay silent.
+
+export class MovementSystem {
+    constructor(eventBus = null) {
+        this.eventBus = eventBus;
+        this._pendingSemanticCommits = new Map();
+        this._recentCommits = [];
+        this._nextCommitId = 1;
+    }
+
+    moveTo(entity, targetPosition, { arrivalRadius = 2, semanticCommit = null } = {}) {
+        const movement = entity.components.movement;
+        if (!movement) return false;
+        movement.target = { x: targetPosition.x, y: targetPosition.y };
+        movement.arrivalRadius = arrivalRadius;
+        if (semanticCommit?.event) {
+            this._pendingSemanticCommits.set(entity.id, {
+                event: semanticCommit.event,
+                movementId: semanticCommit.movementId ?? 'direct-move',
+                startPosition: { ...entity.position },
+            });
+        } else {
+            this._pendingSemanticCommits.delete(entity.id);
+        }
+        return true;
+    }
+
+    stop(entity) {
+        const movement = entity.components.movement;
+        if (!movement) return;
+        movement.target = null;
+        this._pendingSemanticCommits.delete(entity.id);
+    }
+
+    isMoving(entity) {
+        return !!entity.components.movement?.target;
+    }
+
+    update(dt, world) {
+        for (const entity of world.entitiesWithComponent('movement')) {
+            const movement = entity.components.movement;
+            if (!movement.target) continue;
+
+            const dx = movement.target.x - entity.position.x;
+            const dy = movement.target.y - entity.position.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            const arrivalRadius = movement.arrivalRadius ?? 2;
+
+            if (dist <= arrivalRadius) {
+                movement.target = null;
+                this._publishSemanticCommit(entity);
+                continue;
+            }
+
+            const step = movement.speed * dt;
+            if (step >= dist) {
+                if (world.isWalkable(movement.target.x, movement.target.y, entity.id)) {
+                    entity.position.x = movement.target.x;
+                    entity.position.y = movement.target.y;
+                    movement.target = null;
+                    this._publishSemanticCommit(entity);
+                } else {
+                    movement.target = null;
+                    this._pendingSemanticCommits.delete(entity.id);
+                }
+                continue;
+            }
+
+            const nx = entity.position.x + (dx / dist) * step;
+            const ny = entity.position.y + (dy / dist) * step;
+
+            if (world.isWalkable(nx, ny, entity.id)) {
+                entity.position.x = nx;
+                entity.position.y = ny;
+            } else if (world.isWalkable(entity.position.x, ny, entity.id)) {
+                entity.position.y = ny; // slide along Y
+            } else if (world.isWalkable(nx, entity.position.y, entity.id)) {
+                entity.position.x = nx; // slide along X
+            } else {
+                movement.target = null; // blocked with nowhere to slide; give up (no pathfinding)
+                this._pendingSemanticCommits.delete(entity.id);
+            }
+        }
+    }
+
+    _publishSemanticCommit(entity) {
+        const pending = this._pendingSemanticCommits.get(entity.id);
+        this._pendingSemanticCommits.delete(entity.id);
+        if (!pending) return null;
+        const distance = Math.hypot(
+            entity.position.x - pending.startPosition.x,
+            entity.position.y - pending.startPosition.y,
+        );
+        if (distance <= 0.0001) return null;
+        const committedAt = performance.now();
+        const event = {
+            id: `movement-commit-${this._nextCommitId++}`,
+            type: pending.movementId,
+            movementId: pending.movementId,
+            semanticEvent: pending.event,
+            position: { ...entity.position },
+            magnitude: 1,
+            sourceId: entity.id,
+            actorId: entity.id,
+            committedAt,
+        };
+        this._recentCommits.push(event);
+        if (this._recentCommits.length > 16) this._recentCommits.shift();
+        this.eventBus?.emit(pending.event, event);
+        return event;
+    }
+
+    getLastCommit() { return this._recentCommits.at(-1) ?? null; }
+    getRecentCommits(limit = 16) { return this._recentCommits.slice(-Math.max(0, limit)); }
+    getDebugState() {
+        return {
+            recentCommitCount: this._recentCommits.length,
+            lastCommit: this.getLastCommit(),
+        };
+    }
+
+    reset(world = null) {
+        if (world) {
+            for (const entity of world.entitiesWithComponent('movement')) entity.components.movement.target = null;
+        }
+        this._pendingSemanticCommits.clear();
+        this._recentCommits = [];
+    }
+}

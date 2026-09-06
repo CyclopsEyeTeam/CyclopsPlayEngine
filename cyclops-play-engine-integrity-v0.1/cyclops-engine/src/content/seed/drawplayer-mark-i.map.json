@@ -1,0 +1,2570 @@
+{
+  "formatVersion": 1,
+  "size": {
+    "width": 20,
+    "height": 14
+  },
+  "tiles": [
+    [
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall"
+    ],
+    [
+      "wall",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "wall"
+    ],
+    [
+      "wall",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "wall"
+    ],
+    [
+      "wall",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "wall"
+    ],
+    [
+      "wall",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "wall"
+    ],
+    [
+      "wall",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "wall"
+    ],
+    [
+      "wall",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "wall"
+    ],
+    [
+      "wall",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "wall"
+    ],
+    [
+      "wall",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "wall"
+    ],
+    [
+      "wall",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "wall"
+    ],
+    [
+      "wall",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "wall"
+    ],
+    [
+      "wall",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "wall"
+    ],
+    [
+      "wall",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "wall"
+    ],
+    [
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall"
+    ]
+  ],
+  "playerSpawn": {
+    "x": 368,
+    "y": 250
+  },
+  "entities": [
+    {
+      "definition": "drawplayer-mark-i-core",
+      "id": "drawplayer-mark-i-core-1",
+      "position": {
+        "x": 370,
+        "y": 195.265625
+      },
+      "initialState": "NEUTRAL",
+      "params": {
+        "assemblyId": "drawplayer-mark-i-1",
+        "definitionId": "drawplayer-mark-i-core-surface",
+        "width": null,
+        "height": null,
+        "reflectivity": 0.36,
+        "roughness": 0.48,
+        "reflectionOpacity": null,
+        "distortionAmplitude": null,
+        "imageReflection": null
+      }
+    },
+    {
+      "definition": "drawplayer-mark-i-chest",
+      "id": "drawplayer-mark-i-chest-1",
+      "position": {
+        "x": 370,
+        "y": 196.265625
+      },
+      "initialState": "NEUTRAL",
+      "params": {
+        "assemblyId": "drawplayer-mark-i-1"
+      }
+    },
+    {
+      "definition": "drawplayer-mark-i-pelvis",
+      "id": "drawplayer-mark-i-pelvis-1",
+      "position": {
+        "x": 370,
+        "y": 241.265625
+      },
+      "initialState": "NEUTRAL",
+      "params": {
+        "assemblyId": "drawplayer-mark-i-1"
+      }
+    },
+    {
+      "definition": "drawplayer-mark-i-head",
+      "id": "drawplayer-mark-i-head-1",
+      "position": {
+        "x": 370,
+        "y": 133.265625
+      },
+      "initialState": "NEUTRAL",
+      "params": {
+        "assemblyId": "drawplayer-mark-i-1"
+      }
+    },
+    {
+      "definition": "drawplayer-mark-i-face",
+      "id": "drawplayer-mark-i-face-1",
+      "position": {
+        "x": 370,
+        "y": 134.265625
+      },
+      "initialState": "NEUTRAL",
+      "params": {
+        "assemblyId": "drawplayer-mark-i-1"
+      }
+    },
+    {
+      "definition": "drawplayer-mark-i-left-upper-arm",
+      "id": "drawplayer-mark-i-left-upper-arm-1",
+      "position": {
+        "x": 332,
+        "y": 183.265625
+      },
+      "initialState": "NEUTRAL",
+      "params": {
+        "assemblyId": "drawplayer-mark-i-1"
+      }
+    },
+    {
+      "definition": "drawplayer-mark-i-left-lower-arm",
+      "id": "drawplayer-mark-i-left-lower-arm-1",
+      "position": {
+        "x": 328,
+        "y": 223.265625
+      },
+      "initialState": "NEUTRAL",
+      "params": {
+        "assemblyId": "drawplayer-mark-i-1"
+      }
+    },
+    {
+      "definition": "drawplayer-mark-i-left-hand",
+      "id": "drawplayer-mark-i-left-hand-1",
+      "position": {
+        "x": 326,
+        "y": 250.265625
+      },
+      "initialState": "NEUTRAL",
+      "params": {
+        "assemblyId": "drawplayer-mark-i-1"
+      }
+    },
+    {
+      "definition": "drawplayer-mark-i-right-upper-arm",
+      "id": "drawplayer-mark-i-right-upper-arm-1",
+      "position": {
+        "x": 408,
+        "y": 183.265625
+      },
+      "initialState": "NEUTRAL",
+      "params": {
+        "assemblyId": "drawplayer-mark-i-1"
+      }
+    },
+    {
+      "definition": "drawplayer-mark-i-right-lower-arm",
+      "id": "drawplayer-mark-i-right-lower-arm-1",
+      "position": {
+        "x": 412,
+        "y": 223.265625
+      },
+      "initialState": "NEUTRAL",
+      "params": {
+        "assemblyId": "drawplayer-mark-i-1"
+      }
+    },
+    {
+      "definition": "drawplayer-mark-i-right-hand",
+      "id": "drawplayer-mark-i-right-hand-1",
+      "position": {
+        "x": 414,
+        "y": 250.265625
+      },
+      "initialState": "NEUTRAL",
+      "params": {
+        "assemblyId": "drawplayer-mark-i-1"
+      }
+    },
+    {
+      "definition": "drawplayer-mark-i-left-upper-leg",
+      "id": "drawplayer-mark-i-left-upper-leg-1",
+      "position": {
+        "x": 355,
+        "y": 276.265625
+      },
+      "initialState": "NEUTRAL",
+      "params": {
+        "assemblyId": "drawplayer-mark-i-1"
+      }
+    },
+    {
+      "definition": "drawplayer-mark-i-left-lower-leg",
+      "id": "drawplayer-mark-i-left-lower-leg-1",
+      "position": {
+        "x": 352,
+        "y": 321.265625
+      },
+      "initialState": "NEUTRAL",
+      "params": {
+        "assemblyId": "drawplayer-mark-i-1"
+      }
+    },
+    {
+      "definition": "drawplayer-mark-i-left-foot",
+      "id": "drawplayer-mark-i-left-foot-1",
+      "position": {
+        "x": 346,
+        "y": 352.265625
+      },
+      "initialState": "NEUTRAL",
+      "params": {
+        "assemblyId": "drawplayer-mark-i-1"
+      }
+    },
+    {
+      "definition": "drawplayer-mark-i-right-upper-leg",
+      "id": "drawplayer-mark-i-right-upper-leg-1",
+      "position": {
+        "x": 385,
+        "y": 276.265625
+      },
+      "initialState": "NEUTRAL",
+      "params": {
+        "assemblyId": "drawplayer-mark-i-1"
+      }
+    },
+    {
+      "definition": "drawplayer-mark-i-right-lower-leg",
+      "id": "drawplayer-mark-i-right-lower-leg-1",
+      "position": {
+        "x": 388,
+        "y": 321.265625
+      },
+      "initialState": "NEUTRAL",
+      "params": {
+        "assemblyId": "drawplayer-mark-i-1"
+      }
+    },
+    {
+      "definition": "drawplayer-mark-i-right-foot",
+      "id": "drawplayer-mark-i-right-foot-1",
+      "position": {
+        "x": 394,
+        "y": 352.265625
+      },
+      "initialState": "NEUTRAL",
+      "params": {
+        "assemblyId": "drawplayer-mark-i-1"
+      }
+    },
+    {
+      "definition": "drawplayer-mark-i-heart-light",
+      "id": "drawplayer-mark-i-heart-light-1",
+      "position": {
+        "x": 370,
+        "y": 199.265625
+      },
+      "initialState": "ON",
+      "params": {
+        "assemblyId": "drawplayer-mark-i-1",
+        "colorInfluence": "daylight",
+        "intensity": 0.48,
+        "range": 128,
+        "depthReach": null,
+        "manaicLightResponse": {
+          "id": "drawplayer-mark-i-heart-light-1:impact-light-v0",
+          "enabled": false,
+          "kinds": [
+            "impact"
+          ],
+          "intensityScale": 0.34,
+          "durationMs": 150,
+          "colorInfluence": "daylight"
+        }
+      }
+    },
+    {
+      "definition": "surface-hearth-stone",
+      "id": "surface-hearth-stone-1",
+      "position": {
+        "x": 500,
+        "y": 339.265625
+      },
+      "initialState": "ON",
+      "params": {
+        "definitionId": "hearth-stone",
+        "width": 150,
+        "height": 90,
+        "reflectivity": null,
+        "roughness": null,
+        "reflectionOpacity": null,
+        "distortionAmplitude": null,
+        "imageReflection": null,
+        "planarReflection": null,
+        "depth": 0,
+        "manaicSurfaceResponse": {
+          "id": "surface-hearth-stone-1:impact-surface-v0",
+          "enabled": true,
+          "kinds": [
+            "impact"
+          ],
+          "property": "reflectivity",
+          "peakContribution": 0.35,
+          "durationMs": 450
+        }
+      }
+    },
+    {
+      "definition": "light",
+      "id": "light-1",
+      "position": {
+        "x": 500,
+        "y": 264.265625
+      },
+      "initialState": "ON",
+      "params": {
+        "lightType": "point",
+        "colorInfluence": "ember",
+        "intensity": 0.72,
+        "range": 180,
+        "depthReach": null,
+        "flicker": true,
+        "manaicLightResponse": {
+          "id": "light-1:impact-light-v0",
+          "enabled": true,
+          "kinds": [
+            "impact"
+          ],
+          "intensityScale": 0.65,
+          "durationMs": 180,
+          "colorInfluence": "ember"
+        }
+      }
+    },
+    {
+      "definition": "emitter-campfire",
+      "id": "emitter-campfire-1",
+      "position": {
+        "x": 370,
+        "y": 359.265625
+      },
+      "initialState": "ON",
+      "params": {
+        "definitionId": "campfire-embers",
+        "depth": 0
+      }
+    }
+  ],
+  "sceneId": "drawplayer-mark-i-performance",
+  "sceneDefinition": {
+    "id": "drawplayer-mark-i-performance",
+    "label": "DrawPlayer Mark I — Performance Set",
+    "map": "drawplayer-mark-i",
+    "environment": {
+      "id": "drawplayer-mark-i-stage"
+    },
+    "bindings": [
+      {
+        "event": "drawplayer.neutral",
+        "responses": [
+          {
+            "system": "motion",
+            "targetTag": "drawplayer-mark-i-part",
+            "motionClip": "drawplayer-mark-i-neutral",
+            "slot": "transient"
+          }
+        ]
+      },
+      {
+        "event": "drawplayer.attention",
+        "responses": [
+          {
+            "system": "motion",
+            "targetTag": "drawplayer-mark-i-attention-body",
+            "motionClip": "drawplayer-mark-i-attention-body",
+            "slot": "transient"
+          },
+          {
+            "system": "motion",
+            "targetTag": "drawplayer-mark-i-head-group",
+            "motionClip": "drawplayer-mark-i-attention-head",
+            "slot": "transient"
+          }
+        ]
+      },
+      {
+        "event": "drawplayer.step-left",
+        "responses": [
+          {
+            "system": "motion",
+            "targetTag": "drawplayer-mark-i-core-line",
+            "motionClip": "drawplayer-mark-i-step-left-core",
+            "slot": "transient"
+          },
+          {
+            "system": "motion",
+            "targetTag": "drawplayer-mark-i-left-leg",
+            "motionClip": "drawplayer-mark-i-step-left-left-leg",
+            "slot": "transient"
+          },
+          {
+            "system": "motion",
+            "targetTag": "drawplayer-mark-i-right-leg",
+            "motionClip": "drawplayer-mark-i-step-left-right-leg",
+            "slot": "transient"
+          },
+          {
+            "system": "motion",
+            "targetTag": "drawplayer-mark-i-arms",
+            "motionClip": "drawplayer-mark-i-step-left-arms",
+            "slot": "transient"
+          }
+        ]
+      },
+      {
+        "event": "drawplayer.step-right",
+        "responses": [
+          {
+            "system": "motion",
+            "targetTag": "drawplayer-mark-i-core-line",
+            "motionClip": "drawplayer-mark-i-step-right-core",
+            "slot": "transient"
+          },
+          {
+            "system": "motion",
+            "targetTag": "drawplayer-mark-i-left-leg",
+            "motionClip": "drawplayer-mark-i-step-right-left-leg",
+            "slot": "transient"
+          },
+          {
+            "system": "motion",
+            "targetTag": "drawplayer-mark-i-right-leg",
+            "motionClip": "drawplayer-mark-i-step-right-right-leg",
+            "slot": "transient"
+          },
+          {
+            "system": "motion",
+            "targetTag": "drawplayer-mark-i-arms",
+            "motionClip": "drawplayer-mark-i-step-right-arms",
+            "slot": "transient"
+          }
+        ]
+      },
+      {
+        "event": "drawplayer.reach",
+        "responses": [
+          {
+            "system": "motion",
+            "targetTag": "drawplayer-mark-i-core-line",
+            "motionClip": "drawplayer-mark-i-reach-core",
+            "slot": "transient"
+          },
+          {
+            "system": "motion",
+            "targetTag": "drawplayer-mark-i-left-arm",
+            "motionClip": "drawplayer-mark-i-reach-left-arm",
+            "slot": "transient"
+          },
+          {
+            "system": "motion",
+            "targetTag": "drawplayer-mark-i-right-upper-arm",
+            "motionClip": "drawplayer-mark-i-reach-right-upper",
+            "slot": "transient"
+          },
+          {
+            "system": "motion",
+            "targetTag": "drawplayer-mark-i-right-lower-arm",
+            "motionClip": "drawplayer-mark-i-reach-right-lower",
+            "slot": "transient"
+          },
+          {
+            "system": "motion",
+            "targetTag": "drawplayer-mark-i-right-hand",
+            "motionClip": "drawplayer-mark-i-reach-right-hand",
+            "slot": "transient"
+          }
+        ]
+      },
+      {
+        "event": "drawplayer.crouch",
+        "responses": [
+          {
+            "system": "motion",
+            "targetTag": "drawplayer-mark-i-upper-body",
+            "motionClip": "drawplayer-mark-i-crouch-upper",
+            "slot": "transient"
+          },
+          {
+            "system": "motion",
+            "targetTag": "drawplayer-mark-i-left-upper-leg-group",
+            "motionClip": "drawplayer-mark-i-crouch-left-upper",
+            "slot": "transient"
+          },
+          {
+            "system": "motion",
+            "targetTag": "drawplayer-mark-i-left-lower-leg-group",
+            "motionClip": "drawplayer-mark-i-crouch-left-lower",
+            "slot": "transient"
+          },
+          {
+            "system": "motion",
+            "targetTag": "drawplayer-mark-i-right-upper-leg-group",
+            "motionClip": "drawplayer-mark-i-crouch-right-upper",
+            "slot": "transient"
+          },
+          {
+            "system": "motion",
+            "targetTag": "drawplayer-mark-i-right-lower-leg-group",
+            "motionClip": "drawplayer-mark-i-crouch-right-lower",
+            "slot": "transient"
+          },
+          {
+            "system": "motion",
+            "targetTag": "drawplayer-mark-i-feet",
+            "motionClip": "drawplayer-mark-i-crouch-feet",
+            "slot": "transient"
+          }
+        ]
+      },
+      {
+        "event": "drawplayer.footfall-left",
+        "responses": [
+          {
+            "system": "manaic",
+            "effect": "drawplayer-footfall-v1",
+            "positionEntity": "drawplayer-mark-i-left-foot-1",
+            "params": {
+              "magnitude": 0.42
+            }
+          }
+        ]
+      },
+      {
+        "event": "drawplayer.footfall-right",
+        "responses": [
+          {
+            "system": "manaic",
+            "effect": "drawplayer-footfall-v1",
+            "positionEntity": "drawplayer-mark-i-right-foot-1",
+            "params": {
+              "magnitude": 0.42
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "particleDefinitions": [],
+  "manaicDefinition": {
+    "bindings": [],
+    "impulseProfiles": [
+      {
+        "id": "drawplayer-footfall-v1",
+        "kind": "impact",
+        "magnitudeScale": 1,
+        "radius": 480,
+        "deliveryMode": "propagating",
+        "propagationSpeed": 560
+      }
+    ],
+    "particleResponses": [
+      {
+        "id": "drawplayer-footfall-particles-v1",
+        "kind": "impact",
+        "definitionId": "spell-discharge",
+        "speedScale": 0.22,
+        "enabled": true
+      }
+    ]
+  },
+  "eyePerformanceDefinition": null,
+  "compoundDefinitions": [
+    {
+      "id": "drawplayer-mark-i",
+      "label": "DrawPlayer Mark I",
+      "children": [
+        {
+          "key": "drawplayer-mark-i-core-1",
+          "definition": "drawplayer-mark-i-core",
+          "offset": {
+            "x": 0,
+            "y": -44.33333333333334
+          },
+          "initialState": "NEUTRAL",
+          "params": {
+            "assemblyId": "",
+            "definitionId": "drawplayer-mark-i-core-surface",
+            "width": null,
+            "height": null,
+            "reflectivity": 0.36,
+            "roughness": 0.48,
+            "reflectionOpacity": null,
+            "distortionAmplitude": null,
+            "imageReflection": null
+          }
+        },
+        {
+          "key": "drawplayer-mark-i-chest-1",
+          "definition": "drawplayer-mark-i-chest",
+          "offset": {
+            "x": 0,
+            "y": -43.33333333333334
+          },
+          "initialState": "NEUTRAL",
+          "params": {
+            "assemblyId": ""
+          }
+        },
+        {
+          "key": "drawplayer-mark-i-pelvis-1",
+          "definition": "drawplayer-mark-i-pelvis",
+          "offset": {
+            "x": 0,
+            "y": 1.6666666666666572
+          },
+          "initialState": "NEUTRAL",
+          "params": {
+            "assemblyId": ""
+          }
+        },
+        {
+          "key": "drawplayer-mark-i-head-1",
+          "definition": "drawplayer-mark-i-head",
+          "offset": {
+            "x": 0,
+            "y": -106.33333333333334
+          },
+          "initialState": "NEUTRAL",
+          "params": {
+            "assemblyId": ""
+          }
+        },
+        {
+          "key": "drawplayer-mark-i-face-1",
+          "definition": "drawplayer-mark-i-face",
+          "offset": {
+            "x": 0,
+            "y": -105.33333333333334
+          },
+          "initialState": "NEUTRAL",
+          "params": {
+            "assemblyId": ""
+          }
+        },
+        {
+          "key": "drawplayer-mark-i-left-upper-arm-1",
+          "definition": "drawplayer-mark-i-left-upper-arm",
+          "offset": {
+            "x": -38,
+            "y": -56.33333333333334
+          },
+          "initialState": "NEUTRAL",
+          "params": {
+            "assemblyId": ""
+          }
+        },
+        {
+          "key": "drawplayer-mark-i-left-lower-arm-1",
+          "definition": "drawplayer-mark-i-left-lower-arm",
+          "offset": {
+            "x": -42,
+            "y": -16.333333333333343
+          },
+          "initialState": "NEUTRAL",
+          "params": {
+            "assemblyId": ""
+          }
+        },
+        {
+          "key": "drawplayer-mark-i-left-hand-1",
+          "definition": "drawplayer-mark-i-left-hand",
+          "offset": {
+            "x": -44,
+            "y": 10.666666666666657
+          },
+          "initialState": "NEUTRAL",
+          "params": {
+            "assemblyId": ""
+          }
+        },
+        {
+          "key": "drawplayer-mark-i-right-upper-arm-1",
+          "definition": "drawplayer-mark-i-right-upper-arm",
+          "offset": {
+            "x": 38,
+            "y": -56.33333333333334
+          },
+          "initialState": "NEUTRAL",
+          "params": {
+            "assemblyId": ""
+          }
+        },
+        {
+          "key": "drawplayer-mark-i-right-lower-arm-1",
+          "definition": "drawplayer-mark-i-right-lower-arm",
+          "offset": {
+            "x": 42,
+            "y": -16.333333333333343
+          },
+          "initialState": "NEUTRAL",
+          "params": {
+            "assemblyId": ""
+          }
+        },
+        {
+          "key": "drawplayer-mark-i-right-hand-1",
+          "definition": "drawplayer-mark-i-right-hand",
+          "offset": {
+            "x": 44,
+            "y": 10.666666666666657
+          },
+          "initialState": "NEUTRAL",
+          "params": {
+            "assemblyId": ""
+          }
+        },
+        {
+          "key": "drawplayer-mark-i-left-upper-leg-1",
+          "definition": "drawplayer-mark-i-left-upper-leg",
+          "offset": {
+            "x": -15,
+            "y": 36.66666666666666
+          },
+          "initialState": "NEUTRAL",
+          "params": {
+            "assemblyId": ""
+          }
+        },
+        {
+          "key": "drawplayer-mark-i-left-lower-leg-1",
+          "definition": "drawplayer-mark-i-left-lower-leg",
+          "offset": {
+            "x": -18,
+            "y": 81.66666666666666
+          },
+          "initialState": "NEUTRAL",
+          "params": {
+            "assemblyId": ""
+          }
+        },
+        {
+          "key": "drawplayer-mark-i-left-foot-1",
+          "definition": "drawplayer-mark-i-left-foot",
+          "offset": {
+            "x": -24,
+            "y": 112.66666666666666
+          },
+          "initialState": "NEUTRAL",
+          "params": {
+            "assemblyId": ""
+          }
+        },
+        {
+          "key": "drawplayer-mark-i-right-upper-leg-1",
+          "definition": "drawplayer-mark-i-right-upper-leg",
+          "offset": {
+            "x": 15,
+            "y": 36.66666666666666
+          },
+          "initialState": "NEUTRAL",
+          "params": {
+            "assemblyId": ""
+          }
+        },
+        {
+          "key": "drawplayer-mark-i-right-lower-leg-1",
+          "definition": "drawplayer-mark-i-right-lower-leg",
+          "offset": {
+            "x": 18,
+            "y": 81.66666666666666
+          },
+          "initialState": "NEUTRAL",
+          "params": {
+            "assemblyId": ""
+          }
+        },
+        {
+          "key": "drawplayer-mark-i-right-foot-1",
+          "definition": "drawplayer-mark-i-right-foot",
+          "offset": {
+            "x": 24,
+            "y": 112.66666666666666
+          },
+          "initialState": "NEUTRAL",
+          "params": {
+            "assemblyId": ""
+          }
+        },
+        {
+          "key": "drawplayer-mark-i-heart-light-1",
+          "definition": "drawplayer-mark-i-heart-light",
+          "offset": {
+            "x": 0,
+            "y": -40.33333333333334
+          },
+          "initialState": "ON",
+          "params": {
+            "assemblyId": "",
+            "colorInfluence": "daylight",
+            "intensity": 0.48,
+            "range": 128,
+            "depthReach": null,
+            "manaicLightResponse": {
+              "id": "drawplayer-mark-i-heart-light-1:impact-light-v0",
+              "enabled": false,
+              "kinds": [
+                "impact"
+              ],
+              "intensityScale": 0.34,
+              "durationMs": 150,
+              "colorInfluence": "daylight"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "motionClips": [
+    {
+      "id": "drawplayer-mark-i-neutral",
+      "label": "drawplayer-mark-i-neutral",
+      "duration": 840,
+      "loop": false,
+      "tracks": [
+        {
+          "property": "scale",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 1
+            },
+            {
+              "t": 420,
+              "value": 1.018,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 840,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "property": "brightness",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0.98
+            },
+            {
+              "t": 420,
+              "value": 1.055,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 840,
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-i-attention-body",
+      "label": "drawplayer-mark-i-attention-body",
+      "duration": 1050,
+      "loop": false,
+      "tracks": [
+        {
+          "property": "brightness",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 1,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 1.04,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 1.14,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 1,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "scale",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 1,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 1.012,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 1.035,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 1,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-i-attention-head",
+      "label": "drawplayer-mark-i-attention-head",
+      "duration": 1050,
+      "loop": false,
+      "tracks": [
+        {
+          "property": "offsetY",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": -2,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": -5,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "brightness",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 1,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 1.06,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 1.2,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 1,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-i-step-left-core",
+      "label": "drawplayer-mark-i-step-left-core",
+      "duration": 1050,
+      "loop": false,
+      "tracks": [
+        {
+          "property": "offsetX",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": -5,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": -12,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": -0.025,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": -0.065,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-i-step-left-left-leg",
+      "label": "drawplayer-mark-i-step-left-left-leg",
+      "duration": 1050,
+      "loop": false,
+      "tracks": [
+        {
+          "property": "offsetX",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": -8,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": -18,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": -0.18,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": -0.38,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-i-step-left-right-leg",
+      "label": "drawplayer-mark-i-step-left-right-leg",
+      "duration": 1050,
+      "loop": false,
+      "tracks": [
+        {
+          "property": "offsetX",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 3,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 7,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 0.07,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 0.14,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-i-step-left-arms",
+      "label": "drawplayer-mark-i-step-left-arms",
+      "duration": 1050,
+      "loop": false,
+      "tracks": [
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 0.07,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 0.15,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "offsetX",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": -3,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": -7,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-i-step-right-core",
+      "label": "drawplayer-mark-i-step-right-core",
+      "duration": 1050,
+      "loop": false,
+      "tracks": [
+        {
+          "property": "offsetX",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 5,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 12,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 0.025,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 0.065,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-i-step-right-left-leg",
+      "label": "drawplayer-mark-i-step-right-left-leg",
+      "duration": 1050,
+      "loop": false,
+      "tracks": [
+        {
+          "property": "offsetX",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": -3,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": -7,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": -0.07,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": -0.14,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-i-step-right-right-leg",
+      "label": "drawplayer-mark-i-step-right-right-leg",
+      "duration": 1050,
+      "loop": false,
+      "tracks": [
+        {
+          "property": "offsetX",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 8,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 18,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 0.18,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 0.38,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-i-step-right-arms",
+      "label": "drawplayer-mark-i-step-right-arms",
+      "duration": 1050,
+      "loop": false,
+      "tracks": [
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": -0.07,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": -0.15,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "offsetX",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 3,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 7,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-i-reach-core",
+      "label": "drawplayer-mark-i-reach-core",
+      "duration": 1050,
+      "loop": false,
+      "tracks": [
+        {
+          "property": "offsetX",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 2,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 5,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": -0.02,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": -0.055,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-i-reach-left-arm",
+      "label": "drawplayer-mark-i-reach-left-arm",
+      "duration": 1050,
+      "loop": false,
+      "tracks": [
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 0.02,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 0.08,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "offsetX",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": -1,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": -3,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-i-reach-right-upper",
+      "label": "drawplayer-mark-i-reach-right-upper",
+      "duration": 1050,
+      "loop": false,
+      "tracks": [
+        {
+          "property": "offsetX",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 7,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 13,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "offsetY",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": -7,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": -18,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": -0.55,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": -1.22,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-i-reach-right-lower",
+      "label": "drawplayer-mark-i-reach-right-lower",
+      "duration": 1050,
+      "loop": false,
+      "tracks": [
+        {
+          "property": "offsetX",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 21,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 43,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "offsetY",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": -23,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": -50,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": -0.62,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": -1.38,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-i-reach-right-hand",
+      "label": "drawplayer-mark-i-reach-right-hand",
+      "duration": 1050,
+      "loop": false,
+      "tracks": [
+        {
+          "property": "offsetX",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 35,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 67,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "offsetY",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": -38,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": -72,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "scale",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 1,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 1.04,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 1.13,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 1,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-i-crouch-upper",
+      "label": "drawplayer-mark-i-crouch-upper",
+      "duration": 1050,
+      "loop": false,
+      "tracks": [
+        {
+          "property": "offsetY",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 8,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 19,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "scale",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 1,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 0.995,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 0.975,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 1,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-i-crouch-left-upper",
+      "label": "drawplayer-mark-i-crouch-left-upper",
+      "duration": 1050,
+      "loop": false,
+      "tracks": [
+        {
+          "property": "offsetX",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": -4,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": -9,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "offsetY",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 4,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 10,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 0.18,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 0.42,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-i-crouch-left-lower",
+      "label": "drawplayer-mark-i-crouch-left-lower",
+      "duration": 1050,
+      "loop": false,
+      "tracks": [
+        {
+          "property": "offsetX",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": -6,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": -14,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "offsetY",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 8,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 18,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": -0.13,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": -0.31,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-i-crouch-right-upper",
+      "label": "drawplayer-mark-i-crouch-right-upper",
+      "duration": 1050,
+      "loop": false,
+      "tracks": [
+        {
+          "property": "offsetX",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 4,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 9,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "offsetY",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 4,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 10,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": -0.18,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": -0.42,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-i-crouch-right-lower",
+      "label": "drawplayer-mark-i-crouch-right-lower",
+      "duration": 1050,
+      "loop": false,
+      "tracks": [
+        {
+          "property": "offsetX",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 6,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 14,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "offsetY",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 8,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 18,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "rotation",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 0.13,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 0.31,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drawplayer-mark-i-crouch-feet",
+      "label": "drawplayer-mark-i-crouch-feet",
+      "duration": 1050,
+      "loop": false,
+      "tracks": [
+        {
+          "property": "offsetY",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 0,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 9,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 19,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 0,
+              "ease": "easeInOut"
+            }
+          ]
+        },
+        {
+          "property": "scale",
+          "keyframes": [
+            {
+              "t": 0,
+              "value": 1,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 220,
+              "value": 1.01,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 610,
+              "value": 1.06,
+              "ease": "easeInOut"
+            },
+            {
+              "t": 1050,
+              "value": 1,
+              "ease": "easeInOut"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "compounds": [
+    {
+      "id": "drawplayer-mark-i-1",
+      "definitionId": "drawplayer-mark-i",
+      "anchor": {
+        "x": 370,
+        "y": 239.59895833333334
+      },
+      "childIds": [
+        "drawplayer-mark-i-core-1",
+        "drawplayer-mark-i-chest-1",
+        "drawplayer-mark-i-pelvis-1",
+        "drawplayer-mark-i-head-1",
+        "drawplayer-mark-i-face-1",
+        "drawplayer-mark-i-left-upper-arm-1",
+        "drawplayer-mark-i-left-lower-arm-1",
+        "drawplayer-mark-i-left-hand-1",
+        "drawplayer-mark-i-right-upper-arm-1",
+        "drawplayer-mark-i-right-lower-arm-1",
+        "drawplayer-mark-i-right-hand-1",
+        "drawplayer-mark-i-left-upper-leg-1",
+        "drawplayer-mark-i-left-lower-leg-1",
+        "drawplayer-mark-i-left-foot-1",
+        "drawplayer-mark-i-right-upper-leg-1",
+        "drawplayer-mark-i-right-lower-leg-1",
+        "drawplayer-mark-i-right-foot-1",
+        "drawplayer-mark-i-heart-light-1"
+      ]
+    }
+  ]
+}

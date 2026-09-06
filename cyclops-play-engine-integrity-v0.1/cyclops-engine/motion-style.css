@@ -1,0 +1,227 @@
+/* motion-style.css — Cyclops Motion's own chrome, following the same
+   look-and-feel map-style.css/art-style.css already established. */
+
+body {
+    padding: 0;
+    display: block;
+    align-items: stretch;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#motion-root {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* --- Header --- */
+
+.cyclops-motion-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px;
+    background: #181c22;
+    border-bottom: 1px solid #2c333b;
+    flex: 0 0 auto;
+    position: relative;
+}
+
+.cyclops-motion-header__title {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+}
+
+.cyclops-motion-header__actions {
+    display: flex;
+    gap: 6px;
+}
+
+.cyclops-motion-btn {
+    background: #232a32;
+    border: 1px solid #3a4552;
+    color: #e4e7eb;
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.cyclops-motion-btn:hover:not(:disabled) {
+    background: #2d3742;
+}
+
+.cyclops-motion-btn:disabled {
+    color: #5a6472;
+    cursor: default;
+    opacity: 0.6;
+}
+
+.cyclops-motion-btn.active {
+    background: #29506b;
+    border-color: #4ea3d8;
+}
+
+.cyclops-motion-btn--play {
+    background: #2e6b32;
+    border-color: #4caf50;
+}
+
+.cyclops-motion-btn--tiny {
+    padding: 2px 6px;
+    font-size: 11px;
+}
+
+.cyclops-motion-upload-label {
+    display: inline-flex;
+    align-items: center;
+}
+
+.cyclops-motion-newform {
+    position: absolute;
+    top: 100%;
+    left: 14px;
+    display: none; /* [hidden] alone loses to this class's specificity once display is set here directly — see :not([hidden]) below */
+    align-items: center;
+    gap: 6px;
+    background: #1e242b;
+    border: 1px solid #3a4552;
+    border-radius: 4px;
+    padding: 8px;
+    margin-top: 4px;
+    z-index: 20;
+}
+
+.cyclops-motion-newform:not([hidden]) {
+    display: flex;
+}
+
+.cyclops-motion-newform input[type="text"],
+.cyclops-motion-newform input[type="number"] {
+    background: #14181d;
+    border: 1px solid #3a4552;
+    color: #e4e7eb;
+    border-radius: 3px;
+    padding: 4px 6px;
+    font-size: 12px;
+    width: 90px;
+}
+
+.cyclops-motion-checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* --- Transport --- */
+
+.cyclops-motion-transport {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 14px;
+    background: #14181d;
+    border-bottom: 1px solid #2c333b;
+    flex: 0 0 auto;
+}
+
+.cyclops-motion-transport__row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.cyclops-motion-transport__label {
+    color: #7f8a97;
+    font-size: 12px;
+    margin: 0 2px 0 8px;
+}
+
+.cyclops-motion-transport select,
+.cyclops-motion-transport input[type="text"] {
+    background: #1e242b;
+    border: 1px solid #3a4552;
+    color: #e4e7eb;
+    border-radius: 3px;
+    padding: 4px 6px;
+    font-size: 12px;
+}
+
+/* --- Body layout --- */
+
+#motion-body {
+    flex: 1 1 auto;
+    display: flex;
+    min-height: 0;
+}
+
+#motion-timeline-wrap {
+    flex: 1 1 auto;
+    overflow: auto;
+    background: #101317;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#motion-timeline {
+    display: block;
+    align-self: flex-start;
+    cursor: pointer;
+    box-shadow: 0 0 0 1px #3a4552;
+}
+
+#motion-keyframe-inspector {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #14181d;
+    border: 1px solid #2c333b;
+    border-radius: 4px;
+    padding: 8px 10px;
+    font-size: 12px;
+    color: #9aa4af;
+}
+
+#motion-keyframe-inspector input,
+#motion-keyframe-inspector select {
+    background: #1e242b;
+    border: 1px solid #3a4552;
+    color: #e4e7eb;
+    border-radius: 3px;
+    padding: 3px 5px;
+    font-size: 12px;
+    width: 70px;
+}
+
+#motion-preview-wrap {
+    flex: 0 0 300px;
+    background: #14181d;
+    border-left: 1px solid #2c333b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+#motion-preview {
+    box-shadow: 0 0 0 1px #3a4552;
+    background: #171b21;
+}
+
+/* --- Status bar --- */
+
+.cyclops-motion-status {
+    flex: 0 0 auto;
+    padding: 6px 14px;
+    font-size: 12px;
+    color: #9aa4af;
+    background: #181c22;
+    border-top: 1px solid #2c333b;
+}

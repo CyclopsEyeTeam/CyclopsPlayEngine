@@ -1,0 +1,395 @@
+/* art-style.css — Cyclops Art's own chrome. Loaded after style.css (see
+   art.html), which supplies the shared .cyclops-debug-overlay styling the
+   F3 panel reuses verbatim. Everything below is Art-editor-only, following
+   the same look-and-feel map-style.css already established. */
+
+body {
+    padding: 0;
+    display: block;
+    align-items: stretch;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#art-root {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* --- Header --- */
+
+.cyclops-art-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px;
+    background: #181c22;
+    border-bottom: 1px solid #2c333b;
+    flex: 0 0 auto;
+    position: relative;
+}
+
+.cyclops-art-header__title {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+}
+
+.cyclops-art-header__actions {
+    display: flex;
+    gap: 6px;
+}
+
+.cyclops-art-btn {
+    background: #232a32;
+    border: 1px solid #3a4552;
+    color: #e4e7eb;
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.cyclops-art-btn:hover:not(:disabled) {
+    background: #2d3742;
+}
+
+.cyclops-art-btn:disabled {
+    color: #5a6472;
+    cursor: default;
+    opacity: 0.6;
+}
+
+.cyclops-art-btn.active {
+    background: #29506b;
+    border-color: #4ea3d8;
+}
+
+.cyclops-art-btn--play {
+    background: #2e6b32;
+    border-color: #4caf50;
+}
+
+.cyclops-art-btn--tiny {
+    padding: 2px 6px;
+    font-size: 11px;
+}
+
+.cyclops-art-upload-label {
+    display: inline-flex;
+    align-items: center;
+}
+
+.cyclops-art-newform {
+    position: absolute;
+    top: 100%;
+    left: 14px;
+    display: none; /* [hidden] alone loses to this class's specificity once display is set here directly — see :not([hidden]) below */
+    align-items: center;
+    gap: 6px;
+    background: #1e242b;
+    border: 1px solid #3a4552;
+    border-radius: 4px;
+    padding: 8px;
+    margin-top: 4px;
+    z-index: 20;
+}
+
+.cyclops-art-newform:not([hidden]) {
+    display: flex;
+}
+
+.cyclops-art-newform input[type="text"],
+.cyclops-art-newform select {
+    background: #14181d;
+    border: 1px solid #3a4552;
+    color: #e4e7eb;
+    border-radius: 3px;
+    padding: 4px 6px;
+    font-size: 12px;
+}
+
+.cyclops-art-newform__id {
+    width: 110px;
+}
+
+/* --- Toolbar --- */
+
+.cyclops-art-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 14px;
+    background: #14181d;
+    border-bottom: 1px solid #2c333b;
+    flex: 0 0 auto;
+}
+
+.cyclops-art-toolbar__row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.cyclops-art-toolbar__label {
+    color: #7f8a97;
+    font-size: 12px;
+    margin-right: 2px;
+}
+
+.cyclops-art-checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* --- Body layout --- */
+
+#art-body {
+    flex: 1 1 auto;
+    display: flex;
+    min-height: 0;
+}
+
+#art-viewport {
+    position: relative;
+    flex: 1 1 auto;
+    overflow: auto; /* native scroll = the tool's "pan" */
+    background: #101317;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 24px;
+}
+
+#art-canvas {
+    display: block;
+    cursor: crosshair;
+    image-rendering: pixelated;
+    box-shadow: 0 0 0 1px #3a4552;
+}
+
+/* --- Layers (left) --- */
+
+.cyclops-art-layers {
+    flex: 0 0 220px;
+    overflow-y: auto;
+    background: #14181d;
+    border-right: 1px solid #2c333b;
+    padding: 10px;
+}
+
+.cyclops-art-layers strong {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: #7f8a97;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.cyclops-art-layer-list {
+    margin-top: 8px;
+}
+
+.cyclops-art-layer-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 3px;
+    cursor: pointer;
+    margin-bottom: 2px;
+}
+
+.cyclops-art-layer-row.active {
+    background: #29506b;
+}
+
+.cyclops-art-layer-row:hover:not(.active) {
+    background: #1e242b;
+}
+
+.cyclops-art-layer-vis {
+    background: none;
+    border: none;
+    color: #e4e7eb;
+    cursor: pointer;
+    width: 20px;
+    flex: 0 0 auto;
+}
+
+.cyclops-art-layer-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    background: transparent;
+    border: 1px solid transparent;
+    color: #e4e7eb;
+    font-size: 12px;
+    padding: 2px 4px;
+    border-radius: 3px;
+}
+
+.cyclops-art-layer-name:focus {
+    background: #14181d;
+    border-color: #3a4552;
+    outline: none;
+}
+
+/* --- Colour panel (right) --- */
+
+.cyclops-art-colorpanel {
+    flex: 0 0 280px;
+    overflow-y: auto;
+    background: #14181d;
+    border-left: 1px solid #2c333b;
+    padding: 10px;
+    font-size: 12px;
+}
+
+.cyclops-art-colorpanel strong {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: #7f8a97;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.cyclops-art-palette-list {
+    margin-bottom: 8px;
+}
+
+.cyclops-art-palette-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px;
+    border-radius: 3px;
+    cursor: pointer;
+    margin-bottom: 2px;
+}
+
+.cyclops-art-palette-row.active {
+    background: #29506b;
+}
+
+.cyclops-art-palette-row:hover:not(.active) {
+    background: #1e242b;
+}
+
+.cyclops-art-palette-name {
+    flex: 1 1 auto;
+}
+
+.cyclops-art-swatch {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+    border: 1px solid #3a4552;
+    flex: 0 0 auto;
+}
+
+.cyclops-art-swatch--big {
+    width: 36px;
+    height: 36px;
+}
+
+.cyclops-art-palette-add {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 12px;
+}
+
+.cyclops-art-palette-add input {
+    flex: 1 1 auto;
+    min-width: 0;
+    background: #1e242b;
+    border: 1px solid #3a4552;
+    color: #e4e7eb;
+    border-radius: 3px;
+    padding: 4px 6px;
+    font-size: 12px;
+}
+
+.cyclops-art-color-editor {
+    border-top: 1px solid #2c333b;
+    padding-top: 8px;
+}
+
+.cyclops-art-color-preview-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-family: 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 11px;
+    color: #b8c2cc;
+}
+
+.cyclops-art-color-label {
+    color: #90caf9;
+    font-size: 11px;
+    letter-spacing: 0.03em;
+    margin: 10px 0 4px;
+}
+
+.cyclops-art-color-editor select {
+    width: 100%;
+    background: #1e242b;
+    border: 1px solid #3a4552;
+    color: #e4e7eb;
+    border-radius: 3px;
+    padding: 4px 6px;
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.cyclops-art-slider-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+}
+
+.cyclops-art-slider-label {
+    flex: 0 0 74px;
+    color: #7f8a97;
+    font-size: 11px;
+}
+
+.cyclops-art-slider-row input[type="range"] {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.cyclops-art-slider-value {
+    flex: 0 0 34px;
+    text-align: right;
+    font-family: 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 11px;
+    color: #b8c2cc;
+}
+
+.cyclops-art-relationship-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 4px;
+}
+
+/* --- Status bar --- */
+
+.cyclops-art-status {
+    flex: 0 0 auto;
+    padding: 6px 14px;
+    font-size: 12px;
+    color: #9aa4af;
+    background: #181c22;
+    border-top: 1px solid #2c333b;
+}

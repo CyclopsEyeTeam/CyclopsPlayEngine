@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cyclops Motion v0.1</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="motion-style.css?v=production-authoring-1" />
+</head>
+<body>
+    <div id="motion-root">
+        <header id="motion-header"></header>
+        <div id="motion-transport"></div>
+        <div id="motion-body">
+            <div id="motion-timeline-wrap">
+                <canvas id="motion-timeline" width="800" height="150"></canvas>
+                <div id="motion-keyframe-inspector"></div>
+            </div>
+            <aside id="motion-preview-wrap">
+                <canvas id="motion-preview" width="260" height="260"></canvas>
+            </aside>
+        </div>
+        <footer id="motion-status"></footer>
+    </div>
+
+    <script type="module" src="src/motion/main.js?v=production-authoring-1"></script>
+</body>
+</html>

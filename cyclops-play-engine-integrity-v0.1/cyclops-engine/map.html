@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cyclops Map v0.1</title>
+    <link rel="icon" href="data:," />
+    <!-- Play mode reuses ContextMenu/Toast/InventoryPanel verbatim from
+         Cyclops Engine (see src/map/PlayMode.js), so this page loads the
+         same base stylesheet those components were built against, then
+         layers the editor's own chrome on top. -->
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="map-style.css?v=move-network-v1-1" />
+</head>
+<body>
+    <div id="map-root">
+        <header id="map-header"></header>
+        <div id="map-body">
+            <aside id="map-palette"></aside>
+            <div id="map-viewport">
+                <canvas id="map-canvas" width="720" height="480"></canvas>
+            </div>
+            <aside id="map-inspector"></aside>
+        </div>
+        <div id="map-authoring-dock">
+            <section id="map-scene-panel"></section>
+            <section id="map-move-network-panel"></section>
+        </div>
+        <footer id="map-status"></footer>
+    </div>
+
+    <script type="module" src="src/map/main.js?v=cargo-handoff-v1-1"></script>
+</body>
+</html>

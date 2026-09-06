@@ -1,0 +1,51 @@
+# Local secrets and machine-only configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+
+# Installed dependencies and virtual environments
+node_modules/
+.venv/
+venv/
+
+# Reproducible build and test output
+dist/
+build/
+out/
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+
+# Tool and language caches
+.cache/
+.parcel-cache/
+.vite/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+*.tsbuildinfo
+.eslintcache
+.stylelintcache
+
+# Logs and temporary editor/OS files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+/.tmp/
+/tmp/
+/temp/
+

@@ -51,6 +51,10 @@ import './workshopHoistContent.js?v=workshop-hoist-v1-1';
 // Definitions only: Scene/Motion/Manaic and the existing presentation
 // domains conduct every part of the process at runtime.
 import './workshopProcessContent.js?v=workshop-process-v1-1';
+// Ordinary receiving-cradle geometry used by Downstream Delivery v1.
+// Acceptance remains an explicit Scene cause; these definitions contain no
+// cargo, inventory, containment or capability behaviour.
+import './downstreamRecipientContent.js?v=downstream-delivery-v1-1';
 // Side-effect import: registers Cyclops Audio's authored definitions. Map
 // needs the same registry data as runtime so an Audio Source Inspector
 // dropdown is discovered from real content, never a hand-written UI list.

@@ -1039,3 +1039,58 @@ mechanism-to-mechanism handoff, independent release and another mechanism's
 process without game-specific systems. The next dependency is not an engine
 feature. Begin another concrete creation and allow its failure, if any, to earn
 the smallest next seam.
+
+## Downstream Delivery v1 — promoted 2026-09-06
+
+### Repository reality and creation result
+
+- Starting canonical remote-backed baseline: 30 browser assertion pages,
+  **1170/1170**, zero failures, Ordinary Workshop Process v1 at commit
+  `40349de7499291b9bd4e8b3462e9e3fa9d536299` and tag
+  `cyclops-workshop-process-v1`.
+- The exact processed cargo now continues from the calibration bed to one
+  ordinary six-part docking cradle. Its original body/band/core ids survive
+  travel, partial commit, same-playhead resume, arrival and acceptance.
+- The held process-derived brightness/scale/structured-colour response remains
+  coherent throughout the second journey and after arrival. Cargo stays
+  present; recipient acceptance neither consumes nor contains it.
+
+### Semantic delta
+
+None. The process result already occupies `ambient`; downstream translation
+uses the existing `transient` Motion slot. Existing named-slot Spatial Commit
+rebases that translation independently. Scene keeps arrival and acceptance as
+separate explicit causes; only acceptance performs recipient Motion and routes
+Manaic to local Point Light and Surface owners.
+
+### Important files
+
+Creation content is in `src/content/downstreamRecipientContent.js` and
+`src/content/seed/downstreamDeliveryVignette.js`. Focused proof is
+`validation/downstream-delivery-v1.html` / `.js`; the complete suite registers
+that page through `validation/all.js`.
+
+### Proof and promotion gate
+
+- Focused real authoring/runtime gate: **45/45**, zero failures.
+- Complete current browser suite: 31 pages, **1215/1215**, zero failures.
+- Proven path: recipient Compound authoring → undo/redo → Scene-form edit →
+  undo/redo → save/reload → Play → upstream hoist and process → held result →
+  downstream travel → partial interrupt/commit → same-playhead resume → quiet
+  arrival → explicit acceptance → Motion/Manaic/Light/Surface provenance →
+  Stop → byte-identical authored truth → clean restart.
+- The visible Map path was watched and left in Edit/STOP.
+
+### Pressure decisions and next dependency
+
+- Object capability semantics: **NOT EARNED**.
+- Inventory/containment: **NOT EARNED**.
+- Persistent runtime object state beyond PLAY: **NOT EARNED**.
+- Moves-with expansion: **NOT EARNED**.
+- Attachment/sockets: **NOT EARNED**.
+- Recipient-acceptance abstraction: **NOT EARNED**.
+
+The explicit Scene event is sufficient for one recipient and keeps cargo
+identity, World position, process Presentation and recipient response visibly
+separate. Continue from another concrete creation; do not treat this proof as
+permission for generic capability or inventory architecture.

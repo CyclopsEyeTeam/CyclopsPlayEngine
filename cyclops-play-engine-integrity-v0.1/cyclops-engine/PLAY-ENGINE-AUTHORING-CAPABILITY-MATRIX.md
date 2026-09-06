@@ -1,6 +1,6 @@
 # Play Engine Authoring Capability Matrix
 
-Repository reality after the Ordinary Workshop Process v1 creation pass.
+Repository reality after the Downstream Delivery v1 creation pass.
 “Runtime” means Cyclops can execute the capability. “Authorable” means a user
 can make or edit the relevant truth through the shipped Play Engine UI without
 editing source or JSON. Seeded content is evidence only; it is not counted as
@@ -31,6 +31,7 @@ UI authoring.
 | Ordinary Cargo Handoff v1 | ✅ one non-character Compound travels SOURCE → CHECKPOINT → DESTINATION across horizontal and vertical legs with two interrupted same-playhead resumes | ✅ ordinary entity/Compound, Motion and Scene controls; no cargo UI or Move Network | ✅ authored/current/presented positions; Scene → sample → commit → World and handoff → Impulse → local receivers | ✅ cargo/stations/clips/Scene only; committed positions, paused playheads and histories stay transient | `validation/cargo-handoff-v1.html` 40/40; complete suite 1069/1069 |
 | Workshop Hoist Handoff v1 | ✅ one cargo identity moves with independent horizontal Hoist A, transfers explicitly, moves with vertical Hoist B, then remains placed while both carriers move independently | ✅ ordinary Entity/Compound/Motion plus Scene establish/release/commit controls and carrier id; no hoist/cargo UI | ✅ carrier Motion → inherited translation → commit → cargo World; establish/release/transfer and Manaic receiver provenance | ✅ authored mechanisms/cargo/clips/Scene only; active relationships, inherited offsets, commits and histories stay transient | `validation/workshop-hoist-v1.html` 55/55; complete suite 1124/1124 |
 | Ordinary Workshop Process v1 | ✅ released cargo is engaged, scanned, interrupted/resumed, completed and released by an independent ordinary mechanism; same entity ids and World position survive | ✅ ordinary Compound/Inspector plus existing Motion adoption and Scene motion/spatial/Manaic responses; no process UI | ✅ begin/apply/interrupt/complete/release → mechanism Motion/commit → Impulse/receivers → held cargo Presentation result | ✅ mechanism, clips, receiver rules and Scene only; result, playheads, impulses and process history remain transient | `validation/workshop-process-v1.html` 46/46; complete suite 1170/1170 |
+| Downstream Delivery v1 | ✅ same calibrated cargo moves again, interrupts/resumes, arrives quietly and is explicitly accepted by one ordinary recipient | ✅ ordinary Compound/Inspector plus existing ambient/transient Motion, Scene spatial commit and Manaic response controls; no recipient UI | ✅ cargo identity + ambient result → transient travel → commit/arrival → explicit accept → recipient Motion/Light/Surface | ✅ recipient, clips, receiver rules and Scene only; calibration, current position, acceptance and history remain transient | `validation/downstream-delivery-v1.html` 45/45; complete suite 1215/1215 |
 | PLAY / STOP isolation | ✅ | ✅ | ✅ live owner traces | ✅ authored truth only | All production creations; byte-identical gates |
 | General geometry/path construction | ◐ ordinary circle/rect recipes; no path authoring language | ◐ registered parts can be arranged, but arbitrary geometry parameters require content definitions | ✅ | ✅ existing recipes | Sufficient for current mechanisms; future creation must earn more |
 
@@ -138,6 +139,21 @@ not expand. The result remains disposable Presentation rather than invented
 authored or durable process state. This creation therefore earns no Process
 System, constraint, rotation/scale inheritance, crafting model, or generic
 object-capability abstraction.
+
+## Downstream Delivery creation result
+
+The held process result and a second journey compose through the two existing
+bounded Motion slots: calibration remains `ambient`, while downstream
+translation occupies `transient`. Spatial Commit samples/rebases only the
+named travel slot, so partial commit and same-playhead resume preserve the
+independent brightness/scale/structured-colour result without inventing a
+state blob or blend stack.
+
+Arrival commits current World position and deliberately does nothing else.
+Only `downstream.recipient.accept` performs the ordinary cradle Motion and
+routes a Manaic cause to local Light and Surface owners. The cargo is neither
+consumed nor contained. No capability, inventory, recipient, attachment,
+persistence or moves-with seam is earned.
 
 ## Earned seams in the Production Authoring pass
 

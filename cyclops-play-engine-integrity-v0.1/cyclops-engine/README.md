@@ -2160,10 +2160,10 @@ rewrite the authored logical composition. Run
 ownership, product,
 library, playback-event, rendering, reload, and lifecycle proof. With the
 DrawPlayer Mark I, Mark II, Move Network v1, Maintenance Vignette and
-Two-Station Spatial Continuity, Ordinary Cargo Handoff, Workshop Hoist Handoff
-and Ordinary Workshop Process creation gates, the 875 non-Zilo
+Two-Station Spatial Continuity, Ordinary Cargo Handoff, Workshop Hoist Handoff,
+Ordinary Workshop Process and Downstream Delivery creation gates, the 920 non-Zilo
 checks and 295 Zilo checks are green: current executable validation is
-**1170/1170**.
+**1215/1215**.
 `validation/all.html` runs every assertion-bearing browser suite
 sequentially from one page.
 
@@ -2408,6 +2408,31 @@ Focused validation is **46/46** and the complete 30-page suite is
 **1170/1170**. The real visible Map path was watched through delivery, begin,
 apply, interrupt/resume, complete, release and STOP. Existing language was
 sufficient; no new semantic seam was earned.
+
+### Downstream Delivery v1 — processed cargo recipient
+
+`src/content/seed/downstreamDeliveryVignette.js` carries the exact calibrated
+cargo from the process station to one ordinary six-part docking cradle. The
+held calibration response remains in Presentation's existing `ambient` slot;
+the cargo's new translation uses the existing `transient` slot. Because
+Spatial Commit explicitly samples and rebases only that slot, a midway
+interrupt commits truthful World position and resumes the same travel playhead
+without touching brightness, scale, structured colour or cargo identity.
+
+Scene conducts four explicit meanings: travel, interrupt, arrive, and
+recipient accept. Arrival only commits position. It does not infer intent from
+proximity and produces no recipient expression. Explicit acceptance performs
+one restrained cradle Motion and routes one Manaic cause to the recipient's
+existing Point Light and Surface receivers. The cargo stays present and
+unchanged; there is no inventory, containment, consumption, capability,
+recipient or attachment owner.
+
+Focused validation is **45/45** and the complete 31-page suite is
+**1215/1215**. The real Map creation was watched through the complete earlier
+hoist and process, downstream travel, interruption/resume, quiet arrival,
+explicit acceptance and STOP. The process result, travel position, acceptance
+history and receiver expression remain runtime-only; STOP and fresh PLAY
+restore authored bytes exactly.
 
 Particle V0 and the later foundation gates are already included in the
 non-Zilo checks above. See `CYCLOPS-FOUNDATION-EXECUTION.md` for their audited

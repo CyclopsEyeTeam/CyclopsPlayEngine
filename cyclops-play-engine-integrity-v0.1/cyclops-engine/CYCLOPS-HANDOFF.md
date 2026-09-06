@@ -260,7 +260,7 @@ clean Stop, and identical resolution in Play Engine and ZiloPlayer. All prior
 This checkout has no Node test runner or `test_*.js` files. Earlier handoff
 revisions listed those historical commands, but they are not executable
 repository reality and must not be reported as current coverage. The current
-suite is the 30 assertion pages in `validation/`, served through the same
+suite is the 31 assertion pages in `validation/`, served through the same
 browser module path as the products:
 
 - packaged regression: Mechanical Eye 25, compound composition 50, FAIR 23,
@@ -268,8 +268,8 @@ browser module path as the products:
   panel 8, provenance 10, Reflection Map 18, production authoring 29,
   DrawPlayer Mark I 52, DrawPlayer Mark II 49, Move Network v1 45,
   Maintenance Vignette 43, Two-Station Spatial Continuity 51, Ordinary Cargo
-  Handoff 40, Workshop Hoist Handoff 55, Ordinary Workshop Process 46 —
-  **896/896**;
+  Handoff 40, Workshop Hoist Handoff 55, Ordinary Workshop Process 46,
+  Downstream Delivery 45 — **941/941**;
 - foundation gates: Particle authoring 21, planar Reflection 24, Manaic/Light
   34, Surface response 25, Influence 22, Manaic propagation 33, Movement
   source 24, reactive compound 34, Perceptable showcase 31 — **248/248**;
@@ -278,7 +278,7 @@ browser module path as the products:
 Each assertion page ends in `Failures: 0`. `willow-integration.html`,
 `light-integration.html`, `particle-integration.html`, and
 `surface-integration.html` are live visual harnesses rather than assertion
-suites; all four also boot and render. Current total: **1170/1170**.
+suites; all four also boot and render. Current total: **1215/1215**.
 
 ## Authoring workflow (Cyclops Map, in real UI terms)
 
@@ -958,9 +958,9 @@ pressures, not roadmap permissions. Resume migration only after a real creation
 independently earns one of those seams and can prove source-backed parity. The
 focused product gate is 295/295; with Production Authoring, DrawPlayer Mark
 I/II, Move Network v1, Maintenance Vignette, Two-Station Spatial Continuity,
-Ordinary Cargo Handoff, Workshop Hoist Handoff and Ordinary Workshop Process
-creation gates the complete executable suite is **1170/1170**. Run every
-assertion page from
+Ordinary Cargo Handoff, Workshop Hoist Handoff, Ordinary Workshop Process and
+Downstream Delivery creation gates the complete executable suite is
+**1215/1215**. Run every assertion page from
 `validation/all.html`.
 
 ## Production Authoring Dogfood — promoted
@@ -1308,6 +1308,40 @@ capability semantics **NOT EARNED**. Ordinary object movement → handoff →
 independent process is now proven without game-specific systems. Continue from
 another real creation; do not convert this evidence into a factory roadmap.
 
+## Downstream Delivery v1 — processed result survives movement
+
+`src/content/seed/downstreamDeliveryVignette.js` continues the exact processed
+cargo into one ordinary six-part docking cradle. No cargo entity is replaced:
+the original body, band and core leave the calibration bed, interrupt/resume a
+second journey, arrive at the recipient and remain present after acceptance.
+
+The held calibration result remains in Presentation's existing `ambient`
+slot. Downstream translation uses the already-existing `transient` slot and
+the same explicit Spatial Commit operation. Committing or resuming that named
+slot changes current runtime World position without replacing or disturbing
+the independent structured-colour/brightness/scale result. No blend or state
+seam was needed.
+
+Scene conducts `downstream.cargo.travel`, `.interrupt`, `.arrive`, and
+`downstream.recipient.accept`. Arrival only commits position and deliberately
+does not wake the cradle. Explicit acceptance separately plays one recipient
+Motion and routes one Manaic impulse to the cradle's local Point Light and
+Surface receivers. Proximity never implies intent; the recipient neither
+contains nor consumes cargo.
+
+Focused validation is **45/45** and the complete 31-page browser suite is
+**1215/1215**, zero failures. Real Map authoring covers whole-recipient move,
+undo/redo, Scene-form editing, save/reload, the entire upstream hoist/process,
+downstream interrupt/resume, quiet arrival, explicit acceptance, bounded
+provenance and byte-identical STOP/restart. The visible creation was watched
+and left in Edit/STOP.
+
+Pressure decisions: object capability semantics **NOT EARNED**;
+inventory/containment **NOT EARNED**; persistent runtime object state beyond
+PLAY **NOT EARNED**; moves-with expansion **NOT EARNED**; attachment/sockets
+**NOT EARNED**; recipient-acceptance abstraction **NOT EARNED**. One explicit
+Scene cause remains the clearer authoring truth for this one recipient.
+
 ## First recommended action
 
 Begin with creation, not another foundation subsystem. The canonical phases,
@@ -1322,8 +1356,8 @@ Zilo AMBIENT Surround Reception v1, and DrawPlayer display → Cyclops Migration
 Proof v1 plus DrawPlayer Display Migration Passes 2–6 and the production-
 authoring pass plus DrawPlayer Mark I, Mark II, Move Network v1, Maintenance
 Vignette, Two-Station Spatial Continuity v1, Ordinary Cargo Handoff v1,
-Workshop Hoist Handoff v1 and Ordinary Workshop Process v1 are green at
-**1170/1170**.
+Workshop Hoist Handoff v1, Ordinary Workshop Process v1 and Downstream Delivery
+v1 are green at **1215/1215**.
 Pass 7 is a green no-migration frontier audit; Pass 8 confirms that frontier at
 the same total and deliberately selects no Pass-9 candidate.
 The Cyclops foundation reconciliation found no duplicate World, clock, event
@@ -1337,13 +1371,14 @@ deferred boundaries below and let a real creation demonstrate each migration
 seam. The two-station task and independent cargo handoff now prove cumulative
 current position and interrupted same-playhead resume through the small
 explicit runtime commit bridge. The hoist adds only an explicit transient
-translation relationship; the subsequent process uses existing language
-unchanged and earns no process abstraction. Neither creation grants permission
+translation relationship; the subsequent process and downstream recipient use
+existing language unchanged and earn no process or capability abstraction.
+None of these creations grants permission
 to add blending,
 IK, a controller, persistent facing, route context, scoring, conditions,
 destination logic, rotation/scale inheritance or automatic routing. Continue
 with a new real creation; do not automatically extend the relationship, build
-a factory framework, or build Move Network v2.
+inventory/capabilities, build a factory framework, or build Move Network v2.
 
 ## Foundation Freeze decision
 

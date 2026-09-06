@@ -2,6 +2,32 @@
 
 ## Migration audit — 2026-09-06
 
+### Added — Downstream Delivery v1
+
+- Continued the exact processed workshop cargo into one ordinary six-part
+  docking cradle. The same body/band/core entity ids move from the calibration
+  bed to the recipient and remain present after explicit acceptance.
+- Preserved the held calibration result in the existing `ambient` Motion slot
+  while the existing `transient` slot owns downstream translation. Spatial
+  Commit rebases only that transient translation, so interruption/resume and
+  cumulative World position do not reset, duplicate or contaminate the
+  independent process result.
+- Authored `downstream.cargo.travel`, `.interrupt`, `.arrive`, and
+  `downstream.recipient.accept`. Arrival has no acknowledgement side effect;
+  only explicit acceptance performs the cradle Motion and routes a Manaic
+  cause to its existing Point Light and Surface receivers.
+- Added ordinary docking-cradle content, one Map-authored recipient
+  composition, two Motion clips, and one local Manaic profile. No recipient,
+  inventory, capability, containment, consumption, attachment or routing
+  runtime was added.
+- Added `validation/downstream-delivery-v1.html`: **45/45** focused checks.
+  Complete validation is **1215/1215**, zero failures across 31 assertion
+  pages. The real visible Map path was watched through the full hoist, process,
+  interrupted downstream travel, arrival, explicit acceptance and STOP.
+- All candidate pressure remains **NOT EARNED**: object capability semantics,
+  inventory/containment, persistence beyond PLAY, moves-with expansion,
+  attachments/sockets, and recipient-acceptance abstraction.
+
 ### Added — Ordinary Workshop Process v1
 
 - Continued the released three-part cargo into one restrained calibration

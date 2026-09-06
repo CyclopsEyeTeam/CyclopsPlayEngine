@@ -1251,6 +1251,27 @@ No relationship is active during the process, so temporary moves-with remains
 narrow. There is no ProcessSystem, crafting model, state machine, constraint,
 rotation/scale inheritance, or object-capability owner.
 
+Downstream Delivery v1 then proves that the held process result can survive a
+second journey without promotion. The calibrated response remains in the
+existing `ambient` Motion slot while a translation-only travel clip occupies
+`transient`. Spatial Commit names and rebases only the transient slot, so
+World position advances independently while the ambient structured-colour,
+brightness and scale result remains coherent.
+
+```text
+cargo ambient slot: held calibration result
+cargo transient slot: downstream translation
+  → explicit transient-slot Spatial Commit / resume
+  → arrival updates current World position only
+  → explicit recipient.accept
+  → recipient Motion + Manaic → local Light/Surface
+```
+
+Arrival and acceptance remain different Scene causes. The recipient does not
+infer proximity, contain or consume cargo, and no generic capability or
+recipient state is created. Both slots, current positions, acceptance response
+and histories are disposable with the Play World.
+
 | System | Author (Map UI) | Save | Load | Play | Stop clean | Tested |
 |---|---|---|---|---|---|---|
 | Entity position/state (all types) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ current Map-backed validation suite |
@@ -1278,6 +1299,7 @@ rotation/scale inheritance, or object-capability owner.
 | Ordinary Cargo Handoff v1 (three-part non-character Compound; three stations) | ✅ existing Map/Compound/Motion/Scene plus unchanged spatial commit/resume | ✅ authored/current/presented position and grouped commit provenance | ✅ Scene → Motion sample → spatial delta → World; explicit handoff → Manaic → local Light/Surface | ✅ real reload | ✅ byte-identical; fresh source, empty playhead/commit history | ✅ `validation/cargo-handoff-v1.html` (40/40; complete suite 1069/1069) |
 | Workshop Hoist Handoff v1 (two independent mechanisms; one cargo) | ✅ existing Compound/Motion/Scene/Manaic plus earned transient translation follow | ✅ carrier Motion → inherited offset → Spatial Commit → cargo World; explicit release/accept and local receiver provenance | ✅ real authoring-form edit/undo/redo and reload | ✅ same cargo identity through A→B; no duplicated Motion/render ownership | ✅ byte-identical; fresh relationships/history/playheads empty | ✅ `validation/workshop-hoist-v1.html` (55/55; complete suite 1124/1124) |
 | Ordinary Workshop Process v1 (released cargo; independent scanner) | ✅ existing Compound/Motion/Scene/Spatial Commit/Manaic/Light/Surface/Reflection/Particles | ✅ stage → mechanism Motion/commit → causal receivers → held cargo Presentation result | ✅ real Compound move plus Scene-form edit/undo/redo and reload | ✅ same cargo ids and World position; no moves-with or duplicate offset | ✅ byte-identical; fresh result/playheads/provenance empty | ✅ `validation/workshop-process-v1.html` (46/46; complete suite 1170/1170) |
+| Downstream Delivery v1 (same processed cargo; ordinary docking cradle) | ✅ existing ambient/transient Motion + Scene/Spatial Commit/Manaic/Light/Surface | ✅ calibration/travel/current position/acceptance provenance stay distinct | ✅ real Compound move plus Scene-form edit/undo/redo and reload | ✅ same cargo ids and held result; arrival quiet until explicit accept | ✅ byte-identical; fresh positions/slots/receivers/history empty | ✅ `validation/downstream-delivery-v1.html` (45/45; complete suite 1215/1215) |
 | Movement source V0 (`movement:committed`) | ✅ (existing Manaic source selector; Movement itself has no effect UI) | ✅ (binding only; no past commit) | ✅ | ✅ (real Movement owner) | ✅ | ✅ `validation/movement-source-v0.html` (24/24) |
 | Reactive-world compound proof Map | ✅ (ordinary palette/Inspector/Particle/Manaic/Scene controls) | ✅ | ✅ | ✅ | ✅ (explicit owner cleanup; byte-identical) | ✅ `validation/reactive-world-compound-v0.html` (34/34) |
 | Perceptable-facing showcase Map | ✅ (ordinary paint/placement/Inspector/Particle/Manaic/Scene controls) | ✅ | ✅ | ✅ (clean pixels plus debug provenance) | ✅ (byte-identical) | ✅ `validation/perceptable-showcase-v0.html` (31/31) |

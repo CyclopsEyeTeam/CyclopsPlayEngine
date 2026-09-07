@@ -353,3 +353,24 @@ pages, including ZiloPlayer **295/295**. The saved creation round-trips
 byte-identically at **166,050 bytes**, and STOP/restart clears all direct-choice
 runtime state. The core result is authored possibility without objective,
 controller or AI architecture.
+
+## Cyclops Two-Zone Field Service v1 — spatial player choice
+
+| Pressure | Classification | Creation evidence | Result / decision |
+|---|---|---|---|
+| Participant selection/ownership | **RESOLVED AS EXISTING TRUTH** | Mark III and trolley are independently requestable for two zones | Current accepted Move plus ordinary target/actor roles are sufficient. No active-participant state. **NOT EARNED.** |
+| Switching without position reset | **PROVEN BY EXISTING SPATIAL COMMIT** | Mark III is interrupted mid-route, trolley services Zone B, then Mark III resumes | Switch Scene commits/pauses the relinquished actor; return resumes the same clips. **NO NEW SEAM.** |
+| Multiple service orderings | **RESOLVED AS FINITE CONTENT** | A→B, B→A and alternate participant pairings must terminate clearly | First/final Move variants keep four routes explicit. Verbose authoring is non-blocking. No task graph. **NOT EARNED.** |
+| Direct-role authoring | **AUTHORING PRESSURE, NON-BLOCKING** | Eight mirrored actor/target roles are source-authored | Existing schema round-trips and plays correctly. Repetition has increased, but a later creation must prove the smallest useful UI before promotion. |
+| Animation overlap/replacement | **RESOLVED BY NAMED SLOTS** | One participant waits while the other travels and services | Per-entity slots prevent fighting; pause/resume preserves the original playhead. No blend stack. **NOT EARNED.** |
+| World-conditioned predicates | **NOT REQUIRED** | Only five bounded routes and concrete current-phase choices exist | Qualitative links remain truthful and inspectable. **NOT EARNED.** |
+| Navigation/pathfinding | **NOT REQUIRED** | Four short authored journeys cross a visible workshop | Motion keyframes plus Spatial Commit are sufficient. **NOT EARNED.** |
+| Task/objective/capability semantics | **NOT REQUIRED** | Two services create visible consequences but no generalized completion claim | Scene/Manaic/Light/Surface express the work. **NOT EARNED.** |
+| Persistent PLAY state | **NOT REQUIRED** | Current positions and service responses are meaningful only in the current run | STOP correctly discards them and restores authored bytes. **NOT EARNED.** |
+| Performance | **NO NEW PRESSURE** | Same 61-entry world; no new entity or per-frame system/query | Complete suite remains green; existing budgets are unchanged. |
+
+Focused evidence is **68/68**; complete validation is **2067/2067** across 45
+pages, including ZiloPlayer **295/295**. Save/reload is byte-identical at
+**157,635 bytes**. Four visible-player runs prove both primary orderings,
+mid-journey abandonment/return and rapid invalid-input recovery. No runtime or
+authoring seam was promoted.

@@ -1550,6 +1550,37 @@ request is accepted. There is no controller, predicate evaluator, objective,
 action scoring, pathfinding, navigation, AI-intent or new per-frame world
 calculation.
 
+### Spatial participant choice is finite content, not a participant system
+
+Two-Zone Field Service v1 reuses the same direct Interaction boundary with two
+existing ordinary participants and two existing spatially separated targets.
+The current Move graph alone says which participant/destination request is
+legitimate. A participant switch is an accepted replacement Move whose Scene
+response asks `SpatialCommitSystem` to commit/pause the other participant's
+named transient Motion before starting the chosen participant's Motion.
+
+```text
+world target/participant click
+  -> Interaction / Intent / Action
+  -> authored role requests one finite Move
+  -> Move Network accepts or rejects against current phase
+  -> Scene commits the relinquished participant's current translation
+  -> Motion performs the selected participant's travel/service
+  -> return Move resumes the exact paused per-entity clips
+```
+
+No state says “active participant.” The accepted Move, ordinary entity
+positions and per-entity Motion slots are already sufficient truth. No state
+says “zone complete” either: the bounded first/final Move variants encode only
+the five authored routes for this creation. Services conduct existing Motion
+and Manaic APIs; Light and Surface own their responses. Runtime positions,
+paused playheads, current Move, focus and histories remain outside MapData.
+
+This deliberately leaves source verbosity as authoring pressure. It does not
+justify a participant manager, generalized predicate/task graph, objective,
+navigation/pathfinding, capability type, persistent PLAY state, automatic
+route execution or animation blending.
+
 | System | Author (Map UI) | Save | Load | Play | Stop clean | Tested |
 |---|---|---|---|---|---|---|
 | Entity position/state (all types) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ current Map-backed validation suite |
@@ -1588,6 +1619,7 @@ calculation.
 | Installed-Beam Access → Downstream Task v1 (same beam/machine/barrier; ordinary trolley + relay) | ✅ existing Compound/Move Network/Scene/Motion/Spatial Commit/Manaic/domain receivers | ✅ pre-seat crossing/work rejection → real installation/opening → crossing interrupt/resume → far-side commit → same-beam removal/closure → local approach/work | ✅ trolley/relay Compound movement, Scene edit, undo/redo, save/reload and bounded provenance | ✅ DrawPlayer creates the condition only; trolley/relay remain ordinary and independent; no access/task runtime | ✅ byte-identical STOP/restart; no stale position, relation, playhead, Move or receiver history | ✅ `validation/installed-beam-downstream-task.html` (91/91; complete suite 1886/1886) |
 | Direct-Control Workshop Playthrough v1 (same readable workshop; six ordinary target roles) | ✅ authored role-to-Move metadata; existing Map/Move/Scene content remains authoritative | ✅ roles and five explicit confirmation Moves only; no focus/intent/current-Move/runtime truth | ✅ real Map reload at 156,962 bytes | ✅ pointer → Interaction → Intent → Action → existing Move/Scene owners; invalid requests reject; DrawPlayer and ordinary trolley share the path | ✅ byte-identical; adapter registrations/focus/history/current Move discarded | ✅ `validation/direct-control-workshop.html` (49/49; phase suite 1963/1963) |
 | Cyclops Playable World v1 (unchanged 61-entry workshop; original task + three free choices) | ✅ three ordinary source-authored Move/Scene/Motion opportunities; direct-role definition schema preserves labels/tags/Move ids; general role editor remains pressure | ✅ human can choose every ordering, replace an active choice, recover from rejection/interruption and still enter the original task | ✅ real Map reload at 166,050 bytes | ✅ existing Interaction/Intent/Action → Move/Scene/Motion path; fixture, Mark III, trolley and relay stay ordinary system-owned participants | ✅ byte-identical; focus/registrations/current Move/playheads/responses/history discarded | ✅ `validation/playable-world.html` (36/36; complete suite 1999/1999) |
+| Cyclops Two-Zone Field Service v1 (same 61 entries; two targets + two participants) | ✅ existing direct roles, finite Move links, Scene/Motion/Spatial Commit/Manaic/Light/Surface; route variants remain source-authored pressure | ✅ choose either zone/participant, reverse order, switch mid-travel, perform unrelated work, return/resume, reject invalid input and recover | ✅ real Map reload at 157,635 bytes | ✅ no active-participant owner; current Move + ordinary World positions + per-entity Motion slots remain sufficient | ✅ byte-identical; focus/current Move/service response/positions/paused playheads/histories discarded | ✅ `validation/two-zone-field-service.html` (68/68; complete suite 2067/2067) |
 | Movement source V0 (`movement:committed`) | ✅ (existing Manaic source selector; Movement itself has no effect UI) | ✅ (binding only; no past commit) | ✅ | ✅ (real Movement owner) | ✅ | ✅ `validation/movement-source-v0.html` (24/24) |
 | Reactive-world compound proof Map | ✅ (ordinary palette/Inspector/Particle/Manaic/Scene controls) | ✅ | ✅ | ✅ | ✅ (explicit owner cleanup; byte-identical) | ✅ `validation/reactive-world-compound-v0.html` (34/34) |
 | Perceptable-facing showcase Map | ✅ (ordinary paint/placement/Inspector/Particle/Manaic/Scene controls) | ✅ | ✅ | ✅ (clean pixels plus debug provenance) | ✅ (byte-identical) | ✅ `validation/perceptable-showcase-v0.html` (31/31) |

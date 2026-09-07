@@ -1867,16 +1867,70 @@ The preserved parent remains commit
 `cyclops-workshop-readability-v1`. The consolidated milestone is identified by
 the annotated tag `cyclops-playable-world-v1` once preservation is complete.
 
+## Cyclops Two-Zone Field Service v1 — spatial player choice
+
+`src/content/seed/twoZoneFieldServiceVignette.js` reuses the exact 61-entry
+Playable World. The existing alignment fixture is Zone A; the existing
+far-side relay is Zone B. Mark III and the ordinary inspection trolley are the
+two participants. Nothing is cloned, privileged or retyped.
+
+At PLAY start, four finite Move requests are genuinely available: Mark III or
+the trolley may travel to either zone. Mark III performs a restrained manual
+contact/alignment role; the trolley performs a distinct sensor-calibration
+role. Scene conducts each service, Motion owns actor and target performance,
+Spatial Commit turns only requested presented translation into disposable
+runtime World position, and Manaic delivers the service meaning to ordinary
+Light and Surface receivers. A completed service leaves a restrained remote
+acknowledgement in the other zone without becoming a generalized world flag.
+
+The production pressure path is deliberately explicit and bounded:
+
+```text
+Mark III begins Zone A travel
+  -> player chooses the trolley while Mark III is moving
+  -> Spatial Commit preserves Mark III's partial position and pauses its clips
+  -> trolley travels to and services Zone B
+  -> player returns to Mark III
+  -> the same per-entity Motion playheads resume
+  -> Mark III arrives and explicitly services Zone A
+```
+
+Participant switching therefore does not reset positions, advance unattended
+work, create a second movement owner or require a participant manager. The
+finite graph uses separate first/final Move identities to keep four orderings
+and the one interruption route readable. This is source-authored production
+content; direct-role editing remains partial authoring pressure rather than a
+falsely claimed general UI.
+
+Four visible-player runs used only ordinary canvas interactions: Mark III → A
+→ trolley → B; trolley → B → Mark III → A; start A → interrupt → service B →
+return A; and repeated invalid/rapid switching followed by recovery. The last
+run produced a genuine `invalid-during-active` response and still reached the
+same deterministic end. Focused evidence is **68/68**. The complete 45-page
+suite is **2067/2067**, zero failures, including ZiloPlayer **295/295**.
+Save/reload is byte-identical at **157,635 bytes**; repeated STOP/restart clears
+current Move, focus, service expression, committed positions, paused playheads
+and bounded histories.
+
+No new engine or authoring seam was promoted. Navigation/pathfinding,
+task/objective state, generalized predicates, capability semantics, persistent
+PLAY state, participant ownership, animation blending and route automation
+remain unearned. The preserved parent commit/tag remain
+`d430a3b6b652fbec078f9784c94e84b1a459e288` / `cyclops-playable-world-v1`;
+this creation is intentionally still a working-tree milestone until the user
+requests preservation.
+
 ## Current creation frontier
 
-Cyclops now proves a human can discover, request, interrupt and complete both
-one long systemic-world task and several simultaneous authored opportunities
-through the world itself. The next step must again be a concrete creation, not
-automatic deepening of task, predicate, navigation, installed-state,
-route-automation, blending, scoring or AI semantics. Direct-role editing in
-the general Map UI remains an authoring-pressure item: the schema serializes
-cleanly, but this milestone's roles and finite choice content are source-
-authored production recipes rather than a new generic role editor.
+Cyclops now proves a human can choose between spatially separated work, choose
+which ordinary participant performs it, switch participants mid-journey,
+preserve both current positions, complete unrelated work, and return to the
+same paused journey through the world itself. The next step must again be a
+concrete creation, not automatic deepening of task, predicate, navigation,
+participant, installed-state, route-automation, blending, scoring or AI
+semantics. Direct-role and large finite-graph editing remain authoring-pressure
+items: the schemas serialize cleanly, but this creation's roles and route
+variants are source-authored production recipes rather than new generic UI.
 
 ## Foundation Freeze decision
 

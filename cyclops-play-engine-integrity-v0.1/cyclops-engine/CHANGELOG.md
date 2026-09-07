@@ -2,6 +2,33 @@
 
 ## Migration audit — 2026-09-06
 
+### Added — Cyclops Two-Zone Field Service v1
+
+- Reused the exact 61-entry Playable World and its ordinary Mark III body,
+  inspection trolley, alignment fixture and far-side relay. The fixture and
+  relay now form two visibly separated service zones; no entity or runtime
+  system was added.
+- PLAY begins with four explicit participant/destination choices. Mark III and
+  the trolley can each service either zone through distinct manual/sensor
+  performances, while the targets remain ordinary Motion, Light, Surface and
+  Manaic receivers.
+- Added one bounded abandonment route: Mark III may begin travelling to Zone A,
+  the player may switch to the trolley and complete Zone B, then return to the
+  same paused Mark III playhead and finish the original service. Spatial Commit
+  preserves both participants' accumulated runtime World positions.
+- Four manual visible-player runs covered both primary orderings, mid-journey
+  abandonment/return, invalid requests, repeated switching and recovery using
+  only the shipping canvas interaction surface. No debug or authoring trigger
+  was used.
+- Added `src/content/seed/twoZoneFieldServiceVignette.js` and
+  `validation/two-zone-field-service.html`: **68/68** focused checks. Complete
+  validation is **2067/2067**, zero failures across 45 assertion pages;
+  ZiloPlayer remains **295/295**.
+- Save/reload is byte-identical at **157,635 bytes** and repeated PLAY/STOP
+  restores authored truth exactly. No participant manager, task/objective
+  system, generalized predicate, navigation/pathfinding, capability semantics,
+  persistent PLAY state or animation blend stack was earned.
+
 ### Added — Cyclops Playable World v1
 
 - Extended the exact 61-entry readable workshop without adding an entity or a

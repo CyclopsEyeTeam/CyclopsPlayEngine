@@ -17,6 +17,7 @@ const suites = [
     'workshop-readability-composition.html',
     'direct-control-workshop.html',
     'playable-world.html',
+    'two-zone-field-service.html',
     'cargo-handoff-v1.html',
     'workshop-hoist-v1.html',
     'workshop-process-v1.html',

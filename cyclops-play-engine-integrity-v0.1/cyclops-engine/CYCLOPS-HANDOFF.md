@@ -1920,17 +1920,73 @@ remain unearned. The preserved parent commit/tag remain
 this creation is intentionally still a working-tree milestone until the user
 requests preservation.
 
+## Cyclops Reciprocal Two-Zone Consequence v1 — world reactivity
+
+`src/content/seed/reciprocalTwoZoneConsequenceVignette.js` keeps the exact
+61-entry Two-Zone Field Service place. It adds no entity, component, runtime
+system or privileged participant. Instead, the finite authored Move/Scene
+composition makes one successful service materially change how the other zone
+can legitimately be handled:
+
+```text
+Zone A explicit service
+  -> Scene conducts a held Motion on the existing Zone B relay lens
+  -> a visible manual guide deploys
+  -> Mark III becomes the legitimate Zone B finisher
+
+Zone B explicit service
+  -> Scene conducts a held Motion on the existing Zone A fixture light
+  -> a visible sensor cradle releases
+  -> the trolley becomes the legitimate Zone A finisher
+```
+
+The successful first-service Move is the finite world condition. There is no
+parallel “zone complete” flag, predicate evaluator, capability grant or task
+state. Arrival, proximity and partial Motion do nothing: only the exact Scene
+event emitted by explicit successful service starts the remote consequence.
+Move Network still owns availability; Scene conducts; Motion performs;
+Spatial Commit owns current positions; Manaic and the rendering-domain systems
+own the resulting local response.
+
+Six explicit routes cover both orderings, both alternate participant pairings
+and both directions of interruption. The two same-participant continuations
+use ordinary cumulative travel clips; all other legs reuse the prior
+Two-Zone content. Existing first-leg travel was retimed as authored content so
+a human can interrupt it reliably. This changed no update, input or scheduling
+semantics.
+
+Four visible canvas playthroughs proved: Mark III A-first then B; trolley
+B-first then A; trolley A-first followed by Mark III at B; and a Mark III
+Zone-A interruption followed by trolley Zone-B service, explicit rejection of
+the stale Mark III return, and recovery through the newly released trolley
+path to Zone A. The result stays legible in the world without Inspector-only
+knowledge.
+
+Focused evidence is **60/60**. The complete 46-page suite is **2127/2127**,
+zero failures, including ZiloPlayer **295/295**. Save/reload is byte-identical
+at **169,812 bytes**; repeated STOP/restart clears the consequence motions,
+current Move, focus, positions, playheads and bounded provenance while
+restoring authored truth exactly.
+
+No new runtime or authoring seam was promoted. Finite branches remain verbose
+but inspectable. World-conditioned availability, generalized predicates,
+capabilities, objectives, participant ownership, navigation/pathfinding,
+persistent PLAY state and animation blending remain unearned. The preserved
+parent remains commit `04cd16ae7e24c1b0808781ff4721bb52909afb17` and tag
+`cyclops-two-zone-field-service-v1`; this creation remains an uncommitted
+working-tree milestone until preservation is requested.
+
 ## Current creation frontier
 
-Cyclops now proves a human can choose between spatially separated work, choose
-which ordinary participant performs it, switch participants mid-journey,
-preserve both current positions, complete unrelated work, and return to the
-same paused journey through the world itself. The next step must again be a
-concrete creation, not automatic deepening of task, predicate, navigation,
-participant, installed-state, route-automation, blending, scoring or AI
-semantics. Direct-role and large finite-graph editing remain authoring-pressure
-items: the schemas serialize cleanly, but this creation's roles and route
-variants are source-authored production recipes rather than new generic UI.
+Cyclops now proves that completing one spatial opportunity can visibly and
+materially alter the legitimate handling of another, in either order, while
+both participants remain ordinary and the world stays responsive to
+interruption and invalid input. The next step must again be a concrete
+creation, not automatic deepening of task, predicate, navigation, participant,
+installed-state, route-automation, blending, scoring or AI semantics.
+Direct-role and larger finite-graph editing remain authoring-pressure items:
+the schemas serialize cleanly, but reciprocal roles and route variants are
+still source-authored production recipes rather than new generic UI.
 
 ## Foundation Freeze decision
 

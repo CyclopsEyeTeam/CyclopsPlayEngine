@@ -374,3 +374,26 @@ pages, including ZiloPlayer **295/295**. Save/reload is byte-identical at
 **157,635 bytes**. Four visible-player runs prove both primary orderings,
 mid-journey abandonment/return and rapid invalid-input recovery. No runtime or
 authoring seam was promoted.
+
+## Cyclops Reciprocal Two-Zone Consequence v1 — world reactivity
+
+| Pressure | Classification | Creation evidence | Result / decision |
+|---|---|---|---|
+| World-conditioned availability | **RESOLVED AS FINITE MOVE TRUTH** | Successful service at A changes the legitimate B actor/path; successful service at B changes A | Completed service Move plus explicit outgoing links are sufficient for this bounded world. No predicate evaluator or condition store. **NOT EARNED.** |
+| Cause precision | **PROVEN BY EXISTING SEMANTIC EVENTS** | Arrival, proximity and interrupted travel must not change the other zone | Only the explicit successful-service Scene event starts the held consequence Motion. **NO NEW SEAM.** |
+| Visible world consequence | **RESOLVED BY ORDINARY MOTION/PRESENTATION** | Zone B guide deploys after A; Zone A cradle releases after B | Existing target parts perform held authored Motion; domain ownership remains unchanged. **NO NEW SEAM.** |
+| Reciprocal participant handling | **RESOLVED AS FINITE CONTENT** | A-first requires Mark III at B; B-first requires the trolley at A | Six routes and first/final Move identities keep the causal alternatives explicit. **NOT EARNED.** |
+| Interrupted invalid recovery | **PROVEN BY EXISTING ACTION/MOVE BOUNDARY** | Mark III begins A, trolley completes B, stale Mark route becomes invalid, trolley recovers to A | Action exposes rejection; Move Network retains authority; latest accepted path remains responsive. **NO NEW SEAM.** |
+| Human interruption timing | **CONTENT CALIBRATION** | Original first-leg duration could finish while the player opened the second participant's context action | Existing authored travel clips were lengthened modestly. Update/input/scheduler semantics were untouched. **NO NEW SEAM.** |
+| Direct-role and route authoring | **AUTHORING PRESSURE, NON-BLOCKING** | Reciprocal pairing raises the source-authored graph to eight roles, 17 Moves, 20 links and six routes | Definitions remain inspectable and round-trip clean. A later creation must prove the smallest useful UI; no premature task graph. |
+| Task/objective/capability semantics | **NOT REQUIRED** | The world changes how work is performed but never asserts generalized task completion or actor capability | Scene/Move/Motion composition expresses the creation. **NOT EARNED.** |
+| Navigation/pathfinding | **NOT REQUIRED** | Cumulative cross-zone paths remain short and authored | Motion plus Spatial Commit stays sufficient. **NOT EARNED.** |
+| Persistent PLAY state | **NOT REQUIRED** | Reciprocal consequences exist only during one run | STOP deliberately discards them and restores authored bytes. **NOT EARNED.** |
+| General animation blending | **OBSERVED, NON-BLOCKING** | Participant switching replaces/preserves named slots without visual ownership conflict | Existing pause/replacement semantics remain readable. **NOT EARNED.** |
+| Performance | **NO NEW PRESSURE** | Same 61 entries; no new per-frame system, query or entity | Complete suite remains within the established shipping path. |
+
+Focused evidence is **60/60**; complete validation is **2127/2127** across 46
+pages, including ZiloPlayer **295/295**. Save/reload is byte-identical at
+**169,812 bytes**. Four visible-player runs prove reciprocal orderings,
+alternate participants, interruption, deliberate invalid choice and recovery.
+No runtime or authoring seam was promoted.

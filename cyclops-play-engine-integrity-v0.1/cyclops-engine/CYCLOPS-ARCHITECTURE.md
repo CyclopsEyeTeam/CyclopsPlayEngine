@@ -1581,6 +1581,37 @@ justify a participant manager, generalized predicate/task graph, objective,
 navigation/pathfinding, capability type, persistent PLAY state, automatic
 route execution or animation blending.
 
+### Reciprocal consequence is a finite causal graph, not condition architecture
+
+Reciprocal Two-Zone Consequence v1 composes the same ordinary participants and
+targets so that a successfully serviced zone changes the legitimate second
+service. The condition is represented by the currently completed authored
+Move and its outgoing links; it is not copied into a boolean, capability,
+predicate store or task model.
+
+```text
+explicit first-zone interaction
+  -> Action requests the authored service Move
+  -> Move Network accepts only after real arrival
+  -> Scene conducts the exact successful-service event
+  -> Motion holds one visible mechanism change in the other zone
+  -> outgoing finite links expose the newly legitimate actor/path
+  -> Spatial Commit preserves whichever ordinary participant travels
+```
+
+The visible mechanism and the availability change share a cause but retain
+separate ownership. Motion/Presentation expresses the guide or cradle;
+Move Network owns whether the related next request is accepted. Arrival,
+partial travel and proximity cannot accidentally cause the change because none
+of them emit the successful service event. STOP discards both the displayed
+Motion result and current graph position, so no transient condition enters
+MapData.
+
+Six saved routes and explicit first/final Move variants are intentionally
+finite content. Their verbosity is real authoring pressure, but one compact
+two-zone creation does not justify generalized world predicates, capabilities,
+objectives, participant state, navigation or persistent PLAY truth.
+
 | System | Author (Map UI) | Save | Load | Play | Stop clean | Tested |
 |---|---|---|---|---|---|---|
 | Entity position/state (all types) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ current Map-backed validation suite |
@@ -1620,6 +1651,7 @@ route execution or animation blending.
 | Direct-Control Workshop Playthrough v1 (same readable workshop; six ordinary target roles) | ✅ authored role-to-Move metadata; existing Map/Move/Scene content remains authoritative | ✅ roles and five explicit confirmation Moves only; no focus/intent/current-Move/runtime truth | ✅ real Map reload at 156,962 bytes | ✅ pointer → Interaction → Intent → Action → existing Move/Scene owners; invalid requests reject; DrawPlayer and ordinary trolley share the path | ✅ byte-identical; adapter registrations/focus/history/current Move discarded | ✅ `validation/direct-control-workshop.html` (49/49; phase suite 1963/1963) |
 | Cyclops Playable World v1 (unchanged 61-entry workshop; original task + three free choices) | ✅ three ordinary source-authored Move/Scene/Motion opportunities; direct-role definition schema preserves labels/tags/Move ids; general role editor remains pressure | ✅ human can choose every ordering, replace an active choice, recover from rejection/interruption and still enter the original task | ✅ real Map reload at 166,050 bytes | ✅ existing Interaction/Intent/Action → Move/Scene/Motion path; fixture, Mark III, trolley and relay stay ordinary system-owned participants | ✅ byte-identical; focus/registrations/current Move/playheads/responses/history discarded | ✅ `validation/playable-world.html` (36/36; complete suite 1999/1999) |
 | Cyclops Two-Zone Field Service v1 (same 61 entries; two targets + two participants) | ✅ existing direct roles, finite Move links, Scene/Motion/Spatial Commit/Manaic/Light/Surface; route variants remain source-authored pressure | ✅ choose either zone/participant, reverse order, switch mid-travel, perform unrelated work, return/resume, reject invalid input and recover | ✅ real Map reload at 157,635 bytes | ✅ no active-participant owner; current Move + ordinary World positions + per-entity Motion slots remain sufficient | ✅ byte-identical; focus/current Move/service response/positions/paused playheads/histories discarded | ✅ `validation/two-zone-field-service.html` (68/68; complete suite 2067/2067) |
+| Cyclops Reciprocal Two-Zone Consequence v1 (same 61 entries; two-way world response) | ✅ existing finite Move/Scene/Motion/Spatial Commit/Manaic/domain-owner language; reciprocal roles/routes remain source-authored | ✅ exact successful service visibly transforms the other zone and changes its legitimate actor/path; interruption, rejection and recovery remain deterministic | ✅ real Map reload at 169,812 bytes | ✅ completed Move/outgoing links own finite availability; held Motion owns visible consequence; no predicate/capability/task state | ✅ byte-identical; guide/cradle expression, focus/current Move/positions/playheads/histories discarded | ✅ `validation/reciprocal-two-zone-consequence.html` (60/60; complete suite 2127/2127) |
 | Movement source V0 (`movement:committed`) | ✅ (existing Manaic source selector; Movement itself has no effect UI) | ✅ (binding only; no past commit) | ✅ | ✅ (real Movement owner) | ✅ | ✅ `validation/movement-source-v0.html` (24/24) |
 | Reactive-world compound proof Map | ✅ (ordinary palette/Inspector/Particle/Manaic/Scene controls) | ✅ | ✅ | ✅ | ✅ (explicit owner cleanup; byte-identical) | ✅ `validation/reactive-world-compound-v0.html` (34/34) |
 | Perceptable-facing showcase Map | ✅ (ordinary paint/placement/Inspector/Particle/Manaic/Scene controls) | ✅ | ✅ | ✅ (clean pixels plus debug provenance) | ✅ (byte-identical) | ✅ `validation/perceptable-showcase-v0.html` (31/31) |

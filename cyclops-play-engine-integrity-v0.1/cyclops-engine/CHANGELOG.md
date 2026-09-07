@@ -2,6 +2,33 @@
 
 ## Migration audit — 2026-09-06
 
+### Added — Cyclops Reciprocal Two-Zone Consequence v1
+
+- Extended the exact Two-Zone Field Service world without adding an entity or
+  runtime system. Successful service at Zone A now deploys a visible manual
+  guide at Zone B; successful service at Zone B releases a visible sensor
+  cradle at Zone A.
+- The remote change materially alters the second service. An A-first path must
+  be finished manually by Mark III at B, while a B-first path must be finished
+  by the trolley through the released sensor cradle at A. Arrival, proximity
+  and partial travel never trigger either consequence.
+- Reused finite Move links and routes, ordinary Scene events, existing Motion,
+  Spatial Commit, Manaic and rendering-domain receivers. The world change is
+  represented by the exact successful service Move and its authored Scene
+  consequence; no predicate, capability, objective, navigation, participant,
+  task or persistent-state owner was added.
+- Four manual canvas playthroughs covered A-first, B-first, alternate
+  participant pairing, and interruption/recovery. The interrupted run switched
+  from Mark III to the trolley, visibly rejected the now-stale Mark III route,
+  then completed the newly legitimate trolley return.
+- Added `src/content/seed/reciprocalTwoZoneConsequenceVignette.js` and
+  `validation/reciprocal-two-zone-consequence.html`: **60/60** focused checks.
+  Complete validation is **2127/2127**, zero failures across 46 assertion
+  pages; ZiloPlayer remains **295/295**.
+- Save/reload is byte-identical at **169,812 bytes** and repeated PLAY/STOP
+  restores authored truth exactly. Existing first-leg travel clips were
+  content-retimed for readable human interruption; no runtime seam was earned.
+
 ### Added — Cyclops Two-Zone Field Service v1
 
 - Reused the exact 61-entry Playable World and its ordinary Mark III body,

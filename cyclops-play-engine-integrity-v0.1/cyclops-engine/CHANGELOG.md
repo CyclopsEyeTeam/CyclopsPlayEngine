@@ -2,6 +2,35 @@
 
 ## Creation audit — 2026-09-07
 
+### Added — Cyclops Mark III ↔ Trolley Probe Handoff v1
+
+- Reused the exact Reciprocal Tool Service place, Mark III, ordinary trolley
+  and three-part probe without adding an entity or runtime system. Mark III
+  acquires that same probe, both participants travel independently to a shared
+  rendezvous, and two explicit inputs release the old carrier then establish
+  the new one.
+- The trolley carries the probe to the existing Zone B target, explicitly uses
+  it through the existing Scene/Manaic/domain response, returns to Mark III,
+  releases it, and waits for a separate Mark acceptance. Mark III can then
+  carry it away, release it into the World, and move independently while the
+  trolley also departs.
+- Transfer interruption leaves a stable, uncarried probe that can be accepted
+  by the trolley or reacquired/re-released by Mark III. Approach and trolley
+  carry interruption reuse Motion hold/resume and Spatial Commit; invalid and
+  stale transfer/use requests reject without changing carrier truth.
+- Spatial Commit remains the sole relationship owner and continues refusing a
+  second carrier. Whole-body Mark selection exposes the right-hand action
+  because layered ordinary body parts make the small hand a poor exclusive hit
+  target; the real right-hand entity still carries and performs the handoff.
+- Added `src/content/seed/markTrolleyProbeHandoffVignette.js` and
+  `validation/mark-trolley-probe-handoff.html`: **71/71** focused checks.
+  Complete validation is **2257/2257**, zero failures across 48 assertion
+  pages; ZiloPlayer remains **295/295**.
+- Save/reload is byte-identical at **223,229 bytes** and repeated PLAY/STOP
+  restores authored truth exactly. No transfer transaction, offer state,
+  inventory, ownership, capability, cooperation, socket, task or AI seam was
+  earned.
+
 ### Added — Cyclops Reciprocal Tool / Component Service v1
 
 - Extended the preserved Reciprocal Two-Zone place with one ordinary,

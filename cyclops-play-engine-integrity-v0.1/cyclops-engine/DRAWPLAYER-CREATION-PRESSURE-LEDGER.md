@@ -418,3 +418,25 @@ pages, including ZiloPlayer **295/295**. Save/reload is byte-identical at
 **196,661 bytes**. Four browser paths prove reciprocal handling, interruption,
 participant switching, invalid input and recovery. No runtime or authoring seam
 was promoted.
+
+## Cyclops Mark III ↔ Trolley Probe Handoff v1 — participant cooperation
+
+| Pressure | Classification | Creation evidence | Result / decision |
+|---|---|---|---|
+| Explicit participant handoff | **SUFFICIENT** | Mark releases one probe into stable World truth; a later trolley input accepts; the reverse path repeats the same law | Existing Scene actions plus translation-follow release/establish are clear and recoverable. **NO NEW SEAM.** |
+| Transfer transaction semantics | **NOT REQUIRED** | Release and acceptance are independently valid actions with a truthful state between them | No atomic transfer, rollback or pending transaction is needed. **NOT EARNED.** |
+| Offer/accept state | **RESOLVED AS FINITE MOVE TRUTH** | Mark may release, wait, reacquire/re-release, or let trolley accept | Current Move identity/outgoing links own availability; no hidden offer flag. **NOT EARNED.** |
+| Dual/multiple carriers | **REJECTED BY EXISTING OWNER** | A direct second-carrier attempt is refused while every probe part continues following trolley | One mathematical carrier remains authoritative. **NOT EARNED.** |
+| Inventory / ownership | **NOT REQUIRED** | Probe remains one ordinary visible World identity before, during and after both handoffs | Translation-follow expresses temporary movement only. **NOT EARNED.** |
+| Local offset / sockets / grips | **NOT REQUIRED** | Authored rendezvous positions and relationship baselines preserve continuity | No snap point, parent transform or rotation inheritance. **NOT EARNED.** |
+| Capability semantics | **NOT REQUIRED** | Exact finite paths specify who may act and when | No general ability is asserted for Mark III, trolley or probe. **NOT EARNED.** |
+| Cooperation/task semantics | **NOT REQUIRED** | Every move, release, accept, use and return originates from direct human input | Cooperation emerges from explicit ordinary actions. **NOT EARNED.** |
+| Character-as-interface selection | **CONTENT CALIBRATION** | Small right hand overlaps other ordinary Mark parts | Whole-body selection exposes the action; the genuine hand remains carrier/performer. No new picking owner. |
+| Direct-role / finite-graph authoring | **AUTHORING PRESSURE, NON-BLOCKING** | 25 Moves, 31 links, three routes and six roles are source-authored | Still bounded, inspectable and byte-stable. A later creation must earn any UI extension. |
+
+Focused evidence is **71/71**; complete validation is **2257/2257** across 48
+pages, including ZiloPlayer **295/295**. Save/reload is byte-identical at
+**223,229 bytes**. Four browser paths prove standard and alternate rendezvous,
+abandoned transfer recovery, interrupted approach/carry, invalid requests,
+both sequential handoffs and final independence. No runtime or authoring seam
+was promoted.

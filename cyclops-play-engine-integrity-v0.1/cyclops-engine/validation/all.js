@@ -20,6 +20,7 @@ const suites = [
     'two-zone-field-service.html',
     'reciprocal-two-zone-consequence.html',
     'reciprocal-tool-service.html',
+    'mark-trolley-probe-handoff.html',
     'cargo-handoff-v1.html',
     'workshop-hoist-v1.html',
     'workshop-process-v1.html',

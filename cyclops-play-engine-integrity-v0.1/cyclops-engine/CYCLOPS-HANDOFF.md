@@ -2024,18 +2024,61 @@ runtime condition/capability seam. The preserved baseline is commit
 `cyclops-reciprocal-two-zone-v1`; this physical-object creation remains an
 uncommitted working-tree milestone until preservation is requested.
 
+## Cyclops Mark III ↔ Trolley Probe Handoff v1 — participant cooperation
+
+`src/content/seed/markTrolleyProbeHandoffVignette.js` keeps the exact 64-entry
+Reciprocal Tool Service place and changes only finite authored composition.
+The same probe identity follows this human-directed path:
+
+```text
+Mark III acquires -> Mark and trolley rendezvous independently
+  -> Mark release -> stable uncarried World truth -> trolley accept
+  -> trolley carry/use/return -> trolley release -> Mark accept
+  -> Mark carry -> final release -> both participants move independently
+```
+
+Every transfer is sequential and deliberate. Spatial Commit first commits the
+old carrier and all three followers to current runtime World truth, then clears
+the relation. A later input establishes the next carrier from that stable
+position. Its existing one-carrier refusal prevents dual translation. Control
+focus does not accept, release, move or advance Motion.
+
+The first approach supports Mark-first, trolley-first and interrupted Mark
+travel with same-playhead resume. The first transfer can be abandoned after
+release: Mark may reacquire and re-release the waiting probe before the trolley
+accepts. Trolley carry can also be committed, paused and resumed with the
+relationship intact. Existing Zone B service responses remain authoritative
+for probe use; the object stays with the trolley for the return handoff.
+
+No new entity or runtime/authoring seam was added. The 25 Moves, 31 links,
+three routes and six physical-world roles remain source-authored but bounded.
+Whole-body Mark selection exposes the right-hand action reliably through the
+layered 18-part body; the right-hand entity remains the actual translation
+carrier and Motion receiver. Focused evidence is **71/71**. Complete validation
+is **2257/2257**, zero failures across 48 pages, including ZiloPlayer
+**295/295**. Save/reload is byte-identical at **223,229 bytes**; repeated
+STOP/restart clears all carrier relations, positions, playheads, current Move
+and bounded provenance.
+
+Explicit participant handoff is **SUFFICIENT**. Transfer transactions,
+offer/pending state, multiple carriers, inventory, ownership, local-offset
+relationships, sockets/grips, capabilities and cooperation/task semantics are
+**NOT EARNED**. The preserved starting milestone is commit
+`df1dae6fdd7441288bf71d85f9e7ebeb2ed8a057`, tagged
+`cyclops-reciprocal-tool-service-v1`; this cooperation creation remains an
+uncommitted working-tree result until preservation is explicitly requested.
+
 ## Current creation frontier
 
-Cyclops now proves that a reciprocal world consequence can become one physical
-thing the player can release, pick up, carry, interrupt, resume, use and release
-through two materially different participant paths. The world is materially,
-not merely semantically, reactive while the object and participants remain
-ordinary. The next step must again be a concrete creation, not automatic
-deepening of task, predicate, navigation, participant, inventory, ownership,
-socket, route-automation, blending, scoring or AI semantics. Direct-role and
-larger finite-graph editing remain authoring-pressure items: the schemas
-serialize cleanly, but the 27 Moves, 32 links, six routes and 12 roles are
-source-authored production recipes rather than a new generic UI.
+Cyclops now proves that two independently controlled ordinary participants can
+cooperate around one physical World identity. One lets go; stable World truth
+survives; the other takes over. The world remains the interface and the engine
+does not need to understand possession, offering or cooperation. The next step
+must again be a concrete creation, not automatic deepening of task, predicate,
+navigation, participant, inventory, ownership, socket, transfer-transaction,
+route-automation, blending, scoring or AI semantics. Direct-role and larger
+finite-graph editing remain authoring pressure: the schemas serialize cleanly,
+but this 25-Move/31-link cooperation recipe is still source-authored content.
 
 ## Foundation Freeze decision
 

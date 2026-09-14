@@ -1648,6 +1648,39 @@ finite content. Their source verbosity is authoring pressure only. No general
 world-condition, predicate, capability, inventory, ownership, local-transform,
 rotation-inheritance, navigation, objective or blending architecture is earned.
 
+### Participant handoff is sequential spatial truth, not ownership
+
+Mark III ↔ Trolley Probe Handoff v1 reuses the exact probe, participants and
+reactive two-zone place. The creation adds no entity and no runtime owner. It
+authors one shared rendezvous and conducts each transfer as two ordinary human
+requests:
+
+```text
+old carrier commit + translation-follow release
+  -> stable uncarried runtime World position
+  -> new carrier commit + translation-follow establish
+```
+
+The interval between those requests is meaningful and safe: neither
+participant translates the probe. The player may wait, accept with the trolley,
+or abort by reacquiring with Mark III. `SpatialCommitSystem` already refuses to
+establish a second relationship for an existing follower, so dual-carrier truth
+cannot arise. The reverse trolley-to-Mark handoff uses the identical law.
+
+Movement, interruption and resume remain Motion plus explicit Spatial Commit.
+Scene owns semantic conduction; Move Network owns the finite availability of
+release, accept, use and recovery; Spatial Commit owns position and relationship
+truth; the existing Zone B Scene/Manaic/domain responses own useful work. A
+control-focus change has no physical consequence. No transaction, pending
+offer, inventory, ownership, capability, cooperation, task, socket or AI
+semantics are implied.
+
+The whole Mark body is the robust selection surface for the right-hand action
+because ordinary layered parts can overlap the small hand. This is input
+composition only: the genuine right-hand entity remains the carrier and Motion
+receiver. The creation therefore records a small authoring/selection reality,
+not a new relationship or character architecture.
+
 | System | Author (Map UI) | Save | Load | Play | Stop clean | Tested |
 |---|---|---|---|---|---|---|
 | Entity position/state (all types) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ current Map-backed validation suite |
@@ -1689,6 +1722,7 @@ rotation-inheritance, navigation, objective or blending architecture is earned.
 | Cyclops Two-Zone Field Service v1 (same 61 entries; two targets + two participants) | ✅ existing direct roles, finite Move links, Scene/Motion/Spatial Commit/Manaic/Light/Surface; route variants remain source-authored pressure | ✅ choose either zone/participant, reverse order, switch mid-travel, perform unrelated work, return/resume, reject invalid input and recover | ✅ real Map reload at 157,635 bytes | ✅ no active-participant owner; current Move + ordinary World positions + per-entity Motion slots remain sufficient | ✅ byte-identical; focus/current Move/service response/positions/paused playheads/histories discarded | ✅ `validation/two-zone-field-service.html` (68/68; complete suite 2067/2067) |
 | Cyclops Reciprocal Two-Zone Consequence v1 (same 61 entries; two-way world response) | ✅ existing finite Move/Scene/Motion/Spatial Commit/Manaic/domain-owner language; reciprocal roles/routes remain source-authored | ✅ exact successful service visibly transforms the other zone and changes its legitimate actor/path; interruption, rejection and recovery remain deterministic | ✅ real Map reload at 169,812 bytes | ✅ completed Move/outgoing links own finite availability; held Motion owns visible consequence; no predicate/capability/task state | ✅ byte-identical; guide/cradle expression, focus/current Move/positions/playheads/histories discarded | ✅ `validation/reciprocal-two-zone-consequence.html` (60/60; complete suite 2127/2127) |
 | Cyclops Reciprocal Tool / Component Service v1 (one ordinary three-part probe added to the reciprocal place) | ✅ existing Compound/entity, Motion, Scene, finite Move and translation-follow vocabulary; graph/roles remain source-authored | ✅ A-first Mark III and B-first trolley paths release, pick up, carry, interrupt/resume, explicitly use and release the same identity | ✅ real Map reload at 196,661 bytes | ✅ completed Move links own availability; Spatial Commit/translation-follow own only runtime position; no item/inventory/capability/ownership truth | ✅ byte-identical; relationships, availability, positions, current Move, playheads and histories discarded | ✅ `validation/reciprocal-tool-service.html` (59/59; complete suite 2186/2186) |
+| Cyclops Mark III ↔ Trolley Probe Handoff v1 (same 64 entries; no new entity/system) | ◐ existing Motion/Scene/Move/Spatial forms; 25 Moves, 31 links, three routes and six roles remain source-authored | ✅ Mark acquisition, two rendezvous orders, explicit sequential handoffs, trolley use/return, final release, interruption and recovery | ✅ real Map reload at 223,229 bytes | ✅ World owns identity; Spatial Commit owns one carrier and stable release position; Move owns finite availability; no transfer/inventory/ownership/cooperation truth | ✅ byte-identical; relationships, positions, current Move, playheads, focus and histories discarded | ✅ `validation/mark-trolley-probe-handoff.html` (71/71; complete suite 2257/2257) |
 | Movement source V0 (`movement:committed`) | ✅ (existing Manaic source selector; Movement itself has no effect UI) | ✅ (binding only; no past commit) | ✅ | ✅ (real Movement owner) | ✅ | ✅ `validation/movement-source-v0.html` (24/24) |
 | Reactive-world compound proof Map | ✅ (ordinary palette/Inspector/Particle/Manaic/Scene controls) | ✅ | ✅ | ✅ | ✅ (explicit owner cleanup; byte-identical) | ✅ `validation/reactive-world-compound-v0.html` (34/34) |
 | Perceptable-facing showcase Map | ✅ (ordinary paint/placement/Inspector/Particle/Manaic/Scene controls) | ✅ | ✅ | ✅ (clean pixels plus debug provenance) | ✅ (byte-identical) | ✅ `validation/perceptable-showcase-v0.html` (31/31) |

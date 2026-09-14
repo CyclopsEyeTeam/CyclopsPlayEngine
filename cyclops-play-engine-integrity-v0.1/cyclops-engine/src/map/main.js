@@ -33,7 +33,7 @@ import { saveToLocalStorage, loadFromLocalStorage, downloadJson, readUploadedJso
 import { CommandHistory } from './CommandHistory.js';
 import { MoveEntityCommand, MoveCompoundCommand, SetEntityStateCommand, SetSurfacePropertyCommand, SetComponentPropertyCommand, CreateAuthoredCompoundCommand } from './commands.js?v=move-network-v1-1';
 import { EditorInput } from './EditorInput.js?v=production-authoring-1';
-import { PlayMode } from './PlayMode.js?v=direct-interaction-v2-2';
+import { PlayMode } from './PlayMode.js?v=cooperative-consequence-use-v1-1';
 import { Palette } from './ui/Palette.js?v=production-authoring-1';
 import { Inspector } from './ui/Inspector.js?v=influence-v0-1';
 import { ScenePanel } from './ui/ScenePanel.js?v=workshop-hoist-v1-1';

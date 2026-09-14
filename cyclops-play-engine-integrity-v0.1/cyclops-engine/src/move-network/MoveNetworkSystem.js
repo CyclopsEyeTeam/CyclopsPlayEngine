@@ -81,7 +81,15 @@ export class MoveNetworkSystem {
         if (currentActive?.clip?.id === current?.phaseSource.motionClipId) return current;
         for (const move of this.definition?.moves ?? []) {
             const active = this._activeMotionFor(move);
-            if (active?.clip?.id === move.phaseSource.motionClipId) return move;
+            if (active?.clip?.id !== move.phaseSource.motionClipId) continue;
+            // Scene may start a Move performance outside this network, so
+            // genuinely live Motion remains observable. A completed held
+            // sample is different: it is historical expression, not a new
+            // semantic Move. Letting an unrelated old hold win here can
+            // overwrite a just-accepted confirmation Move whose Spatial
+            // Commit deliberately paused its own source. Keep the accepted
+            // identity unless another performance is actually in progress.
+            if (this._phaseFor(move) !== 'complete') return move;
         }
         return null;
     }

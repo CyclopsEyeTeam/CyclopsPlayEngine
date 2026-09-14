@@ -1,5 +1,39 @@
 # Changelog
 
+## Creation audit — 2026-09-14
+
+### Added — Cyclops Cooperative Consequence Use v1
+
+- Reused the exact Cooperative Calibration workshop, Mark III, trolley,
+  three-part probe, both preparation zones, central press, barrier and
+  far-side relay without adding an entity, Motion clip, Scene event or
+  runtime system.
+- The two independent contributions and explicit shared press now expose one
+  finite continuation: the ordinary trolley physically crosses the opened
+  barrier, commits its World position, approaches the existing relay and
+  explicitly performs useful calibration through its established
+  Motion/Manaic/Light/Surface/Reflection/Particle owners.
+- Neither-ready, Mark-only, trolley-only and both-ready-before-press all reject
+  downstream traversal. Both contribution orders, interrupted contribution,
+  interrupted traversal, participant switching and complete recovery were
+  exercised through the real canvas/context interaction path.
+- Added eight reused Moves, ten links, four extended routes and three direct
+  roles, for a 30-Move/34-link/eight-route/ten-role map. All eight downstream
+  events and all 163 Motion clips already existed.
+- Creation exposed and closed one narrow Move observation defect: after an
+  explicit Spatial Commit paused the accepted Move's source, unrelated
+  completed held Motion could steal current semantic identity. Move Network
+  now discovers genuinely live external Motion while ignoring historical
+  completed holds; it gains no clock, scheduler or new owner.
+- Added `src/content/seed/cooperativeConsequenceUseVignette.js` and
+  `validation/cooperative-consequence-use.html`: **53/53** focused checks.
+  Complete validation is **2372/2372**, zero failures across 50 assertion
+  pages; ZiloPlayer remains **295/295**.
+- Save/reload is byte-identical at **240,209 bytes** and repeated PLAY/STOP
+  restores authored truth exactly. No condition/predicate, co-op task,
+  objective, capability, navigation, persistent PLAY state or authoring seam
+  was earned.
+
 ## Creation audit — 2026-09-07
 
 ### Added — Cyclops Cooperative Calibration v1

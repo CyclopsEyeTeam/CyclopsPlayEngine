@@ -2113,21 +2113,73 @@ byte-identical at **230,162 bytes**; repeated STOP/restart discards readiness,
 relationships, current positions, playheads, focus, domain responses and
 bounded provenance. The preserved starting milestone is commit
 `41413833951dc3accc86cee4909ef94383ed37d9`, tagged
-`cyclops-mark-trolley-probe-handoff-v1`; Cooperative Calibration remains an
-uncommitted working-tree creation until preservation is explicitly requested.
+`cyclops-mark-trolley-probe-handoff-v1`. Cooperative Calibration is preserved
+at commit `196fb866abef0d9092eac67a085ed4c86a104bae`, tagged
+`cyclops-cooperative-calibration-v1`, and verified on `origin/main`.
+
+## Cyclops Cooperative Consequence Use v1 — shared work enables downstream action
+
+`src/content/seed/cooperativeConsequenceUseVignette.js` keeps the exact
+Cooperative Calibration place and makes its opened access materially useful.
+The existing ordinary trolley is the honest downstream participant: after
+Mark III seats the same probe, the trolley settles Zone B, and the central
+press is explicitly operated, the trolley can cross the existing barrier,
+approach the existing far-side relay, and explicitly calibrate it.
+
+```text
+Mark contribution + trolley contribution -> explicit shared press
+  -> existing barrier opens -> ordinary trolley traversal
+  -> Spatial Commit -> explicit relay approach
+  -> explicit useful work -> existing domain responses
+```
+
+The creation adds no entity, clip, binding or Scene event. It reuses eight
+existing Moves through ten new links, four extended routes and three direct
+roles. The complete map is 30 Moves, 34 links, eight routes and ten roles.
+Neither-ready, Mark-only, trolley-only and both-ready-before-press all reject
+the continuation. Four browser runs cover both contribution orders,
+interrupted contribution, interrupted crossing, participant switching,
+premature target use and full recovery. Existing authored paths do not
+honestly allow Mark III to perform the far-side task, so no false symmetry was
+added.
+
+Real composition exposed one narrow Move Network observation defect. A
+confirmation Move may explicitly commit and pause its Motion source; at that
+point an unrelated old held pose was being mistaken for a newly observed Move.
+`MoveNetworkSystem` now permits external Scene Motion to replace identity only
+while that performance is genuinely live. Completed held expression remains
+visible but cannot steal the accepted semantic Move. This is an earned and
+closed observation rule, not a new clock, state machine, blend layer or owner.
+
+Focused evidence is **53/53**. Complete validation is **2372/2372**, zero
+failures across 50 pages, including ZiloPlayer **295/295**. Save/reload is
+byte-identical at **240,209 bytes**; repeated STOP/restart discards readiness,
+relationships, positions, access, current Move, playheads, receiver response
+and bounded provenance. The preserved starting milestone is commit
+`196fb866abef0d9092eac67a085ed4c86a104bae`, tagged
+`cyclops-cooperative-calibration-v1`. Cooperative Consequence Use remains an
+uncommitted working-tree creation for inspection.
 
 ## Current creation frontier
 
-Cyclops now proves meaningful cooperation without knowing the abstract concept
-of a cooperative task. Mark III creates one physical fixture truth; the trolley
-creates a different remote mechanical truth; only their completed finite path
-permits one explicit shared world consequence. The world remains the interface.
-The next step must again be a concrete creation, not automatic deepening of
-condition/predicate, task, objective, navigation, participant, inventory,
-ownership, synchronization, route-automation, blending, scoring or AI
-semantics. Direct-role and larger finite-graph editing are now recurring
-authoring pressure: the schemas remain deterministic and byte-stable, but this
-22-Move/24-link/four-route readiness recipe is source-authored content.
+Cyclops now proves that cooperation changes a world which an unrelated ordinary
+action can then use. Readiness is not an ending animation: it opens a route,
+the trolley physically enters it, and the far-side relay performs useful work.
+The engine still does not know about a cooperative task, objective, capability
+or access flag.
+
+The next concrete candidate is **Cooperative Return / Access Reversal v1**:
+after downstream entry, deliberately withdraw one real preparation, close the
+barrier, keep the trolley truthfully far-side, restore cooperation, reopen the
+same route and return. It is recommended because it directly extends this
+creation's world consequence and tests reversible causality with already
+promoted Motion, Spatial Commit, finite Move links and explicit input. It is
+not permission to add predicates, navigation or persistent task state.
+
+Direct-role and finite-graph editing remain recurring authoring pressure. The
+runtime language is sufficient and the new recipe remains understandable, but
+30 Moves, 34 links, eight routes and ten roles are source-authored. Do not
+promote an authoring seam until a creation is genuinely blocked by this work.
 
 ## Foundation Freeze decision
 

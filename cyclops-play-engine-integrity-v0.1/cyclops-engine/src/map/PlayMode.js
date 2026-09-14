@@ -40,7 +40,7 @@ import { ContextMenu } from '../ui/ContextMenu.js?v=direct-interaction-v2-1';
 import { Toast } from '../ui/Toast.js';
 import { InventoryPanel } from '../ui/InventoryPanel.js';
 import { serializeWorld, buildWorldFromMapData } from '../content/MapSerializer.js?v=direct-control-workshop-v1-1';
-import { MoveNetworkSystem } from '../move-network/MoveNetworkSystem.js?v=direct-control-workshop-v1-2';
+import { MoveNetworkSystem } from '../move-network/MoveNetworkSystem.js?v=cooperative-consequence-use-v1-1';
 import { MoveInteractionAdapter } from '../move-network/MoveInteractionAdapter.js?v=direct-interaction-v2-1';
 
 export class PlayMode {

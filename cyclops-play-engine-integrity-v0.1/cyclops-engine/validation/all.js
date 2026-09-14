@@ -22,6 +22,7 @@ const suites = [
     'reciprocal-tool-service.html',
     'mark-trolley-probe-handoff.html',
     'cooperative-calibration.html',
+    'cooperative-consequence-use.html',
     'cargo-handoff-v1.html',
     'workshop-hoist-v1.html',
     'workshop-process-v1.html',

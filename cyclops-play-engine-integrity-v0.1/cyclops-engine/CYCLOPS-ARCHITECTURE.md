@@ -1719,6 +1719,38 @@ recurring **source-authoring pressure**. It is not runtime evidence for a
 generalized predicate/condition, task, objective, cooperation, capability,
 inventory/ownership, synchronization, navigation or AI system.
 
+### Cooperative consequence use is an ordinary world continuation
+
+Cooperative Consequence Use v1 extends the exact readiness graph rather than
+introducing a cooperative result owner. Only the completed explicit shared
+press links to an existing physical crossing. The ordinary trolley then uses
+existing downstream traversal, approach and relay-calibration semantics.
+
+```text
+two completed contributions -> explicit press Move -> barrier Motion
+  -> trolley Motion -> Spatial Commit -> explicit target Interaction
+  -> relay Motion + Manaic -> Light/Surface/Reflection/Particles
+```
+
+No target, event, clip or system is new. The composition adds eight reused
+Moves, ten links, four routes and three direct roles. Current Move identity
+continues to own finite availability; the open barrier and moved trolley remain
+ordinary disposable runtime World/presentation truth; Scene and each domain
+owner interpret only their established meanings.
+
+This longer creation earned one narrow correction to Motion observation.
+`MoveNetworkSystem` may recover a Move when Scene starts its authoritative
+Motion outside a Move request. It now does so only for a genuinely live
+performance. A completed held sample is historical expression and cannot
+replace a just-accepted confirmation Move whose own source was deliberately
+paused by Spatial Commit. Accepted meaning, displayed hold and current World
+position therefore remain distinct without adding another state store.
+
+The 30-Move/34-link/eight-route/ten-role result remains explicit and
+inspectable. Its source verbosity is authoring pressure, not evidence for
+conditions, tasks, objectives, capabilities, navigation or persistent PLAY
+state.
+
 | System | Author (Map UI) | Save | Load | Play | Stop clean | Tested |
 |---|---|---|---|---|---|---|
 | Entity position/state (all types) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ current Map-backed validation suite |
@@ -1762,6 +1794,7 @@ inventory/ownership, synchronization, navigation or AI system.
 | Cyclops Reciprocal Tool / Component Service v1 (one ordinary three-part probe added to the reciprocal place) | ✅ existing Compound/entity, Motion, Scene, finite Move and translation-follow vocabulary; graph/roles remain source-authored | ✅ A-first Mark III and B-first trolley paths release, pick up, carry, interrupt/resume, explicitly use and release the same identity | ✅ real Map reload at 196,661 bytes | ✅ completed Move links own availability; Spatial Commit/translation-follow own only runtime position; no item/inventory/capability/ownership truth | ✅ byte-identical; relationships, availability, positions, current Move, playheads and histories discarded | ✅ `validation/reciprocal-tool-service.html` (59/59; complete suite 2186/2186) |
 | Cyclops Mark III ↔ Trolley Probe Handoff v1 (same 64 entries; no new entity/system) | ◐ existing Motion/Scene/Move/Spatial forms; 25 Moves, 31 links, three routes and six roles remain source-authored | ✅ Mark acquisition, two rendezvous orders, explicit sequential handoffs, trolley use/return, final release, interruption and recovery | ✅ real Map reload at 223,229 bytes | ✅ World owns identity; Spatial Commit owns one carrier and stable release position; Move owns finite availability; no transfer/inventory/ownership/cooperation truth | ✅ byte-identical; relationships, positions, current Move, playheads, focus and histories discarded | ✅ `validation/mark-trolley-probe-handoff.html` (71/71; complete suite 2257/2257) |
 | Cyclops Cooperative Calibration v1 (same 64 entries; no new entity/system) | ◐ existing Motion/Scene/Move/Spatial forms; 22 Moves, 24 links, four routes, seven roles and six new events remain source-authored | ✅ Mark seats exact probe, trolley regulates remote target, either order and both interruption directions; final press remains explicit and both-only | ✅ real Map reload at 230,162 bytes | ✅ completed Move identity owns four finite readiness situations; existing domain owners perform the shared consequence; no condition/task/cooperation truth | ✅ byte-identical; readiness, relationship, positions, playheads, focus, consequences and histories discarded | ✅ `validation/cooperative-calibration.html` (62/62; complete suite 2319/2319) |
+| Cyclops Cooperative Consequence Use v1 (same cooperative place; no new entity/clip/event/system) | ◐ existing Motion/Scene/Move/Spatial forms; eight reused Moves, ten links, four routes and three roles remain source-authored | ✅ both contribution orders and explicit press expose trolley crossing, cumulative commit, approach and useful relay work; interruptions recover | ✅ real Map reload at 240,209 bytes | ✅ accepted Move identity survives unrelated completed holds; existing domain owners perform every consequence; no condition/task/access truth | ✅ byte-identical; readiness, access, positions, Move/playhead/receiver state and histories discarded | ✅ `validation/cooperative-consequence-use.html` (53/53; complete suite 2372/2372) |
 | Movement source V0 (`movement:committed`) | ✅ (existing Manaic source selector; Movement itself has no effect UI) | ✅ (binding only; no past commit) | ✅ | ✅ (real Movement owner) | ✅ | ✅ `validation/movement-source-v0.html` (24/24) |
 | Reactive-world compound proof Map | ✅ (ordinary palette/Inspector/Particle/Manaic/Scene controls) | ✅ | ✅ | ✅ | ✅ (explicit owner cleanup; byte-identical) | ✅ `validation/reactive-world-compound-v0.html` (34/34) |
 | Perceptable-facing showcase Map | ✅ (ordinary paint/placement/Inspector/Particle/Manaic/Scene controls) | ✅ | ✅ | ✅ (clean pixels plus debug provenance) | ✅ (byte-identical) | ✅ `validation/perceptable-showcase-v0.html` (31/31) |

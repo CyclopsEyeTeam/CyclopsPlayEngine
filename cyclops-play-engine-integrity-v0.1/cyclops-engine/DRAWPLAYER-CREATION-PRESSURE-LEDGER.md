@@ -462,3 +462,24 @@ pages, including ZiloPlayer **295/295**. Save/reload is byte-identical at
 directions, every partial-readiness rejection, visible local preparation,
 explicit final operation and shared press/barrier consequence. No runtime or
 authoring seam was promoted.
+
+## Cyclops Cooperative Consequence Use v1 — shared work becomes useful access
+
+| Pressure | Classification | Creation evidence | Result / decision |
+|---|---|---|---|
+| Finite cooperative consequence use | **SUFFICIENT** | The exact shared-press completion links to traversal, approach and explicit existing relay work | Eight reused Moves, ten links, four routes, three roles and zero new Scene events remain understandable. |
+| World-conditioned availability | **NOT EARNED** | Only the completed shared-press Move exposes crossing | Current Move/outgoing links remain the truthful finite owner; no access query. |
+| Generalized predicates | **NOT EARNED** | Neither, Mark-only, trolley-only and pre-press states all reject through explicit links | No boolean expression or condition evaluator is justified. |
+| Cooperative task state | **NOT EARNED** | Cooperation produces a barrier change and useful travel, not a completion record | The engine still does not name cooperation. |
+| Objectives | **NOT EARNED** | Human input chooses every contribution, press, crossing, approach and work action | World consequence is sufficient evidence; no tracker or scheduler. |
+| Navigation | **NOT EARNED** | One authored trolley path crosses and approaches with interruption/resume | Motion plus Spatial Commit remains sufficient. |
+| Capability semantics | **NOT EARNED** | Existing paths honestly make the trolley the downstream actor; Mark symmetry is not forced | Exact roles remain content, not generalized ability. |
+| Persistent world state | **NOT EARNED** | Access, position and work matter only during PLAY | STOP restores authored bytes exactly. |
+| Direct-role / route authoring | **RECURRING AUTHORING PRESSURE, NON-BLOCKING** | The full graph is now 30 Moves, 34 links, eight routes and ten roles | Source authoring is verbose but still readable and byte-stable. No UI seam promoted. |
+| Move observation identity | **EARNED AND CLOSED** | Spatial Commit pauses a confirmation source while unrelated prior held poses remain visible | External Motion is observed only while genuinely live; completed holds cannot steal accepted Move meaning. No new owner or clock. |
+
+Focused evidence is **53/53**; complete validation is **2372/2372** across 50
+pages, including ZiloPlayer **295/295**. Save/reload is byte-identical at
+**240,209 bytes**. Four real canvas/context paths prove both contribution
+orders, interrupted contribution, interrupted traversal, all partial
+rejections and recovery to useful far-side work.

@@ -2214,31 +2214,81 @@ byte-identical at **256,981 bytes**; STOP/restart discards access, positions,
 relationships, Move/playhead state and provenance. The preserved starting
 milestone is commit `d5639eceb8907f9752f955a6d8961ea256cc3dbf`, tagged
 `cyclops-cooperative-consequence-use-v1`. Cooperative Return / Access Reversal
-remains an uncommitted working-tree creation for inspection.
+is preserved at commit `5caf7f036bd2252720989443090fe3075d08e39e`, tagged
+`cyclops-cooperative-access-reversal-v1`, and verified on `origin/main`.
+
+## Cyclops Separated-Side Cooperative Recovery v1 — two sides, one world
+
+`src/content/seed/separatedSideCooperativeRecoveryVignette.js` continues from
+the exact preserved access-reversal creation. The opening sequence genuinely
+crosses the trolley, withdraws the same probe, closes the barrier and leaves
+Mark III near-side while the trolley remains at committed far-side coordinates.
+No participant is teleported into a recovery test arrangement.
+
+Mark's local branch restores the exact probe through its existing hand Motion,
+interruption/resume and Spatial Commit fixture relationship. The trolley's
+independent branch approaches and completes useful work at the existing
+far-side relay. Scene conducts the existing Motion/Manaic/domain responses;
+arrival or partial Motion never counts as a contribution.
+
+Both orderings are explicit finite paths:
+
+```text
+Mark restores -> relay still required -> trolley works -> both ready
+trolley works -> probe still required -> Mark restores -> both ready
+
+both ready -> shared press available, barrier still closed
+fresh human press -> existing machine/barrier opening -> physical return home
+```
+
+Mark restoration may be interrupted while the trolley completes its branch;
+the same Mark playhead later resumes. Trolley work may likewise be interrupted
+after Mark completes; its exact service playhead resumes. Repeated participant
+switching and stale press/return requests resolve deterministically. Completed
+held Motion cannot overwrite an accepted Move identity, while genuinely live
+external Motion remains observable.
+
+The seed reuses all 64 world entries, every Compound and all 164 Motion clips.
+It adds twelve Moves, sixteen links, five complete recovery routes in place of
+four one-order reversal routes, four direct roles and five semantic Scene
+events. The inherited closure event also uses an existing neutral confirmation
+clip to retire stale shared-ready presentation. No engine or authoring seam was
+promoted.
+
+Five real Map browser runs cover Mark-first, trolley-first, both interruption
+directions and repeated switching/premature requests through final operation
+and return. Focused evidence is **60/60**. Complete validation is **2496/2496**,
+zero failures across 52 pages, including ZiloPlayer **295/295**. Save/reload is
+byte-identical at **271,996 bytes**; repeated STOP/restart clears current Move,
+positions, relationships, playheads, responses and bounded histories. The
+starting milestone is commit `5caf7f036bd2252720989443090fe3075d08e39e`,
+tagged `cyclops-cooperative-access-reversal-v1`. Separated-Side Cooperative
+Recovery remains an uncommitted working-tree creation for inspection.
 
 ## Current creation frontier
 
-Cyclops now proves that real cooperative access can appear, disappear around a
-participant who already crossed, and reappear without invalidating that
-participant's current position or local ability to act. History does not grant
-stale return; current finite world causality does. The engine still knows
-nothing about access flags, trapped participants, regions, conditions or tasks.
+Cyclops now proves asynchronous cooperation across a physically divided world.
+Mark III changes one near-side ordinary relationship; the trolley changes one
+far-side ordinary mechanism; current finite world truth combines those results
+into availability for a separate human operation. The engine still knows
+nothing about cooperative tasks, synchronization, remote actions, zones,
+conditions or objectives.
 
-The next concrete candidate is **Separated-Side Cooperative Recovery v1**:
-make the trolley's existing far-side relay action produce one visible ordinary
-world contribution which combines with Mark III's restored near-side probe
-before the shared press can reopen access. It follows directly from the current
-creation, gives the far-side participant materially useful agency during the
-closure, and can first be attempted with existing Scene, Motion, Manaic,
-finite Move links, Spatial Commit and domain responses. This is a creation
-candidate only, not permission to add conditions, tasks, zones or networked
-cooperation.
+The next concrete candidate is **Separated-Side Readiness Withdrawal v1**:
+after both local contributions are complete but before the shared press is
+operated, reverse either one real contribution. Shared operation availability
+should disappear while the other contribution remains truthful, then return
+only when the withdrawn cause is physically restored. This directly tests
+current world truth against stale cooperative history and can first be authored
+with the same finite Move, Scene, Motion, Spatial Commit and domain language.
+It is a creation candidate only, not permission to add predicates, access/task
+state or a generalized dependency system.
 
 Direct-role and finite-graph editing remain recurring authoring pressure. The
-runtime language is sufficient, but the full reversible recipe is source-
-authored through eleven additional Moves, sixteen links, four replaced routes,
-four roles and ten events. Do not promote tooling or runtime semantics until a
-creation is genuinely blocked.
+runtime language is sufficient, but the separated two-branch recipe is
+source-authored through twelve additional Moves, sixteen links, five replacement
+routes, four roles and five events. Do not promote tooling or runtime semantics
+until a creation is genuinely blocked.
 
 ## Foundation Freeze decision
 

@@ -2,6 +2,41 @@
 
 ## Creation audit — 2026-09-14
 
+### Added — Cyclops Separated-Side Cooperative Recovery v1
+
+- Continued from the preserved Cooperative Access Reversal world and reached
+  the recovery situation through its genuine sequence: the trolley remains at
+  committed far-side coordinates, the barrier is closed, Mark III is near-side
+  with the exact removed probe, and return is unavailable.
+- Reused the same 64 world entries, compounds, probe, fixture, trolley, relay,
+  press, barrier and 164 Motion clips. No entity, compound, Motion clip, runtime
+  system, hidden readiness value or authored MapData transient was added.
+- Mark restores the same probe locally through existing interrupted/resumed
+  Motion and Spatial Commit. The trolley independently approaches and completes
+  real far-side relay work through existing Motion, Manaic, Light, Surface,
+  Reflection and Particle ownership. Either contribution may complete first;
+  neither alone exposes the shared press or return.
+- Once both ordinary contributions are complete, existing central-ready
+  expression makes the shared press available. Access still stays closed until
+  a human explicitly requests that press; the existing machine/barrier response
+  then opens the route and the trolley physically returns to `(530,390)`.
+- Added twelve finite Moves, sixteen links, five complete recovery routes in
+  place of four older reversal routes, four direct roles and five branch-specific
+  Scene events. The inherited closed-state event now settles the old ready
+  presentation with an existing neutral clip so readability follows current
+  world truth rather than historical completion.
+- Five real browser runs prove Mark-first, trolley-first, interrupted Mark work,
+  interrupted trolley work, repeated switching, premature request rejection,
+  same-playhead resume, explicit operation and interrupted physical return.
+- Added `src/content/seed/separatedSideCooperativeRecoveryVignette.js` and
+  `validation/separated-side-cooperative-recovery.html`: **60/60** focused
+  checks. Complete validation is **2496/2496**, zero failures across 52
+  assertion pages; ZiloPlayer remains **295/295**.
+- Save/reload is byte-identical at **271,996 bytes** and repeated PLAY/STOP plus
+  restart restores authored truth exactly. Finite composition remains
+  sufficient; no condition, predicate, synchronization, task, remote-action,
+  zone, navigation or persistent-runtime seam was earned.
+
 ### Added — Cyclops Cooperative Return / Access Reversal v1
 
 - Reused the exact Cooperative Consequence Use place, both ordinary

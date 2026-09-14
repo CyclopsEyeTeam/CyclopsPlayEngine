@@ -1791,6 +1791,44 @@ cooperative task state, navigation and persistent PLAY truth remain **NOT
 EARNED**. The denser source graph is recurring authoring-tool pressure, not a
 runtime-architecture requirement.
 
+### Separated cooperation is two ordinary causal branches
+
+Separated-Side Cooperative Recovery v1 begins only after the preceding world
+has genuinely stranded the trolley far-side, closed the barrier and left Mark
+III near-side holding the exact removed probe. It does not arrange a synthetic
+test state and it adds no cooperative owner.
+
+```text
+near side: human -> Mark III -> restore exact probe -> fixture truth
+far side:  human -> trolley -> approach/work -> settled relay truth
+
+fixture-first or relay-first
+  -> current completed Move identity represents both-ready
+  -> shared press becomes available
+  -> fresh human request -> existing machine/barrier opening
+  -> trolley return Motion -> Spatial Commit home
+```
+
+Each branch affects only its local ordinary world objects. Their results may be
+completed in either order and at different times. Partial Motion does not count;
+interrupted work resumes the same playhead and only its explicit completion Move
+changes finite availability. Neither branch automatically operates the machine.
+Preparation and intent remain separate.
+
+Current completed Move identity represents the bounded neither, Mark-only,
+trolley-only and both-ready situations. Scene conducts five missing
+branch-specific events; Motion, Spatial Commit, Manaic, Light, Surface,
+Reflection and Particles retain their existing meanings. The implementation
+adds twelve Moves, sixteen links, five replacement recovery routes and four
+direct roles while reusing all 64 world entries and all existing Motion clips.
+
+Finite separated readiness is **SUFFICIENT**. World-conditioned availability,
+generalized predicates, participant synchronization, cooperative task state,
+remote-interaction semantics, zones/areas, navigation and persistent runtime
+state remain **NOT EARNED**. Direct-role/route source density remains recurring
+authoring pressure only. The engine does not know that the participants are
+cooperating; both simply change the same world.
+
 | System | Author (Map UI) | Save | Load | Play | Stop clean | Tested |
 |---|---|---|---|---|---|---|
 | Entity position/state (all types) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ current Map-backed validation suite |

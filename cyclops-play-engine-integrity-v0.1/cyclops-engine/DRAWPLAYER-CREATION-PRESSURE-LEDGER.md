@@ -505,3 +505,26 @@ pages, including ZiloPlayer **295/295**. Save/reload is byte-identical at
 **256,981 bytes**. Four real canvas/context runs prove both preparation orders,
 preparation/crossing/restoration/return interruption, closed-side local work,
 stale return rejection and exact return to `(530,390)`.
+
+## Cyclops Separated-Side Cooperative Recovery v1 — local work combines remotely
+
+| Pressure | Classification | Creation evidence | Result / decision |
+|---|---|---|---|
+| Finite separated cooperative readiness | **SUFFICIENT** | Neither, Mark-only, trolley-only and both-ready are represented by current completed Move identity across both completion orders | Twelve Moves, sixteen links, five replacement routes, four roles and five events remain explicit and inspectable. |
+| World-conditioned availability | **NOT EARNED** | Only both-ready Moves link to the shared press; neither one-sided completion exposes it | No query, flag or condition evaluator is required. |
+| Generalized predicates | **NOT EARNED** | The two exact contributions form a bounded authored cross-product | No reusable AND expression is justified. |
+| Participant synchronization | **NOT EARNED** | Mark and trolley complete at different times and in either order | No simultaneity window, rendezvous clock or coordinator exists. |
+| Cooperative task state | **NOT EARNED** | Two physical world changes expose a later operation; the engine records no cooperative objective | Current world causality is sufficient. |
+| Remote interaction semantics | **NOT EARNED** | Mark changes only the near-side probe/fixture; trolley changes only the far-side relay | Their consequences combine through ordinary links; neither remotely manipulates the other side. |
+| Zone / area semantics | **NOT EARNED** | Committed World coordinates and finite local Move availability preserve separation | No named region or side owner is needed. |
+| Navigation | **NOT EARNED** | Existing authored approach and return Motion with Spatial Commit remains sufficient | No path search or spatial planner. |
+| Persistent runtime state | **NOT EARNED** | Readiness, access, relationships, positions and histories are disposable PLAY truth | STOP/restart restores authored bytes exactly. |
+| Interruption / Move identity | **SUFFICIENT** | Each participant resumes its own exact playhead; partial work never counts; completed held Motion cannot steal accepted Move identity | Existing Motion/Move observation and replacement semantics remain green. |
+| Direct-role / route authoring | **RECURRING AUTHORING PRESSURE, NOT EARNED** | The two-branch finite graph is dense and remains source-authored | Authoring inconvenience has not become runtime architecture pressure. |
+| Runtime architecture | **NO NEW SEAM EARNED** | Interaction, Move Network, Scene, Motion, Spatial Commit, Manaic and domain owners express the whole creation | Cooperation remains an emergent result of ordinary participants changing one world. |
+
+Focused evidence is **60/60**; complete validation is **2496/2496** across 52
+pages, including ZiloPlayer **295/295**. Save/reload is byte-identical at
+**271,996 bytes**. Five real canvas/context runs prove both completion orders,
+both interruption directions, repeated participant switching, premature request
+rejection, explicit press, physical return and exact lifecycle restoration.

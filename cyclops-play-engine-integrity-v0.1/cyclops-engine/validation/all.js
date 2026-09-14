@@ -24,6 +24,7 @@ const suites = [
     'cooperative-calibration.html',
     'cooperative-consequence-use.html',
     'cooperative-access-reversal.html',
+    'separated-side-cooperative-recovery.html',
     'cargo-handoff-v1.html',
     'workshop-hoist-v1.html',
     'workshop-process-v1.html',

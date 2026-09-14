@@ -1751,6 +1751,46 @@ inspectable. Its source verbosity is authoring pressure, not evidence for
 conditions, tasks, objectives, capabilities, navigation or persistent PLAY
 state.
 
+### Reversible access remains finite world causality
+
+Cooperative Return / Access Reversal v1 continues the exact same creation.
+Once the trolley is committed far-side, Mark III withdraws the same probe from
+the fixture. Scene orders existing Spatial Commit, hand Motion, machine reset
+and barrier-close responses. The probe becomes related to the real right hand;
+the barrier returns to its settled World position; the trolley does not move.
+
+```text
+open + crossed
+  -> release probe from fixture -> follow Mark hand
+  -> existing machine reset + barrier close -> commit
+  -> far-side approach + ordinary local work
+  -> restore same probe (interrupt/resume safe) -> fixture follow
+  -> explicit existing shared press -> barrier open
+  -> authored return Motion -> Spatial Commit home
+```
+
+Return is absent from the outgoing finite links while closed, even after prior
+successful crossing or relay work. It appears only after the same physical
+probe is restored and the shared press is explicitly operated again. Current
+completed Move identity therefore expresses availability appearing,
+disappearing and reappearing without querying hidden access, zone or task
+state. Spatial Commit continues to own every probe relationship and trolley
+position; Scene conducts; Motion performs; Manaic and the established domain
+owners answer local work.
+
+The complete extension adds no entity or owner. It adds one authored trolley
+return clip because earlier return clips have different source-backed travel
+distances, plus eleven Moves, sixteen links, four replaced full routes, four
+direct roles and ten explicit Scene events. A remote trolley-regulator reset
+was not invented merely for symmetry: only the probe currently has a genuine
+reversible physical relationship.
+
+Finite reversible availability is **SUFFICIENT**. World-conditioned
+availability, generalized predicates, explicit access state, zone/area state,
+cooperative task state, navigation and persistent PLAY truth remain **NOT
+EARNED**. The denser source graph is recurring authoring-tool pressure, not a
+runtime-architecture requirement.
+
 | System | Author (Map UI) | Save | Load | Play | Stop clean | Tested |
 |---|---|---|---|---|---|---|
 | Entity position/state (all types) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ current Map-backed validation suite |

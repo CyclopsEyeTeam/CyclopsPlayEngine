@@ -2,6 +2,40 @@
 
 ## Creation audit — 2026-09-14
 
+### Added — Cyclops Cooperative Return / Access Reversal v1
+
+- Reused the exact Cooperative Consequence Use place, both ordinary
+  participants, the same three-part probe, press, barrier and far-side relay.
+  No entity or runtime system was added.
+- After genuine cooperation and crossing, Mark III withdraws the same seated
+  probe through its real Spatial Commit relationship. Existing machine-reset
+  and barrier-close Motion removes access while the trolley remains at its
+  committed far-side World coordinates.
+- The closed route rejects return without Motion or displacement, but the
+  trolley may still approach and operate the existing far-side relay. Local
+  work and access are therefore independent world facts, not zone permission.
+- Mark restores that same probe, including interruption/resume at truthful
+  hand/probe position. A separate shared-press input reuses the existing
+  machine-opening performance before one authored return clip carries the
+  same trolley home and Spatial Commit restores `(530,390)`.
+- The first historical downstream bypass was retired. Eleven Moves, sixteen
+  new links, four replaced full routes, four direct roles and ten Scene events
+  express availability appearing, disappearing and appearing again. Only the
+  source-backed return Motion is new authored expression.
+- A trolley-regulator reset was deliberately not invented for symmetry: the
+  probe is the only contribution with an existing reversible physical
+  relationship. Four real browser runs cover both preparation orders,
+  interrupted preparation, crossing, restoration and return, stale return
+  attempts, closed-side local work and deterministic recovery.
+- Added `src/content/seed/cooperativeAccessReversalVignette.js` and
+  `validation/cooperative-access-reversal.html`: **64/64** focused checks.
+  Complete validation is **2436/2436**, zero failures across 51 assertion
+  pages; ZiloPlayer remains **295/295**.
+- Save/reload is byte-identical at **256,981 bytes** and repeated PLAY/STOP
+  restores authored truth exactly. Finite reversible composition remains
+  sufficient; no access/zone state, predicates, task, navigation, capability,
+  persistence or runtime architecture was earned.
+
 ### Added — Cyclops Cooperative Consequence Use v1
 
 - Reused the exact Cooperative Calibration workshop, Mark III, trolley,

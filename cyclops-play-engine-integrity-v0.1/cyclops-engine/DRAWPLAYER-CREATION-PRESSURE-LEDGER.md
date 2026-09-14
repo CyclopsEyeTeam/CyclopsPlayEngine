@@ -483,3 +483,25 @@ pages, including ZiloPlayer **295/295**. Save/reload is byte-identical at
 **240,209 bytes**. Four real canvas/context paths prove both contribution
 orders, interrupted contribution, interrupted traversal, all partial
 rejections and recovery to useful far-side work.
+
+## Cyclops Cooperative Return / Access Reversal v1 — access may disappear truthfully
+
+| Pressure | Classification | Creation evidence | Result / decision |
+|---|---|---|---|
+| Finite reversible availability | **SUFFICIENT** | Return disappears after the same probe is withdrawn, remains absent through local work/restoration, and reappears after explicit shared press | Eleven Moves, sixteen new links, four replaced routes, four roles and ten events remain explicit. |
+| World-conditioned availability | **NOT EARNED** | Current completed Move identity expresses opened → withdrawn/closed → restored → reopened | No query or condition evaluator is required. |
+| Generalized predicates | **NOT EARNED** | Stale crossing/work history cannot authorize a closed-route return | Explicit finite links preserve current truth. |
+| Explicit access state | **NOT EARNED** | Existing barrier Motion physically closes and reopens; Move links own this route's requestability | No access controller or hidden boolean. |
+| Zone / area semantics | **NOT EARNED** | Trolley keeps committed World coordinates and may use the reached relay while return is blocked | Position plus local authored links remain sufficient. |
+| Cooperative task state | **NOT EARNED** | The world shows two causes, a press operation and a route consequence | No task/completion record. |
+| Navigation | **NOT EARNED** | One authored source-backed return clip reverses the complete cumulative journey | No path search or controller. |
+| Persistent runtime state | **NOT EARNED** | All access, position, relation and history truth is disposable PLAY state | STOP/restart restores authored bytes exactly. |
+| Trolley-side symmetric reversal | **NOT FORCED** | The probe has a real reversible translation relationship; the regulator has no equivalent reset cause | Inventing a remote reset solely for symmetry would be false reuse. |
+| Motion / Move identity | **SUFFICIENT** | Restoration and return interruption resume exact playheads; accepted arrival survives completed holds; live external Motion remains observable | The previously closed observation seam remains green without further change. |
+| Direct-role / route authoring | **RECURRING AUTHORING PRESSURE, NON-BLOCKING** | The reversible graph is materially denser but still inspectable and byte-stable | No authoring tool or runtime system promoted. |
+
+Focused evidence is **64/64**; complete validation is **2436/2436** across 51
+pages, including ZiloPlayer **295/295**. Save/reload is byte-identical at
+**256,981 bytes**. Four real canvas/context runs prove both preparation orders,
+preparation/crossing/restoration/return interruption, closed-side local work,
+stale return rejection and exact return to `(530,390)`.

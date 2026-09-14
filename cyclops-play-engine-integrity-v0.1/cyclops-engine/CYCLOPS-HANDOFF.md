@@ -2157,29 +2157,88 @@ byte-identical at **240,209 bytes**; repeated STOP/restart discards readiness,
 relationships, positions, access, current Move, playheads, receiver response
 and bounded provenance. The preserved starting milestone is commit
 `196fb866abef0d9092eac67a085ed4c86a104bae`, tagged
-`cyclops-cooperative-calibration-v1`. Cooperative Consequence Use remains an
-uncommitted working-tree creation for inspection.
+`cyclops-cooperative-calibration-v1`. Cooperative Consequence Use is preserved
+at commit `d5639eceb8907f9752f955a6d8961ea256cc3dbf`, tagged
+`cyclops-cooperative-consequence-use-v1`, and verified on `origin/main`.
+
+## Cyclops Cooperative Return / Access Reversal v1 — reversible world access
+
+`src/content/seed/cooperativeAccessReversalVignette.js` retains the exact
+64-entry Cooperative Consequence Use place. After the real two-contribution
+sequence, explicit press and trolley crossing, Mark III withdraws the same
+seated probe. Spatial Commit releases it from the fixture and establishes it
+against the existing right hand while the already-authored machine-reset and
+barrier-close Motion performs the physical access reversal.
+
+The open held machine/barrier expression is committed before the inverse clips
+begin, so closure is visually continuous. On confirmation, barrier and machine
+are back at their real settled World positions. The trolley stays at its
+committed far-side coordinates. Its existing approach and relay-calibration
+path remains available while closed, proving that access controls traversal,
+not permission to exist or act in a region. Return attempts reject without
+Motion or World displacement.
+
+Mark restores the same probe through the inverse hand Motion. Restoration may
+be interrupted, committed and resumed at the same playhead. Completion
+re-establishes the probe-to-fixture relationship, but return remains blocked
+until a separate human input operates the same shared press. The existing
+machine/barrier opening response then makes one source-backed return Motion
+legitimate. That clip reverses the whole readability-authored journey,
+including earlier Zone B preparation, crossing and relay approach; Spatial
+Commit returns the trolley exactly to `(530,390)`.
+
+```text
+real cooperation -> explicit press -> cross/commit
+  -> same probe withdrawn -> machine/barrier close
+  -> trolley remains far-side -> local relay work
+  -> same probe restored -> explicit press -> reopen
+  -> trolley return/commit home
+```
+
+Four real Map browser runs cover both preparation orders, inherited
+preparation interruption, crossing interruption, restoration interruption,
+return interruption, stale return attempts, closed-side local work and full
+recovery. Completed held Motion still cannot overwrite an accepted Move after
+Spatial Commit pauses its source, while genuinely live external Motion remains
+observable.
+
+The graph adds eleven Moves and sixteen links, replaces four complete saved
+routes, adds four direct roles and ten Scene events, and retires one direct
+cross-arrival-to-approach bypass. Only one authored return clip is new. A
+trolley-side regulator reset was not forced: the probe is the only contribution
+with an existing honest reversible physical relationship.
+
+Focused evidence is **64/64**. Complete validation is **2436/2436**, zero
+failures across 51 pages, including ZiloPlayer **295/295**. Save/reload is
+byte-identical at **256,981 bytes**; STOP/restart discards access, positions,
+relationships, Move/playhead state and provenance. The preserved starting
+milestone is commit `d5639eceb8907f9752f955a6d8961ea256cc3dbf`, tagged
+`cyclops-cooperative-consequence-use-v1`. Cooperative Return / Access Reversal
+remains an uncommitted working-tree creation for inspection.
 
 ## Current creation frontier
 
-Cyclops now proves that cooperation changes a world which an unrelated ordinary
-action can then use. Readiness is not an ending animation: it opens a route,
-the trolley physically enters it, and the far-side relay performs useful work.
-The engine still does not know about a cooperative task, objective, capability
-or access flag.
+Cyclops now proves that real cooperative access can appear, disappear around a
+participant who already crossed, and reappear without invalidating that
+participant's current position or local ability to act. History does not grant
+stale return; current finite world causality does. The engine still knows
+nothing about access flags, trapped participants, regions, conditions or tasks.
 
-The next concrete candidate is **Cooperative Return / Access Reversal v1**:
-after downstream entry, deliberately withdraw one real preparation, close the
-barrier, keep the trolley truthfully far-side, restore cooperation, reopen the
-same route and return. It is recommended because it directly extends this
-creation's world consequence and tests reversible causality with already
-promoted Motion, Spatial Commit, finite Move links and explicit input. It is
-not permission to add predicates, navigation or persistent task state.
+The next concrete candidate is **Separated-Side Cooperative Recovery v1**:
+make the trolley's existing far-side relay action produce one visible ordinary
+world contribution which combines with Mark III's restored near-side probe
+before the shared press can reopen access. It follows directly from the current
+creation, gives the far-side participant materially useful agency during the
+closure, and can first be attempted with existing Scene, Motion, Manaic,
+finite Move links, Spatial Commit and domain responses. This is a creation
+candidate only, not permission to add conditions, tasks, zones or networked
+cooperation.
 
 Direct-role and finite-graph editing remain recurring authoring pressure. The
-runtime language is sufficient and the new recipe remains understandable, but
-30 Moves, 34 links, eight routes and ten roles are source-authored. Do not
-promote an authoring seam until a creation is genuinely blocked by this work.
+runtime language is sufficient, but the full reversible recipe is source-
+authored through eleven additional Moves, sixteen links, four replaced routes,
+four roles and ten events. Do not promote tooling or runtime semantics until a
+creation is genuinely blocked.
 
 ## Foundation Freeze decision
 

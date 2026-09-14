@@ -440,3 +440,25 @@ pages, including ZiloPlayer **295/295**. Save/reload is byte-identical at
 abandoned transfer recovery, interrupted approach/carry, invalid requests,
 both sequential handoffs and final independence. No runtime or authoring seam
 was promoted.
+
+## Cyclops Cooperative Calibration v1 — shared world consequence
+
+| Pressure | Classification | Creation evidence | Result / decision |
+|---|---|---|---|
+| Finite cooperative readiness | **SUFFICIENT** | 22 Moves, 24 links, four routes, seven roles and six new Scene events express neither, Mark-only, trolley-only and both-ready | Each situation is completed Move identity, inspectable without hidden state. **NO NEW SEAM.** |
+| World-conditioned availability | **NOT EARNED** | Only the two both-ready Moves link to the explicit final operation | Finite outgoing links remain the truthful authority. |
+| Generalized predicates / conditions | **NOT EARNED** | The exact two-contribution creation remains bounded in both orderings | No reusable boolean query or AND expression is justified. |
+| Cooperative task state | **NOT EARNED** | Mark seats one exact probe; trolley settles a different target; shared result emerges from those ordinary consequences | The engine does not record or understand cooperation. |
+| Objective system | **NOT EARNED** | Human chooses order, interruption, return and final request through the world | No goal tracker, scheduler or completion UI. |
+| Capability semantics | **NOT EARNED** | Exact roles and links say who can perform this finite creation | No generalized participant abilities. |
+| Inventory / ownership | **NOT EARNED** | Probe remains one visible three-part identity in a single fixture relationship | Spatial Commit is physical runtime truth, not possession. |
+| Participant synchronization | **NOT EARNED** | Contributions are asynchronous and either order is legitimate | No rendezvous clock, barrier or co-op coordinator. |
+| Navigation | **NOT EARNED** | Authored Motion plus Spatial Commit handles both locations and interruption | No path search or spatial planner. |
+| Direct-role / finite-graph authoring | **RECURRING AUTHORING PRESSURE, NON-BLOCKING** | The runtime result is clear, but branch-specific Moves/events remain source-authored | A later creation must prove a general authoring seam; no runtime architecture is warranted. |
+
+Focused evidence is **62/62**; complete validation is **2319/2319** across 49
+pages, including ZiloPlayer **295/295**. Save/reload is byte-identical at
+**230,162 bytes**. Four direct-play paths prove both orders, both interruption
+directions, every partial-readiness rejection, visible local preparation,
+explicit final operation and shared press/barrier consequence. No runtime or
+authoring seam was promoted.

@@ -2,6 +2,29 @@
 
 ## Creation audit — 2026-09-07
 
+### Added — Cyclops Cooperative Calibration v1
+
+- Reused the exact Mark III ↔ Trolley Probe Handoff workshop, both ordinary
+  participants, the same three-part probe, both service zones, the existing
+  calibration press and its barrier without adding an entity or runtime owner.
+- Mark III explicitly prepares Zone A, acquires the exact probe, and seats it
+  into an ordinary fixture translation relationship. The trolley independently
+  travels to Zone B and explicitly settles its remote regulator. Either
+  contribution may complete first; arrival, interruption and control focus do
+  not count as completion.
+- The finite Move graph represents neither, Mark-only, trolley-only and both-
+  ready through completed Move identity. Only the two both-ready paths expose a
+  separate human-requested press operation; neither single contribution can
+  operate the machine.
+- Added `src/content/seed/cooperativeCalibrationVignette.js` and
+  `validation/cooperative-calibration.html`: **62/62** focused checks. Complete
+  validation is **2319/2319**, zero failures across 49 assertion pages;
+  ZiloPlayer remains **295/295**.
+- Save/reload is byte-identical at **230,162 bytes** and repeated PLAY/STOP
+  restores authored truth exactly. No cooperation state, condition/predicate,
+  task graph, objective, capability, inventory/ownership, synchronization,
+  navigation or AI seam was earned.
+
 ### Added — Cyclops Mark III ↔ Trolley Probe Handoff v1
 
 - Reused the exact Reciprocal Tool Service place, Mark III, ordinary trolley

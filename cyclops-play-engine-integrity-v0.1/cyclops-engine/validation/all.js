@@ -21,6 +21,7 @@ const suites = [
     'reciprocal-two-zone-consequence.html',
     'reciprocal-tool-service.html',
     'mark-trolley-probe-handoff.html',
+    'cooperative-calibration.html',
     'cargo-handoff-v1.html',
     'workshop-hoist-v1.html',
     'workshop-process-v1.html',

@@ -2065,20 +2065,69 @@ offer/pending state, multiple carriers, inventory, ownership, local-offset
 relationships, sockets/grips, capabilities and cooperation/task semantics are
 **NOT EARNED**. The preserved starting milestone is commit
 `df1dae6fdd7441288bf71d85f9e7ebeb2ed8a057`, tagged
-`cyclops-reciprocal-tool-service-v1`; this cooperation creation remains an
-uncommitted working-tree result until preservation is explicitly requested.
+`cyclops-reciprocal-tool-service-v1`. The completed handoff is preserved at
+commit `41413833951dc3accc86cee4909ef94383ed37d9`, tagged
+`cyclops-mark-trolley-probe-handoff-v1`, and verified on `origin/main`.
+
+## Cyclops Cooperative Calibration v1 — shared world consequence
+
+`src/content/seed/cooperativeCalibrationVignette.js` keeps the exact preserved
+64-entry handoff workshop but asks the participants to change different world
+parts. Mark III prepares Zone A, acquires the same service probe, then
+explicitly releases and establishes it against the existing fixture. The
+ordinary trolley independently travels to Zone B and explicitly settles the
+remote regulator. Either participant may finish first.
+
+The current completed Move is the only finite readiness truth:
+
+```text
+idle -> neither ready
+mark seat first / during trolley -> Mark-only
+trolley regulate first / during Mark -> trolley-only
+mark seat after trolley / trolley regulate after Mark -> both ready
+```
+
+Only the two both-ready Moves link to a separate human-requested press
+operation. Neither arrival, participant focus, interrupted travel nor one
+finished contribution exposes that operation. Both interruption directions
+commit ordinary World position and later resume the same participant Motion
+playhead. The final event reuses the existing press/barrier Motion and
+Manaic/Light/Surface/Reflection/Particle responses, opening substantial useful
+access rather than merely changing an indicator.
+
+World readability stays local and causal: the seated probe visibly remains at
+Zone A; the regulator lens visibly remains settled at Zone B; once both exist,
+the central press lens acknowledges readiness. There is no progress UI and no
+hidden readiness component. Spatial Commit alone owns the probe/fixture
+relationship.
+
+The full authoring cost is 22 Moves, 24 links, four routes, seven direct roles
+and six new Scene events. This is recurring dense source-authoring pressure,
+but the finite runtime language remains clear. No generalized world condition,
+predicate, cooperation/task state, objective, capability, inventory/ownership,
+synchronization, navigation or AI seam was earned.
+
+Focused evidence is **62/62**. Complete validation is **2319/2319**, zero
+failures across 49 pages, including ZiloPlayer **295/295**. Save/reload is
+byte-identical at **230,162 bytes**; repeated STOP/restart discards readiness,
+relationships, current positions, playheads, focus, domain responses and
+bounded provenance. The preserved starting milestone is commit
+`41413833951dc3accc86cee4909ef94383ed37d9`, tagged
+`cyclops-mark-trolley-probe-handoff-v1`; Cooperative Calibration remains an
+uncommitted working-tree creation until preservation is explicitly requested.
 
 ## Current creation frontier
 
-Cyclops now proves that two independently controlled ordinary participants can
-cooperate around one physical World identity. One lets go; stable World truth
-survives; the other takes over. The world remains the interface and the engine
-does not need to understand possession, offering or cooperation. The next step
-must again be a concrete creation, not automatic deepening of task, predicate,
-navigation, participant, inventory, ownership, socket, transfer-transaction,
-route-automation, blending, scoring or AI semantics. Direct-role and larger
-finite-graph editing remain authoring pressure: the schemas serialize cleanly,
-but this 25-Move/31-link cooperation recipe is still source-authored content.
+Cyclops now proves meaningful cooperation without knowing the abstract concept
+of a cooperative task. Mark III creates one physical fixture truth; the trolley
+creates a different remote mechanical truth; only their completed finite path
+permits one explicit shared world consequence. The world remains the interface.
+The next step must again be a concrete creation, not automatic deepening of
+condition/predicate, task, objective, navigation, participant, inventory,
+ownership, synchronization, route-automation, blending, scoring or AI
+semantics. Direct-role and larger finite-graph editing are now recurring
+authoring pressure: the schemas remain deterministic and byte-stable, but this
+22-Move/24-link/four-route readiness recipe is source-authored content.
 
 ## Foundation Freeze decision
 

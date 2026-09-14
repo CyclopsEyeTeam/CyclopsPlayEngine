@@ -1612,6 +1612,42 @@ finite content. Their verbosity is real authoring pressure, but one compact
 two-zone creation does not justify generalized world predicates, capabilities,
 objectives, participant state, navigation or persistent PLAY truth.
 
+### Reciprocal physical handling is ordinary identity plus relationship
+
+Reciprocal Tool / Component Service v1 adds one three-part probe to that exact
+place. The probe is authored once and never cloned, swapped or respawned. A
+successful first service starts ordinary held Motion that makes it visibly
+available beside the legitimate handler; the graph's completed Move and
+outgoing links remain the only availability truth.
+
+```text
+human request -> successful first-zone Move -> Scene release Motion
+  -> explicit pickup -> Spatial translation-follow
+  -> participant Motion -> Spatial Commit -> explicit use
+  -> Scene/Manaic/domain response -> relationship release
+```
+
+In the A-first route the probe follows the real Mark III right hand. In the
+B-first route it follows the ordinary trolley. The relationship owns only
+translation inheritance; it does not imply possession, inventory, equipment,
+capability or a socket. Motion/Presentation expresses release, pickup and use;
+Spatial Commit owns current runtime positions; Move Network owns finite
+availability; Scene and Manaic conduct consequences; rendering domains keep
+their existing ownership.
+
+Pickup interruption explicitly commits the presented positions and releases
+the partial follow. Carry interruption commits participant and follower
+together while retaining the established relation. Bounded acknowledgement
+Motions make each pause a complete finite Move before participant switching;
+existing held/resume semantics then continue the same authored playhead. STOP
+discards all relationships, current positions and playheads, leaving authored
+MapData byte-identical.
+
+The resulting 27 Moves, 32 links, six routes and 12 roles remain understandable
+finite content. Their source verbosity is authoring pressure only. No general
+world-condition, predicate, capability, inventory, ownership, local-transform,
+rotation-inheritance, navigation, objective or blending architecture is earned.
+
 | System | Author (Map UI) | Save | Load | Play | Stop clean | Tested |
 |---|---|---|---|---|---|---|
 | Entity position/state (all types) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ current Map-backed validation suite |
@@ -1652,6 +1688,7 @@ objectives, participant state, navigation or persistent PLAY truth.
 | Cyclops Playable World v1 (unchanged 61-entry workshop; original task + three free choices) | ✅ three ordinary source-authored Move/Scene/Motion opportunities; direct-role definition schema preserves labels/tags/Move ids; general role editor remains pressure | ✅ human can choose every ordering, replace an active choice, recover from rejection/interruption and still enter the original task | ✅ real Map reload at 166,050 bytes | ✅ existing Interaction/Intent/Action → Move/Scene/Motion path; fixture, Mark III, trolley and relay stay ordinary system-owned participants | ✅ byte-identical; focus/registrations/current Move/playheads/responses/history discarded | ✅ `validation/playable-world.html` (36/36; complete suite 1999/1999) |
 | Cyclops Two-Zone Field Service v1 (same 61 entries; two targets + two participants) | ✅ existing direct roles, finite Move links, Scene/Motion/Spatial Commit/Manaic/Light/Surface; route variants remain source-authored pressure | ✅ choose either zone/participant, reverse order, switch mid-travel, perform unrelated work, return/resume, reject invalid input and recover | ✅ real Map reload at 157,635 bytes | ✅ no active-participant owner; current Move + ordinary World positions + per-entity Motion slots remain sufficient | ✅ byte-identical; focus/current Move/service response/positions/paused playheads/histories discarded | ✅ `validation/two-zone-field-service.html` (68/68; complete suite 2067/2067) |
 | Cyclops Reciprocal Two-Zone Consequence v1 (same 61 entries; two-way world response) | ✅ existing finite Move/Scene/Motion/Spatial Commit/Manaic/domain-owner language; reciprocal roles/routes remain source-authored | ✅ exact successful service visibly transforms the other zone and changes its legitimate actor/path; interruption, rejection and recovery remain deterministic | ✅ real Map reload at 169,812 bytes | ✅ completed Move/outgoing links own finite availability; held Motion owns visible consequence; no predicate/capability/task state | ✅ byte-identical; guide/cradle expression, focus/current Move/positions/playheads/histories discarded | ✅ `validation/reciprocal-two-zone-consequence.html` (60/60; complete suite 2127/2127) |
+| Cyclops Reciprocal Tool / Component Service v1 (one ordinary three-part probe added to the reciprocal place) | ✅ existing Compound/entity, Motion, Scene, finite Move and translation-follow vocabulary; graph/roles remain source-authored | ✅ A-first Mark III and B-first trolley paths release, pick up, carry, interrupt/resume, explicitly use and release the same identity | ✅ real Map reload at 196,661 bytes | ✅ completed Move links own availability; Spatial Commit/translation-follow own only runtime position; no item/inventory/capability/ownership truth | ✅ byte-identical; relationships, availability, positions, current Move, playheads and histories discarded | ✅ `validation/reciprocal-tool-service.html` (59/59; complete suite 2186/2186) |
 | Movement source V0 (`movement:committed`) | ✅ (existing Manaic source selector; Movement itself has no effect UI) | ✅ (binding only; no past commit) | ✅ | ✅ (real Movement owner) | ✅ | ✅ `validation/movement-source-v0.html` (24/24) |
 | Reactive-world compound proof Map | ✅ (ordinary palette/Inspector/Particle/Manaic/Scene controls) | ✅ | ✅ | ✅ | ✅ (explicit owner cleanup; byte-identical) | ✅ `validation/reactive-world-compound-v0.html` (34/34) |
 | Perceptable-facing showcase Map | ✅ (ordinary paint/placement/Inspector/Particle/Manaic/Scene controls) | ✅ | ✅ | ✅ (clean pixels plus debug provenance) | ✅ (byte-identical) | ✅ `validation/perceptable-showcase-v0.html` (31/31) |

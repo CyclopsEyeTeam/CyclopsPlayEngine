@@ -1,5 +1,34 @@
 # Changelog
 
+## Creation audit — 2026-09-07
+
+### Added — Cyclops Reciprocal Tool / Component Service v1
+
+- Extended the preserved Reciprocal Two-Zone place with one ordinary,
+  three-part reusable service probe. It is visible but unavailable in a
+  central dock until an exact successful first-zone service releases and
+  routes that same identity.
+- A-first makes Mark III the legitimate handler: explicit pickup attaches all
+  three parts to the real right hand through the existing translation-follow
+  relationship, authored travel carries them to Zone B, and explicit use
+  releases the probe. B-first gives the same physical path to the ordinary
+  trolley toward Zone A. No symmetry-only capability semantics were added.
+- Pickup and carry may both be interrupted. Existing Motion hold/resume,
+  Spatial Commit, participant switching and finite Move links preserve the
+  probe, participant position and playhead; the unrelated participant can be
+  inspected before the original path resumes.
+- Invalid pickup before release, use before arrival, wrong-participant
+  handling and a stale route after reciprocal change all reject visibly and
+  recover through the newly legitimate finite path.
+- Added `src/content/seed/reciprocalToolServiceVignette.js` and
+  `validation/reciprocal-tool-service.html`: **59/59** focused checks.
+  Complete validation is **2186/2186**, zero failures across 47 assertion
+  pages; ZiloPlayer remains **295/295**.
+- Save/reload is byte-identical at **196,661 bytes** and repeated PLAY/STOP
+  restores authored truth exactly. One identity, 27 Moves, 32 links, six
+  routes and 12 direct roles remain explicit and inspectable; no new runtime
+  or authoring seam was earned.
+
 ## Migration audit — 2026-09-06
 
 ### Added — Cyclops Reciprocal Two-Zone Consequence v1

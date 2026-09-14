@@ -397,3 +397,24 @@ pages, including ZiloPlayer **295/295**. Save/reload is byte-identical at
 **169,812 bytes**. Four visible-player runs prove reciprocal orderings,
 alternate participants, interruption, deliberate invalid choice and recovery.
 No runtime or authoring seam was promoted.
+
+## Cyclops Reciprocal Tool / Component Service v1 — reactive object handling
+
+| Pressure | Classification | Creation evidence | Result / decision |
+|---|---|---|---|
+| Finite reciprocal object handling | **SUFFICIENT** | One probe takes distinct A-first/Mark and B-first/trolley paths through release, pickup, carry, use and release | 27 Moves, 32 links, six routes and 12 roles remain explicit and inspectable. **NO NEW SEAM.** |
+| World-conditioned availability | **RESOLVED AS FINITE MOVE TRUTH** | The exact successful first service alone releases/routes the probe and opens the corresponding pickup | Completed Move identity and outgoing links remain sufficient. **NOT EARNED.** |
+| Generalized predicates | **NOT REQUIRED** | Pickup/use/wrong participant/stale routes reject against the finite graph | No hidden flag or predicate evaluator. **NOT EARNED.** |
+| Capability / participant capability semantics | **NOT REQUIRED** | Mark III handles A-first; trolley handles B-first; asymmetry stays authored | Separate explicit paths describe this creation without claiming general actor ability. **NOT EARNED.** |
+| Inventory / ownership | **NOT REQUIRED** | The same ordinary probe remains in the World and is related only during explicit carry | Translation-follow is spatial relation, not possession. **NOT EARNED.** |
+| Local-offset relationship / rotation inheritance | **NOT REQUIRED** | Authored proximity and translation-only follow remain visually honest on the right hand and trolley | No socket, grip, parent transform or rotation inheritance. **NOT EARNED.** |
+| Interruption / participant switching | **RESOLVED BY EXISTING SEMANTICS** | Pickup commits/releases before switch; carry commits with relation retained; the same playheads resume later | Bounded pause acknowledgement plus Motion hold/resume and Spatial Commit remain deterministic. **NO NEW SEAM.** |
+| Navigation / objectives | **NOT REQUIRED** | Both cross-zone legs are short explicit Motion and every choice remains human-originated | No route scheduler, pathfinding or objective truth. **NOT EARNED.** |
+| Direct-role / finite-graph authoring | **AUTHORING PRESSURE, NON-BLOCKING** | Physical handling raises the recipe to 27 Moves, 32 links, six routes and 12 roles | Still readable and byte-stable, but source-authored. A later creation must prove the smallest useful UI. |
+| Persistent PLAY state | **NOT REQUIRED** | Object availability, relationships, position and outcomes matter only in the current run | STOP restores the authored docked probe exactly. **NOT EARNED.** |
+
+Focused evidence is **59/59**; complete validation is **2186/2186** across 47
+pages, including ZiloPlayer **295/295**. Save/reload is byte-identical at
+**196,661 bytes**. Four browser paths prove reciprocal handling, interruption,
+participant switching, invalid input and recovery. No runtime or authoring seam
+was promoted.

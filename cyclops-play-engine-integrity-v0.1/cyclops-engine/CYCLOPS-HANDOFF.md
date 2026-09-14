@@ -1976,17 +1976,66 @@ parent remains commit `04cd16ae7e24c1b0808781ff4721bb52909afb17` and tag
 `cyclops-two-zone-field-service-v1`; this creation remains an uncommitted
 working-tree milestone until preservation is requested.
 
+## Cyclops Reciprocal Tool / Component Service v1 — physical consequence
+
+`src/content/seed/reciprocalToolServiceVignette.js` preserves the complete
+Reciprocal Two-Zone creation and adds one ordinary three-part service probe.
+The probe begins visibly docked but unavailable. The exact first successful
+service conducts held Motion that routes the same authored identity to the
+participant made legitimate by that reciprocal path:
+
+```text
+A first -> probe releases to Mark III -> explicit right-hand pickup
+  -> carry to B -> explicit use -> release
+
+B first -> same probe releases to trolley -> explicit pickup
+  -> carry to A -> explicit use -> release
+```
+
+The composition owns no hidden object state. Completed Move identity and its
+finite outgoing links own availability; Scene conducts release/pickup/use;
+Motion owns performance; Spatial Commit owns current runtime position and the
+existing translation-follow relationship; Manaic and the rendering domains
+own the receiving world response. The three constituent entities remain
+ordinary Cyclops entities throughout. No ToolSystem, ItemSystem, Inventory,
+ownership, capability, predicate, socket, parent transform, navigation,
+objective or persistent PLAY-state owner was added.
+
+Interruption is likewise composition. A pickup interruption commits the
+visible positions, releases the partial relationship, performs a bounded pause
+acknowledgement, permits a switch to the trolley, then resumes the retained
+pickup. A carry interruption commits Mark III and the followed probe together
+while retaining their one unambiguous relationship; after an unrelated trolley
+inspection, the same travel playhead resumes. This exposed no blend or
+cancellation-system requirement.
+
+Four browser paths cover A-first/Mark III, B-first/trolley, pickup and carry
+interruption with participant switches, and invalid pickup/use/wrong actor/
+stale route followed by recovery. Focused evidence is **59/59**. Complete
+validation is **2186/2186**, zero failures across 47 assertion pages, including
+ZiloPlayer **295/295**. Save/reload is byte-identical at **196,661 bytes**;
+repeated STOP/restart clears relationships, runtime positions, current Move,
+playheads, consequences and bounded histories.
+
+Finite reciprocal object handling remains sufficient at 27 Moves, 32 links,
+six routes and 12 direct roles. This is real authoring verbosity, but not yet a
+runtime condition/capability seam. The preserved baseline is commit
+`ea1b14de57a7d78c0db0698de6b707996f286078`, tagged
+`cyclops-reciprocal-two-zone-v1`; this physical-object creation remains an
+uncommitted working-tree milestone until preservation is requested.
+
 ## Current creation frontier
 
-Cyclops now proves that completing one spatial opportunity can visibly and
-materially alter the legitimate handling of another, in either order, while
-both participants remain ordinary and the world stays responsive to
-interruption and invalid input. The next step must again be a concrete
-creation, not automatic deepening of task, predicate, navigation, participant,
-installed-state, route-automation, blending, scoring or AI semantics.
-Direct-role and larger finite-graph editing remain authoring-pressure items:
-the schemas serialize cleanly, but reciprocal roles and route variants are
-still source-authored production recipes rather than new generic UI.
+Cyclops now proves that a reciprocal world consequence can become one physical
+thing the player can release, pick up, carry, interrupt, resume, use and release
+through two materially different participant paths. The world is materially,
+not merely semantically, reactive while the object and participants remain
+ordinary. The next step must again be a concrete creation, not automatic
+deepening of task, predicate, navigation, participant, inventory, ownership,
+socket, route-automation, blending, scoring or AI semantics. Direct-role and
+larger finite-graph editing remain authoring-pressure items: the schemas
+serialize cleanly, but the 27 Moves, 32 links, six routes and 12 roles are
+source-authored production recipes rather than a new generic UI.
 
 ## Foundation Freeze decision
 

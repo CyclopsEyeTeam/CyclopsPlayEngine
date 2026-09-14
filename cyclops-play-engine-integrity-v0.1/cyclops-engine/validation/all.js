@@ -19,6 +19,7 @@ const suites = [
     'playable-world.html',
     'two-zone-field-service.html',
     'reciprocal-two-zone-consequence.html',
+    'reciprocal-tool-service.html',
     'cargo-handoff-v1.html',
     'workshop-hoist-v1.html',
     'workshop-process-v1.html',

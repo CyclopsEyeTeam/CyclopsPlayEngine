@@ -551,3 +551,24 @@ pages, including ZiloPlayer **295/295**. Save/reload is byte-identical at
 preparation/restoration, stale press rejection, two rapid cycles, preserved
 trolley truth and exact STOP/restart restoration. No runtime or authoring seam
 was promoted.
+
+## Cyclops Open-Route Cancellation Before Traversal v1 — unused is not promised
+
+| Pressure | Classification | Creation evidence | Result / decision |
+|---|---|---|---|
+| Finite cancellable availability | **SUFFICIENT** | Physical withdrawal after open removes the unused return link; restore plus fresh press adds it again | Three Moves, ten links, five routes and two roles remain explicit. |
+| Action revalidation at request time | **SUFFICIENT** | A real interaction id discovered while open is submitted after closure and rejects before action/Motion begins | Existing Interaction contextual availability plus Action's full request-time check are already authoritative. |
+| Opportunity / reservation semantics | **NOT EARNED** | The trolley never begins the discovered traversal before the world changes | No ticket, promise, queue or reservation is stored. |
+| World-conditioned availability | **NOT EARNED** | Current Move identity alone distinguishes open, withdrawn, restored and freshly reopened | No generic World query or condition evaluator is needed. |
+| Generalized predicates | **NOT EARNED** | One bounded source-authored route changes through exact outgoing links | No predicate language or boolean graph is justified. |
+| Explicit access state | **NOT EARNED** | Existing barrier Motion shows open/closed while Move links own requestability | No hidden access controller or permission flag. |
+| Rollback / cancellation architecture | **NOT EARNED** | Mark performs a new forward physical action that reverses the exact probe cause | The world changes; no transaction is undone. |
+| Direct-role / route authoring | **RECURRING AUTHORING PRESSURE, NOT EARNED** | Complete graph reaches 61 Moves, 85 links, 18 routes and 22 roles | Dense source editing remains deterministic and inspectable; no runtime seam was required. |
+| Move / Motion identity | **SUFFICIENT** | Interrupted preparation/restoration/return resume exact playheads; accepted arrival survives completed holds; live external Motion remains visible | The existing narrow observation rule remains green. |
+
+Focused evidence is **47/47**; complete validation is **2588/2588** across 54
+pages, including ZiloPlayer **295/295**. Save/reload is byte-identical at
+**296,519 bytes**. Five real browser runs prove both contribution orders,
+deliberate stale-action rejection, every material interruption boundary, two
+rapid cancellation cycles and exact STOP/restart restoration. No runtime or
+authoring seam was promoted.

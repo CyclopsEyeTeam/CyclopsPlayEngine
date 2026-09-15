@@ -1,5 +1,37 @@
 # Changelog
 
+## Creation audit — 2026-09-15
+
+### Added — Cyclops Open-Route Cancellation Before Traversal v1
+
+- Continued from genuine separated both-ready truth, required explicit human
+  operation to open the real barrier, and exposed the trolley return as a
+  legitimate but deliberately unused action.
+- Reused the exact probe withdrawal, machine reset, barrier close, probe
+  restoration, press/opening and trolley return performances. Preparation may
+  be interrupted while the route stays open; the first physical withdrawal
+  removes the route and leaves the trolley at unchanged World coordinates.
+- Deliberately cached the real crossing interaction while open, completed the
+  physical cancellation, then requested that same interaction id. Action and
+  Interaction revalidated current Move availability and rejected it without
+  Motion, displacement or hidden permission.
+- Restoration of the exact probe returns both-ready truth but not access. A
+  fresh human press is required before return is available again.
+- Added three Moves, ten links, five routes and two direct roles while adding
+  zero entities, clips, Scene events, bindings or runtime systems. The complete
+  finite graph is 61 Moves, 85 links, 18 routes and 22 roles.
+- Five real browser runs cover both contribution orders, stale displayed input,
+  interruption of initial cooperation/withdrawal/restoration/final traversal,
+  and two rapid cancellation cycles before a successful interrupted return.
+- Added `src/content/seed/openRouteCancellationVignette.js` and
+  `validation/open-route-cancellation.html`: **47/47** focused checks. Complete
+  validation is **2588/2588**, zero failures across 54 assertion pages;
+  ZiloPlayer remains **295/295**.
+- Save/reload is byte-identical at **296,519 bytes** and repeated PLAY/STOP plus
+  restart removes all route, relation, position, Move/playhead and provenance
+  runtime truth. No opportunity/reservation, access state, predicate,
+  world-condition, rollback or cancellation seam was earned.
+
 ## Creation audit — 2026-09-14
 
 ### Added — Cyclops Separated-Side Readiness Withdrawal v1

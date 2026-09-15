@@ -1871,6 +1871,43 @@ availability, generalized predicates, dependency/state graphs, cooperative
 state, rollback and synchronization remain **NOT EARNED**. The denser
 source-authored role/route graph remains authoring-tool pressure only.
 
+### Unused traversal availability follows current world truth
+
+Open-Route Cancellation Before Traversal v1 extends the same recovered world
+through genuine both-ready truth and an explicit shared-press operation. The
+physical route opens and the trolley return becomes discoverable, but no
+opportunity object, ticket or reservation is created.
+
+```text
+both-ready -> human press -> physical open -> return discoverable, unused
+prepare withdrawal                     -> route stays open
+physical probe withdrawal              -> barrier closes -> return absent
+cached interaction request             -> current availability rechecked -> reject
+restore same probe                      -> both-ready, still closed
+fresh human press                       -> physical reopen -> explicit return
+```
+
+The Interaction definition computes availability from the Move Network each
+time it is discovered, requested and completed. `ActionSystem` performs the
+full check again before action activation, so an earlier UI result cannot
+authorize a Move after current world truth has changed. Move Network remains
+the availability owner; Interaction presents and Action validates.
+
+Preparation reuses the existing unlatch Motion and may be interrupted without
+changing the probe relationship. The real withdrawal reuses existing Scene,
+Motion and Spatial Commit responses to close the barrier and transfer the exact
+probe to the existing right hand. Restoration returns the fixture relationship
+but does not replay the earlier press. No authored or runtime boolean records
+that the route “was open.”
+
+The extension adds three Moves, ten links, five routes and two roles, and adds
+zero entities, clips, Scene events, bindings or runtime systems. The finite
+graph reaches 61 Moves, 85 links, 18 routes and 22 roles. Finite cancellable
+availability and action revalidation are **SUFFICIENT**. Opportunity/
+reservation semantics, world-conditioned availability, generalized predicates,
+explicit access state and rollback/cancellation architecture remain **NOT
+EARNED**. Source-authoring density remains tooling pressure only.
+
 | System | Author (Map UI) | Save | Load | Play | Stop clean | Tested |
 |---|---|---|---|---|---|---|
 | Entity position/state (all types) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ current Map-backed validation suite |

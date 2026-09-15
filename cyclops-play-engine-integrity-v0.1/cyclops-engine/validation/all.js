@@ -26,6 +26,7 @@ const suites = [
     'cooperative-access-reversal.html',
     'separated-side-cooperative-recovery.html',
     'separated-side-readiness-withdrawal.html',
+    'open-route-cancellation.html',
     'cargo-handoff-v1.html',
     'workshop-hoist-v1.html',
     'workshop-process-v1.html',

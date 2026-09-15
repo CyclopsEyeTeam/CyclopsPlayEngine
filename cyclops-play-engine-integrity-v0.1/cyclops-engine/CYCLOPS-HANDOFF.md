@@ -2300,29 +2300,68 @@ routes and 20 roles. Focused evidence is **45/45**. Complete validation is
 **2541/2541**, zero failures across 53 pages, including ZiloPlayer **295/295**.
 Save/reload is byte-identical at **284,943 bytes**; repeated STOP/restart clears
 all relation, readiness, position, playhead and bounded provenance truth. The
-creation remains uncommitted for inspection on top of preserved commit
-`b511825cc1d0e90730553fb92ce59a13892a7e86`.
+milestone is preserved at commit
+`1775341557d380dc1f47c292298ee9ffb0c5dc12`, tagged
+`cyclops-separated-side-readiness-withdrawal-v1`, and verified on
+`origin/main`.
+
+## Cyclops Open-Route Cancellation Before Traversal v1 — unused is not promised
+
+`src/content/seed/openRouteCancellationVignette.js` reaches genuine separated
+both-ready truth, requires an explicit human press and physically opens the
+existing barrier. The trolley's return is then both available and discoverable,
+but remains unused.
+
+Mark may interrupt and resume one reused unlatch preparation while the same
+probe remains seated and the route remains open. The later direct withdrawal is
+the real cancellation: existing Spatial Commit transfers the probe to Mark's
+right hand while existing machine-reset and barrier-close Motion physically
+removes access. Trolley World position is unchanged.
+
+The focused proof deliberately retains the exact interaction id discovered
+while the route is open, completes withdrawal, then submits that id through the
+real Intent → Action path. `ActionSystem` asks `InteractionSystem` to evaluate
+the role's current Move availability again. It rejects cleanly, records bounded
+provenance and starts no trolley Motion. Discovery is presentation, never
+authority.
+
+Restoring the exact probe returns the existing both-ready identity, but return
+remains unavailable. A fresh human press is required to reopen the physical
+route; only then may explicit trolley input start, interrupt, resume and commit
+the final traversal.
+
+The creation adds no entity, clip, Scene event, binding or runtime owner. Three
+Moves, ten links, five routes and two roles extend the finite graph to 61 Moves,
+85 links, 18 routes and 22 roles. Five real browser runs cover both contribution
+orders, stale action use, interruption at every material boundary and rapid
+open/cancel/restore cycles.
+
+Focused evidence is **47/47**. Complete validation is **2588/2588**, zero
+failures across 54 pages, including ZiloPlayer **295/295**. Save/reload is
+byte-identical at **296,519 bytes**; repeated STOP/restart clears all current
+Move, access expression, relationship, position, playhead and bounded history.
+The creation remains deliberately uncommitted for inspection on top of
+preserved commit `1775341557d380dc1f47c292298ee9ffb0c5dc12`.
 
 ## Current creation frontier
 
-Cyclops now proves that asynchronous contributions can combine across a divided
-world and that one genuine contribution can later cease while the other remains
-true. Shared availability follows current finite world truth, not a memory of
-past success. The engine still knows nothing about cooperative tasks,
-synchronization, remote actions, predicates, conditions or objectives.
+Cyclops now proves that a legitimate, visible but unused action is not a stored
+promise. If the world changes before intent is exercised, the real Action path
+re-evaluates current finite availability and rejects obsolete presentation.
+The engine still knows nothing about opportunity, reservation, access,
+predicate, rollback, cancellation, cooperative task or objective state.
 
-The next concrete candidate is **Open-Route Cancellation Before Traversal v1**:
-reach both-ready, explicitly operate the shared press, then withdraw Mark's
-probe before the trolley uses the newly opened route. Existing access-reversal
-language should physically close the barrier and make the unused crossing
-unavailable; restoring the exact probe plus a fresh press should reopen it. The
-creation would test the lifecycle boundary between completed preparation,
-completed machine consequence and an opportunity not yet consumed. It is not
-permission to add rollback, access state, predicates or objectives.
+The next concrete candidate is **Mid-Traversal Route Withdrawal v1**: begin the
+real trolley passage, interrupt at current Spatial Commit truth, then withdraw
+the probe while the trolley is physically between sides. This would test a
+different creation question—how one current journey resolves when its world
+route changes after traversal has genuinely begun. It is a candidate only, not
+permission to add collision, rollback, reservations, access tokens, navigation
+or a general cancellation framework.
 
 Direct-role and finite-graph editing remain recurring authoring pressure. The
-runtime language is sufficient, but the separated two-branch recipe is
-now source-authored through 58 Moves, 75 links, 13 routes and 20 roles. This is
+runtime language is sufficient, but the open-route recipe is now
+source-authored through 61 Moves, 85 links, 18 routes and 22 roles. This is
 material authoring density, but the creation remains explicit and inspectable.
 Do not promote tooling or runtime semantics until a creation is genuinely
 blocked.

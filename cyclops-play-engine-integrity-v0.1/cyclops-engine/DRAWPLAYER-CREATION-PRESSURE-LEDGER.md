@@ -572,3 +572,31 @@ pages, including ZiloPlayer **295/295**. Save/reload is byte-identical at
 deliberate stale-action rejection, every material interruption boundary, two
 rapid cancellation cycles and exact STOP/restart restoration. No runtime or
 authoring seam was promoted.
+
+## Cyclops Mid-Traversal Route Withdrawal v1 — accepted work yields explicitly
+
+| Pressure | Classification | Creation evidence | Result / decision |
+|---|---|---|---|
+| Naive direct composition | **REJECTED** | Linking live return straight to probe preparation changes current Move while the old trolley Motion continues; presentation reaches home without an arrival link or World commit | This is an authoring error boundary, not valid semantics and not a reason to weaken World ownership. |
+| Accepted-action authority | **SUFFICIENT** | Zero-duration Action has already handed authority to the accepted Move and live Motion | A later world action must cross an explicit linked interruption; no extra accepted-action token exists. |
+| Action cancellation | **NOT EARNED** | No long-lived Action remains once the Move request is accepted | Existing request-time validation remains unchanged. |
+| Motion cancellation | **NOT EARNED** | Existing return-interrupt commits live translation and pauses the same clip; later resume retains its playhead | Pause/resume is sufficient; Motion is never reset, reversed or silently discarded. |
+| Route occupancy | **NOT EARNED** | Cause reversal is authored only after the trolley has become stationary committed World truth; early/middle/exiting samples remain stable during closure | No concurrent moving trolley/barrier case remains in the promoted creation. A concrete second-traveller pressure test would be required. |
+| Deferred closure | **NOT EARNED** | The barrier closes immediately after the explicit interruption/preparation boundary | No waiting scheduler or closure owner is needed. |
+| World conditions | **NOT EARNED** | Current finite Move identity distinguishes live, paused, closed, restored, freshly reopened and resumed stages | No query evaluator added. |
+| Generalized predicates | **NOT EARNED** | One bounded causal path is expressed by explicit links | No boolean language added. |
+| Reservation / opportunity | **NOT EARNED** | Unaccepted interactions still revalidate; accepted traversal uses existing Move/Motion truth | No ticket or promise is stored. |
+| Rollback | **NOT EARNED** | Mid-route displacement is committed and retained; no position is undone | Probe withdrawal is new forward world action. |
+| Transactional movement | **NOT EARNED** | One explicit commit before interruption and one existing arrival commit after resume preserve continuity | No begin/commit/abort transaction layer. |
+| Explicit access state | **NOT EARNED** | Barrier Motion and current Move links remain the physical/request truth | No hidden open/closed flag. |
+| General dynamic world constraints | **NOT EARNED** | Finite links sequence this exact ordinary cause and traveller honestly | No constraint solver or policy runtime. |
+| Direct-role / route authoring | **RECURRING AUTHORING PRESSURE, NOT EARNED** | Complete graph reaches 69 Moves, 96 links, 19 routes and 22 roles | Eight contextual Moves, eleven links and one route keep the accepted branch distinct and every parent route valid; the result remains explicit, inspectable and byte-stable. |
+| Runtime architecture | **NO NEW SEAM EARNED** | Interaction → Move → Scene → Motion → Spatial Commit already expresses accepted traversal, interruption, cause reversal, restoration, fresh press, resume and arrival | Existing domain ownership is sufficient. |
+
+Focused evidence is **40/40**; complete validation is **2628/2628** across 55
+pages, including ZiloPlayer **295/295**. Save/reload is byte-identical at
+**305,068 bytes**. Early, middle and near-complete traversal samples, repeated
+input during cause reversal, restoration interruption, second traversal
+interruption, singular arrival and exact STOP/restart are green. Semantic
+verdict: **ACCEPTED TRAVERSAL MUST COMMIT AND PAUSE BEFORE ROUTE CAUSE
+WITHDRAWAL — EXISTING LANGUAGE SUFFICIENT.**

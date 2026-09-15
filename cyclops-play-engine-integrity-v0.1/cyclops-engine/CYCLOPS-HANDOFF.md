@@ -2343,28 +2343,79 @@ Move, access expression, relationship, position, playhead and bounded history.
 The creation remains deliberately uncommitted for inspection on top of
 preserved commit `1775341557d380dc1f47c292298ee9ffb0c5dc12`.
 
+## Cyclops Mid-Traversal Route Withdrawal v1 — accepted action yields explicitly
+
+`src/content/seed/midTraversalRouteWithdrawalVignette.js` continues from the
+canonical Open-Route milestone. The real separated path reaches both-ready,
+the human opens the barrier, and ordinary trolley interaction starts the
+existing return Motion. Focused tests sample that Motion shortly after entry,
+at mid-route and during its exiting phase while World still owns only the last
+committed position.
+
+The required observation-first experiment was performed before promotion. A
+temporary direct link from live return to probe preparation allowed the trolley
+Motion to continue after Move identity changed. The barrier closed, the pixels
+eventually reached `(530,390)`, but no return-arrival Move remained available
+and World correctly stayed at `(720,140)`. This is the rejected composition
+boundary: never replace a live translating Move and leave its Motion orphaned.
+No runtime behaviour was changed to make that result appear valid.
+
+The completed creation instead reuses the existing explicit return-interrupt
+Move. Choosing the real probe while return is live first samples the trolley's
+presented translation through Spatial Commit, advances World to that exact
+in-route coordinate and pauses the same Motion playhead. Only after that
+truthful boundary does Mark perform the existing unlatch and real probe
+withdrawal. The machine reset and barrier close while the trolley remains
+stationary in both World and Presentation.
+
+Restoring the exact probe leaves the trolley paused and does not inherit the
+old press. The contextual branch's fresh-press Move identity reuses the
+existing shared-press Scene event and barrier clip; fresh input opens the
+physical route and exposes only `returnResume`. Trolley input resumes the same
+retained playhead and the existing arrival Move performs one final Spatial
+Commit.
+
+Focused validation is **40/40**. Complete validation is **2628/2628**, zero
+failures across 55 pages, including ZiloPlayer **295/295**. Save/reload is
+byte-identical at **305,068 bytes**. Four complete interaction playthroughs
+cover early, middle and near-complete interruption; the inherited unused-route
+stale-input law; input after withdrawal
+starts and during barrier response; restoration interruption; a second
+interruption after resume; singular arrival; bounded provenance; STOP and
+fresh restart.
+
+The finite graph is now 69 Moves, 96 links, 19 routes and 22 roles: a delta of
+eight contextual Moves, eleven links and one route, with zero new entities,
+clips, roles, Scene events, bindings or runtime owners. The contextual branch
+preserves every inherited unused-route path without depending on hidden
+history. Semantic verdict:
+
+**ACCEPTED TRAVERSAL MUST COMMIT AND PAUSE BEFORE ROUTE CAUSE WITHDRAWAL —
+EXISTING LANGUAGE SUFFICIENT.**
+
+Accepted-action authority, Action/Motion cancellation, route occupancy,
+deferred closure, world conditions, predicates, reservations, rollback,
+transactional movement, explicit access state and generalized dynamic world
+constraints remain **NOT EARNED**. Direct-role and finite-graph source density
+remains recurring authoring pressure only.
+
 ## Current creation frontier
 
-Cyclops now proves that a legitimate, visible but unused action is not a stored
-promise. If the world changes before intent is exercised, the real Action path
-re-evaluates current finite availability and rejects obsolete presentation.
-The engine still knows nothing about opportunity, reservation, access,
-predicate, rollback, cancellation, cooperative task or objective state.
+Cyclops now distinguishes unused availability, accepted in-progress physical
+work and accepted arrival without a new state owner. A stale unaccepted
+interaction always revalidates. Accepted translation remains authoritative
+until a linked interruption commits and pauses it. Removing the cause is then
+new forward world work; restoration supplies readiness, not replayed press
+authority.
 
-The next concrete candidate is **Mid-Traversal Route Withdrawal v1**: begin the
-real trolley passage, interrupt at current Spatial Commit truth, then withdraw
-the probe while the trolley is physically between sides. This would test a
-different creation question—how one current journey resolves when its world
-route changes after traversal has genuinely begun. It is a candidate only, not
-permission to add collision, rollback, reservations, access tokens, navigation
-or a general cancellation framework.
-
-Direct-role and finite-graph editing remain recurring authoring pressure. The
-runtime language is sufficient, but the open-route recipe is now
-source-authored through 61 Moves, 85 links, 18 routes and 22 roles. This is
-material authoring density, but the creation remains explicit and inspectable.
-Do not promote tooling or runtime semantics until a creation is genuinely
-blocked.
+The next smallest experiment should be **Multi-Participant Route Occupancy
+Observation v1** only if a concrete creation needs a second ordinary traveller
+to enter or wait at the same physical opening. That would determine whether
+finite authored sequencing remains enough once two independently accepted
+journeys compete for the visible barrier volume. It is not permission to build
+collision, reservations, queues, navigation or a generalized occupancy
+system. Create the concrete two-traveller situation first and preserve the
+current no-overlap authored boundary until it actually fails.
 
 ## Foundation Freeze decision
 

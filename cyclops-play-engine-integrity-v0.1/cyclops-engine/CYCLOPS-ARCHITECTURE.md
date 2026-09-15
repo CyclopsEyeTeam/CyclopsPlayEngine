@@ -1908,6 +1908,73 @@ reservation semantics, world-conditioned availability, generalized predicates,
 explicit access state and rollback/cancellation architecture remain **NOT
 EARNED**. Source-authoring density remains tooling pressure only.
 
+### Accepted traversal yields only at an explicit physical boundary
+
+Mid-Traversal Route Withdrawal v1 begins the existing trolley return through
+real Interaction/Action, advances its existing Motion to a genuine in-route
+sample, and then requests withdrawal of the exact probe that caused the route
+to open. The experiment distinguishes three truths:
+
+```text
+available return   -> finite link; nothing accepted or promised
+accepted return    -> current Move + live Motion; World still at last commit
+accepted arrival   -> explicit Spatial Commit after Motion completion
+```
+
+The first direct-composition attempt connected the live return immediately to
+probe preparation. Existing ownership exposed why that is invalid: Move
+identity changed to the hand preparation while the trolley Motion continued,
+so the completed pixels no longer had an authored arrival link. World
+correctly refused to infer the destination. The result was observable as a
+completed presented trolley at `(530,390)` while its World position remained
+`(720,140)`. This was rejected as a composition error, not hidden by a runtime
+change.
+
+The production composition uses the already-authored return interruption as
+the physical boundary:
+
+```text
+human starts return
+-> Motion advances without destination truth
+-> human requests cause withdrawal
+-> existing return-interrupt Move
+-> Spatial Commit samples current trolley translation and pauses same playhead
+-> existing probe preparation and physical withdrawal
+-> barrier closes while trolley is stationary World truth
+-> restore exact probe (readiness only)
+-> fresh contextual shared press
+-> resume same paused return Motion
+-> existing arrival Move and final Spatial Commit
+```
+
+Interaction owns discover/request-time truth, then its zero-duration Action
+hands authority to Move and Motion. Move owns the accepted semantic identity;
+Motion owns the same retained playhead; Scene conducts the existing events;
+Spatial Commit alone changes World position. Barrier, probe and trolley remain
+ordinary independent world participants. The fresh post-restoration press is
+one distinct Move identity because the finite graph must distinguish an
+initial full return from resuming a partially committed one; it reuses the
+same Scene event, barrier Motion and direct role.
+
+Early, middle and exiting traversal samples all commit without reset,
+teleportation or premature destination identity. Repeated stale input after
+withdrawal begins and while the barrier responds revalidates and rejects. The
+trolley stays paused through withdrawal and restoration; neither operation
+advances or authorizes it. A later explicit resume can itself be interrupted,
+recommitted and resumed, while arrival remains singular.
+
+The accepted-traversal branch stays contextually distinct through physical
+withdrawal, restoration and fresh reopening so all inherited unused-route
+paths remain valid without hidden history. It adds eight Move identities,
+eleven links and one route; roles remain 22. There are zero new entities,
+clips, Scene events, bindings or runtime systems. The complete graph is 69
+Moves, 96 links and 19 routes. Accepted-action
+authority, Action/Motion cancellation, occupancy, deferred closure, world
+conditions, predicates, reservations, rollback, transactions, explicit access
+state and generalized dynamic constraints remain **NOT EARNED**. The exact
+semantic verdict is: **ACCEPTED TRAVERSAL MUST COMMIT AND PAUSE BEFORE ROUTE
+CAUSE WITHDRAWAL — EXISTING LANGUAGE SUFFICIENT.**
+
 | System | Author (Map UI) | Save | Load | Play | Stop clean | Tested |
 |---|---|---|---|---|---|---|
 | Entity position/state (all types) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ current Map-backed validation suite |

@@ -2,6 +2,45 @@
 
 ## Creation audit — 2026-09-15
 
+### Added — Cyclops Mid-Traversal Route Withdrawal v1
+
+- Began the existing legitimate trolley return through ordinary direct
+  interaction, advanced its real Motion without a destination commit, then
+  requested removal of the exact seated probe at early, middle and exiting
+  playheads.
+- The initial composition experiment proved an important failure boundary:
+  replacing the accepted return Move directly with probe preparation lets the
+  old Motion continue without its arrival link. Pixels can reach home while
+  World truth correctly stays at departure. That composition was rejected;
+  no runtime behaviour was changed to hide it.
+- Reused the existing return-interruption event, Motion pause and Spatial
+  Commit before beginning the existing probe preparation/withdrawal. The
+  trolley therefore commits its real in-route position, remains visibly and
+  semantically stationary while the barrier closes, and retains the same
+  paused playhead.
+- Restoring the exact probe restores readiness only. One fresh contextual
+  shared-press Move physically reopens the route, after which the same paused
+  trolley Motion explicitly resumes and reaches one final arrival commit.
+- Added eight contextual Move identities, eleven links and one route while
+  reusing the existing 22 direct roles. Keeping the accepted-traversal branch
+  distinct preserves every parent cancellation route without hidden context.
+  No entities, clips, Scene events, bindings or runtime systems were added.
+  The complete finite graph is 69 Moves, 96 links,
+  19 routes and 22 roles.
+- Focused validation covers genuine accepted Action/Move/Motion truth, early/
+  middle/near-complete interruption, withdrawal and barrier-response input,
+  restoration interruption, same-playhead resume, repeated traversal
+  interruption, one arrival, bounded provenance, save/reload and lifecycle.
+  `validation/mid-traversal-route-withdrawal.html` is **40/40**.
+- Complete validation is **2628/2628**, zero failures across 55 assertion
+  pages; ZiloPlayer remains **295/295**. Save/reload is byte-identical at
+  **305,068 bytes**, and repeated PLAY/STOP plus restart is exact.
+- Semantic verdict: **ACCEPTED TRAVERSAL MUST COMMIT AND PAUSE BEFORE ROUTE
+  CAUSE WITHDRAWAL — EXISTING LANGUAGE SUFFICIENT.** No accepted-action,
+  cancellation, occupancy, deferred-closure, predicate, reservation,
+  rollback, transactional-movement, access-state or dynamic-constraint seam
+  was earned.
+
 ### Added — Cyclops Open-Route Cancellation Before Traversal v1
 
 - Continued from genuine separated both-ready truth, required explicit human

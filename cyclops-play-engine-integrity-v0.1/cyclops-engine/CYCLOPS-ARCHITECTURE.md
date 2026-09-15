@@ -1829,6 +1829,48 @@ state remain **NOT EARNED**. Direct-role/route source density remains recurring
 authoring pressure only. The engine does not know that the participants are
 cooperating; both simply change the same world.
 
+### Shared readiness follows reversible current world truth
+
+Separated-Side Readiness Withdrawal v1 continues through the genuine recovered
+world until Mark's probe and the trolley's relay work are both complete, while
+the shared press has not yet been operated. It introduces no stored
+`bothReady`, contribution flag or dependency evaluator.
+
+```text
+seated probe + settled far-side relay -> both-ready Move -> press available
+explicit Mark preparation             -> truth unchanged; may interrupt/resume
+explicit physical withdrawal          -> probe follows right hand
+                                       -> trolley relay remains settled
+                                       -> press path absent
+restore exact same probe               -> fixture follow restored
+                                       -> both-ready Move -> press available
+```
+
+The preparation Motion changes only authored hand rotation/brightness. It may
+be interrupted and resumed at the same playhead, but does not change the probe
+relationship or availability. The first actual reversal is the explicit
+withdrawal event: Spatial Commit releases the fixture follow, establishes the
+existing right-hand follow and Motion performs the source-backed removal.
+Restoration reuses the existing inverse and requires a separate human action.
+Nothing automatically operates the press.
+
+The trolley-side contribution is deliberately asymmetric. Its current content
+has a forward relay-calibration performance but no genuine reset cause or
+inverse Motion; fabricating `relay.unready` would create state rather than
+reuse world truth. The valid trolley response and far-side position therefore
+remain untouched while Mark withdraws and restores.
+
+This extension adds no entity or runtime owner. Five Moves, ten links, four
+routes, two roles, five Scene events and one authored unlatch clip are enough;
+the complete graph remains finite at 58 Moves, 75 links, 13 routes and 20
+roles. Current Move identity owns this bounded availability, Spatial Commit
+owns the physical relationship, Scene conducts and Motion performs.
+
+Finite reversible shared readiness is **SUFFICIENT**. World-conditioned
+availability, generalized predicates, dependency/state graphs, cooperative
+state, rollback and synchronization remain **NOT EARNED**. The denser
+source-authored role/route graph remains authoring-tool pressure only.
+
 | System | Author (Map UI) | Save | Load | Play | Stop clean | Tested |
 |---|---|---|---|---|---|---|
 | Entity position/state (all types) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ current Map-backed validation suite |

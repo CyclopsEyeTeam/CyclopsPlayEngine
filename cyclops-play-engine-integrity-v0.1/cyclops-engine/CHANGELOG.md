@@ -2,6 +2,35 @@
 
 ## Creation audit — 2026-09-14
 
+### Added — Cyclops Separated-Side Readiness Withdrawal v1
+
+- Continued from the genuinely recovered separated world and reached
+  both-ready through the real Mark-first and trolley-first sequences; no ready
+  fixture or hidden cooperative state was seeded.
+- Added one restrained 720 ms probe-unlatch Motion so withdrawal preparation
+  can be interrupted without changing physical truth. Only the following
+  explicit withdrawal releases the fixture relationship, follows Mark's right
+  hand and removes the shared-press path.
+- The exact seated probe is withdrawn and restored through existing Scene,
+  Motion and Spatial Commit ownership. The trolley remains far-side, its relay
+  response remains live, stale press requests reject, and restoration returns
+  both-ready availability without auto-operating the machine.
+- Added five Moves, ten links, four routes, two direct roles, five Scene events
+  and one clip while reusing all 64 world entries and every existing domain
+  owner. The resulting graph is 58 Moves, 75 links, 13 routes and 20 roles.
+- Five real browser runs prove both completion orders, interrupted withdrawal
+  preparation, interrupted restoration, two rapid reversal cycles and the
+  honest absence of a trolley-side inverse. The relay has no authored reset
+  cause or inverse performance, so no fake symmetry was introduced.
+- Added `src/content/seed/separatedSideReadinessWithdrawalVignette.js` and
+  `validation/separated-side-readiness-withdrawal.html`: **45/45** focused
+  checks. Complete validation is **2541/2541**, zero failures across 53
+  assertion pages; ZiloPlayer remains **295/295**.
+- Save/reload is byte-identical at **284,943 bytes** and repeated PLAY/STOP plus
+  restart removes all readiness, relationship, playhead and provenance runtime
+  truth. No predicate, dependency graph, readiness/task state, synchronization
+  or rollback seam was earned.
+
 ### Added — Cyclops Separated-Side Cooperative Recovery v1
 
 - Continued from the preserved Cooperative Access Reversal world and reached

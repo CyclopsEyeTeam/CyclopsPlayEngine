@@ -2263,32 +2263,69 @@ byte-identical at **271,996 bytes**; repeated STOP/restart clears current Move,
 positions, relationships, playheads, responses and bounded histories. The
 starting milestone is commit `5caf7f036bd2252720989443090fe3075d08e39e`,
 tagged `cyclops-cooperative-access-reversal-v1`. Separated-Side Cooperative
-Recovery remains an uncommitted working-tree creation for inspection.
+Recovery is preserved at commit `b511825cc1d0e90730553fb92ce59a13892a7e86`,
+tagged `cyclops-separated-side-cooperative-recovery-v1`, and verified on
+`origin/main`.
+
+## Cyclops Separated-Side Readiness Withdrawal v1 — current truth can cease
+
+`src/content/seed/separatedSideReadinessWithdrawalVignette.js` reaches genuine
+both-ready through the complete separated recovery sequence, before the shared
+press is operated. It never seeds a prepared state and introduces no hidden
+readiness or contribution value.
+
+Mark first performs one new restrained probe-unlatch Motion. Preparation may be
+interrupted and resumed at the exact playhead, but it changes neither the
+fixture relationship nor press availability. A later direct input performs the
+real withdrawal: the same probe releases from the fixture, follows the existing
+right-hand carrier and settles with Mark. At that point the trolley remains at
+its far-side World coordinates, its relay contribution stays intact, and the
+shared press is no longer linked from current Move truth.
+
+Stale both-ready history cannot operate the press, move the barrier or emit a
+false machine consequence. Existing restoration Motion and Spatial Commit
+return the exact same probe to the fixture; interruption remains resumable.
+Completion restores the both-ready Move and press availability, but a fresh
+human press is still required.
+
+Five browser runs cover Mark-first, trolley-first, interrupted withdrawal
+preparation, interrupted restoration, two rapid withdraw/reject/restore cycles
+and the trolley-side audit. The relay has no existing reset cause or inverse
+performance, so trolley-side reversal is honestly absent instead of being
+fabricated for symmetry.
+
+The creation adds one clip, five events/bindings, five Moves, ten links, four
+routes and two roles, for 64 world entries, 165 clips, 58 Moves, 75 links, 13
+routes and 20 roles. Focused evidence is **45/45**. Complete validation is
+**2541/2541**, zero failures across 53 pages, including ZiloPlayer **295/295**.
+Save/reload is byte-identical at **284,943 bytes**; repeated STOP/restart clears
+all relation, readiness, position, playhead and bounded provenance truth. The
+creation remains uncommitted for inspection on top of preserved commit
+`b511825cc1d0e90730553fb92ce59a13892a7e86`.
 
 ## Current creation frontier
 
-Cyclops now proves asynchronous cooperation across a physically divided world.
-Mark III changes one near-side ordinary relationship; the trolley changes one
-far-side ordinary mechanism; current finite world truth combines those results
-into availability for a separate human operation. The engine still knows
-nothing about cooperative tasks, synchronization, remote actions, zones,
-conditions or objectives.
+Cyclops now proves that asynchronous contributions can combine across a divided
+world and that one genuine contribution can later cease while the other remains
+true. Shared availability follows current finite world truth, not a memory of
+past success. The engine still knows nothing about cooperative tasks,
+synchronization, remote actions, predicates, conditions or objectives.
 
-The next concrete candidate is **Separated-Side Readiness Withdrawal v1**:
-after both local contributions are complete but before the shared press is
-operated, reverse either one real contribution. Shared operation availability
-should disappear while the other contribution remains truthful, then return
-only when the withdrawn cause is physically restored. This directly tests
-current world truth against stale cooperative history and can first be authored
-with the same finite Move, Scene, Motion, Spatial Commit and domain language.
-It is a creation candidate only, not permission to add predicates, access/task
-state or a generalized dependency system.
+The next concrete candidate is **Open-Route Cancellation Before Traversal v1**:
+reach both-ready, explicitly operate the shared press, then withdraw Mark's
+probe before the trolley uses the newly opened route. Existing access-reversal
+language should physically close the barrier and make the unused crossing
+unavailable; restoring the exact probe plus a fresh press should reopen it. The
+creation would test the lifecycle boundary between completed preparation,
+completed machine consequence and an opportunity not yet consumed. It is not
+permission to add rollback, access state, predicates or objectives.
 
 Direct-role and finite-graph editing remain recurring authoring pressure. The
 runtime language is sufficient, but the separated two-branch recipe is
-source-authored through twelve additional Moves, sixteen links, five replacement
-routes, four roles and five events. Do not promote tooling or runtime semantics
-until a creation is genuinely blocked.
+now source-authored through 58 Moves, 75 links, 13 routes and 20 roles. This is
+material authoring density, but the creation remains explicit and inspectable.
+Do not promote tooling or runtime semantics until a creation is genuinely
+blocked.
 
 ## Foundation Freeze decision
 

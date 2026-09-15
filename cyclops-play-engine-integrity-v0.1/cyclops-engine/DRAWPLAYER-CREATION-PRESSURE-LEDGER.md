@@ -528,3 +528,26 @@ pages, including ZiloPlayer **295/295**. Save/reload is byte-identical at
 **271,996 bytes**. Five real canvas/context runs prove both completion orders,
 both interruption directions, repeated participant switching, premature request
 rejection, explicit press, physical return and exact lifecycle restoration.
+
+## Cyclops Separated-Side Readiness Withdrawal v1 — shared truth is reversible
+
+| Pressure | Classification | Creation evidence | Result / decision |
+|---|---|---|---|
+| Finite reversible shared readiness | **SUFFICIENT** | Both-ready can become trolley-only and then both-ready again through one exact probe relationship | Five Moves, ten links, four routes, two roles and five events remain explicit. **NO NEW SEAM.** |
+| World-conditioned availability | **NOT EARNED** | Current completed Move identity removes the press path at real withdrawal and restores it only after real reseating | No World query, condition store or availability evaluator is required. |
+| Generalized predicates | **NOT EARNED** | One bounded contribution pair and one honest inverse are fully represented by finite links | No reusable boolean/AND expression is justified. |
+| Dependency/state graph | **NOT EARNED** | The exact source graph is dense but inspectable at 58 Moves and 75 links | Runtime dependency abstraction would hide rather than clarify this creation's concrete causality. |
+| Cooperative state abstraction | **NOT EARNED** | Mark changes a fixture relationship; trolley's relay remains ordinary held expression | The engine never stores “Mark ready”, “trolley ready” or “both ready”. |
+| Rollback semantics | **NOT EARNED** | A new direct human action physically reverses the earlier cause | Withdrawal is forward world action, not transaction undo. |
+| Synchronization | **NOT EARNED** | Contributions remain independent and restoration may happen at any later time | No clock, rendezvous or coordinator exists. |
+| Interrupted reversal | **RESOLVED AS AUTHORED PREPARATION** | Withdrawal preparation must not revoke readiness prematurely | One 720 ms unlatch clip changes only hand expression; existing Motion pause/resume preserves the same playhead until the explicit physical withdrawal. |
+| Trolley-side inverse | **HONESTLY ABSENT** | The far-side relay has a forward calibration response but no authored reset cause or inverse performance | No fake `relay.unready` event was invented for symmetry. A future creation must establish a real physical inverse first. |
+| Direct-role / route authoring | **RECURRING AUTHORING PRESSURE, NOT EARNED** | Complete graph reaches 58 Moves, 75 links, 13 routes and 20 roles | Source authoring is materially dense but remains deterministic, inspectable and byte-stable. No runtime system or general editor was promoted. |
+| Move / Motion identity | **SUFFICIENT** | Completed held arrival retains accepted meaning; a genuinely replacing live Scene Motion is still observed | The prior narrow observation fix remains green without modification. |
+
+Focused evidence is **45/45**; complete validation is **2541/2541** across 53
+pages, including ZiloPlayer **295/295**. Save/reload is byte-identical at
+**284,943 bytes**. Five browser runs prove both readiness orders, interrupted
+preparation/restoration, stale press rejection, two rapid cycles, preserved
+trolley truth and exact STOP/restart restoration. No runtime or authoring seam
+was promoted.

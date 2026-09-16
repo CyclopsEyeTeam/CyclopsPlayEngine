@@ -1,5 +1,39 @@
 # Changelog
 
+## Creation audit — 2026-09-16
+
+### Added — Cyclops Persistent World Transformation v1
+
+- Added the Broken Walkway: one ordinary three-part plank begins in storage,
+  follows Mark III's existing right-hand carrier through interruptible physical
+  transport, commits once at the gap, releases, and then remains ordinary
+  World position truth while Mark crosses, leaves, returns and crosses again.
+- Traversal is unavailable before installation, during transport and at a
+  near-complete alignment sample. The explicit release is the installation
+  boundary; no `bridgeInstalled`, repair flag, inventory, construction state or
+  generated route exists.
+- Promoted one narrow general Move-link receptor:
+  `requiresEntityPositions`. Move Network normalizes and evaluates authored
+  entity id/position/tolerance requirements from current World truth both when
+  discovering links and when accepting a request. It is not a generalized
+  predicate or condition language.
+- The creation adds seven entity instances, one Compound, ten Motion clips,
+  28 Scene bindings/events, 28 Moves, 42 links, one route and five direct
+  roles. The complete graph is 97 Moves, 138 links, 20 routes and 27 roles.
+- The installed MapData reload is byte-identical at **343,404 bytes** and
+  derives crossing availability from the exact three plank-part positions.
+  In-flight snapshots honestly remain unsupported: committed World positions
+  serialize, while current Move, Motion playhead and transient follow
+  relationship do not enter MapData.
+- Focused validation is **64/64**. Complete validation is **2692/2692**, zero
+  failures across 56 pages; ZiloPlayer remains **295/295**. Repeated STOP and
+  restart restore the authored 343,525-byte broken-world beginning exactly.
+- Semantic verdict: **PERSISTENT PHYSICAL WORLD TRANSFORMATION — CURRENT WORLD
+  TRUTH PLUS ONE NARROW SPATIAL AVAILABILITY RECEPTOR SUFFICIENT.** Generalized
+  transformation, ownership, inventory, carry, attachment, construction,
+  predicate, condition, dynamic-route, rollback, transaction and progression
+  systems remain unearned.
+
 ## Creation audit — 2026-09-15
 
 ### Added — Cyclops Mid-Traversal Route Withdrawal v1

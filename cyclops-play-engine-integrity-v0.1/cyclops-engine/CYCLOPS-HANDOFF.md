@@ -2399,23 +2399,57 @@ transactional movement, explicit access state and generalized dynamic world
 constraints remain **NOT EARNED**. Direct-role and finite-graph source density
 remains recurring authoring pressure only.
 
+## Cyclops Persistent World Transformation v1 — the Broken Walkway
+
+`src/content/seed/persistentWorldTransformationVignette.js` derives from the
+canonical Mid-Traversal milestone. It adds one genuine three-part plank at a
+storage position and a short broken walkway. Mark III approaches, establishes
+the existing right-hand translation-follow relationship, carries and aligns
+the same entities, then crosses an explicit release boundary that performs the
+single final Spatial Commit and ends the relationship.
+
+The important new general seam is intentionally smaller than a world-condition
+system. Move links may optionally carry `requiresEntityPositions`; Move
+Network alone reads those requirements from current World positions during
+discovery and request-time revalidation. Five creation-local links require all
+three plank parts at storage or installed coordinates. A nearly aligned plank
+cannot authorize traversal, and an earlier successful installation event
+cannot keep the route open after the physical plank is displaced.
+
+The transformed MapData reloads byte-identically at **343,404 bytes**. The
+plank remains installed, there is no duplicate at storage, crossing is derived
+again from current positions, and no installation Motion or follow relation
+returns. The existing format does not save live Move/Motion/relationship state
+during manipulation; it honestly saves only the committed World sample. No
+live-save seam was added. STOP/restart restores the authored 343,525-byte
+broken walkway exactly.
+
+Authored delta: seven entity instances, one Compound, ten clips, 28 Scene
+bindings/events, 28 Moves, 42 links, one route and five roles. The final graph
+is 97 Moves, 138 links, 20 routes and 27 roles. Focused validation is **64/64**;
+complete validation is **2692/2692** across 56 pages; ZiloPlayer is **295/295**.
+The work is deliberately uncommitted for inspection on top of
+`c5372622f2650f6a15bd5570c54cd0a130f0dab5`.
+
+Semantic verdict: **PERSISTENT PHYSICAL WORLD TRANSFORMATION — CURRENT WORLD
+TRUTH PLUS ONE NARROW SPATIAL AVAILABILITY RECEPTOR SUFFICIENT.** No persistent
+transformation, ownership, inventory, generalized carry, attachment,
+construction, generalized predicate/condition, dynamic-route, rollback,
+transaction or progression-flag system was earned.
+
 ## Current creation frontier
 
-Cyclops now distinguishes unused availability, accepted in-progress physical
-work and accepted arrival without a new state owner. A stale unaccepted
-interaction always revalidates. Accepted translation remains authoritative
-until a linked interruption commits and pauses it. Removing the cause is then
-new forward world work; restoration supplies readiness, not replayed press
-authority.
+Cyclops can now make a real object leave storage, move through an interruptible
+carrier relationship, commit into a useful world configuration, survive
+leave/return and save/reload, and determine later availability from current
+physical truth rather than historical completion.
 
-The next smallest experiment should be **Multi-Participant Route Occupancy
-Observation v1** only if a concrete creation needs a second ordinary traveller
-to enter or wait at the same physical opening. That would determine whether
-finite authored sequencing remains enough once two independently accepted
-journeys compete for the visible barrier volume. It is not permission to build
-collision, reservations, queues, navigation or a generalized occupancy
-system. Create the concrete two-traveller situation first and preserve the
-current no-overlap authored boundary until it actually fails.
+A next creation may attempt **Broken Walkway Removal and Reuse v1** if there is
+real value in giving the installed plank another physical purpose. That would
+test the inverse path using the same current-position receptor and existing
+relationship language. It is not permission for rollback, construction,
+inventory, generalized conditions or a transformation system; the concrete
+inverse creation must fail first before any further seam is discussed.
 
 ## Foundation Freeze decision
 

@@ -82,6 +82,10 @@ import './drawplayerAlignmentContent.js?v=two-hand-alignment-v1-1';
 // Explicit seating/operation remain Scene composition; these definitions add
 // no installation, requirement, capability, socket or power behaviour.
 import './installedBeamMachineContent.js?v=installed-beam-machine-v1-1';
+// Ordinary plank/platform geometry for Persistent World Transformation v1.
+// These definitions provide appearance and inspectable role tags only; the
+// transformation remains World position + Scene/Motion/Spatial composition.
+import './brokenWalkwayContent.js?v=persistent-world-transformation-v1-1';
 // Side-effect import: registers Cyclops Audio's authored definitions. Map
 // needs the same registry data as runtime so an Audio Source Inspector
 // dropdown is discovered from real content, never a hand-written UI list.

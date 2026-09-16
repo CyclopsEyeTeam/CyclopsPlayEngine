@@ -45,7 +45,7 @@ import { normalizeManaicDefinition } from '../manaic/ManaicDefinition.js?v=propa
 import { normalizeEyePerformanceDefinition } from '../eye/EyePerformanceDefinition.js?v=eye-semantic-v0-2';
 import { setAuthoredCompoundDefinitions } from './CompoundRegistry.js?v=production-authoring-1';
 import { setAuthoredMotionClips } from '../motion/MotionClipRegistry.js?v=production-authoring-1';
-import { normalizeMoveNetworkDefinition } from '../move-network/MoveNetworkDefinition.js?v=direct-control-workshop-v1-1';
+import { normalizeMoveNetworkDefinition } from '../move-network/MoveNetworkDefinition.js?v=persistent-world-transformation-v1-2';
 
 export const MAP_FORMAT_VERSION = 1;
 

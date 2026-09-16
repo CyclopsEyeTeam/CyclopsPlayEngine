@@ -55,11 +55,33 @@ function normalizeLink(link, moveIds) {
         const value = link.phaseCompatibility?.[phase];
         if (MOVE_COMPATIBILITIES.includes(value)) phaseCompatibility[phase] = value;
     }
+    // Persistent World Transformation v1 earned one deliberately narrow
+    // availability receptor: a link may require ordinary entities to occupy
+    // authored World positions. This is not a predicate language. It has one
+    // meaning, reads only World truth, and deliberately knows nothing about
+    // history, flags, routes, collision, ownership or progression.
+    const requiresEntityPositions = (link.requiresEntityPositions ?? [])
+        .map((requirement) => {
+            const entityId = typeof requirement?.entityId === 'string'
+                ? requirement.entityId.trim()
+                : '';
+            const x = Number(requirement?.position?.x);
+            const y = Number(requirement?.position?.y);
+            const tolerance = Number(requirement?.tolerance);
+            if (!entityId || !Number.isFinite(x) || !Number.isFinite(y)) return null;
+            return {
+                entityId,
+                position: { x, y },
+                tolerance: Number.isFinite(tolerance) ? Math.max(0, tolerance) : 0.5,
+            };
+        })
+        .filter(Boolean);
     return {
         from,
         to,
         compatibility: compatibility(link.compatibility),
         ...(Object.keys(phaseCompatibility).length > 0 ? { phaseCompatibility } : {}),
+        ...(requiresEntityPositions.length > 0 ? { requiresEntityPositions } : {}),
     };
 }
 

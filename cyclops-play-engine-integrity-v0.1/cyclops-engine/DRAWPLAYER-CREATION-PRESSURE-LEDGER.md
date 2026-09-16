@@ -600,3 +600,27 @@ input during cause reversal, restoration interruption, second traversal
 interruption, singular arrival and exact STOP/restart are green. Semantic
 verdict: **ACCEPTED TRAVERSAL MUST COMMIT AND PAUSE BEFORE ROUTE CAUSE
 WITHDRAWAL — EXISTING LANGUAGE SUFFICIENT.**
+
+## Cyclops Persistent World Transformation v1 — current physical truth persists
+
+| Pressure | Classification | Creation evidence | Result / decision |
+|---|---|---|---|
+| Persistent world transformation system | **NOT EARNED** | The same three plank entities change committed World position and later remain usable | World already owns the transformed truth. |
+| Current-position availability | **EARNED, NARROW** | Storage/work and installed/crossing cannot be derived from Move history after save/reload | Optional `requiresEntityPositions` on a finite link; Move Network evaluates current World positions during discovery and request. |
+| World-state predicates / generalized conditions | **NOT EARNED** | The creation needs only exact entity id/position/tolerance checks | No component queries, booleans, callbacks or predicate composition. |
+| Object ownership / inventory | **NOT EARNED** | The plank never leaves World and one existing follow relation names its temporary carrier | No bag, holder, ownership or possession truth. |
+| Generalized carry / attachment hierarchy | **NOT EARNED** | Right-hand translation-follow plus Spatial Commit carries all three ordinary parts coherently | No rotation inheritance, sockets, grips or transform hierarchy. |
+| Construction / building | **NOT EARNED** | Installation is one explicit physical commit/release boundary | No recipe, blueprint, build state or installed-component identity. |
+| Dynamic route generation | **NOT EARNED** | One finite authored route becomes available from current plank coordinates | No route is created or destroyed at runtime. |
+| Rollback / transaction | **NOT EARNED** | Installation is forward physical work; STOP discards the Play world by existing lifecycle law | No undo log, abort protocol or transactional position. |
+| Explicit progression flag | **NOT EARNED** | `bridgeInstalled`/`walkwayRepaired` do not exist | Historical installation is provenance only. |
+| Live runtime save | **HONESTLY ABSENT** | Mid-install serialization has committed positions but no current Move, playhead or follow relation | Do not claim resume-across-reload; no live-save format was earned. |
+| Reversibility | **EXPRESSIBLE, NOT AUTHORED IN V1** | Physically displacing/restoring the plank immediately removes/restores crossing and stale cached input revalidates | A real removal/reuse creation may author the inverse later; no rollback system. |
+| Source graph density | **RECURRING AUTHORING PRESSURE, NOT EARNED** | 28 Moves, 42 links, one route and five roles are explicit | Dense but inspectable finite data remains sufficient. |
+
+Focused evidence is **64/64**; complete validation is **2692/2692** across 56
+pages, including ZiloPlayer **295/295**. The installed map reloads
+byte-identically at **343,404 bytes**; STOP/restart restores the authored
+343,525-byte beginning exactly. Verdict: **PERSISTENT PHYSICAL WORLD
+TRANSFORMATION — CURRENT WORLD TRUTH PLUS ONE NARROW SPATIAL AVAILABILITY
+RECEPTOR SUFFICIENT.**

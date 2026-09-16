@@ -12,7 +12,7 @@
 // Cyclops Engine's existing modules.
 
 import { TILE_SIZE } from '../world/World.js';
-import '../content/entities.js?v=calibrated-sample-return-v1-1';
+import '../content/entities.js?v=persistent-world-transformation-v1-1';
 // Mark I contributes ordinary placeable content definitions only. The
 // finished character, Motion clips and Scene stay in authored MapData.
 import '../content/drawplayerMarkI.js?v=drawplayer-mark-i-1';
@@ -27,13 +27,13 @@ import '../content/surfaceSeed.js?v=surface-response-v0-1';
 // default/loaded map until a saved map actually names `sceneId:
 // "living-scene-01"` (see World.js/MapSerializer.js).
 import '../content/sceneSeed.js?v=surface-response-v0-1';
-import { serializeWorld, buildWorldFromMapData } from '../content/MapSerializer.js?v=direct-control-workshop-v1-1';
+import { serializeWorld, buildWorldFromMapData } from '../content/MapSerializer.js?v=persistent-world-transformation-v1-2';
 import { getDefaultMapData } from './defaultMap.js';
 import { saveToLocalStorage, loadFromLocalStorage, downloadJson, readUploadedJson } from './MapStorage.js';
 import { CommandHistory } from './CommandHistory.js';
 import { MoveEntityCommand, MoveCompoundCommand, SetEntityStateCommand, SetSurfacePropertyCommand, SetComponentPropertyCommand, CreateAuthoredCompoundCommand } from './commands.js?v=move-network-v1-1';
 import { EditorInput } from './EditorInput.js?v=production-authoring-1';
-import { PlayMode } from './PlayMode.js?v=cooperative-consequence-use-v1-1';
+import { PlayMode } from './PlayMode.js?v=persistent-world-transformation-v1-3';
 import { Palette } from './ui/Palette.js?v=production-authoring-1';
 import { Inspector } from './ui/Inspector.js?v=influence-v0-1';
 import { ScenePanel } from './ui/ScenePanel.js?v=workshop-hoist-v1-1';

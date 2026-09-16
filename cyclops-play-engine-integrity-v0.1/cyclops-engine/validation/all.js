@@ -28,6 +28,7 @@ const suites = [
     'separated-side-readiness-withdrawal.html',
     'open-route-cancellation.html',
     'mid-traversal-route-withdrawal.html',
+    'persistent-world-transformation.html',
     'cargo-handoff-v1.html',
     'workshop-hoist-v1.html',
     'workshop-process-v1.html',

@@ -1975,6 +1975,49 @@ state and generalized dynamic constraints remain **NOT EARNED**. The exact
 semantic verdict is: **ACCEPTED TRAVERSAL MUST COMMIT AND PAUSE BEFORE ROUTE
 CAUSE WITHDRAWAL — EXISTING LANGUAGE SUFFICIENT.**
 
+### Persistent physical world transformation follows current World truth
+
+The Broken Walkway v1 introduces one ordinary three-part plank, two platform
+surfaces, one gap and one remote marker. Mark III uses the existing transient
+translation-follow relationship to carry the real plank. Motion owns the
+performance, Spatial Commit owns the only changes to entity and Compound
+positions, and explicit release ends the relationship. The same entity ids
+remain in World throughout; there is no fake animated plank or hidden logical
+bridge.
+
+Move Network now accepts one optional, deliberately narrow link field:
+`requiresEntityPositions`. Each entry contains an entity id, an authored
+position and a tolerance. Normalization keeps the data portable; Move Network
+reads the current World entity positions during discovery and again at request
+acceptance. Missing or displaced entities make the link unavailable with a
+specific reason. This does not evaluate arbitrary components, history, boolean
+expressions or script callbacks and is not a generalized predicate language.
+
+For this creation, five links require all three plank parts at either storage
+or installed coordinates. Therefore current physical truth—not historical
+installation—authorizes work or traversal. A cached crossing interaction
+discovered while installed rejects after deliberate physical withdrawal, and
+availability returns when the same physical coordinates return. Historical
+Scene/Spatial provenance remains history; it never becomes route authority.
+
+The installation boundary is explicit: near-complete alignment may commit an
+almost-installed position and still cannot expose crossing. Seating is held
+Presentation. The following release commits the carrier/followers once and
+ends the relationship. The installed World serializes and reloads
+byte-identically; no installation Motion or relationship reappears. Current
+MapData has no live-session format, so an in-flight snapshot retains committed
+World coordinates but intentionally omits Move identity, Motion playheads and
+translation-follow relationships.
+
+The graph grows by 28 Moves, 42 links, one route and five roles to 97 Moves,
+138 links, 20 routes and 27 roles. Content adds seven entity instances, one
+Compound, ten clips and 28 Scene bindings. Runtime behavior changes only in
+Move link normalization and Move Network's current-position availability
+check. Focused evidence is **64/64**; complete evidence is **2692/2692** across
+56 pages, including ZiloPlayer **295/295**. Verdict: **PERSISTENT PHYSICAL
+WORLD TRANSFORMATION — CURRENT WORLD TRUTH PLUS ONE NARROW SPATIAL AVAILABILITY
+RECEPTOR SUFFICIENT.**
+
 | System | Author (Map UI) | Save | Load | Play | Stop clean | Tested |
 |---|---|---|---|---|---|---|
 | Entity position/state (all types) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ current Map-backed validation suite |

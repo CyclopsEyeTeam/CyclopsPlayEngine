@@ -9,7 +9,7 @@ import { clipDuration } from '../motion/MotionClip.js';
 import {
     normalizeMoveNetworkDefinition,
     compatibilityForPhase,
-} from './MoveNetworkDefinition.js?v=direct-control-workshop-v1-1';
+} from './MoveNetworkDefinition.js?v=persistent-world-transformation-v1-2';
 
 const HISTORY_LIMIT = 24;
 
@@ -38,6 +38,21 @@ export class MoveNetworkSystem {
 
     getLink(fromMoveId, toMoveId) {
         return this.definition?.links.find((link) => link.from === fromMoveId && link.to === toMoveId) ?? null;
+    }
+
+    _spatialAvailability(link) {
+        for (const requirement of link?.requiresEntityPositions ?? []) {
+            const entity = this.world?.getEntity(requirement.entityId);
+            if (!entity) {
+                return { ok: false, reason: `required-entity-missing:${requirement.entityId}` };
+            }
+            const dx = entity.position.x - requirement.position.x;
+            const dy = entity.position.y - requirement.position.y;
+            if (Math.hypot(dx, dy) > requirement.tolerance) {
+                return { ok: false, reason: `required-entity-not-at-position:${requirement.entityId}` };
+            }
+        }
+        return { ok: true, reason: null };
     }
 
     _activeMotionFor(move) {
@@ -118,13 +133,16 @@ export class MoveNetworkSystem {
             .map((link) => {
                 const move = this.getMove(link.to);
                 const quality = compatibilityForPhase(link, this.currentPhase);
+                const spatial = this._spatialAvailability(link);
                 return {
                     move,
                     link,
                     quality,
                     phase: this.currentPhase,
-                    available: !!move && quality !== 'invalid',
-                    reason: quality === 'invalid' ? `invalid-during-${this.currentPhase}` : null,
+                    available: !!move && quality !== 'invalid' && spatial.ok,
+                    reason: quality === 'invalid'
+                        ? `invalid-during-${this.currentPhase}`
+                        : spatial.reason,
                 };
             });
     }
@@ -144,6 +162,10 @@ export class MoveNetworkSystem {
             quality = compatibilityForPhase(link, fromPhase);
             if (quality === 'invalid') {
                 return this._reject(moveId, `invalid-during-${fromPhase}`, cause, { fromMoveId, fromPhase, quality });
+            }
+            const spatial = this._spatialAvailability(link);
+            if (!spatial.ok) {
+                return this._reject(moveId, spatial.reason, cause, { fromMoveId, fromPhase, quality });
             }
         } else if (!allowInitial || moveId !== this.definition.initialMoveId) {
             return this._reject(moveId, 'not-initial-move', cause, { fromMoveId, fromPhase });

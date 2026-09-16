@@ -39,8 +39,8 @@ import { InputSystem } from '../input/InputSystem.js?v=direct-interaction-v2-1';
 import { ContextMenu } from '../ui/ContextMenu.js?v=direct-interaction-v2-1';
 import { Toast } from '../ui/Toast.js';
 import { InventoryPanel } from '../ui/InventoryPanel.js';
-import { serializeWorld, buildWorldFromMapData } from '../content/MapSerializer.js?v=persistent-world-transformation-v1-2';
-import { MoveNetworkSystem } from '../move-network/MoveNetworkSystem.js?v=persistent-world-transformation-v1-2';
+import { serializeWorld, buildWorldFromMapData } from '../content/MapSerializer.js?v=broken-walkway-removal-reuse-v1-1';
+import { MoveNetworkSystem } from '../move-network/MoveNetworkSystem.js?v=broken-walkway-removal-reuse-v1-1';
 import { MoveInteractionAdapter } from '../move-network/MoveInteractionAdapter.js?v=direct-interaction-v2-1';
 
 export class PlayMode {

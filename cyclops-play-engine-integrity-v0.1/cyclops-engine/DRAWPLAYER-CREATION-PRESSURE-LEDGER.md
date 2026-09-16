@@ -624,3 +624,30 @@ byte-identically at **343,404 bytes**; STOP/restart restores the authored
 343,525-byte beginning exactly. Verdict: **PERSISTENT PHYSICAL WORLD
 TRANSFORMATION — CURRENT WORLD TRUTH PLUS ONE NARROW SPATIAL AVAILABILITY
 RECEPTOR SUFFICIENT.**
+
+## Broken Walkway Removal & Reuse v1 — one ordinary thing, two physical functions
+
+| Pressure | Classification | Creation evidence | Result / decision |
+|---|---|---|---|
+| Same-object multi-function use | **EXISTING LANGUAGE SUFFICIENT** | The exact same three plank entity ids serve first as the installed walkway, then as a raised trolley service-access bed, then as the restored walkway | Function is contextual and derived from current World arrangement; it is not an intrinsic capability or saved role. |
+| Position-based configuration | **SUFFICIENT FOR THIS CREATION** | The existing narrow `requiresEntityPositions` receptor distinguishes walkway, transit and service arrangements using explicit current coordinates | No spatial-configuration abstraction or generalized predicate language was earned. |
+| Authoritative orientation | **REAL PRESSURE, NOT EARNED** | World and serialization own position but no entity rotation; Spatial Commit transfers translation only, while Presentation rotation is transient expression | V1 uses an honest horizontal raised access bed. A materially useful inclined-ramp creation must prove the need before orientation is promoted. |
+| Reusable-object / capability semantics | **NOT EARNED** | Neither use belongs to the plank independent of arrangement and consumer | No capability, item-class or reusable-object runtime was added. |
+| Dynamic roles / contextual role system | **NOT EARNED** | Finite direct roles point to explicit Moves; current coordinates decide which links are available | No role mutation or role owner exists. |
+| Generalized predicates / conditions | **NOT EARNED** | Two three-coordinate requirement sets express all legitimate availability | No boolean expression, callback or component query language. |
+| Construction / installed-component state | **NOT EARNED** | Explicit Spatial Commits and follow release establish each ordinary physical arrangement | No recipe, socket, installation flag or build state. |
+| Inventory / ownership | **NOT EARNED** | The plank remains ordinary World entities throughout; translation-follow names only a transient carrier relationship | No possession, inventory, holder or ownership truth. |
+| Generalized carry / attachment | **NOT EARNED** | Existing right-hand translation-follow plus explicit child commits carries the three parts | No hierarchy, grip, socket, rotation inheritance or attachment system. |
+| Dynamic route generation | **NOT EARNED** | One additional finite route contains both use and reversal branches | Links are authored, not generated from geometry. |
+| Rollback / transaction | **NOT EARNED** | Removal and restoration are new forward physical work with explicit commit boundaries | No undo, abort or transaction runtime. |
+| Occupancy / collision | **NOT EARNED** | The trolley uses the service arrangement only after the plank is released and stable | No concurrent conflict requires occupancy or collision semantics. |
+| Live runtime save | **HONESTLY ABSENT** | In-transit reload preserves committed World positions but not follow relationship, current Move or Motion playhead | No live-session snapshot format was earned. |
+| Source graph density | **RECURRING AUTHORING PRESSURE, NOT EARNED** | Complete graph reaches 127 Moves, 186 links, 21 routes and 31 roles | Thirty Moves and 48 links keep every physical boundary explicit and inspectable; no graph abstraction was promoted. |
+| Runtime architecture | **NO NEW SEAM EARNED** | World, Move Network, Interaction, Scene, Motion, Spatial Commit, Presentation and existing domain systems express removal, transit, reuse and reversal | Two ordinary place entities and authored content are the only production additions. |
+
+Focused evidence is **74/74**; complete validation is **2766/2766** across 57
+pages, including ZiloPlayer **295/295**. Four committed arrangements reload
+byte-identically: walkway installed, plank in transit, service access installed
+and walkway restored. Repeated PLAY/STOP returns exactly to the authored stored
+plank. Semantic verdict: **CONTEXTUAL PHYSICAL FUNCTION — EXISTING WORLD TRUTH
+SUFFICIENT.**

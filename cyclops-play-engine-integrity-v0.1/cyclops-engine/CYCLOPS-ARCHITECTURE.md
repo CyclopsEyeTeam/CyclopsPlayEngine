@@ -2018,6 +2018,43 @@ check. Focused evidence is **64/64**; complete evidence is **2692/2692** across
 WORLD TRANSFORMATION — CURRENT WORLD TRUTH PLUS ONE NARROW SPATIAL AVAILABILITY
 RECEPTOR SUFFICIENT.**
 
+### Contextual physical function remains current World truth
+
+Broken Walkway Removal & Reuse v1 reuses the exact three plank entity ids and
+the existing inspection trolley. The plank moves through four meaningful
+committed states: storage, installed walkway, in transit and raised service
+access. A final inverse path restores the original walkway. At no point does
+the plank acquire a mode, capability, role or historical installed state.
+
+The existing `requiresEntityPositions` field is sufficient when the same ids
+participate in multiple mutually exclusive uses. Walkway links require the
+three original coordinates. Service-access links require a different explicit
+three-part arrangement. Move Network reads only the current World sample and
+rechecks it at request time, so cached walkway and service interactions both
+reject after their respective configuration is physically withdrawn.
+
+Motion continues to own every lift, carry, alignment and trolley ascent.
+Spatial Commit owns every transition from presented translation to World
+position and every translation-follow release. Scene conducts the authored
+causes. The Move Network owns finite availability. Save/load stores committed
+entity/Compound positions and intentionally omits live carrier relationships,
+Move identity and Motion playheads. Consequently a saved in-transit plank
+reloads honestly with neither contextual function and no phantom carrier.
+
+The completed creation adds two ordinary environment entities, 16 Motion
+clips, 30 Scene bindings, 30 Moves, 48 links, one route and four direct roles.
+The final graph is 127 Moves, 186 links, 21 routes and 31 roles. It adds zero
+runtime systems. Focused evidence is **74/74**; complete evidence is
+**2766/2766** across 57 pages, including ZiloPlayer **295/295**.
+
+The engine has no authoritative committed orientation: Presentation rotation
+is expression, while World/MapData/Spatial Commit currently own translation.
+The production second use is therefore an honest horizontal raised access bed,
+not a visually rotated object whose orientation disappears on reload. A true
+inclined-ramp creation may pressure a narrow orientation receptor later; that
+capability is not promoted here. Verdict: **CONTEXTUAL PHYSICAL FUNCTION —
+EXISTING WORLD TRUTH SUFFICIENT.**
+
 | System | Author (Map UI) | Save | Load | Play | Stop clean | Tested |
 |---|---|---|---|---|---|---|
 | Entity position/state (all types) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ current Map-backed validation suite |

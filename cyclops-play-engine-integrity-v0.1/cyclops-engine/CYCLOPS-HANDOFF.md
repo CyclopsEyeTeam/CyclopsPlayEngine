@@ -2428,8 +2428,9 @@ Authored delta: seven entity instances, one Compound, ten clips, 28 Scene
 bindings/events, 28 Moves, 42 links, one route and five roles. The final graph
 is 97 Moves, 138 links, 20 routes and 27 roles. Focused validation is **64/64**;
 complete validation is **2692/2692** across 56 pages; ZiloPlayer is **295/295**.
-The work is deliberately uncommitted for inspection on top of
-`c5372622f2650f6a15bd5570c54cd0a130f0dab5`.
+This parent creation is preserved at
+`06a6ed6ea0288d0c29cfa2e7569ddb2c385a7c24`, tagged
+`cyclops-persistent-world-transformation-v1`.
 
 Semantic verdict: **PERSISTENT PHYSICAL WORLD TRANSFORMATION — CURRENT WORLD
 TRUTH PLUS ONE NARROW SPATIAL AVAILABILITY RECEPTOR SUFFICIENT.** No persistent
@@ -2437,19 +2438,74 @@ transformation, ownership, inventory, generalized carry, attachment,
 construction, generalized predicate/condition, dynamic-route, rollback,
 transaction or progression-flag system was earned.
 
+## Broken Walkway Removal & Reuse v1 — contextual physical function
+
+`src/content/seed/brokenWalkwayRemovalReuseVignette.js` derives directly from
+the preserved Persistent World Transformation milestone. It first performs
+that creation honestly: the stored plank is acquired, carried, aligned,
+released as the walkway, crossed, left, revisited and crossed home.
+
+Mark then establishes the existing right-hand translation follow on the exact
+same three plank entities. Removal has an explicit commit boundary. Before a
+commit, World still satisfies the walkway coordinates even while Presentation
+shows the lift; interruption or final removal commits the real partial/final
+position and crossing disappears immediately. A cached crossing interaction
+revalidates and rejects after displacement.
+
+The plank is carried to a separate service bay. During transport neither the
+walkway nor second-use links are available. The second arrangement places the
+same body and supports as a horizontal raised service-access bed. Only after
+the final Mark/support Spatial Commits and translation-follow release do all
+three explicit service coordinates match. The existing inspection trolley can
+then ascend, interrupt/resume from a real playhead, commit at the raised
+platform and perform visible service work. This is a different consumer and
+use, not another Mark gap crossing.
+
+The inverse is fully authored. Mark reacquires the service configuration,
+removes it, carries it home, restores the support arrangement and releases it
+at the original walkway coordinates. Service access disappears and walkway
+traversal returns. A cached service interaction also rejects after removal.
+History records what happened; only current World coordinates authorize use.
+
+Byte-identical save/reload is proven for walkway installed, plank in transit,
+service access installed and returned walkway. The in-transit reload contains
+committed positions but no relationship, Move or playhead, matching the
+existing honest live-save boundary. STOP/restart returns to the authored stored
+plank with neither installed use, and repeated PLAY/STOP remains exact.
+
+Authored delta: two ordinary place entities, zero Compounds, 16 clips, 30
+Scene bindings/events, 30 Moves, 48 links, one route and four roles. The final
+graph is 127 Moves, 186 links, 21 routes and 31 roles. Runtime delta: zero
+systems. Focused validation is **74/74**; complete validation is **2766/2766**
+across 57 pages; ZiloPlayer remains **295/295**. The work is deliberately
+uncommitted on top of `06a6ed6ea0288d0c29cfa2e7569ddb2c385a7c24`.
+
+The same position receptor remains sufficient. Repeated three-coordinate sets
+are verbose but still explicit and inspectable; no spatial-configuration or
+predicate abstraction is earned. A true inclined ramp would need committed
+orientation, which the current World/serialization/Spatial Commit contract
+does not own. This creation deliberately uses a horizontal raised access bed
+and records authoritative orientation as future creation pressure rather than
+faking persistent rotation through Presentation.
+
+Semantic verdict: **CONTEXTUAL PHYSICAL FUNCTION — EXISTING WORLD TRUTH
+SUFFICIENT.** Reusable-object, capability, role, predicate, construction,
+inventory, ownership, generalized carry/attachment, configuration,
+dynamic-route, rollback, transaction and occupancy systems remain unearned.
+
 ## Current creation frontier
 
-Cyclops can now make a real object leave storage, move through an interruptible
-carrier relationship, commit into a useful world configuration, survive
-leave/return and save/reload, and determine later availability from current
-physical truth rather than historical completion.
+Cyclops can now make one ordinary object leave storage, serve one physical
+function, lose that function, travel without intrinsic utility, serve a
+different participant in a different configuration, and return to its first
+function. Save/reload derives every use again from current physical truth.
 
-A next creation may attempt **Broken Walkway Removal and Reuse v1** if there is
-real value in giving the installed plank another physical purpose. That would
-test the inverse path using the same current-position receptor and existing
-relationship language. It is not permission for rollback, construction,
-inventory, generalized conditions or a transformation system; the concrete
-inverse creation must fail first before any further seam is discussed.
+If production value justifies it, the strongest next creation is a **True
+Inclined Service Ramp pressure test**. It must require orientation materially,
+not merely look nicer when rotated, and must first prove that current authored
+geometry/position composition cannot express the use honestly. This is not
+advance permission for a full transform hierarchy, generalized configuration
+language, collision, attachment, sockets or predicates.
 
 ## Foundation Freeze decision
 

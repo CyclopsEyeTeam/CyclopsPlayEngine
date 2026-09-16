@@ -2,6 +2,46 @@
 
 ## Creation audit — 2026-09-16
 
+### Added — Broken Walkway Removal & Reuse v1
+
+- Extended the source-backed Broken Walkway from the preserved
+  `cyclops-persistent-world-transformation-v1` milestone. Mark installs and
+  uses the original walkway, then physically removes the exact same three
+  plank entities, carries them through a genuine null-function interval and
+  installs them as a raised service-access bed for the existing inspection
+  trolley.
+- The two uses are mutually exclusive and are derived only from current World
+  positions. Walkway coordinates expose Mark traversal; the different
+  three-part service configuration exposes trolley ascent and raised service
+  work. No plank mode, role mutation, installed flag, inventory conversion,
+  object capability or historical completion authority exists.
+- Full reversibility is proven: after trolley service, Mark reacquires and
+  removes the same plank, returns it to the original three-part walkway
+  configuration, releases it, and immediately recovers only the walkway
+  function. Cached interactions for both uses revalidate and reject after
+  their physical cause is withdrawn.
+- Added two ordinary service-place surfaces, 16 authored Motion clips, 30
+  Scene bindings/events, 30 finite Moves, 48 links, one route and four direct
+  roles. The complete graph is now 127 Moves, 186 links, 21 routes and 31
+  roles. Runtime systems added: **zero**.
+- Byte-identical save/reload is proven for walkway installed, plank in
+  transit, service access installed and returned walkway. In-transit saves
+  retain committed positions while honestly omitting the transient carrier,
+  current Move and Motion playhead. STOP/restart restores the authored stored
+  plank with neither contextual use present.
+- A truly inclined ramp would require authoritative committed orientation;
+  current World/serialization/Spatial Commit own translation only. The
+  production creation therefore uses an honest horizontal raised access bed
+  and records orientation as pressure rather than faking it with held
+  Presentation rotation or promoting a speculative transform framework.
+- Focused validation is **74/74**. Complete validation is **2766/2766**, zero
+  failures across 57 pages; ZiloPlayer remains **295/295**.
+- Semantic verdict: **CONTEXTUAL PHYSICAL FUNCTION — EXISTING WORLD TRUTH
+  SUFFICIENT.** Reusable-object, capability, dynamic-role, generalized
+  predicate, construction, inventory, ownership, carry, attachment,
+  configuration, dynamic-route, rollback, transaction and occupancy systems
+  remain unearned.
+
 ### Added — Cyclops Persistent World Transformation v1
 
 - Added the Broken Walkway: one ordinary three-part plank begins in storage,

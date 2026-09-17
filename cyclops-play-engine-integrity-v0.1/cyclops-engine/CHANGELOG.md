@@ -2,6 +2,41 @@
 
 ## Creation audit — 2026-09-16
 
+### Added — True Inclined Service Ramp / Authoritative Orientation Pressure v1
+
+- Evolved the same three ordinary plank entities into a genuine 30.26° service
+  incline. The near support remains at `(900,345)`, the far support rises to
+  `(1020,275)`, and the body keeps its existing centre at `(960,310)` while
+  Motion visibly rotates all three parts.
+- Promoted the smallest truthful World seam: every Entity now has one planar
+  `orientation` angle in radians beside position. Presentation combines that
+  World angle with relative Motion; it does not own the physical result.
+  Non-zero angles serialize, reload and render directly. Legacy zero-angle
+  content retains its previous serialized shape.
+- Spatial Commit gained one opt-in `commit-motion-spatial` operation. It
+  samples and rebases one Motion slot's translation and rotation at the same
+  explicit boundary, commits both to disposable World truth, records bounded
+  before/after provenance and leaves all translation-only callers unchanged.
+- Move links gained one finite sibling to `requiresEntityPositions`:
+  `requiresEntityOrientations`. Current World angles are compared modulo one
+  turn with an authored tolerance during both discovery and request. Correct
+  coordinates with a wrong angle reject; a cached valid action also rejects
+  after one angle changes.
+- Walkway traversal now requires the same three parts to be horizontal. Trolley
+  ascent requires the three inclined positions and three inclined angles.
+  Function still emerges from current configuration; no plank mode, role,
+  capability, Transform, hierarchy, rigid body, predicate, physics or collision
+  owner exists.
+- The full stored → walkway → transit → partial rotation → inclined ramp →
+  trolley service → transit → restored walkway cycle is interruption-safe.
+  Each of five saved configurations reloads byte-identically to itself, and
+  STOP/restart restores the canonical beginning exactly.
+- Authoring delta over the parent creation: zero entities, zero Compounds, four
+  Motion clips, zero Scene bindings/events, zero Moves, zero links, zero routes
+  and zero roles. Runtime systems added: **zero**.
+- Focused validation is **80/80**. Complete validation is **2846/2846**, zero
+  failures across 58 pages; ZiloPlayer remains **295/295**.
+
 ### Added — Broken Walkway Removal & Reuse v1
 
 - Extended the source-backed Broken Walkway from the preserved

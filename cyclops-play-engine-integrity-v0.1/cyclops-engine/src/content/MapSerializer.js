@@ -13,7 +13,7 @@
 // src/map/PlayMode.js) — never as a permanent "shape" content lives in.
 //
 // What gets saved is AUTHORED TRUTH ONLY: tile kinds, and each entity's
-// definition/id/position/initialState/params. Nothing here ever serializes
+// definition/id/position/orientation/initialState/params. Nothing here ever serializes
 // runtime garbage — no ActionInstances, no hover/selection, no in-flight
 // presentation responses, no scheduled timers. Those don't exist on World
 // itself (World only carries a `_timers` list, deliberately left out of
@@ -45,7 +45,7 @@ import { normalizeManaicDefinition } from '../manaic/ManaicDefinition.js?v=propa
 import { normalizeEyePerformanceDefinition } from '../eye/EyePerformanceDefinition.js?v=eye-semantic-v0-2';
 import { setAuthoredCompoundDefinitions } from './CompoundRegistry.js?v=production-authoring-1';
 import { setAuthoredMotionClips } from '../motion/MotionClipRegistry.js?v=production-authoring-1';
-import { normalizeMoveNetworkDefinition } from '../move-network/MoveNetworkDefinition.js?v=persistent-world-transformation-v1-2';
+import { normalizeMoveNetworkDefinition } from '../move-network/MoveNetworkDefinition.js?v=true-inclined-service-ramp-v1-1';
 
 export const MAP_FORMAT_VERSION = 1;
 
@@ -102,6 +102,12 @@ export function serializeWorld(world) {
             position: { x: entity.position.x, y: entity.position.y },
             initialState: entity.state,
         };
+        // Legacy content retains its byte shape at the implicit horizontal
+        // default. A non-zero angle is authored World truth and crosses the
+        // same interchange boundary as position.
+        if (Number.isFinite(entity.orientation) && entity.orientation !== 0) {
+            entry.orientation = entity.orientation;
+        }
         const params = definition?.extractParams?.(entity);
         if (params) entry.params = params;
         entities.push(entry);
@@ -186,6 +192,7 @@ export function buildWorldFromMapData(mapData) {
             continue;
         }
         const entity = definition.create(entry.position, entry.id, entry.params);
+        entity.orientation = Number.isFinite(entry.orientation) ? entry.orientation : 0;
         if (entry.initialState) entity.state = entry.initialState;
         world.spawnEntity(entity);
     }

@@ -404,6 +404,12 @@ export class SceneSystem {
                     pause: response.pause !== false,
                     cause,
                 }) !== null;
+            case 'commit-motion-spatial':
+                return this.spatialCommitSystem.commitPresentedSpatial(targets, {
+                    slot: response.slot ?? 'ambient',
+                    pause: response.pause !== false,
+                    cause,
+                }) !== null;
             case 'establish-translation-follow':
                 return this.spatialCommitSystem.establishTranslationFollow(targets, {
                     carrierId: response.carrierId,

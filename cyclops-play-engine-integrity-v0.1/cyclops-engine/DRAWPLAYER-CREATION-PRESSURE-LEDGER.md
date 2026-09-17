@@ -651,3 +651,23 @@ byte-identically: walkway installed, plank in transit, service access installed
 and walkway restored. Repeated PLAY/STOP returns exactly to the authored stored
 plank. Semantic verdict: **CONTEXTUAL PHYSICAL FUNCTION — EXISTING WORLD TRUTH
 SUFFICIENT.**
+
+## True Inclined Service Ramp v1 — authoritative orientation pressure resolved
+
+| Pressure | Verdict | Evidence | Boundary retained |
+|---|---|---|---|
+| Authoritative planar orientation | **EARNED** | Position alone cannot distinguish a physically level plank at ramp coordinates from the required 30.26° incline | One finite radian angle belongs to each ordinary World entity beside position. |
+| Orientation availability receptor | **EARNED** | Correct position + wrong angle rejects; correct position + correct angle accepts; cached valid input revalidates after an angle change | `requiresEntityOrientations` is a finite id/angle/tolerance list, not a predicate language. |
+| Spatial orientation commit | **EARNED** | Beginning/mid/near-final interruptions commit sampled angles while completed pixels still wait for the explicit final boundary | Existing Spatial Commit owns the opt-in translation+orientation commit; no RotationSystem exists. |
+| Walkway orientation | **EARNED** | Walkway coordinates with one wrongly angled part are physically invalid | The same narrow receptor requires three zero angles only on links whose physical use needs them. |
+| Compound-local transform / rigid group | **PRESSURE ONLY** | The same angle is declared and committed for three explicit plank entities | Verbosity remains truthful; Compound still owns arrangement, not physical orientation inheritance. |
+| General Transform / hierarchy / matrices / quaternions | **NOT EARNED** | One planar World scalar and existing relative Motion express the complete creation | No parent/child transforms, 3D math or new transform owner. |
+| Generalized spatial predicates / arbitrary conditions | **NOT EARNED** | Two finite position+orientation sets express both contextual uses | Move Network reads only the two narrow current-World receptors. |
+| Physics / collision / attachments / construction / dynamic roles / reusable capabilities | **NOT EARNED** | Full round trip, trolley consumption, stale-action rejection and restoration remain authored composition | Existing World, Interaction, Move, Scene, Motion, Spatial Commit and domain owners remain sufficient. |
+
+Authoring delta is zero entities, zero Compounds, four clips, zero bindings,
+zero Moves, zero links, zero routes and zero roles. Runtime systems added: zero.
+Focused evidence is **80/80**; complete validation is **2846/2846** across 58
+pages, including ZiloPlayer **295/295**. The five diagnostic save states
+deliberately have independent byte lengths; each reloads byte-identically to
+itself.

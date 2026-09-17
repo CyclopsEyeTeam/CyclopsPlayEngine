@@ -76,12 +76,31 @@ function normalizeLink(link, moveIds) {
             };
         })
         .filter(Boolean);
+    // True Inclined Service Ramp v1 earned the position receptor's narrow
+    // planar sibling. This is not a predicate language: it compares finite
+    // authored entity angles with current World truth and nothing else.
+    const requiresEntityOrientations = (link.requiresEntityOrientations ?? [])
+        .map((requirement) => {
+            const entityId = typeof requirement?.entityId === 'string'
+                ? requirement.entityId.trim()
+                : '';
+            const orientation = Number(requirement?.orientation);
+            const tolerance = Number(requirement?.tolerance);
+            if (!entityId || !Number.isFinite(orientation)) return null;
+            return {
+                entityId,
+                orientation,
+                tolerance: Number.isFinite(tolerance) ? Math.max(0, tolerance) : 0.01,
+            };
+        })
+        .filter(Boolean);
     return {
         from,
         to,
         compatibility: compatibility(link.compatibility),
         ...(Object.keys(phaseCompatibility).length > 0 ? { phaseCompatibility } : {}),
         ...(requiresEntityPositions.length > 0 ? { requiresEntityPositions } : {}),
+        ...(requiresEntityOrientations.length > 0 ? { requiresEntityOrientations } : {}),
     };
 }
 

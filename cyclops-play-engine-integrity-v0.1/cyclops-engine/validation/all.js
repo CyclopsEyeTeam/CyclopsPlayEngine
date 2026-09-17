@@ -30,6 +30,7 @@ const suites = [
     'mid-traversal-route-withdrawal.html',
     'persistent-world-transformation.html',
     'broken-walkway-removal-reuse.html',
+    'true-inclined-service-ramp.html',
     'cargo-handoff-v1.html',
     'workshop-hoist-v1.html',
     'workshop-process-v1.html',

@@ -2055,6 +2055,41 @@ inclined-ramp creation may pressure a narrow orientation receptor later; that
 capability is not promoted here. Verdict: **CONTEXTUAL PHYSICAL FUNCTION —
 EXISTING WORLD TRUTH SUFFICIENT.**
 
+### Authoritative planar orientation is ordinary World truth
+
+True Inclined Service Ramp v1 proved that position alone could not truthfully
+describe whether the reused plank connected the lower and raised service
+levels. Entity therefore owns one `orientation` number in radians beside its
+position. This is a 2D physical scalar, not a Transform component, matrix,
+quaternion, hierarchy or rigid-body abstraction.
+
+Presentation resolves World orientation as part of the base render state and
+then adds relative Motion rotation. During installation, Motion owns the live
+angle and playhead. The World angle remains unchanged until Scene conducts the
+opt-in `commit-motion-spatial` response. Spatial Commit samples the same slot's
+relative translation and rotation at one time, rebases both so pixels remain
+continuous, and adds both deltas to disposable World truth. Existing
+`commit-motion-translation` callers retain their established behavior.
+
+MapData emits an entity `orientation` only when it is non-zero, preserving the
+legacy byte shape at the horizontal default. Loaded entities always receive a
+finite angle, defaulting to zero. Consequently stored, installed walkway,
+committed partial rotation, installed incline and returned walkway snapshots
+all reconstruct pixels from current World truth rather than history.
+
+Move Network owns one matching finite availability receptor:
+`requiresEntityOrientations: [{entityId, orientation, tolerance}]`. It compares
+angles modulo one turn during the same `_spatialAvailability` call used by
+outgoing discovery and request acceptance. It cannot query arbitrary state or
+invoke callbacks. Walkway links require the three plank parts at zero; ramp
+links require the three authored incline angles. One incorrect part invalidates
+the physical use and cached actions revalidate normally.
+
+The plank Compound gains no orientation owner. Three explicit entity angles
+are repetitive but truthful, so shared rigid orientation and compound-local
+coordinates remain authoring pressure only. Verdict: **WORLD PLANAR
+ORIENTATION AND A NARROW MOVE RECEPTOR EARNED; GENERAL TRANSFORMS REJECTED.**
+
 | System | Author (Map UI) | Save | Load | Play | Stop clean | Tested |
 |---|---|---|---|---|---|---|
 | Entity position/state (all types) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ current Map-backed validation suite |

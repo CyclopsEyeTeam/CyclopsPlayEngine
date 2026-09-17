@@ -9,9 +9,11 @@ import { clipDuration } from '../motion/MotionClip.js';
 import {
     normalizeMoveNetworkDefinition,
     compatibilityForPhase,
-} from './MoveNetworkDefinition.js?v=persistent-world-transformation-v1-2';
+} from './MoveNetworkDefinition.js?v=true-inclined-service-ramp-v1-1';
 
 const HISTORY_LIMIT = 24;
+const TAU = Math.PI * 2;
+const angularDistance = (a, b) => Math.abs((((a - b + Math.PI) % TAU) + TAU) % TAU - Math.PI);
 
 export class MoveNetworkSystem {
     constructor({ world, sceneSystem, presentationSystem, observationSystem, definition = null }) {
@@ -50,6 +52,16 @@ export class MoveNetworkSystem {
             const dy = entity.position.y - requirement.position.y;
             if (Math.hypot(dx, dy) > requirement.tolerance) {
                 return { ok: false, reason: `required-entity-not-at-position:${requirement.entityId}` };
+            }
+        }
+        for (const requirement of link?.requiresEntityOrientations ?? []) {
+            const entity = this.world?.getEntity(requirement.entityId);
+            if (!entity) {
+                return { ok: false, reason: `required-entity-missing:${requirement.entityId}` };
+            }
+            const orientation = Number.isFinite(entity.orientation) ? entity.orientation : 0;
+            if (angularDistance(orientation, requirement.orientation) > requirement.tolerance) {
+                return { ok: false, reason: `required-entity-not-at-orientation:${requirement.entityId}` };
             }
         }
         return { ok: true, reason: null };

@@ -568,12 +568,14 @@ export class ScenePanel {
                 return listAudioTargets().map((t) => ({ id: t.id, label: `${t.label ?? t.id} (${t.kind})` }));
             case 'spatial':
                 // This is the complete deliberately-small public semantic
-                // surface of SpatialCommitSystem: explicit translation
+                // surface of SpatialCommitSystem: explicit translation,
+                // the creation-earned translation + planar-orientation commit,
                 // commit plus the one creation-earned temporary translation
                 // relationship. No destinations, hierarchy, sockets,
                 // routing, controller or physics vocabulary.
                 return [
                     { id: 'commit-motion-translation', label: 'Commit presented translation' },
+                    { id: 'commit-motion-spatial', label: 'Commit translation + orientation' },
                     { id: 'establish-translation-follow', label: 'Establish translation follow' },
                     { id: 'release-translation-follow', label: 'Release translation follow' },
                 ];

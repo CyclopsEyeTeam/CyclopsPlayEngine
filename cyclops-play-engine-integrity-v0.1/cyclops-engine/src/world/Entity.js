@@ -21,6 +21,7 @@ let nextEntityId = 1;
 export function createEntity({
     type,
     position = { x: 0, y: 0 },
+    orientation = 0,
     state = 'DEFAULT',
     tags = [],
     components = {},
@@ -30,6 +31,10 @@ export function createEntity({
         id: id ?? `e${nextEntityId++}`,
         type,
         position: { x: position.x, y: position.y },
+        // Authoritative 2D planar angle (radians). Motion may express a
+        // temporary relative rotation, but physical orientation belongs to
+        // World beside position and is deliberately not a Transform tree.
+        orientation: Number.isFinite(orientation) ? orientation : 0,
         state,
         tags: new Set(tags),
         components,

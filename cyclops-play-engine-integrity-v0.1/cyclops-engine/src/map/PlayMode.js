@@ -21,7 +21,7 @@
 import { Engine } from '../engine/Engine.js?v=direct-interaction-v2-2';
 import { GameLoop } from '../engine/GameLoop.js';
 import { Camera } from '../rendering/Camera.js?v=reflection-v0-6';
-import { PresentationSystem } from '../presentation/PresentationSystem.js?v=direct-interaction-v2-1';
+import { PresentationSystem } from '../presentation/PresentationSystem.js?v=true-inclined-service-ramp-v1-1';
 import { DepthSystem } from '../presentation/DepthSystem.js';
 import { LightSystem } from '../presentation/LightSystem.js?v=propagation-v0-1';
 import { ParticleSystem } from '../presentation/ParticleSystem.js?v=manaic-v0-1';
@@ -31,16 +31,16 @@ import { startAuthoredAudioSources } from '../audio/startAuthoredAudioSources.js
 import { startAmbientMotion } from '../presentation/ambientMotion.js';
 import { startDepthPlacement } from '../presentation/depthPlacement.js';
 import { ObservationSystem } from '../observation/ObservationSystem.js';
-import { SceneSystem } from '../scene/SceneSystem.js?v=workshop-hoist-v1-1';
-import { SpatialCommitSystem } from '../spatial/SpatialCommitSystem.js?v=workshop-hoist-v1-1';
+import { SceneSystem } from '../scene/SceneSystem.js?v=true-inclined-service-ramp-v1-1';
+import { SpatialCommitSystem } from '../spatial/SpatialCommitSystem.js?v=true-inclined-service-ramp-v1-1';
 import { ManaicSystem } from '../manaic/ManaicSystem.js?v=scene-manaic-1';
 import { EyePerformanceSystem } from '../eye/EyePerformanceSystem.js?v=eye-semantic-v0-2';
 import { InputSystem } from '../input/InputSystem.js?v=direct-interaction-v2-1';
 import { ContextMenu } from '../ui/ContextMenu.js?v=direct-interaction-v2-1';
 import { Toast } from '../ui/Toast.js';
 import { InventoryPanel } from '../ui/InventoryPanel.js';
-import { serializeWorld, buildWorldFromMapData } from '../content/MapSerializer.js?v=broken-walkway-removal-reuse-v1-1';
-import { MoveNetworkSystem } from '../move-network/MoveNetworkSystem.js?v=broken-walkway-removal-reuse-v1-1';
+import { serializeWorld, buildWorldFromMapData } from '../content/MapSerializer.js?v=true-inclined-service-ramp-v1-1';
+import { MoveNetworkSystem } from '../move-network/MoveNetworkSystem.js?v=true-inclined-service-ramp-v1-1';
 import { MoveInteractionAdapter } from '../move-network/MoveInteractionAdapter.js?v=direct-interaction-v2-1';
 
 export class PlayMode {

@@ -308,6 +308,7 @@ export class PresentationSystem {
             hold: !!hold,
             pausedAtMs: null,
             committedTranslation: { x: 0, y: 0 },
+            committedRotation: 0,
         };
         return true;
     }
@@ -359,6 +360,34 @@ export class PresentationSystem {
         const relative = this.getMotionTranslation(entityId, slot, nowMs);
         const raw = sampledToVisual(sampleMotionClip(entry.clip, relative.timeMs));
         entry.committedTranslation = { x: raw.offsetX ?? 0, y: raw.offsetY ?? 0 };
+        if (pause) entry.pausedAtMs = relative.timeMs;
+        return relative;
+    }
+
+    /** Read one slot's relative planar rotation only; no World mutation. */
+    getMotionOrientation(entityId, slot, nowMs = performance.now()) {
+        const entry = this._motion.get(entityId)?.[slot];
+        if (!entry) return null;
+        const timeMs = this._motionElapsed(entry, nowMs);
+        const visual = sampledToVisual(sampleMotionClip(entry.clip, timeMs));
+        return {
+            clipId: entry.clip.id,
+            timeMs,
+            rotation: (visual.rotation ?? 0) - (entry.committedRotation ?? 0),
+            paused: Number.isFinite(entry.pausedAtMs),
+        };
+    }
+
+    /**
+     * Rebase one slot's visible planar rotation to zero. SpatialCommitSystem
+     * alone may turn the returned delta into authoritative World orientation.
+     */
+    rebaseMotionOrientation(entityId, slot, { nowMs = performance.now(), pause = true } = {}) {
+        const entry = this._motion.get(entityId)?.[slot];
+        if (!entry) return null;
+        const relative = this.getMotionOrientation(entityId, slot, nowMs);
+        const raw = sampledToVisual(sampleMotionClip(entry.clip, relative.timeMs));
+        entry.committedRotation = raw.rotation ?? 0;
         if (pause) entry.pausedAtMs = relative.timeMs;
         return relative;
     }
@@ -640,7 +669,11 @@ export class PresentationSystem {
     getState(entity, nowMs) {
         const base = entity.components.presentation?.base;
         const entries = this._activeEntries(entity.id, nowMs);
-        return computeState(base, entries, nowMs);
+        const orientation = Number.isFinite(entity.orientation) ? entity.orientation : 0;
+        const worldBase = orientation === 0
+            ? base
+            : { ...base, rotation: (base?.rotation ?? 0) + orientation };
+        return computeState(worldBase, entries, nowMs);
     }
 
     /** Currently active response names, for debug inspection (e.g. ["hover", "targeted"]). */
@@ -715,6 +748,8 @@ export class PresentationSystem {
             const committed = entry.committedTranslation ?? { x: 0, y: 0 };
             if (visual.offsetX !== undefined || committed.x !== 0) visual.offsetX = (visual.offsetX ?? 0) - committed.x;
             if (visual.offsetY !== undefined || committed.y !== 0) visual.offsetY = (visual.offsetY ?? 0) - committed.y;
+            const committedRotation = entry.committedRotation ?? 0;
+            if (visual.rotation !== undefined || committedRotation !== 0) visual.rotation = (visual.rotation ?? 0) - committedRotation;
             entries.push({ definition: { visual }, sustained: true });
         }
         return entries;

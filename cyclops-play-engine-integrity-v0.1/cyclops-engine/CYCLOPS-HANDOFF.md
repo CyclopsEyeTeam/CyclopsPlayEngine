@@ -2493,19 +2493,62 @@ SUFFICIENT.** Reusable-object, capability, role, predicate, construction,
 inventory, ownership, generalized carry/attachment, configuration,
 dynamic-route, rollback, transaction and occupancy systems remain unearned.
 
+## True Inclined Service Ramp v1 — current uncommitted experiment
+
+The creation pressure identified above was real. The same three plank entities
+now connect `(900,345)` to `(1020,275)` at an authoritative
+`-0.5280744484263596` radians. World owns one planar entity angle; Presentation
+adds relative Motion; the existing Spatial Commit owner has one opt-in
+translation+orientation operation; MapData preserves non-zero angles; Move
+Network reads finite `requiresEntityOrientations` beside its existing position
+requirements during both discovery and request.
+
+The 30.26° incline is not cosmetic. Ramp coordinates with a zero or out-of-
+tolerance angle reject. Correct coordinates and angles accept. One incorrect
+part rejects. A cached valid interaction rejects after orientation changes.
+The horizontal walkway now likewise requires zero angles because that physical
+use would be invalid when rotated.
+
+The complete stored → walkway → transit → interrupted partial rotations →
+inclined ramp → interrupted trolley ascent → service → removal → transit →
+restored walkway cycle is green. Five diagnostic snapshots (walkway, transit,
+partial, incline, returned) each reload byte-identically to itself; their byte
+lengths are intentionally not compared across runs. STOP and repeated restart
+restore canonical authored MapData exactly.
+
+Authoring delta over Contextual Physical Function v1: zero entities, zero
+Compounds, four clips, zero Scene bindings/events, zero Moves, zero links, zero
+routes and zero roles. Runtime delta: Entity planar angle, optional MapData
+field, relative-rotation rebase, one opt-in Spatial commit effect and one finite
+Move-link receptor. No new system exists. Compound-local transforms remain
+pressure because three explicit entity angles are verbose but correct.
+
+Focused evidence is **80/80**; complete validation is **2846/2846**, zero
+failures across 58 pages, including ZiloPlayer **295/295**. This work is
+intentionally uncommitted on top of
+`6eca603e6d8040d9c47ab63dec55e19e42a9cb68`; do not preserve it until the user
+requests the separate milestone operation.
+
+Validation-environment pressure remains disclosed. During two separate loaded
+`validation/all.html` browser runs, the unrelated Movement Source assertion
+`one real movement commit drives Particle, Light, and Surface owners without
+direct Move effects` and the unrelated Zilo assertion `pause and silence remove
+residual-trace colour from AMBIENT while leaving only a restrained living-room
+floor` each flickered once. Each passed immediately in its standalone page and
+both passed together in the final isolated 58-page run. No orientation runtime
+code, assertion, deadline, retry behavior or threshold was changed to obtain
+green. Treat this as browser scheduling/load pressure in the aggregate harness,
+not as evidence for another engine seam.
+
 ## Current creation frontier
 
-Cyclops can now make one ordinary object leave storage, serve one physical
-function, lose that function, travel without intrinsic utility, serve a
-different participant in a different configuration, and return to its first
-function. Save/reload derives every use again from current physical truth.
-
-If production value justifies it, the strongest next creation is a **True
-Inclined Service Ramp pressure test**. It must require orientation materially,
-not merely look nicer when rotated, and must first prove that current authored
-geometry/position composition cannot express the use honestly. This is not
-advance permission for a full transform hierarchy, generalized configuration
-language, collision, attachment, sockets or predicates.
+Cyclops now truthfully supports one ordinary object moving between two
+position-and-orientation-dependent functions while retaining identity,
+interruption, save/reload and clean STOP. The next creation should not be a
+Transform framework. A useful next pressure test is a **non-plank oriented
+world object whose function changes after independent rotation**, to prove the
+new angle is general beyond this three-part ramp before any compound-local or
+rigid-group authoring convenience is considered.
 
 ## Foundation Freeze decision
 

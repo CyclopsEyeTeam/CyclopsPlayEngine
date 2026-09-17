@@ -27,16 +27,16 @@ import '../content/surfaceSeed.js?v=surface-response-v0-1';
 // default/loaded map until a saved map actually names `sceneId:
 // "living-scene-01"` (see World.js/MapSerializer.js).
 import '../content/sceneSeed.js?v=surface-response-v0-1';
-import { serializeWorld, buildWorldFromMapData } from '../content/MapSerializer.js?v=broken-walkway-removal-reuse-v1-1';
+import { serializeWorld, buildWorldFromMapData } from '../content/MapSerializer.js?v=true-inclined-service-ramp-v1-1';
 import { getDefaultMapData } from './defaultMap.js';
 import { saveToLocalStorage, loadFromLocalStorage, downloadJson, readUploadedJson } from './MapStorage.js';
 import { CommandHistory } from './CommandHistory.js';
 import { MoveEntityCommand, MoveCompoundCommand, SetEntityStateCommand, SetSurfacePropertyCommand, SetComponentPropertyCommand, CreateAuthoredCompoundCommand } from './commands.js?v=move-network-v1-1';
 import { EditorInput } from './EditorInput.js?v=production-authoring-1';
-import { PlayMode } from './PlayMode.js?v=broken-walkway-removal-reuse-v1-1';
+import { PlayMode } from './PlayMode.js?v=true-inclined-service-ramp-v1-1';
 import { Palette } from './ui/Palette.js?v=production-authoring-1';
 import { Inspector } from './ui/Inspector.js?v=influence-v0-1';
-import { ScenePanel } from './ui/ScenePanel.js?v=workshop-hoist-v1-1';
+import { ScenePanel } from './ui/ScenePanel.js?v=true-inclined-service-ramp-v1-1';
 import { ParticlePanel } from './ui/ParticlePanel.js?v=particle-authoring-3';
 import { ManaicPanel } from './ui/ManaicPanel.js?v=reactive-compound-v0-1';
 import { EyePerformancePanel } from './ui/EyePerformancePanel.js?v=production-authoring-1';
@@ -46,7 +46,7 @@ import { MoveNetworkPanel } from './ui/MoveNetworkPanel.js?v=move-network-v1-1';
 import { Chrome } from './ui/Chrome.js';
 import { CanvasRenderer } from '../rendering/CanvasRenderer.js?v=propagation-v0-1';
 import { Camera } from '../rendering/Camera.js?v=reflection-v0-6';
-import { PresentationSystem } from '../presentation/PresentationSystem.js?v=workshop-hoist-v1-1';
+import { PresentationSystem } from '../presentation/PresentationSystem.js?v=true-inclined-service-ramp-v1-1';
 import { ObservationSystem } from '../observation/ObservationSystem.js';
 import { EventBus } from '../events/EventBus.js';
 import { ParticleSystem } from '../presentation/ParticleSystem.js?v=manaic-v0-1';

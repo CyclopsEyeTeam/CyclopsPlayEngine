@@ -6,13 +6,14 @@
 // sample the relative translation currently expressed by one Presentation
 // slot, add that translation to the disposable runtime World's ordinary
 // entity positions, and ask Presentation to rebase/pause the same slot so the
-// pixels do not move twice. It has no independent clock, destinations, velocities,
-// route knowledge, path search, facing, collision, controller or authored
+// pixels do not move twice. A true inclined-ramp creation later earned the
+// same explicit commit for one planar orientation delta. It has no independent
+// clock, destinations, velocities, route knowledge, path search, facing, collision, controller or authored
 // state. Workshop Hoist creation later earned one adjacent, deliberately
 // smaller-than-parenting capability: an ordinary entity can temporarily
 // inherit another ordinary entity's TRANSLATION. The explicit relationship
 // lives here, may be established/released/transferred, and is discarded by
-// PLAY/STOP. Rotation, scale, hierarchy, sockets and ownership are absent.
+// PLAY/STOP. Scale, hierarchy, sockets and ownership are absent.
 
 const HISTORY_LIMIT = 24;
 const EPSILON = 0.0001;
@@ -24,6 +25,9 @@ export class SpatialCommitSystem {
         this.observationSystem = observationSystem;
         this._authoredPositions = new Map([...world.allEntities()].map((entity) => [
             entity.id, { x: entity.position.x, y: entity.position.y },
+        ]));
+        this._authoredOrientations = new Map([...world.allEntities()].map((entity) => [
+            entity.id, Number.isFinite(entity.orientation) ? entity.orientation : 0,
         ]));
         this._recent = [];
         this._nextId = 1;
@@ -144,6 +148,7 @@ export class SpatialCommitSystem {
         nowMs = performance.now(),
         pause = true,
         cause = 'spatial-commit',
+        includeOrientation = false,
     } = {}) {
         const uniqueIds = [...new Set((entityIds ?? []).filter((id) => typeof id === 'string' && id))];
         const committed = [];
@@ -158,20 +163,35 @@ export class SpatialCommitSystem {
             if (!entity) continue;
             const sample = this.presentationSystem.rebaseMotionTranslation(entityId, slot, { nowMs, pause });
             if (!sample) continue;
+            const orientationSample = includeOrientation
+                ? this.presentationSystem.rebaseMotionOrientation(entityId, slot, { nowMs, pause })
+                : null;
             const dx = Number.isFinite(sample.offsetX) ? sample.offsetX : 0;
             const dy = Number.isFinite(sample.offsetY) ? sample.offsetY : 0;
-            if (Math.abs(dx) <= EPSILON && Math.abs(dy) <= EPSILON) continue;
+            const dOrientation = Number.isFinite(orientationSample?.rotation) ? orientationSample.rotation : 0;
+            if (Math.abs(dx) <= EPSILON && Math.abs(dy) <= EPSILON && Math.abs(dOrientation) <= EPSILON) continue;
             const from = { x: entity.position.x, y: entity.position.y };
+            const fromOrientation = Number.isFinite(entity.orientation) ? entity.orientation : 0;
             entity.position.x += dx;
             entity.position.y += dy;
-            committed.push({
+            if (includeOrientation) {
+                const committedOrientation = fromOrientation + dOrientation;
+                entity.orientation = Math.abs(committedOrientation) <= EPSILON ? 0 : committedOrientation;
+            }
+            const detail = {
                 entityId,
                 from,
                 to: { x: entity.position.x, y: entity.position.y },
                 delta: { x: dx, y: dy },
                 clipId: sample.clipId,
                 timeMs: sample.timeMs,
-            });
+            };
+            if (includeOrientation) {
+                detail.fromOrientation = fromOrientation;
+                detail.toOrientation = entity.orientation;
+                detail.orientationDelta = dOrientation;
+            }
+            committed.push(detail);
         }
 
         // A carrier commit advances the SAME follower World truth by the
@@ -214,6 +234,15 @@ export class SpatialCommitSystem {
         this._record(record);
         this._observe(record);
         return record;
+    }
+
+    /**
+     * Opt-in physical commit for a Motion slot that changes both position
+     * and authoritative 2D orientation. Translation-only callers retain
+     * their exact established behavior.
+     */
+    commitPresentedSpatial(entityIds, options = {}) {
+        return this.commitPresentedTranslation(entityIds, { ...options, includeOrientation: true });
     }
 
     _relationshipTranslation(relation, nowMs) {
@@ -282,6 +311,7 @@ export class SpatialCommitSystem {
         const entity = this.world.getEntity(entityId);
         if (!entity) return null;
         const sample = this.presentationSystem.getMotionTranslation(entityId, slot, nowMs) ?? { offsetX: 0, offsetY: 0 };
+        const orientationSample = this.presentationSystem.getMotionOrientation(entityId, slot, nowMs) ?? { rotation: 0 };
         const inherited = this.presentationSystem.getSpatialTranslation(entityId) ?? { x: 0, y: 0 };
         const offset = {
             x: (sample.offsetX ?? 0) + inherited.x,
@@ -291,14 +321,19 @@ export class SpatialCommitSystem {
         return {
             entityId,
             authoredPosition: { ...(this._authoredPositions.get(entityId) ?? worldPosition) },
+            authoredOrientation: this._authoredOrientations.get(entityId) ?? 0,
             worldPosition,
+            worldOrientation: Number.isFinite(entity.orientation) ? entity.orientation : 0,
             presentationOffset: offset,
             motionTranslation: { x: sample.offsetX ?? 0, y: sample.offsetY ?? 0 },
+            motionOrientation: orientationSample.rotation ?? 0,
             inheritedTranslation: { ...inherited },
             presentedPosition: {
                 x: worldPosition.x + offset.x,
                 y: worldPosition.y + offset.y,
             },
+            presentedOrientation: (Number.isFinite(entity.orientation) ? entity.orientation : 0)
+                + (orientationSample.rotation ?? 0),
             slot,
             paused: sample.paused === true,
             clipId: sample.clipId ?? null,

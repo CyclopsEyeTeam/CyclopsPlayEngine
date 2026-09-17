@@ -333,8 +333,8 @@ async function run() {
         && closeEnough(settled.worldPosition.x, authoredCoreX)
         && settled.authoredPosition.x === authoredCoreX,
     'the manual Move-ID route completes at centre with current and authored positions explicitly distinguishable');
-    check(!('facing' in play.world.getEntity(coreId)) && !('orientation' in play.world.getEntity(coreId)),
-        'facing remains a visible Motion/Scene relationship; this creation adds no persistent orientation truth');
+    check(!('facing' in play.world.getEntity(coreId)) && play.world.getEntity(coreId).orientation === 0,
+        'facing remains a visible Motion/Scene relationship; this creation never commits physical orientation');
     check(play.spatial.getRecent().length <= 24 && network.getRecent().length <= 24,
         'spatial and movement provenance histories remain bounded under the full task');
 

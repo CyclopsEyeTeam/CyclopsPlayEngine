@@ -8,6 +8,7 @@ const suites = [
     'drawplayer-mark-i.html',
     'drawplayer-mark-ii.html',
     'move-network-v1.html',
+    'zilodance-v1.html',
     'drawplayer-maintenance-vignette.html',
     'drawplayer-two-station-vignette.html',
     'drawplayer-mark-iii-systemic-world.html',

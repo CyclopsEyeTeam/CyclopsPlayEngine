@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ZiloDance — Cyclops Choreography</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="dance-style.css?v=zilodance-v1-1" />
+</head>
+<body>
+  <header id="zd-header">
+    <h1>ZiloDance</h1>
+    <span id="zd-subject" class="zd-subject">—</span>
+    <span class="zd-transport">
+      <button id="zd-play">Play</button>
+      <button id="zd-pause">Pause</button>
+      <button id="zd-stop">Stop</button>
+      <button id="zd-loop">Loop</button>
+      <span id="zd-clock" class="zd-clock">0.00p</span>
+    </span>
+    <nav class="zd-links">
+      <a href="map.html">Map</a><a href="motion.html">Motion</a><a href="scene.html">Scene</a><a href="validation/zilodance-v1.html">Validation</a>
+    </nav>
+  </header>
+
+  <main id="zd-main">
+    <aside id="zd-library" class="zd-panel"></aside>
+
+    <section id="zd-centre">
+      <canvas id="zd-stage" width="720" height="520"></canvas>
+      <canvas id="zd-timeline" width="1100" height="200"></canvas>
+      <div id="zd-dance" class="zd-panel zd-panel-flat"></div>
+    </section>
+
+    <aside id="zd-side">
+      <div id="zd-move" class="zd-panel"></div>
+      <div id="zd-inspector" class="zd-panel"></div>
+    </aside>
+  </main>
+
+  <script type="module" src="src/dance/main.js?v=zilodance-v1-1"></script>
+</body>
+</html>

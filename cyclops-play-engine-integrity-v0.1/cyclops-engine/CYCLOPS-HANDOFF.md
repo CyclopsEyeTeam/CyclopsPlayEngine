@@ -2493,7 +2493,7 @@ SUFFICIENT.** Reusable-object, capability, role, predicate, construction,
 inventory, ownership, generalized carry/attachment, configuration,
 dynamic-route, rollback, transaction and occupancy systems remain unearned.
 
-## True Inclined Service Ramp v1 — current uncommitted experiment
+## True Inclined Service Ramp v1 — preserved authoritative-orientation milestone
 
 The creation pressure identified above was real. The same three plank entities
 now connect `(900,345)` to `(1020,275)` at an authoritative
@@ -2524,10 +2524,9 @@ Move-link receptor. No new system exists. Compound-local transforms remain
 pressure because three explicit entity angles are verbose but correct.
 
 Focused evidence is **80/80**; complete validation is **2846/2846**, zero
-failures across 58 pages, including ZiloPlayer **295/295**. This work is
-intentionally uncommitted on top of
-`6eca603e6d8040d9c47ab63dec55e19e42a9cb68`; do not preserve it until the user
-requests the separate milestone operation.
+failures across 58 pages, including ZiloPlayer **295/295**. The milestone is
+preserved at `4f0b443fa12239ebe825ea73ff9f3878fe712558`, tagged
+`cyclops-authoritative-planar-orientation-v1`.
 
 Validation-environment pressure remains disclosed. During two separate loaded
 `validation/all.html` browser runs, the unrelated Movement Source assertion
@@ -2540,15 +2539,65 @@ code, assertion, deadline, retry behavior or threshold was changed to obtain
 green. Treat this as browser scheduling/load pressure in the aggregate harness,
 not as evidence for another engine seam.
 
+## Mechanical Valve v1 — orientation generality proven
+
+`src/content/seed/mechanicalValveVignette.js` is deliberately independent of
+the plank history. It authors the canonical Mark III mechanical body beside
+three ordinary entities: a fixed valve body, a same-position rotatable handle
+and a downstream indicator. The MapData contains no plank, carrier,
+construction or installation identity.
+
+The handle stays at `(470,250)`. At zero radians the finite downstream Move
+rejects with `required-entity-not-at-orientation:mechanical-valve-handle-1`.
+Mark approaches and explicitly operates the handle through Interaction → Move
+→ Scene → Motion. Presentation visibly reaches early, halfway, near-final and
+finished samples while World remains at the previous committed angle. Existing
+`commit-motion-spatial` pauses/rebases the real playhead and changes only
+orientation; every recorded handle commit has identical before/after position.
+
+At exactly `π/2`, the same World position exposes downstream operation. After
+reclosing to zero, a cached interaction discovered while open revalidates and
+rejects without beginning an Action. Reopening restores availability solely
+because the current angle satisfies the same finite requirement. Three repeated
+open/close cycles show no angle drift, duplicate Motion, stale availability or
+provenance corruption.
+
+Closed, partial, open and reclosed snapshots reload byte-identically to
+themselves at 28,189 / 28,222 / 28,222 / 28,189 bytes. The partial snapshot
+preserves committed angle but no live Motion playhead, matching the honest
+runtime-save boundary. STOP and restart restore the authored closed map, empty
+spatial history and no stale input.
+
+Authoring delta is three entities, zero Compounds, seven clips, twelve Scene
+bindings/events, twelve Moves, twenty links, one route and three roles.
+Orientation-runtime delta is zero. `src/content/entities.js` only registers the
+three new ordinary definitions; no owner or receptor changed.
+
+Focused validation is **61/61**. Complete validation is **2907/2907** across 59
+pages; independent ZiloPlayer validation is **295/295**. One simultaneous
+standalone Zilo run reproduced its already-documented AMBIENT silence-settling
+timing flicker; the same assertion passed in the aggregate suite and the
+immediate isolated rerun. No timing, assertion or product code changed.
+
+Semantic verdicts:
+
+- **ORIENTATION GENERALITY — PROVEN.**
+- **ORIENTATION ALONE CAN AUTHORIZE LEGITIMATE WORLD FUNCTION WITHOUT
+  DUPLICATED MECHANISM STATE.**
+
+General mechanism state, boolean switches, generalized predicates, angle-state
+enumeration, snapping, Transform hierarchy, RotationSystem, physics and
+collision remain unearned.
+
 ## Current creation frontier
 
-Cyclops now truthfully supports one ordinary object moving between two
-position-and-orientation-dependent functions while retaining identity,
-interruption, save/reload and clean STOP. The next creation should not be a
-Transform framework. A useful next pressure test is a **non-plank oriented
-world object whose function changes after independent rotation**, to prove the
-new angle is general beyond this three-part ramp before any compound-local or
-rigid-group authoring convenience is considered.
+Authoritative planar orientation is now proven by both a translated,
+three-part structural object and a fixed-position, single-part mechanism. The
+next creation should still not be a Transform framework. A useful creation
+candidate is one ordinary rotary workshop diverter whose finite angle directs
+one visible consequence toward either of two receivers. Attempt that through
+the current finite orientation vocabulary first; promote nothing unless the
+actual diverter cannot be expressed cleanly.
 
 ## Foundation Freeze decision
 

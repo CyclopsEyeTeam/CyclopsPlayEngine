@@ -1,5 +1,39 @@
 # Changelog
 
+## Creation audit — 2026-09-17
+
+### Added — Mechanical Valve v1 / Orientation Generality
+
+- Added a standalone fluid-control station containing the unchanged 18-part
+  Mark III body, one fixed valve body, one ordinary rotatable handle and one
+  downstream mechanical indicator. It imports no plank content and adds no
+  carrier, construction or installation semantics.
+- The handle remains at authoritative World position `(470,250)` throughout.
+  Its zero-radian closed orientation rejects downstream use; its committed
+  `π/2` open orientation accepts the same finite Move through the existing
+  `requiresEntityOrientations` receptor. No `valveOpen`, switch state,
+  mechanism component, capability flag or historical permission exists.
+- Motion presents early, halfway, near-final and finished angles while World
+  retains the last committed sample. Existing Spatial Commit rebases and
+  pauses the real playhead, resumes it without discontinuity, and commits
+  orientation with exactly zero position delta.
+- A downstream interaction discovered while open revalidates and rejects
+  after the same handle is physically reclosed. Three additional open/close
+  cycles return exactly to zero with no drift, stale availability, duplicate
+  Motion or corrupted provenance.
+- Closed, partial, open and reclosed snapshots reload byte-identically to
+  themselves at 28,189 / 28,222 / 28,222 / 28,189 bytes. Partial reload
+  preserves committed World angle and honestly omits the transient Motion
+  playhead. STOP/restart restores the original closed authored map exactly.
+- Authoring delta: three entities, zero Compounds, seven Motion clips, twelve
+  Scene bindings/events, twelve Moves, twenty links, one route and three
+  roles. Orientation-runtime delta: **zero**; the only existing runtime-path
+  edit is content registration in `entities.js`.
+- Focused validation is **61/61**. Complete validation is **2907/2907**, zero
+  failures across 59 pages; isolated ZiloPlayer is **295/295**.
+- Semantic verdict: **ORIENTATION GENERALITY — PROVEN. ORIENTATION ALONE CAN
+  AUTHORIZE LEGITIMATE WORLD FUNCTION WITHOUT DUPLICATED MECHANISM STATE.**
+
 ## Creation audit — 2026-09-16
 
 ### Added — True Inclined Service Ramp / Authoritative Orientation Pressure v1

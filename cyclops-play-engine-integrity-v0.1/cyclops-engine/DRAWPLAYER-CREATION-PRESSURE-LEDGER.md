@@ -671,3 +671,24 @@ Focused evidence is **80/80**; complete validation is **2846/2846** across 58
 pages, including ZiloPlayer **295/295**. The five diagnostic save states
 deliberately have independent byte lengths; each reloads byte-identically to
 itself.
+
+## Mechanical Valve v1 — orientation generality resolved
+
+| Pressure | Verdict | Evidence | Boundary retained |
+|---|---|---|---|
+| Authoritative planar orientation | **GENERALITY PROVEN** | One ordinary handle stays at `(470,250)` while moving repeatedly between exact `0` and `π/2` World angles | Orientation is general World vocabulary, not plank-specific state. |
+| Orientation-only function | **PROVEN** | Same position + zero angle rejects; same position + `π/2` accepts; no translation participates | Current angle alone authorizes one finite downstream Move. |
+| Finite orientation receptor | **GENERALITY PROVEN** | Closed, partial, open and reclosed truth all resolve through the existing link receptor; cached open input rejects after close | `requiresEntityOrientations` remains a narrow id/angle/tolerance list. |
+| Motion / World separation | **SUFFICIENT** | Early, halfway, near-final and completed pixels wait for explicit Spatial Commit; interruption resumes the actual playhead | Motion owns expression/time, Presentation owns pixels, World owns committed angle. |
+| Position invariance | **PROVEN** | Every handle Spatial record has identical before/after position through repeated cycles | No accidental translation is used as hidden authorization. |
+| Floating-point stability | **SUFFICIENT** | Three repeated open/close cycles return exactly to zero and exactly to `π/2` without drift | Existing finite tolerance is enough; no snapping or angle-state abstraction. |
+| Generalized mechanism / switch state | **NOT EARNED** | Historical operation grants nothing; current physical angle supplies all truth | No `valveOpen`, boolean progression, component or history owner. |
+| Generalized predicates / arbitrary conditions | **NOT EARNED** | One existing finite receptor expresses the complete creation | No callbacks, expression language or capability query. |
+| Transform / hierarchy / RotationSystem | **NOT EARNED** | One ordinary entity angle plus existing relative Motion expresses the handle | No parent transform, inherited rotation or new rotation owner. |
+| Physics / collision | **NOT EARNED** | Explicit human Move and finite physical orientation provide the full task | No simulation or contact semantics. |
+
+Authoring delta is three entities, zero Compounds, seven clips, twelve Scene
+bindings/events, twelve Moves, twenty links, one route and three roles.
+Orientation-runtime changes: zero. Focused evidence is **61/61**; complete
+validation is **2907/2907** across 59 pages; independent ZiloPlayer remains
+**295/295**.

@@ -86,6 +86,10 @@ import './installedBeamMachineContent.js?v=installed-beam-machine-v1-1';
 // These definitions provide appearance and inspectable role tags only; the
 // transformation remains World position + Scene/Motion/Spatial composition.
 import './brokenWalkwayContent.js?v=broken-walkway-removal-reuse-v1-1';
+// Independent orientation-generality dogfood: three ordinary mechanical
+// definitions only. Function remains authored through Scene, Motion, Spatial
+// Commit and the existing finite Move orientation receptor.
+import './mechanicalValveContent.js?v=mechanical-valve-v1-1';
 // Side-effect import: registers Cyclops Audio's authored definitions. Map
 // needs the same registry data as runtime so an Audio Source Inspector
 // dropdown is discovered from real content, never a hand-written UI list.

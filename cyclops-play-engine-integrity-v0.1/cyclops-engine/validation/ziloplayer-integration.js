@@ -33,12 +33,104 @@ const resultEl = document.getElementById('result');
 const lines = [];
 let checks = 0;
 let failures = 0;
+const validationStartedAt = performance.now();
+const validationTimeoutMs = 30000;
 const check = (condition, message) => {
     checks++;
     lines.push(`${condition ? '[PASS]' : '[FAIL]'} ${message}`);
     if (!condition) failures++;
 };
-const delay = (win, ms = 50) => new Promise((resolve) => win.setTimeout(resolve, ms));
+
+const lifecycle = {
+    iframe: null,
+    cleanups: new Set(),
+    abortController: new AbortController(),
+    tornDown: false,
+    register(cleanup) {
+        this.cleanups.add(cleanup);
+        return cleanup;
+    },
+    release(cleanup) {
+        this.cleanups.delete(cleanup);
+    },
+    attachIframe(iframe) {
+        this.iframe = iframe;
+    },
+    teardown(reason) {
+        if (this.tornDown) return;
+        this.tornDown = true;
+        for (const cleanup of [...this.cleanups]) {
+            try { cleanup(); } catch { /* teardown must continue */ }
+        }
+        this.cleanups.clear();
+        this.abortController.abort();
+
+        const api = this.iframe?.contentWindow?.__ziloPlayer;
+        try { api?.display?.stop?.(); } catch { /* iframe removal is authoritative */ }
+        try { api?.productMemory?.suspend?.(); } catch { /* iframe removal is authoritative */ }
+        this.iframe?.remove();
+        this.iframe = null;
+
+        localStorage.removeItem('ziloplayer.preferences.v2');
+        localStorage.removeItem(ZILO_PRODUCT_MEMORY_KEY);
+        document.documentElement.dataset.lifecycle = 'torn-down';
+        document.documentElement.dataset.lifecycleReason = reason;
+        document.documentElement.dataset.lifecycleResources = String(this.cleanups.size);
+        document.documentElement.dataset.testIframes = String(document.querySelectorAll('iframe').length);
+    },
+};
+
+// Validation waits preserve the product iframe timer as the normal semantic
+// boundary: application timers registered before the wait must still win.
+// The live iframe's RAF and an independent parent timer are bounded recovery
+// paths only when that normal continuation does not resume. Every path measures
+// real elapsed time, and the harness owns all three scheduled resources.
+const delay = (win, ms = 50) => new Promise((resolve, reject) => {
+    const durationMs = Math.max(0, Number(ms) || 0);
+    const frameOwner = typeof win?.requestAnimationFrame === 'function' ? win : window;
+    const startedAt = performance.now();
+    // A full second preserves the established timer ordering under ordinary
+    // browser load; recovery is for a continuation that is genuinely stalled,
+    // not for shaving time from a busy-but-correct wait.
+    const recoveryGraceMs = 1000;
+    const frameRecoveryAtMs = durationMs + recoveryGraceMs;
+    const parentRecoveryAtMs = frameRecoveryAtMs + recoveryGraceMs;
+    let frameId = null;
+    let timerId = null;
+    let parentTimerId = null;
+    let settled = false;
+
+    const clearOwnedWork = () => {
+        if (frameId != null) frameOwner.cancelAnimationFrame(frameId);
+        if (timerId != null) frameOwner.clearTimeout(timerId);
+        if (parentTimerId != null) window.clearTimeout(parentTimerId);
+        lifecycle.release(cancel);
+    };
+    const finish = () => {
+        if (settled) return;
+        settled = true;
+        clearOwnedWork();
+        resolve();
+    };
+    const cancel = () => {
+        if (settled) return;
+        settled = true;
+        clearOwnedWork();
+        reject(new Error('validation wait cancelled during teardown'));
+    };
+    const onFrame = () => {
+        if (performance.now() - startedAt >= frameRecoveryAtMs) {
+            finish();
+            return;
+        }
+        frameId = frameOwner.requestAnimationFrame(onFrame);
+    };
+
+    lifecycle.register(cancel);
+    frameId = frameOwner.requestAnimationFrame(onFrame);
+    timerId = frameOwner.setTimeout(finish, durationMs);
+    parentTimerId = window.setTimeout(finish, parentRecoveryAtMs);
+});
 async function waitForMetadata(win, audio, timeoutMs = 2000) {
     const started = win.performance.now();
     while ((!Number.isFinite(audio.duration) || audio.readyState < 1)
@@ -46,9 +138,27 @@ async function waitForMetadata(win, audio, timeoutMs = 2000) {
     return Number.isFinite(audio.duration) && audio.readyState >= 1;
 }
 const load = (iframe) => new Promise((resolve, reject) => {
-    iframe.addEventListener('load', resolve, { once: true });
-    setTimeout(() => reject(new Error('zilo.html did not load')), 5000);
+    let settled = false;
+    let timeoutId = null;
+    const finish = (callback, value) => {
+        if (settled) return;
+        settled = true;
+        iframe.removeEventListener('load', onLoad);
+        if (timeoutId != null) window.clearTimeout(timeoutId);
+        lifecycle.release(cancel);
+        callback(value);
+    };
+    const onLoad = () => finish(resolve);
+    const cancel = () => finish(reject, new Error('zilo.html load cancelled during teardown'));
+    iframe.addEventListener('load', onLoad, { once: true });
+    lifecycle.register(cancel);
+    timeoutId = window.setTimeout(() => finish(reject, new Error('zilo.html did not load')), 5000);
 });
+
+const fetchValidationText = async (url) => {
+    const response = await fetch(url, { signal: lifecycle.abortController.signal });
+    return response.text();
+};
 
 function silentWav(win, name, seconds = 8) {
     const sampleRate = 8000;
@@ -377,13 +487,22 @@ async function run() {
 
     localStorage.removeItem('ziloplayer.preferences.v2');
     localStorage.removeItem(ZILO_PRODUCT_MEMORY_KEY);
+    const [stylesheet, historicalDisplaySource, ziloMainSource, cyclopsDisplaySource] = await Promise.all([
+        fetchValidationText('../zilo-style.css'),
+        fetchValidationText('../src/zilo/drawplayer-source/DrawPlayerDisplay.js?v=drawplayer-migration-pass-6-1'),
+        fetchValidationText('../src/zilo/main.js?v=drawplayer-migration-pass-6-1'),
+        fetchValidationText('../src/zilo/ZiloCyclopsDisplay.js?v=drawplayer-migration-pass-6-1'),
+    ]);
+
     const iframe = document.createElement('iframe');
     iframe.allow = 'autoplay; fullscreen';
     iframe.style.width = '1280px';
     iframe.style.height = '900px';
     iframe.src = '../zilo.html?validation=original-drawplayer-baseline-v1';
+    lifecycle.attachIframe(iframe);
+    const initialLoad = load(iframe);
     document.body.appendChild(iframe);
-    await load(iframe);
+    await initialLoad;
     let win = iframe.contentWindow;
     let doc = iframe.contentDocument;
     let api = win.__ziloPlayer;
@@ -434,7 +553,6 @@ async function run() {
         && ['previous', 'play', 'next', 'seek', 'volume'].every((id) => doc.getElementById(id)),
         'the original local-library and transport surface remains intact');
 
-    const stylesheet = await fetch('../zilo-style.css').then((response) => response.text());
     check(stylesheet.includes('.player-grid{display:grid;grid-template-columns:minmax(250px,.8fr) minmax(420px,1.55fr) minmax(270px,.9fr)')
         && stylesheet.includes('--acid:#dfff00')
         && stylesheet.includes('.display-unit{height:43vh;min-height:280px'),
@@ -659,12 +777,6 @@ async function run() {
         'DEPTH remains physical presentation and does not become weaker AMBIENT');
     api.setPresentation('clean');
 
-    const historicalDisplaySource = await fetch('../src/zilo/drawplayer-source/DrawPlayerDisplay.js?v=drawplayer-migration-pass-6-1')
-        .then((response) => response.text());
-    const ziloMainSource = await fetch('../src/zilo/main.js?v=drawplayer-migration-pass-6-1')
-        .then((response) => response.text());
-    const cyclopsDisplaySource = await fetch('../src/zilo/ZiloCyclopsDisplay.js?v=drawplayer-migration-pass-6-1')
-        .then((response) => response.text());
     check(!historicalDisplaySource.includes("displayUnitElement.style.setProperty('--edge-")
         && stylesheet.includes('.display-unit[data-presentation="ambient"]:fullscreen{background:radial-gradient('),
         'the historical dynamic-edge writer is retired while the existing surround styling receives the new result');
@@ -2181,8 +2293,9 @@ async function run() {
         && !durableStored.includes('edgeEnergy')
         && JSON.stringify(api.snapshotWorld()) === durableWorldBefore,
         'saving durable product memory excludes media URLs and every transient identity/trace/surround presentation while leaving authored MapData byte-identical');
+    const reload = load(iframe);
     iframe.contentWindow.location.reload();
-    await load(iframe);
+    await reload;
     win = iframe.contentWindow;
     doc = iframe.contentDocument;
     api = win.__ziloPlayer;
@@ -2276,14 +2389,31 @@ async function run() {
     localStorage.removeItem(ZILO_PRODUCT_MEMORY_KEY);
 }
 
-run().catch((error) => {
+const watchdog = new Promise((resolve, reject) => {
+    let timerId = null;
+    const cancel = () => {
+        if (timerId != null) window.clearTimeout(timerId);
+        lifecycle.release(cancel);
+    };
+    lifecycle.register(cancel);
+    timerId = window.setTimeout(() => {
+        lifecycle.release(cancel);
+        reject(new Error(`Zilo validation timed out after ${validationTimeoutMs}ms`));
+    }, validationTimeoutMs);
+});
+
+Promise.race([run(), watchdog]).catch((error) => {
     failures++;
     lines.push(`[FAIL] ${error.stack ?? error.message}`);
 }).finally(() => {
+    const lifecycleReason = failures === 0 ? 'success'
+        : /timed out/.test(lines.at(-1) ?? '') ? 'timeout' : 'failure';
     lines.push(`Checks: ${checks}`);
     lines.push(`Failures: ${failures}`);
     resultEl.textContent = lines.join('\n');
     resultEl.className = failures === 0 ? 'pass' : 'fail';
     document.documentElement.dataset.checks = String(checks);
     document.documentElement.dataset.failures = String(failures);
+    document.documentElement.dataset.validationDurationMs = String(Math.round(performance.now() - validationStartedAt));
+    lifecycle.teardown(lifecycleReason);
 });

@@ -743,3 +743,29 @@ roles. Focused evidence is **92/92**; complete validation is **3093/3093**
 across 61 pages; independent ZiloPlayer remains **295/295** with zero lifecycle
 resources/iframes. Ten diagnostic states reload byte-identically and repeated
 STOP/restart restores the canonical authored beginning exactly.
+
+## Service-Result Handoff / Reuse v1 — portable physical consequence resolved
+
+| Pressure | Verdict | Evidence | Boundary retained |
+|---|---|---|---|
+| Portable physical consequence | **PROVEN** | Machine A commits one coupler from `0` to `π/2`; the same entity carries that angle to Machine B and enables a second consequence | World position/orientation remain the only portable causal fact. |
+| Same-object identity | **PROVEN** | Raw, partial, qualified, acquired, carried, placed, used, removed, returned and reacquired stages retain one entity ID/reference | No replacement, spawn, duplicate, consumable or hidden-original semantics. |
+| Position + orientation conjunction | **SUFFICIENT** | Three invalid matrix cases reject; only exact B position plus qualified angle accepts | Existing finite receptors compose directly; no generalized predicate language. |
+| History independence | **PROVEN** | Historical A success with raw current angle rejects; direct valid current configuration accepts without A history | Provenance records the path but never authorizes service. |
+| Translation-follow transport | **SUFFICIENT** | Right-hand follow carries committed position while orientation remains authoritative and unchanged | Translation relationship stays transient; no hierarchy, socket, parent transform or generalized carry. |
+| Acquisition/carry/placement interruption | **SUFFICIENT** | Real playheads pause/resume; carrier commit advances the same follower once; placement releases explicitly | Existing Motion, Presentation and Spatial Commit retain ownership. |
+| Stale Machine-B action | **REJECTED CORRECTLY** | Cached action rejects independently after position or orientation invalidation, before Action | Current World truth outranks discovery/history. |
+| Second physical consequence | **PROVEN** | Valid coupler permits existing B fixture to commit `0 → π/2`, including partial interruption/resume | Machine B remains ordinary Scene/Motion/Spatial composition. |
+| Post-use reuse | **PROVEN** | Same coupler is removed, returned to A, released and reacquired; B authority disappears on departure | No used-up, ownership or inventory state. |
+| Save/reload reconstruction | **PROVEN** | Twelve physical snapshots preserve their own bytes and re-derive availability; transient relations/playheads remain absent | Authored/runtime separation stays explicit. |
+| Processed/crafting/quality/workflow state | **NOT EARNED** | Current object configuration expresses every required fact | No booleans, enums, production stages or task progression. |
+| Inventory / ownership / attachment / sockets | **NOT EARNED** | One explicit existing follow relation is sufficient and remains visible | No container, equipment or transform hierarchy. |
+| Predicates / dependencies / transactions | **NOT EARNED** | Finite position/orientation arrays and explicit links remain inspectable and deterministic | No callback/expression graph, rollback or reservation. |
+| Runtime architecture | **NO NEW SEAM EARNED** | World, Interaction, Move, Scene, Motion, Presentation and Spatial Commit express the full portable chain | One ordinary definition plus authored composition are the production additions. |
+
+Authoring delta is one entity, zero Compounds, six clips, 25 Scene
+bindings/events, 25 Moves, 41 links, one route and three roles. The complete
+graph is 56 Moves, 133 links, three routes and nine roles. Focused evidence is
+**94/94**; complete validation is **3187/3187** across 62 pages; isolated
+ZiloPlayer remains **295/295** with successful teardown and zero resources or
+iframes.

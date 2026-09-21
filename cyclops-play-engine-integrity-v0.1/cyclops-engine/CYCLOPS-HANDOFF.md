@@ -2711,18 +2711,85 @@ conditions, event-bus expansion, trigger systems, dependency graphs, dynamic
 routing, reservations, locks, transactions, occupancy and capabilities remain
 unearned.
 
+## Service-Result Handoff / Reuse v1 — physical object carries consequence
+
+`src/content/seed/serviceResultHandoffVignette.js` adds one ordinary Rotary
+Service Coupler to the proven two-machine place. It begins at Machine A input
+`(720,190)` with authoritative orientation `0`. Machine A performs ordinary
+Motion on that same entity; interruption commits a truthful partial angle and
+resumes the same playhead, while final Spatial Commit establishes `π/2` as the
+complete physical result. No processed/component/quality/workflow flag records
+that history.
+
+Mark III approaches A, explicitly acquires the coupler through the existing
+right-hand translation-follow relationship, carries it to B and commits its
+World position at `(720,350)`. Translation-follow remains translation-only:
+the object's World orientation stays `π/2` throughout. Acquisition, carry and
+placement each interrupt and resume without teleport, duplicate relationship
+or replacement identity. Placement explicitly releases the relation.
+
+Machine B qualification is a finite conjunction of existing receptors:
+
+1. coupler World position equals `(720,350)`;
+2. coupler World orientation equals `π/2`;
+3. the existing B fixture is at its ready angle `0`.
+
+Wrong/wrong, right-position/wrong-angle and wrong-position/right-angle all
+reject. Right/right accepts. A successfully processed coupler deliberately
+reset to raw angle at B rejects; a coupler placed directly into the valid
+physical configuration accepts without Machine-A history. Cached B actions
+also revalidate and reject separately after position or angle invalidation.
+Current physical truth is the complete authority.
+
+Accepted B use rotates the existing fixture from `0` to `π/2`, with ordinary
+partial commit, pause, resume and final commit. Mark then reacquires the same
+coupler, returns it to A, releases it and can pick it up again. B availability
+disappears immediately when the qualifying object leaves. The object is never
+spawned, replaced, consumed or hidden.
+
+Twelve committed snapshots reload byte-identically: authored raw, at A,
+partial A, complete A, acquired, mid-carry, B right-position/wrong-angle, B
+right-angle/wrong-position, B valid, B consequence partial/complete and
+removed/returned. Reload preserves one ID, exact World position/orientation and
+freshly derived availability. Translation relationships and Motion playheads
+remain intentionally transient. STOP/restart restores raw position/orientation,
+both machines, no relation, no stale authority and byte-identical MapData.
+
+The authoring delta is one entity, zero Compounds, six clips, 25 Scene
+bindings/events, 25 Moves, 41 links, one route and three roles. The complete
+graph is 28 entities, one Compound, 18 clips, 56 bindings, 56 Moves, 133 links,
+three routes and nine roles. Runtime semantic delta is zero; only ordinary
+content registration, validation inventory and cache revisions touch existing
+runtime-path files.
+
+Focused validation is **94/94**. Complete validation is **3187/3187** across 62
+pages; independent ZiloPlayer validation is **295/295**, lifecycle
+`torn-down/success`, with zero owned resources and zero remaining test iframes.
+
+Semantic verdicts:
+
+- **PORTABLE PHYSICAL CONSEQUENCE — PROVEN.**
+- **SAME-OBJECT IDENTITY THROUGH PROCESS/TRANSPORT/USE/REUSE — PROVEN.**
+- **FINITE POSITION + ORIENTATION CONJUNCTION — SUFFICIENT.**
+- **HISTORY INDEPENDENCE — PROVEN.**
+- **TRANSLATION-FOLLOW TRANSPORT — SUFFICIENT.**
+- **POST-USE ORDINARY REUSE — PROVEN.**
+
+Processed-item, crafting, quality, generalized predicate/condition, inventory,
+ownership, attachment hierarchy, parent transform, generalized carry, socket,
+workflow, dependency, transaction, consumable and replacement semantics remain
+unearned.
+
 ## Current creation frontier
 
-Finite physical consequence chaining now reaches three facts deep without a
-workflow owner: diverter angle → carrier arrival → distinct machine result.
-Do not deepen the chain merely to increase its length. A useful next creation
-candidate is **service-result handoff/reuse**: let one completed machine produce
-or reposition an ordinary component that Mark III or the carrier can physically
-take to a different existing station and use. This would test whether the
-committed result remains useful outside the machine that produced it, through
-existing position/orientation, translation-follow and finite Move language.
-It remains a candidate only; creation must prove the need before any transfer,
-inventory, capability or workflow abstraction is considered.
+The service result now leaves its producing machine as current physical truth:
+one ordinary object is processed, transported, qualified elsewhere, used,
+removed and reused without item/workflow architecture. Do not deepen the chain
+merely to increase its length. The next creation should add visible/user-useful
+world meaning—such as the existing B fixture's committed result being consumed
+by an ordinary independent participant—only if that use is worth creating.
+History, inventory, capability and workflow abstractions remain forbidden until
+a real creation cannot express its requirement through current World facts.
 
 ## Foundation Freeze decision
 

@@ -2,6 +2,42 @@
 
 ## Creation audit — 2026-09-21
 
+### Added — Service-Result Handoff / Reuse v1
+
+- Added one ordinary Rotary Service Coupler at Machine A. It begins at
+  `(720,190)` with World orientation `0`; Machine A rotates that same entity to
+  `π/2`, and Spatial Commit makes the physical result authoritative. No
+  processed-item, quality, crafting, workflow or completion state exists.
+- Mark III explicitly acquires the qualified coupler through the existing
+  right-hand translation-follow relationship, carries it from A to B, commits
+  arrival at `(720,350)` and releases it. Translation follow changes position
+  only, so the coupler's authoritative `π/2` orientation survives transport.
+- Machine B requires the conjunction of current coupler position and current
+  coupler orientation, plus its own ready fixture angle. All four position ×
+  orientation cases are proven. Historical Machine-A success with a currently
+  invalid angle rejects; conversely, correct physical facts qualify without
+  process history.
+- Cached Machine-B interactions revalidate and reject independently after
+  position or orientation changes. Machine A, acquisition, carry, placement
+  and Machine B all interrupt/resume through existing Motion, Presentation and
+  Spatial Commit semantics.
+- Machine B rotates its existing fixture to `π/2` as a genuine second World
+  consequence. Mark then removes the same coupler, returns it to A, releases
+  it and may acquire it again. The entity is neither replaced nor consumed.
+- Twelve physical snapshots reload byte-identically to themselves, including
+  raw, partial/complete A processing, acquired, mid-carry, both invalid B
+  conjunction cases, valid B, partial/complete B consequence and post-use
+  return. Transient relationships/playheads remain correctly absent after
+  reload. STOP/restart restores the authored raw beginning exactly.
+- Authoring delta: one entity, zero Compounds, six clips, 25 Scene
+  bindings/events, 25 Moves, 41 links, one route and three roles. Runtime
+  semantic delta: **zero**; the only runtime-path edit is content registration.
+- Focused validation is **94/94**. Complete validation is **3187/3187**, zero
+  failures across 62 pages; isolated ZiloPlayer remains **295/295** and tears
+  down with zero resources/iframes.
+- Semantic verdict: **AN ORDINARY OBJECT'S CURRENT PHYSICAL STATE CAN CARRY
+  CONSEQUENCE BETWEEN STATIONS — EXISTING LANGUAGE SUFFICIENT.**
+
 ### Added — Physical Consequence Chaining v1 / Two-Machine Service Station
 
 - Extended the proven Rotary Workshop Diverter with two ordinary downstream

@@ -2,6 +2,41 @@
 
 ## Creation audit — 2026-09-17
 
+### Added — Rotary Workshop Diverter v1 / Physical Orientation Selects Consequence
+
+- Added one fixed diverter body, one ordinary same-position rotatable arm, two
+  receivers and one ordinary movable carrier beside the unchanged 18-part Mark
+  III body. No diverter mode, route-selection state or special mechanism owner
+  exists.
+- The arm stays at `(470,270)`. Its committed World angle alone selects one
+  finite carrier consequence: `0` exposes receiver A, `π/2` exposes receiver B,
+  and a committed intermediate angle exposes neither. The two branch
+  opportunities are mutually exclusive and request-time revalidated.
+- Cached A and B interactions both reject after the physical arm leaves their
+  required angle. A correctly aligned branch carries the same ordinary carrier
+  to its corresponding receiver; the wrong branch rejects without beginning an
+  Action.
+- Early, halfway and near-final arm interruptions commit honest intermediate
+  World angles with invariant position, then resume the same Motion playhead.
+  Carrier travel on both branches also interrupts and resumes without drift.
+- A live accepted carrier traversal deliberately withholds arm-operation Moves
+  until its commit boundary. Cached/direct attempts to change the diverter
+  reject and do not disturb carrier Motion. Existing finite Move topology was
+  sufficient; no reservation, occupancy, route lock, transaction or dynamic
+  routing seam was earned.
+- Angle-A, intermediate, angle-B, carrier-at-A and carrier-at-B snapshots each
+  reload byte-identically to themselves at 54,234 / 54,267 / 54,267 / 54,234 /
+  54,267 bytes. Repeated A → B → A → B → A cycles return exactly with no angle
+  or position drift. STOP/restart restores the authored beginning exactly.
+- Authoring delta: five entities, zero new Compounds (the existing Mark III
+  Compound is reused), ten clips, twenty-three Scene bindings/events,
+  twenty-three Moves, seventy links, two routes and four roles. Runtime-system
+  delta: **zero**.
+- Focused validation is **94/94**. Complete validation is **3001/3001**, zero
+  failures across 60 pages; isolated ZiloPlayer remains **295/295**.
+- Semantic verdict: **PHYSICAL ORIENTATION SELECTS CONSEQUENCE — EXISTING
+  ORIENTATION AND FINITE MOVE LANGUAGE SUFFICIENT.**
+
 ### Added — Mechanical Valve v1 / Orientation Generality
 
 - Added a standalone fluid-control station containing the unchanged 18-part

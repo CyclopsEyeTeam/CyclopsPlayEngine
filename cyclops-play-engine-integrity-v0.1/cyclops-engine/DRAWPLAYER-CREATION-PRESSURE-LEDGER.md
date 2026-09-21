@@ -692,3 +692,27 @@ bindings/events, twelve Moves, twenty links, one route and three roles.
 Orientation-runtime changes: zero. Focused evidence is **61/61**; complete
 validation is **2907/2907** across 59 pages; independent ZiloPlayer remains
 **295/295**.
+
+## Rotary Workshop Diverter v1 — orientation-selected consequence resolved
+
+| Pressure | Verdict | Evidence | Boundary retained |
+|---|---|---|---|
+| Orientation-selected consequence | **PROVEN** | The same fixed-position arm exposes carrier route A at `0`, route B at `π/2`, and neither at a committed intermediate angle | Current World orientation is the only branch authority. |
+| Mutually exclusive physical branching | **PROVEN** | A and B are never simultaneously available; wrong-route requests reject before Action | Two finite orientation requirements, not an enum or selected-route field. |
+| Stale branch authority | **REJECTED CORRECTLY** | Cached A and B interactions both revalidate after the arm turns and reject | Interaction history never outranks current World truth. |
+| Multi-branch physical routing | **SUFFICIENT** | One ordinary carrier reaches and returns from two real receiver positions through two authored routes | Existing Move/Scene/Motion/Spatial Commit owners retain every boundary. |
+| Diverter interruption | **SUFFICIENT** | Early, halfway and near-final interruption commits truthful intermediate angles at invariant position and resumes the same playhead | No snapping, angle-state or rotation controller. |
+| Carrier interruption | **SUFFICIENT** | A and B traversal each pause, commit and resume without duplicate arrival or drift | Existing Motion and Spatial Commit semantics remain authoritative. |
+| Live diverter change during accepted travel | **SUFFICIENT** | Cached/direct arm operation rejects while carrier Motion continues; operation returns only after the existing commit boundary | Finite Move topology withholds the conflicting operation; no hidden lock or reservation. |
+| Generalized mechanism/mode/route-selection state | **NOT EARNED** | Angle plus carrier World position derives every available operation | No boolean, enum, switch, mode or historical progression owner. |
+| Reservations / occupancy / locking / transactions | **NOT EARNED** | One accepted move and its ordinary commit boundary resolve the pressure deterministically | No route ownership, queue, rollback or transactional movement. |
+| Dynamic routing / generalized predicates | **NOT EARNED** | Two explicit routes and finite position/orientation requirements express the creation | No generated graph, callback or arbitrary condition language. |
+| Physics / collision / Transform hierarchy | **NOT EARNED** | Explicit operation, planar orientation and authored carrier Motion provide the full physical result | No simulation, contact or inherited transform semantics. |
+| Runtime architecture | **NO NEW SEAM EARNED** | World, Interaction, Move, Scene, Motion, Spatial Commit and Presentation express the entire creation | Five definitions and authored content are the production additions. |
+
+Authoring delta is five entities, zero new Compounds, ten clips, twenty-three
+Scene bindings/events, twenty-three Moves, seventy links, two routes and four
+roles. Focused evidence is **94/94**; complete validation is **3001/3001**
+across 60 pages; independent ZiloPlayer remains **295/295**. Angle A,
+intermediate, angle B, carrier-at-A and carrier-at-B snapshots each reload
+byte-identically to themselves.

@@ -32,6 +32,7 @@ const suites = [
     'broken-walkway-removal-reuse.html',
     'true-inclined-service-ramp.html',
     'mechanical-valve.html',
+    'rotary-workshop-diverter.html',
     'cargo-handoff-v1.html',
     'workshop-hoist-v1.html',
     'workshop-process-v1.html',

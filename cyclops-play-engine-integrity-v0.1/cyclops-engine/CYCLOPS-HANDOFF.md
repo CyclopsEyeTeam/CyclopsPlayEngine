@@ -2589,15 +2589,71 @@ General mechanism state, boolean switches, generalized predicates, angle-state
 enumeration, snapping, Transform hierarchy, RotationSystem, physics and
 collision remain unearned.
 
+## Rotary Workshop Diverter v1 — physical orientation selects consequence
+
+`src/content/seed/rotaryWorkshopDiverterVignette.js` composes the unchanged
+18-part Mark III body with five ordinary entities: one fixed body, one
+same-position rotatable arm, receiver A, receiver B and one movable carrier.
+It imports no Mechanical Valve or plank content and introduces no specialized
+diverter identity beyond ordinary content definitions.
+
+The arm stays at `(470,270)`. At exactly `0` radians, current World orientation
+exposes only the finite route to receiver A. At exactly `π/2`, it exposes only
+the finite route to receiver B. After an interrupted turn commits the authored
+intermediate angle `0.1415574137753671`, neither route exists. No boolean,
+enum, switch, mode, selected-route field or historical operation substitutes
+for that physical truth.
+
+Both cached branch interactions revalidate and reject when the arm leaves the
+required angle. Correct alignment moves the same ordinary carrier from
+`(560,270)` to A `(690,190)` or B `(690,350)`, and each receiver has an honest
+orientation-and-position-gated return. Arm interruption is proven at early,
+halfway and near-final samples; carrier interruption is proven on both routes.
+The arm's World position is identical before and after every turn.
+
+The live-change pressure test accepts carrier travel, advances it, then tries
+both cached and direct arm operation. Both reject without perturbing the live
+carrier Motion. This is not a hidden lock: while an accepted carrier Move owns
+the current finite route, the source graph simply exposes no diverter-operation
+continuation. The carrier must reach its existing commit/pause boundary before
+another human operation can become available. Reservations, occupancy, route
+ownership, transactions and generalized dynamic routing remain unearned.
+
+Five diagnostic states reload byte-identically to themselves: angle A 54,234
+bytes, intermediate 54,267, angle B 54,267, carrier at A 54,234 and carrier at
+B 54,267. Repeated A → B → A → B → A operation has zero orientation or
+position drift. STOP/restart restores the authored beginning, clears transient
+Motion and spatial history, and preserves no stale branch authority.
+
+Authoring delta is five entities, zero new Compounds, ten clips, twenty-three
+Scene bindings/events, twenty-three Moves, seventy links, two routes and four
+roles. Runtime-system delta is zero. The only runtime-path edits are ordinary
+content registration and cache revision; no owner, receptor or interpreter
+changed.
+
+Focused validation is **94/94**. Complete validation is **3001/3001** across 60
+pages; independent ZiloPlayer validation is **295/295**.
+
+Semantic verdicts:
+
+- **PHYSICAL ORIENTATION SELECTS CONSEQUENCE — PROVEN.**
+- **MULTI-BRANCH PHYSICAL ROUTING — EXISTING FINITE LANGUAGE SUFFICIENT.**
+- **LIVE DIVERTER CHANGE — EXISTING ACCEPTED-MOVE BOUNDARY SUFFICIENT.**
+
+General mechanism state, route-selection state, generalized predicates,
+reservations, occupancy, locking, transactions, dynamic route generation,
+collision, physics and Transform hierarchy remain unearned.
+
 ## Current creation frontier
 
-Authoritative planar orientation is now proven by both a translated,
-three-part structural object and a fixed-position, single-part mechanism. The
-next creation should still not be a Transform framework. A useful creation
-candidate is one ordinary rotary workshop diverter whose finite angle directs
-one visible consequence toward either of two receivers. Attempt that through
-the current finite orientation vocabulary first; promote nothing unless the
-actual diverter cannot be expressed cleanly.
+Authoritative planar orientation now controls a genuine two-branch physical
+consequence without duplicated state. The next creation should still not be a
+route framework. A useful candidate is an orientation-selected two-machine
+service station: let the same carrier's physical arrival at A or B enable one
+of two materially different ordinary downstream machine consequences. Attempt
+that through current World position/orientation, finite Move, Scene, Motion,
+Spatial Commit and domain-owner language first; promote nothing unless the
+creation proves a precise missing seam.
 
 ## Foundation Freeze decision
 

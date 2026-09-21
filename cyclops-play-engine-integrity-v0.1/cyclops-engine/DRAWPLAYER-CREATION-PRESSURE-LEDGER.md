@@ -716,3 +716,30 @@ roles. Focused evidence is **94/94**; complete validation is **3001/3001**
 across 60 pages; independent ZiloPlayer remains **295/295**. Angle A,
 intermediate, angle B, carrier-at-A and carrier-at-B snapshots each reload
 byte-identically to themselves.
+
+## Two-Machine Service Station v1 — physical consequence chaining resolved
+
+| Pressure | Verdict | Evidence | Boundary retained |
+|---|---|---|---|
+| Physical consequence chaining | **PROVEN** | Diverter angle authorizes carrier travel; committed carrier arrival authorizes a different service Move; final Spatial Commit produces a third physical fact | Each link reads only current World truth; no causal/workflow owner. |
+| Arrival authority | **PROVEN** | Selected route, mid-travel pixels and finished pre-commit pixels grant no service; receiver commit grants exactly one local service | Existing `requiresEntityPositions`, not `carrierAtA/B` state. |
+| Wrong-station isolation | **PROVEN** | Arrival A exposes lift only; arrival B exposes rotary fixture only; opposite requests reject before Action | Two explicit finite position requirements. |
+| Upstream independence | **PROVEN** | After arrival A the diverter can commit angle B while A service remains valid; the inverse B/angle-A case also passes | Local service links contain no diverter-orientation requirement. |
+| Service interruption | **SUFFICIENT** | Lift and fixture commit truthful partial position/orientation, pause and resume the same Motion playhead | Existing Motion/Presentation/Spatial Commit separation. |
+| Upstream change during accepted service | **SUFFICIENT** | Conflicting arm Move rejects while the accepted machine Motion remains current and unpaused | Finite Move topology, not a lock or reservation. |
+| Departure withdrawal | **PROVEN** | Returning the carrier removes local availability; cached A/B actions revalidate and reject | Current carrier position outranks discovery/history. |
+| Save/reload causal reconstruction | **PROVEN** | Ten physical snapshots preserve their own bytes and re-derive service availability from current World facts | No current Move, Motion playhead or workflow history is serialized. |
+| Workflow/progression state | **NOT EARNED** | Full A then B cycle needs no stage, completion or selected-machine field | Provenance remains history only. |
+| Station state / generalized predicates / arbitrary conditions | **NOT EARNED** | Carrier position plus each mechanism's current physical start/result configuration express all authority | No callbacks, expressions or component query layer. |
+| Event bus / trigger system / dependency graph | **NOT EARNED** | Existing Scene events conduct accepted finite Moves directly | No new runtime dispatch or causal graph. |
+| Dynamic routing / reservations / locks / transactions / occupancy | **NOT EARNED** | One accepted operation and explicit commit boundary remain deterministic | No route ownership, queue or rollback. |
+| Capability system | **NOT EARNED** | Lift and rotary consequences are authored uses of ordinary position/orientation | No intrinsic service capability or machine type. |
+| Runtime architecture | **NO NEW SEAM EARNED** | World, Interaction, Move, Scene, Motion, Presentation and Spatial Commit express the entire longer chain | Four definitions plus authored composition are the production additions. |
+
+Authoring delta over Rotary Diverter is four entities, zero Compounds, two
+clips, eight Scene bindings/events, eight Moves, twenty-two links, zero routes
+and two roles. The complete graph is 31 Moves, 92 links, two routes and six
+roles. Focused evidence is **92/92**; complete validation is **3093/3093**
+across 61 pages; independent ZiloPlayer remains **295/295** with zero lifecycle
+resources/iframes. Ten diagnostic states reload byte-identically and repeated
+STOP/restart restores the canonical authored beginning exactly.

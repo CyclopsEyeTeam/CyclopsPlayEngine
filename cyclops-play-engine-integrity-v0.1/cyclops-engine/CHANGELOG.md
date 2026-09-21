@@ -1,5 +1,43 @@
 # Changelog
 
+## Creation audit — 2026-09-21
+
+### Added — Physical Consequence Chaining v1 / Two-Machine Service Station
+
+- Extended the proven Rotary Workshop Diverter with two ordinary downstream
+  machines. Machine A raises one lift component by committed World position;
+  Machine B rotates one service fixture by committed World orientation. The
+  unchanged Mark III body, diverter and carrier remain ordinary participants.
+- Diverter orientation still owns route selection only. Machine-A service is
+  available only while the carrier's committed World position is receiver A;
+  Machine-B service is available only at receiver B. Selecting a destination,
+  moving pixels toward it or merely finishing Motion cannot skip the explicit
+  carrier Spatial Commit.
+- Arrival A exposes only A service; arrival B exposes only B service. Changing
+  the upstream diverter after arrival does not revoke the legitimate local
+  function because downstream authority follows current carrier position, not
+  historical selection. Leaving either station withdraws its local authority.
+- Cached A and B service interactions both revalidate and reject after carrier
+  departure. Routing, lift and rotary service each interrupt, commit truthful
+  partial physical state and resume the real Motion playhead. Conflicting
+  upstream changes during accepted service reject through existing finite Move
+  topology without locks or reservations.
+- Ten diagnostic states reload byte-identically to themselves: authored start,
+  angle A selected, carrier mid-A, arrived A, service A partial/complete, angle
+  B selected, arrived B and service B partial/complete. Availability is freshly
+  derived from the reloaded World configuration; STOP/restart restores the
+  authored beginning exactly.
+- Authoring delta over the Diverter: four entities, zero Compounds, two clips,
+  eight Scene bindings/events, eight Moves, twenty-two links, zero routes and
+  two roles. The complete station contains 27 entities, one Compound, twelve
+  clips, 31 bindings, 31 Moves, 92 links, two routes and six roles. Runtime
+  semantic delta: **zero**.
+- Focused validation is **92/92**. Complete validation is **3093/3093**, zero
+  failures across 61 pages; isolated ZiloPlayer remains **295/295** and tears
+  down with zero resources/iframes.
+- Semantic verdict: **PHYSICAL CONSEQUENCE CHAINING AND ARRIVAL AUTHORITY —
+  EXISTING FINITE WORLD/MOVE/SPATIAL LANGUAGE SUFFICIENT.**
+
 ## Creation audit — 2026-09-17
 
 ### Added — Rotary Workshop Diverter v1 / Physical Orientation Selects Consequence

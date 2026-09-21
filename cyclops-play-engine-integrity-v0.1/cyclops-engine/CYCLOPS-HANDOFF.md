@@ -2644,16 +2644,85 @@ General mechanism state, route-selection state, generalized predicates,
 reservations, occupancy, locking, transactions, dynamic route generation,
 collision, physics and Transform hierarchy remain unearned.
 
+## Physical Consequence Chaining v1 — Two-Machine Service Station
+
+`src/content/seed/twoMachineServiceStationVignette.js` extends the preserved
+Rotary Workshop Diverter composition with four ordinary entities: a fixed
+Machine-A frame and movable lift component, plus a fixed Machine-B frame and
+rotatable service fixture. Mark III, the diverter arm, both receivers and the
+same carrier are reused unchanged.
+
+The causal ownership is deliberately split by current physical fact:
+
+- diverter World orientation owns which carrier route can begin;
+- carrier World position at `(690,190)` owns Machine-A service availability;
+- carrier World position at `(690,350)` owns Machine-B service availability;
+- the lift's committed World position owns Machine A's result;
+- the fixture's committed World orientation owns Machine B's result.
+
+At angle A or B, selecting and beginning a route does not expose local service.
+Mid-travel carrier pixels also grant nothing. Only the existing explicit
+carrier Spatial Commit establishes arrival. A committed arrival at A exposes
+only the lift; a committed arrival at B exposes only the rotary fixture.
+Wrong-station requests reject before Action.
+
+After arrival A, the diverter can physically turn to B while the carrier stays
+at A; A service remains legitimate. The symmetric B → angle-A case behaves the
+same. This proves local function follows current arrival rather than upstream
+selection history. While either service Motion is accepted, a conflicting
+upstream change rejects through the current finite Move phase; no lock,
+reservation or transaction owner exists.
+
+Machine A translates its lift from `(748,218)` to `(748,158)`. Machine B
+commits its fixture from zero to `π/2`. Both operations interrupt at a real
+playhead, commit only sampled partial physical truth, pause, resume that same
+playhead and require a separate final commit. Carrier departure withdraws the
+service opportunity. Cached A/B interactions discovered on arrival revalidate
+and reject after departure.
+
+Ten save states reload byte-identically to themselves at 68,492 / 68,492 /
+68,520 / 68,492 / 68,540 / 68,525 / 68,525 / 68,525 / 68,525 / 68,525 bytes:
+authored beginning, angle A selected, carrier mid-A, arrived A, A partial, A
+complete, angle B selected, arrived B, B partial and B complete. Reload derives
+availability from current World position/orientation only. STOP/restart restores
+authored angle A, carrier start, lowered lift, zero-angle fixture, empty service
+availability and no stale Motion/interaction/provenance.
+
+The authoring delta over Rotary Diverter is four entities, zero Compounds, two
+clips, eight Scene bindings/events, eight Moves, twenty-two links, zero routes
+and two direct roles. The complete graph is 27 entities, one Compound, twelve
+clips, 31 bindings, 31 Moves, 92 links, two routes and six roles. Runtime
+semantic delta is zero: only ordinary content registration, validation
+inventory and browser cache revisions changed existing runtime-path files.
+
+Focused validation is **92/92**. Complete validation is **3093/3093** across 61
+pages; independent ZiloPlayer validation is **295/295**, with lifecycle
+`torn-down`, zero owned resources and zero remaining iframes.
+
+Semantic verdicts:
+
+- **PHYSICAL CONSEQUENCE CHAINING — PROVEN.**
+- **PHYSICAL ARRIVAL AUTHORIZES LOCAL FUNCTION — PROVEN.**
+- **DOWNSTREAM AUTHORITY IS INDEPENDENT OF LATER UPSTREAM SELECTION — PROVEN.**
+- **FINITE CAUSAL DEPTH — EXISTING LANGUAGE SUFFICIENT.**
+
+Workflow/progression state, station state, generalized predicates, arbitrary
+conditions, event-bus expansion, trigger systems, dependency graphs, dynamic
+routing, reservations, locks, transactions, occupancy and capabilities remain
+unearned.
+
 ## Current creation frontier
 
-Authoritative planar orientation now controls a genuine two-branch physical
-consequence without duplicated state. The next creation should still not be a
-route framework. A useful candidate is an orientation-selected two-machine
-service station: let the same carrier's physical arrival at A or B enable one
-of two materially different ordinary downstream machine consequences. Attempt
-that through current World position/orientation, finite Move, Scene, Motion,
-Spatial Commit and domain-owner language first; promote nothing unless the
-creation proves a precise missing seam.
+Finite physical consequence chaining now reaches three facts deep without a
+workflow owner: diverter angle → carrier arrival → distinct machine result.
+Do not deepen the chain merely to increase its length. A useful next creation
+candidate is **service-result handoff/reuse**: let one completed machine produce
+or reposition an ordinary component that Mark III or the carrier can physically
+take to a different existing station and use. This would test whether the
+committed result remains useful outside the machine that produced it, through
+existing position/orientation, translation-follow and finite Move language.
+It remains a candidate only; creation must prove the need before any transfer,
+inventory, capability or workflow abstraction is considered.
 
 ## Foundation Freeze decision
 

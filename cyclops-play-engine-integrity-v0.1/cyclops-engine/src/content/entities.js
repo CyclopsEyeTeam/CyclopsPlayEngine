@@ -93,6 +93,7 @@ import './mechanicalValveContent.js?v=mechanical-valve-v1-1';
 // Orientation-selected consequence dogfood: five ordinary workshop parts.
 // Existing World angle, finite Move links and Spatial Commit own all meaning.
 import './rotaryWorkshopDiverterContent.js?v=rotary-workshop-diverter-v1-1';
+import './twoMachineServiceStationContent.js?v=two-machine-service-station-v1-1';
 // Side-effect import: registers Cyclops Audio's authored definitions. Map
 // needs the same registry data as runtime so an Audio Source Inspector
 // dropdown is discovered from real content, never a hand-written UI list.

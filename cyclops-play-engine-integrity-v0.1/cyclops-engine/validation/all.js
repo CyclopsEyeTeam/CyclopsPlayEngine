@@ -33,6 +33,7 @@ const suites = [
     'true-inclined-service-ramp.html',
     'mechanical-valve.html',
     'rotary-workshop-diverter.html',
+    'two-machine-service-station.html',
     'cargo-handoff-v1.html',
     'workshop-hoist-v1.html',
     'workshop-process-v1.html',

@@ -1,0 +1,100 @@
+// Read-only checks for references in the Scene/Move language already authored
+// in MapData. Run on raw data before runtime normalization can drop a broken
+// link or receptor. Diagnostics never repair content or affect PLAY authority.
+
+const entries = (value) => Array.isArray(value) ? value : [];
+const finiteNumber = (value) => value !== null && value !== '' && Number.isFinite(Number(value));
+
+export function validateAuthoredMapData(mapData, { knownMotionClipIds } = {}) {
+    const issues = [];
+    const report = (code, path, id = null) => issues.push({ code, path, id });
+    if (!mapData || typeof mapData !== 'object') {
+        report('invalid-map-data', '');
+        return issues;
+    }
+
+    // The Player is reconstructed from playerSpawn rather than listed among
+    // authored entities. Every other named World entity must be explicit.
+    const entityIds = new Set(['player', ...entries(mapData.entities).map((entity) => entity?.id)]);
+    const clipIds = new Set([
+        ...entries(mapData.motionClips).map((clip) => clip?.id),
+        ...entries(knownMotionClipIds),
+    ]);
+    const hasClipCatalog = entries(mapData.motionClips).length > 0 || knownMotionClipIds !== undefined;
+    const checkEntity = (id, path) => {
+        if (typeof id !== 'string' || !entityIds.has(id)) report('missing-entity', path, id);
+    };
+    const checkClip = (id, path) => {
+        if (typeof id !== 'string' || !id || (hasClipCatalog && !clipIds.has(id))) {
+            report('missing-motion-clip', path, id);
+        }
+    };
+
+    const scene = mapData.sceneDefinition;
+    const bindings = entries(scene?.bindings);
+    const sceneEvents = new Set(bindings.map((binding) => binding?.event));
+    for (const [bindingIndex, binding] of bindings.entries()) {
+        for (const [responseIndex, response] of entries(binding?.responses).entries()) {
+            const path = `sceneDefinition.bindings[${bindingIndex}].responses[${responseIndex}]`;
+            if (response?.targetId != null) checkEntity(response.targetId, `${path}.targetId`);
+            if (response?.positionEntity != null) checkEntity(response.positionEntity, `${path}.positionEntity`);
+            if (response?.carrierId != null) checkEntity(response.carrierId, `${path}.carrierId`);
+            if (response?.system === 'motion' && response.motionClip != null) {
+                checkClip(response.motionClip, `${path}.motionClip`);
+            }
+        }
+    }
+
+    const network = mapData.moveNetworkDefinition;
+    if (!network) return issues;
+    const moves = entries(network.moves);
+    const moveIds = new Set(moves.map((move) => move?.id));
+    const checkMove = (id, path) => {
+        if (typeof id !== 'string' || !moveIds.has(id)) report('missing-move', path, id);
+    };
+    if (network.initialMoveId != null) checkMove(network.initialMoveId, 'moveNetworkDefinition.initialMoveId');
+    for (const [moveIndex, move] of moves.entries()) {
+        const path = `moveNetworkDefinition.moves[${moveIndex}]`;
+        if (scene && !sceneEvents.has(move?.performance?.sceneEvent)) {
+            report('missing-scene-event', `${path}.performance.sceneEvent`, move?.performance?.sceneEvent);
+        }
+        checkEntity(move?.phaseSource?.entityId, `${path}.phaseSource.entityId`);
+        checkClip(move?.phaseSource?.motionClipId, `${path}.phaseSource.motionClipId`);
+    }
+    for (const [linkIndex, link] of entries(network.links).entries()) {
+        const path = `moveNetworkDefinition.links[${linkIndex}]`;
+        checkMove(link?.from, `${path}.from`);
+        checkMove(link?.to, `${path}.to`);
+        for (const [kind, code] of [
+            ['requiresEntityPositions', 'invalid-position-receptor'],
+            ['requiresEntityOrientations', 'invalid-orientation-receptor'],
+        ]) {
+            const receptors = link?.[kind];
+            if (receptors == null) continue;
+            if (!Array.isArray(receptors)) {
+                report(code, `${path}.${kind}`);
+                continue;
+            }
+            for (const [index, receptor] of receptors.entries()) {
+                const receptorPath = `${path}.${kind}[${index}]`;
+                checkEntity(receptor?.entityId, `${receptorPath}.entityId`);
+                const finiteValue = kind === 'requiresEntityPositions'
+                    ? finiteNumber(receptor?.position?.x) && finiteNumber(receptor?.position?.y)
+                    : finiteNumber(receptor?.orientation);
+                const tolerance = receptor?.tolerance;
+                if (!finiteValue || (tolerance != null && (!finiteNumber(tolerance) || Number(tolerance) < 0))) {
+                    report(code, receptorPath);
+                }
+            }
+        }
+    }
+    for (const [routeIndex, route] of entries(network.routes).entries()) {
+        entries(route?.moveIds).forEach((id, index) =>
+            checkMove(id, `moveNetworkDefinition.routes[${routeIndex}].moveIds[${index}]`));
+    }
+    for (const [roleIndex, role] of entries(network.directControl?.roles).entries()) {
+        entries(role?.moveIds).forEach((id, index) =>
+            checkMove(id, `moveNetworkDefinition.directControl.roles[${roleIndex}].moveIds[${index}]`));
+    }
+    return issues;
+}

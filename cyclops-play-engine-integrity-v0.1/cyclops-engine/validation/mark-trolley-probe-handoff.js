@@ -406,11 +406,21 @@ async function run() {
     completePreparation(play, id);
     chooseRole(play, DRAWPLAYER_CORE_ID, 'probe-handoff-mark-travel');
     setProgress(play, 0.42);
-    const beforeApproachInterrupt = presented(play, RECIPROCAL_TOOL_CORE_ID);
     check(chooseRole(play, DOWNSTREAM_PARTICIPANT_CORE_ID, 'probe-handoff-trolley-control') === id.trolleyRendezvousDuringMark,
         'Run 3: switching participants interrupts Mark III before rendezvous');
-    check(near(position(play, RECIPROCAL_TOOL_CORE_ID).x, beforeApproachInterrupt.x, 0.8)
-        && near(position(play, RECIPROCAL_TOOL_CORE_ID).y, beforeApproachInterrupt.y, 0.8)
+    const approachInterruptCommit = play.spatial.getRecent(5).findLast((entry) =>
+        entry.type === 'spatial.committed' && entry.cause === PROBE_HANDOFF_EVENTS.trolleyRendezvous);
+    const committedHand = approachInterruptCommit?.entities.find(({ entityId }) => entityId === DRAWPLAYER_RIGHT_HAND_ID);
+    const committedProbe = approachInterruptCommit?.entities.find(({ entityId }) => entityId === RECIPROCAL_TOOL_CORE_ID);
+    const probeWorld = position(play, RECIPROCAL_TOOL_CORE_ID);
+    const probePresented = presented(play, RECIPROCAL_TOOL_CORE_ID);
+    check(committedHand && committedProbe && approachInterruptCommit.paused
+        && near(probeWorld.x, committedProbe.to.x, 0.001)
+        && near(probeWorld.y, committedProbe.to.y, 0.001)
+        && near(probePresented.x, probeWorld.x, 0.001)
+        && near(probePresented.y, probeWorld.y, 0.001)
+        && near(committedHand.delta.x, committedProbe.delta.x, 0.001)
+        && near(committedHand.delta.y, committedProbe.delta.y, 0.001)
         && hasSingleCarrier(play, toolIds, DRAWPLAYER_RIGHT_HAND_ID),
     'interruption commits Mark and probe together while retaining the truthful right-hand carrier');
     finishCurrentPerformance(play);

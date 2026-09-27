@@ -348,9 +348,12 @@ function completeTrolleyAfterMark(play, { interrupt = false } = {}) {
 
 function completeTrolleyDuringMark(play) {
     const id = SEPARATED_SIDE_RECOVERY_MOVE_IDS;
-    const markBefore = presented(play, DRAWPLAYER_RIGHT_HAND_ID);
     chooseRole(play, DOWNSTREAM_PARTICIPANT_CORE_ID, 'separated-recovery-trolley');
+    const markCommit = play.spatial.getRecent(24).findLast((entry) =>
+        entry.type === 'spatial.committed'
+        && entry.cause === SEPARATED_SIDE_RECOVERY_EVENTS.trolleyApproachDuringMark);
     const markAfter = position(play, DRAWPLAYER_RIGHT_HAND_ID);
+    const markPresented = presented(play, DRAWPLAYER_RIGHT_HAND_ID);
     const markPaused = !!play.presentation.getActiveMotion(DRAWPLAYER_RIGHT_HAND_ID, 'transient')?.paused;
     finishCurrentPerformance(play);
     chooseRole(play, relayInteractionId(), 'separated-recovery-relay');
@@ -362,8 +365,9 @@ function completeTrolleyDuringMark(play) {
     return {
         complete: play.moveNetwork.currentMoveId === id.trolleyRestoredDuringMark,
         markPaused,
-        markBefore,
+        markCommit,
         markAfter,
+        markPresented,
         probeRelation: play.spatial.inspectRelationship(RECIPROCAL_TOOL_CORE_ID),
         pressAvailable: available(play, COOPERATIVE_ACCESS_REVERSAL_MOVE_IDS.reopen),
         returnAvailable: available(play, COOPERATIVE_ACCESS_REVERSAL_MOVE_IDS.return),
@@ -581,9 +585,16 @@ async function run() {
     setProgress(play, 0.41);
     const run3PartialProbe = presented(play, RECIPROCAL_TOOL_CORE_ID);
     const run3Trolley = completeTrolleyDuringMark(play);
+    const committedHand = run3Trolley.markCommit?.entities.find(({ entityId }) => entityId === DRAWPLAYER_RIGHT_HAND_ID);
+    const committedProbe = run3Trolley.markCommit?.entities.find(({ entityId }) => entityId === RECIPROCAL_TOOL_CORE_ID);
     check(run3Trolley.complete && run3Trolley.markPaused
-        && near(run3Trolley.markBefore.x, run3Trolley.markAfter.x, 1.5)
-        && near(run3Trolley.markBefore.y, run3Trolley.markAfter.y, 1.5),
+        && run3Trolley.markCommit?.paused && committedHand && committedProbe
+        && near(run3Trolley.markAfter.x, committedHand.to.x, 0.001)
+        && near(run3Trolley.markAfter.y, committedHand.to.y, 0.001)
+        && near(run3Trolley.markPresented.x, run3Trolley.markAfter.x, 0.001)
+        && near(run3Trolley.markPresented.y, run3Trolley.markAfter.y, 0.001)
+        && near(committedHand.delta.x, committedProbe.delta.x, 0.001)
+        && near(committedHand.delta.y, committedProbe.delta.y, 0.001),
     'Run 3: switching sides commits and pauses Mark at current restoration truth before trolley work proceeds');
     check(run3Trolley.probeRelation?.carrierId === DRAWPLAYER_RIGHT_HAND_ID
         && !run3Trolley.pressAvailable && !run3Trolley.returnAvailable,

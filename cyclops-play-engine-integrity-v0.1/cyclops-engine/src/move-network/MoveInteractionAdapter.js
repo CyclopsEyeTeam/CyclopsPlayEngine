@@ -24,7 +24,6 @@ export class MoveInteractionAdapter {
         this._registeredIds = [];
         this._focusedIds = [];
         this._availableIds = [];
-        this._availabilityKey = null;
         this._unsubscribers = [];
     }
 
@@ -75,8 +74,7 @@ export class MoveInteractionAdapter {
             .filter((entity) => tags.every((tag) => entity.tags.has(tag)));
     }
 
-    _availability(role) {
-        const outgoing = this.moveNetwork?.getOutgoingMoves() ?? [];
+    _availability(role, outgoing = this.moveNetwork?.getOutgoingMoves() ?? []) {
         const candidates = outgoing.filter((entry) => entry.move && role.moveIds.includes(entry.move.id));
         const available = candidates.find((entry) => entry.available);
         if (available) return { ok: true, move: available.move, quality: available.quality };
@@ -144,18 +142,22 @@ export class MoveInteractionAdapter {
     }
 
     update(force = false) {
-        const key = `${this.moveNetwork?.currentMoveId ?? ''}:${this.moveNetwork?.currentPhase ?? ''}`;
-        if (!force && key === this._availabilityKey) return false;
-        this._availabilityKey = key;
+        // World position/orientation can change at Spatial Commit without a
+        // Move or phase change. Feedback reads the same fresh Move availability
+        // as discovery/request; it never caches physical authority.
+        const outgoing = this.moveNetwork?.getOutgoingMoves() ?? [];
         const availableIds = new Set();
         for (const role of this.roles) {
-            if (!this._availability(role).ok) continue;
+            if (!this._availability(role, outgoing).ok) continue;
             for (const entity of this._entitiesForTags(role.focusTags)) availableIds.add(entity.id);
         }
+        const previousIds = new Set(this._availableIds);
         for (const id of this._availableIds) {
             if (!availableIds.has(id)) this.presentation.setResponseActive(id, 'availableAction', false);
         }
-        for (const id of availableIds) this.presentation.setResponseActive(id, 'availableAction', true);
+        for (const id of availableIds) {
+            if (force || !previousIds.has(id)) this.presentation.setResponseActive(id, 'availableAction', true);
+        }
         this._availableIds = [...availableIds];
         return true;
     }
@@ -192,7 +194,6 @@ export class MoveInteractionAdapter {
         this._focusedIds.length = 0;
         for (const id of this._availableIds) this.presentation.setResponseActive(id, 'availableAction', false);
         this._availableIds.length = 0;
-        this._availabilityKey = null;
         this.history.length = 0;
     }
 }

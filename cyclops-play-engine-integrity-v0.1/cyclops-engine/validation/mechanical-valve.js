@@ -12,6 +12,7 @@ import {
     MECHANICAL_VALVE_POSITIONS,
     MECHANICAL_VALVE_CLIPS,
     MECHANICAL_VALVE_MOVE_IDS,
+    MECHANICAL_VALVE_EVENTS,
     MECHANICAL_VALVE_PRESSURE,
     MECHANICAL_VALVE_AUTHORING_DELTA,
     DRAWPLAYER_COMPOUND_ID,
@@ -384,6 +385,28 @@ async function run() {
     check(play.spatial.getRecent(99).length === 0
         && play.moveInteraction.history.every((entry) => entry.type !== 'direct-control.rejected'),
     'fresh restart retains no stale spatial or rejected-interaction provenance');
+
+    // A Scene-driven Spatial Commit can change World angle without accepting
+    // a new Move. The ordinary PLAY update must then refresh its highlight.
+    const feedbackMove = play.moveNetwork.currentMoveId;
+    const feedbackPhase = play.moveNetwork.currentPhase;
+    check(!play.moveInteraction.getInspection().availableIds.includes(MECHANICAL_VALVE_DOWNSTREAM_ID),
+        'closed World angle begins with no downstream direct-control highlight');
+    play.scene.triggerEvent(MECHANICAL_VALVE_EVENTS.open);
+    const feedbackMotion = play.presentation._motion.get(MECHANICAL_VALVE_HANDLE_ID)?.transient;
+    feedbackMotion.startedAt = win.performance.now() - feedbackMotion.clip.duration - 4;
+    const feedbackCommit = play.scene.triggerEvent(MECHANICAL_VALVE_EVENTS.openCommit);
+    play.moveInteraction.update();
+    const feedbackDiscovery = discoverOutputUse(play);
+    check(feedbackCommit.fired && sameAngle(orientation(play), MECHANICAL_VALVE_OPEN_ANGLE, 0.000001)
+        && play.moveNetwork.currentMoveId === feedbackMove && play.moveNetwork.currentPhase === feedbackPhase
+        && outputAvailable(play) && feedbackDiscovery?.available === true,
+        'Spatial Commit changes orientation while Move and phase stay fixed; discovery reads current World');
+    check(play.moveInteraction.getInspection().availableIds.includes(MECHANICAL_VALVE_DOWNSTREAM_ID)
+        && play.presentation.getActiveResponseNames(MECHANICAL_VALVE_DOWNSTREAM_ID).includes('availableAction'),
+        'direct-control highlight follows committed orientation without a Move or phase change');
+    check(play.moveNetwork.requestMove(MECHANICAL_VALVE_MOVE_IDS.downstream, { cause: 'availability-feedback-validation' }).accepted,
+        'request-time authority accepts the current committed orientation independently of highlight');
     const finalHandlePosition = position(play, MECHANICAL_VALVE_HANDLE_ID);
     stopPlay(doc); await frame(win);
     check(JSON.stringify(api.serializeCurrent()) === authoredBytes,

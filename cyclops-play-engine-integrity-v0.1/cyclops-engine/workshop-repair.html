@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>The Broken Crossing — Cyclops Play Engine</title>
+  <link rel="icon" href="data:," />
+  <style>
+    :root{color-scheme:dark;font-family:system-ui,sans-serif;background:#101c23;color:#e9e5d5}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(circle at 52% 18%,#263943 0,#101c23 65%)}
+    .shell{max-width:1180px;margin:auto;padding:24px}
+    header{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:18px}
+    .eyebrow{color:#eabf79;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+    h1{font-size:clamp(28px,4vw,48px);letter-spacing:-.04em;margin:3px 0 5px}
+    .lede{color:#b3c2bf;line-height:1.5;max-width:740px;margin:0}
+    button{font:inherit;color:#17242a;background:#eabf79;border:0;border-radius:8px;padding:11px 17px;font-weight:700;cursor:pointer}
+    button:hover{background:#f6d195}
+    .layout{display:grid;grid-template-columns:minmax(0,768px) minmax(245px,1fr);gap:18px;align-items:start}
+    #workshop-host{position:relative;overflow:hidden;border:2px solid #577078;border-radius:12px;background:#142831;box-shadow:0 16px 42px #0008;max-width:768px}
+    canvas{display:block;width:100%;height:auto;aspect-ratio:8/5;cursor:crosshair}
+    #workshop-host .cyclops-inventory{display:none}
+    .panel{background:#1a2a31;border:1px solid #3b555d;border-radius:12px;padding:18px}
+    .panel h2{font-size:16px;margin:0 0 12px;color:#f0c883}
+    .panel p,.panel li{color:#cfdbd6;line-height:1.5;font-size:14px}
+    .panel ol{padding-left:20px;margin:0}
+    .panel li{margin:7px 0}
+    .status{border-top:1px solid #3b555d;margin-top:18px;padding-top:14px}
+    #current{font-weight:700;color:#fff2ce}
+    #next{color:#a9d9c7}
+    .hint{margin-top:16px;color:#9aadaa;font-size:13px;line-height:1.5}
+    details{margin-top:18px;font-size:12px;color:#aabfbc}
+    summary{cursor:pointer}
+    #evidence{white-space:pre-wrap;overflow-wrap:anywhere;max-height:180px;overflow:auto;line-height:1.5}
+    @media(max-width:950px){.layout{grid-template-columns:1fr}.panel{max-width:768px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div><div class="eyebrow">Cyclops Play Engine · A small creation</div>
+        <h1>The Broken Crossing</h1>
+        <p class="lede">The lantern is visible across the channel. Seat the loose timber, turn it across the gap, latch the deck, and cross.</p>
+      </div>
+      <button id="restart" type="button">Restart workshop</button>
+    </header>
+    <div class="layout">
+      <div id="workshop-host"><canvas id="workshop-canvas" width="768" height="480" aria-label="Playable workshop crossing"></canvas></div>
+      <aside class="panel">
+        <h2>Repair the crossing</h2>
+        <ol>
+          <li>Click the loose timber on the near bank to place it.</li>
+          <li>Once it settles, click it again to seat and turn it. Click once more to align it.</li>
+          <li>Click the golden latch at the near pier, then click it again to raise the deck.</li>
+          <li>Click the far lantern to cross, then click it once more to arrive.</li>
+        </ol>
+        <p class="hint">Wait for each movement to finish before its next step. During placement, you may click the timber to pause it, then click again after the pause to resume. Right click a part to inspect its available action. Click ground to walk on either bank; use the lantern action to cross.</p>
+        <div class="status"><div id="current">Preparing workshop…</div><p id="next"></p></div>
+        <details><summary>Recent causal evidence</summary><pre id="evidence"></pre></details>
+      </aside>
+    </div>
+  </main>
+  <script type="module" src="src/content/workshopRepairPage.js"></script>
+</body>
+</html>

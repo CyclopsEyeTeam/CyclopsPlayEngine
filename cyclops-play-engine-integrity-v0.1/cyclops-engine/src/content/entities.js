@@ -98,6 +98,9 @@ import './twoMachineServiceStationContent.js?v=two-machine-service-station-v1-1'
 // Current World position/orientation carry all meaning; the definition adds
 // no processed-item, crafting, quality, workflow or ownership semantics.
 import './serviceResultHandoffContent.js?v=service-result-handoff-v1-1';
+// Independent workshop repair: only ordinary geometry. Its authored map owns
+// the finite Move links and Scene responses.
+import './workshopRepairContent.js';
 // Side-effect import: registers Cyclops Audio's authored definitions. Map
 // needs the same registry data as runtime so an Audio Source Inspector
 // dropdown is discovered from real content, never a hand-written UI list.

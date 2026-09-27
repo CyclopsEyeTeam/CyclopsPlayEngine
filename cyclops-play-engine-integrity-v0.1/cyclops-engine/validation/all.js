@@ -4,6 +4,7 @@
 const suites = [
     'audio-map-authoring.html',
     'authoring-reference-validator.html',
+    'workshop-repair.html',
     'campfire-map-composition.html',
     'compound-composition.html',
     'drawplayer-mark-i.html',

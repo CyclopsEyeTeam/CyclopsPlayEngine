@@ -34,7 +34,9 @@ const lines = [];
 let checks = 0;
 let failures = 0;
 const validationStartedAt = performance.now();
-const validationTimeoutMs = 30000;
+// The real-media and durable-reload checks can take over 30 seconds in a
+// foreground browser. This bounds harness lifetime, not product timing.
+const validationTimeoutMs = 45000;
 const check = (condition, message) => {
     checks++;
     lines.push(`${condition ? '[PASS]' : '[FAIL]'} ${message}`);
@@ -1596,8 +1598,8 @@ async function run() {
     doc.getElementById('searchInput').value = '';
     doc.getElementById('searchInput').dispatchEvent(new win.Event('input'));
 
-    const folderTrack = new win.File(['folder'], 'Folder Track.mp3', { type: 'audio/mpeg', lastModified: 13 });
-    Object.defineProperty(folderTrack, 'webkitRelativePath', { value: 'Collected Album/Folder Track.mp3' });
+    const folderTrack = silentWav(win, 'Folder Track.wav');
+    Object.defineProperty(folderTrack, 'webkitRelativePath', { value: 'Collected Album/Folder Track.wav' });
     const folderTransfer = new win.DataTransfer();
     folderTransfer.items.add(folderTrack);
     const folderInput = doc.getElementById('folderInput');
@@ -1840,6 +1842,16 @@ async function run() {
         && replacedArrival.active?.reason === 'direct',
         'a manual replacement closes the prior arrival as SKIPPED and makes only the latest direct load current');
 
+    // Arrival establishes incoming Track Identity at 360 ms; inspect it
+    // while the outgoing 1800 ms trace is still a live presentation response.
+    await delay(win, 180);
+    const currentWithResidual = api.getEnvironmentalTraceInspection();
+    check(api.getTrackIdentityInspection().current?.trackKey === api.state.tracks[secondWavIndex].key
+        && currentWithResidual.current?.sourceTrackKey === identityTrack.key
+        && currentWithResidual.currentAuthority.includes('current Track Identity')
+        && currentWithResidual.current.remainingMs < currentWithResidual.current.durationMs,
+        'the incoming current-track identity remains explicit and authoritative over the fading prior trace');
+
     await api.play();
     doc.getElementById('audio').dispatchEvent(new win.Event('playing'));
     await delay(win, 80);
@@ -1848,12 +1860,6 @@ async function run() {
         && api.getSessionInspection().plays === 2,
         'the arriving manual track continues the same bounded session as a new truthful play');
     await delay(win, 320);
-    const currentWithResidual = api.getEnvironmentalTraceInspection();
-    check(api.getTrackIdentityInspection().current?.trackKey === api.state.tracks[secondWavIndex].key
-        && currentWithResidual.current?.sourceTrackKey === identityTrack.key
-        && currentWithResidual.currentAuthority.includes('current Track Identity')
-        && currentWithResidual.current.remainingMs < currentWithResidual.current.durationMs,
-        'the incoming current-track identity remains explicit and authoritative over the fading prior trace');
     const playingSessionId = api.getSessionInspection().activeHistoryId;
     const playingTrackIndex = api.state.current;
     const addedDuringPlayback = api.addFiles([silentWav(win, 'Late Arrival.wav')]);
@@ -2010,16 +2016,27 @@ async function run() {
         && consideringAttention.events.some(({ state, cause }) =>
             state === 'considering' && cause === 'vibe-selection-request'),
         'a genuine VIBE selection request produces a short leftward CONSIDERING acknowledgement');
+    const vibeTransitionId = api.transitionPerformance.getInspection().active?.id;
+    const waitForVibePhase = async (phase) => {
+        const started = win.performance.now();
+        while (win.performance.now() - started < 1500) {
+            const inspection = api.transitionPerformance.getInspection();
+            const record = inspection.active?.id === vibeTransitionId
+                ? inspection.active : inspection.history.find(({ id }) => id === vibeTransitionId);
+            if (record?.phases.some((entry) => entry.phase === phase)) return true;
+            await delay(win, 10);
+        }
+        return false;
+    };
     doc.getElementById('audio').dispatchEvent(new win.Event('playing'));
-    // HANDOFF is scheduled at 90 ms; allow one full browser frame after that
-    // boundary before inspecting independent LOOK and BLINK channel winners.
-    await delay(win, 140);
+    const handoffObserved = await waitForVibePhase('handoff');
+    if (handoffObserved) await new Promise((resolve) => win.requestAnimationFrame(resolve));
     const vibeHandoffAttention = api.display.getVibeAttentionInspection(win.performance.now());
     const activeVibeTransition = api.transitionPerformance.getInspection().active;
     const expectedDecisionState = activeVibeTransition?.selectionProvenance?.confidence === 'fallback'
         ? 'uncertain' : 'found';
     const activeVibeHandoff = activeVibeTransition?.phases.find(({ phase }) => phase === 'handoff')?.result;
-    check(activeVibeHandoff?.attentionState === expectedDecisionState
+    check(handoffObserved && activeVibeHandoff?.attentionState === expectedDecisionState
         && activeVibeHandoff.attentionAccepted
         && vibeHandoffAttention.channels.some(({ channel, winner }) =>
             channel === 'look' && winner?.semanticInput === `vibe:attention.${expectedDecisionState}`),
@@ -2027,11 +2044,11 @@ async function run() {
     check(vibeHandoffAttention.channels.some(({ channel, winner }) =>
         channel === 'blink' && winner?.semanticInput === 'track-transition:handoff'),
         'decision acknowledgement and HANDOFF coexist in independent Eye channels');
-    await delay(win, 300);
+    const arrivalObserved = await waitForVibePhase('arrive');
     const vibeTransition = api.transitionPerformance.getInspection().history.at(-1);
     const vibeHandoff = vibeTransition?.phases.find(({ phase }) => phase === 'handoff')?.result;
     const vibeArrival = vibeTransition?.phases.find(({ phase }) => phase === 'arrive')?.result;
-    check(vibeTransition?.reason === 'natural-completion' && vibeTransition.selectionMode === 'vibe'
+    check(arrivalObserved && vibeTransition?.reason === 'natural-completion' && vibeTransition.selectionMode === 'vibe'
         && vibeTransition.selectionProvenance?.decisionId
         && vibeTransition.selectionProvenance.winner.index === vibeTransition.toIndex
         && api.getTrackArrivalInspection().active?.vibeDecisionId === vibeTransition.selectionProvenance.decisionId

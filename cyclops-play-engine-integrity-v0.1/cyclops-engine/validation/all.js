@@ -71,9 +71,9 @@ const lines = [];
 let totalChecks = 0;
 let totalFailures = 0;
 
-// Zilo's real-media/durable-reload gate now regularly needs a little over
-// twenty seconds on a busy browser. This is only a runner deadline; no test
-// assertion, product timer or behavior is relaxed.
+// Zilo's real-media/durable-reload gate can exceed thirty seconds on a busy
+// browser. This is only a runner deadline; no assertion, product timer or
+// behavior is relaxed.
 function waitForSuite(frame, timeoutMs = 30000) {
     return new Promise((resolve, reject) => {
         const started = performance.now();
@@ -111,7 +111,7 @@ for (const suite of suites) {
     frame.src = `${suite}?all-validation=${Date.now()}`;
     document.body.append(frame);
     try {
-        const summary = await waitForSuite(frame);
+        const summary = await waitForSuite(frame, suite === 'ziloplayer-integration.html' ? 45000 : 30000);
         totalChecks += summary.checks;
         totalFailures += summary.failures;
         lines.push(`${summary.failures ? '[FAIL]' : '[PASS]'} ${suite} — ${summary.checks} checks, ${summary.failures} failures`);

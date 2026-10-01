@@ -74,7 +74,14 @@ them as "do not break" items:
   what an entity can be interacted with for, what the player intends, what
   actually happens, and the resulting World mutation.
 - `src/movement/`, `src/input/` — player movement and raw input →
-  Intent.
+  Intent. Movement also records, for bodies that opt in with
+  `movement.announcesOutcome`, the terminal truth of an autonomous movement
+  attempt (`ARRIVED`/`BLOCKED`); it decides no consequence.
+- `src/world-moment/` — R3 World-Timed Resolution: authored world-moment
+  definitions and the runtime `WorldMomentResolver`, the final phase of each
+  simulation step. It reads current World truth about a moment's subject and
+  applies authored existing effects; pending moments are runtime-only. See
+  "World-Timed Resolution (R3) V1" below.
 
 **Expression** (never authoritative, always recomputed):
 - `src/presentation/PresentationSystem.js` — the central resolver: combines
@@ -204,6 +211,22 @@ Direct semantic move --> MovementSystem changes authoritative position
                               v optional authored binding
                 the same Manaic/response flow above
 
+Authoritative effect (Interaction, or an earlier moment's outcome)
+        |  armWorldMoment {momentId, subjectId, after | on: ARRIVED|BLOCKED}
+        v
+WorldMomentResolver records one PENDING moment bound to the subject instance
+        |                                   |
+        v WHEN: World timer (sim dt)        v WHEN: opted-in body's Movement outcome
+        +-----------------+-----------------+
+                          v final phase of Engine.update
+        one read of current World about the subject (inRange / targetStateIn)
+                          |
+                          v met | unmet
+        authored existing effects --> EffectSystem --> World mutation
+                          |
+                          v after the consequences
+        ObservationSystem.emit(one world.moment.resolved)
+
 Semantic event/state --> optional EyePerformanceSystem binding
                               |
                               v
@@ -224,7 +247,9 @@ it:
 
 1. **Simulation / fixed-step** (`src/engine/GameLoop.js`'s sim tick,
    `Engine.update`) — World mutation: movement, interaction, effects. This
-   is the only clock authoritative state moves on.
+   is the only clock authoritative state moves on. One step runs Action →
+   Movement → World timers → R3 world-moment resolution, in that order, so a
+   world moment reads exactly what the step's Action, Movement and timers left.
 2. **Presentation / render** (`requestAnimationFrame`, driving
    `PresentationSystem.update`, `DepthSystem`, `LightSystem`,
    `ParticleSystem.update`, `ReflectionSystem.update`, `SceneSystem.update`,
@@ -301,6 +326,11 @@ but repaired in substance this milestone:
   `eyePerformanceDefinition`. These are authored rule documents only. Active
   Impulses, Eye performance instances, channel winners, source traces, and
   Motion playheads never serialize.
+- It may also carry `worldMomentDefinitions` (R3), saved only when non-empty
+  so legacy maps keep their exact byte shape, and normalized on load (an
+  invalid definition is dropped whole, with a warning). Pending world moments,
+  their timers, recurrence position and diagnostics never serialize, and an
+  autonomous body's runtime destination is not entity save data.
 - `buildWorldFromMapData(mapData)` rebuilds a fresh `World`+`Player` by
   installing those normalized authored ParticleDefinitions and calling
   `definition.create(position, id, params)` for every saved entry. Runtime
@@ -970,6 +1000,94 @@ remains 987 × 610 in windowed, resized, and fullscreen contexts. The one
 AMBIENT receptor is strictly world-to-chrome and resolved/read-only; no chrome
 state can influence Cyclops.
 
+## World-Timed Resolution (R3) V1
+
+Accepted 2026-10-01. Earned by three independent creation findings: Dodge
+Dojo (scheduled), top-down Artillery (movement-reached) and Aquarium Keeper
+(recurring closed-loop). Status, evidence, accepted boundaries and known risks
+are in `CYCLOPS-HANDOFF.md`, "World-Timed Resolution (R3) v1".
+
+**The relationship.** A world-owned process can reach a resolution moment
+independently of player Intent. The moment is announced on the simulation
+clock, evaluates authoritative current World state, and produces authoritative
+consequences.
+
+**Ownership.**
+
+| Concern | Owner |
+|---|---|
+| WHEN | The moment source: an existing World timer (`World.scheduleAfter`, simulation `dt`), or an opted-in autonomous body's own Movement outcome |
+| WHAT IS TRUE NOW | World Resolution: `WorldMomentResolver` makes one single-meaning read about the moment's own subject through the existing requirement handlers |
+| WHAT CHANGES | The existing authoritative effects/state machinery: the authored `met`/`unmet` list through the unchanged `EffectSystem` |
+| THAT IT HAPPENED | Observation: one `world.moment.resolved` record, after the consequences |
+
+**Authored data** (`World.worldMomentDefinitions`, MapData
+`worldMomentDefinitions`):
+
+```
+{ id, check, met: [effect…], unmet: [effect…] }
+check:  null | { kind: 'withinDistance', other, distance } | { kind: 'stateIn', states }
+effect: changeEntityState | removeEntity | armWorldMoment { momentId, subjectId, after }
+```
+
+The check is always about the moment's own subject: `withinDistance` uses the
+existing `inRange` meaning (boundary inclusive), and `stateIn` uses
+`targetStateIn`. `@subject` may appear only in an effect's
+`targetId`/`subjectId`. `src/world-moment/WorldMomentDefinition.js` holds the
+structural rules once, for both load-time normalization (an invalid definition
+is dropped whole, with a warning) and `AuthoringReferenceValidator` (five R3
+codes plus the existing `missing-entity`).
+
+**Arming.** `armWorldMoment { momentId, subjectId, after | on, cause? }` is an
+ordinary effect, so only existing authoritative paths can arm: a
+code-registered interaction's effects, or a resolving moment's outcome
+(`after` only). `on: 'ARRIVED' | 'BLOCKED'` requires a non-actor body with
+`movement.announcesOutcome === true` and an active movement target. A subject
+has at most one pending moment per trigger. The pending limit is 32. Every
+rejection is visible: it is recorded in diagnostics and warned, and nothing is
+dropped or replaced.
+
+**Step order** (`Engine.update`):
+
+```
+ActionSystem → MovementSystem → World timers → worldMoments.resolveStep(dt, movement.takeOutcomes())
+```
+
+Inside `resolveStep`:
+
+1. pending moments whose subject instance is gone end as `orphaned`;
+2. timer-announced moments become due;
+3. each opted-in movement outcome claims its matching moment; the sibling
+   alternative ends as `superseded`, and a second report for the same instance
+   in one step is only an `unclaimed-movement-outcome` diagnostic;
+4. due moments resolve in arming (seq) order, each one: read → apply
+   consequences → diagnostic → Observation.
+
+A moment armed while resolving is never in the current step's due set. It can
+resolve no earlier than the next step.
+
+**Movement's seam.** For opted-in bodies only, Movement records `ARRIVED` on
+its existing arrival branches, and `BLOCKED` on its existing give-up branches
+or when a step makes zero positional progress. `takeOutcomes()` hands those
+facts over once per step. Movement emits no event and changes no state for
+them. Ordinary bodies, the player included, are unchanged; the frozen golden
+reference `validation/r3-movement-reference.golden.json` pins that.
+
+**Identity and lifetime.** A pending record binds to the subject's runtime
+entity object. It is eligible only while `world.getEntity(subjectId)` is that
+same object, so a reused id never inherits a moment. All resolver state is
+owned by the Play session's Engine. `dispose()` (called by `PlayMode.stop()`)
+ends every pending moment as `stopped`. `inspectPending()` and
+`getDiagnostics()` (bounded to 24) are frozen read-only copies;
+`dueSimTime` is approximate and non-authoritative.
+
+**Not provided:** contested resolution (R1), retained motion (R2),
+state-shaped resolution (R4), continuous numeric evolution (P1), AI or
+behaviour selection, physics, a general scheduler, public cancellation, a
+predicate or scripting language, autonomous destination selection, or general
+spawning promotion. `src/world-moment/` imports only the untagged
+`RequirementEvaluator.js` and its own definition module.
+
 ## Ownership matrix (who starts it / who owns its lifetime / who stops it)
 
 | Transient state | Started by | Owned/tracked by | Stopped by |
@@ -990,6 +1108,8 @@ state can influence Cyclops.
 | A Reflection frame's resolved sources | `ReflectionSystem.update()` (every render frame) | `ReflectionSystem._lastFrame` (recomputed, replaced wholesale each frame) | Nothing to "stop" — it's recomputed, never accumulated |
 | A Scene binding's cooldown timestamp | First successful `triggerEvent` for that binding | `SceneSystem.instance.cooldowns` (a `Map`, keyed by the binding object) | Discarded wholesale on `exit()`/`reset()` — never persisted |
 | A temporary translation-follow relationship | Explicit Scene spatial response | `SpatialCommitSystem._translationFollows`; Presentation stores only its resolved named offset | Explicit release/transfer, or `SpatialCommitSystem.reset()` on Stop |
+| A pending R3 world moment | An authoritative `armWorldMoment` effect (interaction effects or a resolving moment's outcome) | `WorldMomentResolver` pending set, bound to the subject's runtime entity instance; at most 32 | Resolution (`met`/`unmet`), `orphaned` (subject instance gone), `superseded` (sibling movement alternative), or `stopped` via `dispose()` on `PlayMode.stop()`; never persisted |
+| An opted-in movement outcome fact (`ARRIVED`/`BLOCKED`) | `MovementSystem` ending an opted-in body's attempt | `MovementSystem` outcome list for the current step only | Handed over once by `takeOutcomes()`; cleared by `reset()` |
 | A Play session's whole system stack | `PlayMode.start()` | `PlayMode`'s own fields (`this.world`/`this.audio`/etc.) | `PlayMode.stop()` — every field explicitly disposed/nulled |
 | A Zilo VIBE listening observation/decision | Genuine browser playback, completion/departure, like, measured sample, or VIBE request | `ZiloVibeContinuityMemory`; bounded factual track evidence plus session-only active/decision provenance | Zilo product memory may restore factual evidence by exact track identity; active/pending/decisions restart clean; never persisted to MapData |
 | A Zilo current-track identity presentation | Current track preparation plus sufficient genuine four-band evidence; committed only at arrival | `ZiloTrackIdentity` owns the transient authored-choice record; Presentation/Infinite Colour/Light/Surface/Reflection own the selected visible response | Transition settle, display Stop/reset, or replacement clears it; exact re-import may recompute it from durable factual evidence; never persisted to World/MapData |

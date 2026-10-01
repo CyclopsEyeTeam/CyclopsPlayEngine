@@ -1,6 +1,8 @@
-// Read-only checks for references in the Scene/Move language already authored
+// Read-only checks for references in the Scene/Move/world-moment language already authored
 // in MapData. Run on raw data before runtime normalization can drop a broken
 // link or receptor. Diagnostics never repair content or affect PLAY authority.
+
+import { worldMomentDefinitionIssues, WORLD_MOMENT_SUBJECT } from '../world-moment/WorldMomentDefinition.js';
 
 const entries = (value) => Array.isArray(value) ? value : [];
 const finiteNumber = (value) => value !== null && value !== '' && Number.isFinite(Number(value));
@@ -41,6 +43,43 @@ export function validateAuthoredMapData(mapData, { knownMotionClipIds } = {}) {
             if (response?.carrierId != null) checkEntity(response.carrierId, `${path}.carrierId`);
             if (response?.system === 'motion' && response.motionClip != null) {
                 checkClip(response.motionClip, `${path}.motionClip`);
+            }
+        }
+    }
+
+    // R3 world-moment definitions: their own structure and authored
+    // references. Arming from code-registered interactions is checked at
+    // runtime, where a rejection is recorded and reported.
+    const momentDefinitions = mapData.worldMomentDefinitions;
+    if (momentDefinitions != null) {
+        if (!Array.isArray(momentDefinitions)) {
+            report('invalid-world-moment-definitions', 'worldMomentDefinitions');
+        } else {
+            const definedMoments = new Set(momentDefinitions.map((definition) => definition?.id).filter((id) => typeof id === 'string'));
+            const seenMoments = new Set();
+            for (const [index, definition] of momentDefinitions.entries()) {
+                const path = `worldMomentDefinitions[${index}]`;
+                if (typeof definition?.id === 'string') {
+                    if (seenMoments.has(definition.id)) report('duplicate-world-moment-id', `${path}.id`, definition.id);
+                    seenMoments.add(definition.id);
+                }
+                for (const issue of worldMomentDefinitionIssues(definition)) report(issue.code, `${path}${issue.path}`);
+                if (typeof definition?.check?.other === 'string' && definition.check.other !== WORLD_MOMENT_SUBJECT) {
+                    checkEntity(definition.check.other, `${path}.check.other`);
+                }
+                for (const branch of ['met', 'unmet']) {
+                    for (const [effectIndex, effect] of entries(definition?.[branch]).entries()) {
+                        const effectPath = `${path}.${branch}[${effectIndex}]`;
+                        for (const field of ['targetId', 'subjectId']) {
+                            if (typeof effect?.[field] === 'string' && effect[field] !== WORLD_MOMENT_SUBJECT) {
+                                checkEntity(effect[field], `${effectPath}.${field}`);
+                            }
+                        }
+                        if (effect?.type === 'armWorldMoment' && typeof effect.momentId === 'string' && !definedMoments.has(effect.momentId)) {
+                            report('missing-world-moment', `${effectPath}.momentId`, effect.momentId);
+                        }
+                    }
+                }
             }
         }
     }

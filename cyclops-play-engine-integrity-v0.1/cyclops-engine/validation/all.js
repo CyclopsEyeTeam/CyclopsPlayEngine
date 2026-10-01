@@ -4,6 +4,10 @@
 const suites = [
     'audio-map-authoring.html',
     'authoring-reference-validator.html',
+    'r3-gate-a-scheduled-resolution.html',
+    'r3-gate-b-movement-resolution.html',
+    'r3-gate-c-recurring-resolution.html',
+    'r3-gate-d-acceptance.html',
     'workshop-repair.html',
     'campfire-map-composition.html',
     'compound-composition.html',

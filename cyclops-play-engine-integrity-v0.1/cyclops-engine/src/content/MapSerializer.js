@@ -46,6 +46,7 @@ import { normalizeEyePerformanceDefinition } from '../eye/EyePerformanceDefiniti
 import { setAuthoredCompoundDefinitions } from './CompoundRegistry.js?v=production-authoring-1';
 import { setAuthoredMotionClips } from '../motion/MotionClipRegistry.js?v=production-authoring-1';
 import { normalizeMoveNetworkDefinition } from '../move-network/MoveNetworkDefinition.js?v=true-inclined-service-ramp-v1-1';
+import { normalizeWorldMomentDefinitions } from '../world-moment/WorldMomentDefinition.js';
 
 export const MAP_FORMAT_VERSION = 1;
 
@@ -156,6 +157,12 @@ export function serializeWorld(world) {
         ...(world.moveNetworkDefinition
             ? { moveNetworkDefinition: structuredClone(world.moveNetworkDefinition) }
             : {}),
+        // R3 world-moment definitions are authored rules only; pending
+        // moments and their timers never cross this boundary. Absent when
+        // empty so legacy maps keep their exact byte shape.
+        ...(world.worldMomentDefinitions?.length
+            ? { worldMomentDefinitions: structuredClone(world.worldMomentDefinitions) }
+            : {}),
         compounds: world.compounds.map((instance) => ({
             id: instance.id,
             definitionId: instance.definitionId,
@@ -235,6 +242,10 @@ export function buildWorldFromMapData(mapData) {
     // Optional for legacy maps. A network reuses Scene/Motion references;
     // normalization does not install another animation or event registry.
     world.moveNetworkDefinition = normalizeMoveNetworkDefinition(mapData.moveNetworkDefinition ?? null);
+
+    // Optional for legacy maps. Invalid definitions are dropped whole and
+    // reported; AuthoringReferenceValidator reports them before PLAY.
+    world.worldMomentDefinitions = normalizeWorldMomentDefinitions(mapData.worldMomentDefinitions ?? null);
 
     // Arrangement metadata is deliberately rebuilt only after all ordinary
     // children exist. Drop stale child references rather than inventing

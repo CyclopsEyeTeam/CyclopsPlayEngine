@@ -11,6 +11,11 @@
 // entity" (radius = the interaction's range) — the same mechanism, driven
 // by whoever calls moveTo().
 //
+// A body may opt in (`movement.announcesOutcome`) to report the terminal
+// truth of its movement attempt — ARRIVED or BLOCKED — for R3 world-moment
+// resolution. Movement records only that fact; it decides no consequence.
+// Bodies that do not opt in, the player included, are untouched by it.
+//
 // A direct semantic move may also request one commit occurrence. Movement
 // owns that fact because only Movement knows whether position really changed
 // and the target was genuinely reached. Raw input, Intent, blocked movement,
@@ -22,6 +27,7 @@ export class MovementSystem {
         this._pendingSemanticCommits = new Map();
         this._recentCommits = [];
         this._nextCommitId = 1;
+        this._outcomes = [];
     }
 
     moveTo(entity, targetPosition, { arrivalRadius = 2, semanticCommit = null } = {}) {
@@ -65,6 +71,7 @@ export class MovementSystem {
             if (dist <= arrivalRadius) {
                 movement.target = null;
                 this._publishSemanticCommit(entity);
+                if (movement.announcesOutcome === true) this._recordOutcome(entity, 'ARRIVED');
                 continue;
             }
 
@@ -75,9 +82,11 @@ export class MovementSystem {
                     entity.position.y = movement.target.y;
                     movement.target = null;
                     this._publishSemanticCommit(entity);
+                    if (movement.announcesOutcome === true) this._recordOutcome(entity, 'ARRIVED');
                 } else {
                     movement.target = null;
                     this._pendingSemanticCommits.delete(entity.id);
+                    if (movement.announcesOutcome === true) this._recordOutcome(entity, 'BLOCKED');
                 }
                 continue;
             }
@@ -85,6 +94,7 @@ export class MovementSystem {
             const nx = entity.position.x + (dx / dist) * step;
             const ny = entity.position.y + (dy / dist) * step;
 
+            const before = movement.announcesOutcome === true ? { x: entity.position.x, y: entity.position.y } : null;
             if (world.isWalkable(nx, ny, entity.id)) {
                 entity.position.x = nx;
                 entity.position.y = ny;
@@ -95,8 +105,28 @@ export class MovementSystem {
             } else {
                 movement.target = null; // blocked with nowhere to slide; give up (no pathfinding)
                 this._pendingSemanticCommits.delete(entity.id);
+                if (before) this._recordOutcome(entity, 'BLOCKED');
+            }
+            // An opted-in attempt whose step made zero positional progress
+            // cannot continue: it ends here, exactly once. Ordinary bodies keep
+            // the existing stall.
+            if (before && movement.target && entity.position.x === before.x && entity.position.y === before.y) {
+                movement.target = null;
+                this._recordOutcome(entity, 'BLOCKED');
             }
         }
+    }
+
+    /** Movement truth only: which opted-in attempts ended, and how. */
+    _recordOutcome(entity, fact) {
+        this._outcomes.push({ entity, entityId: entity.id, fact });
+    }
+
+    /** Hand this step's outcome facts to the caller and clear them. */
+    takeOutcomes() {
+        const outcomes = this._outcomes;
+        this._outcomes = [];
+        return outcomes;
     }
 
     _publishSemanticCommit(entity) {
@@ -141,5 +171,6 @@ export class MovementSystem {
         }
         this._pendingSemanticCommits.clear();
         this._recentCommits = [];
+        this._outcomes = [];
     }
 }

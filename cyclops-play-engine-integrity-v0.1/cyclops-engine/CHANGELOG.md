@@ -1,5 +1,47 @@
 # Changelog
 
+## Engine capability — 2026-10-01
+
+### Added — World-Timed Resolution (R3) v1
+
+- Earned by game creation. A five-game run (Lantern Keeper, Tilt Marble,
+  Dodge Dojo, top-down Artillery, Aquarium Keeper) recorded R1–R4 and P1.
+  R3 recurred in three independent findings: scheduled (Dodge Dojo),
+  movement-reached (Artillery) and recurring closed-loop (Aquarium Keeper).
+  The creation reports, findings review, review brief, proposal (Revision 2)
+  and gated plan are preserved as written.
+- Added `src/world-moment/WorldMomentDefinition.js` (authored definitions and
+  their single set of structural rules) and
+  `src/world-moment/WorldMomentResolver.js`, the final phase of each simulation
+  step. Ownership: the moment source owns WHEN; World Resolution owns WHAT IS
+  TRUE NOW; existing authoritative effects own WHAT CHANGES; Observation
+  records THAT IT HAPPENED, once, after the consequences.
+- Routes: a scheduled moment (`after`); an opted-in autonomous body's Movement
+  `ARRIVED` or `BLOCKED` (`on`); and a consequence arming a later scheduled
+  moment, which gives closed-loop recurrence by composition. Gate C needed no
+  engine code for recurrence.
+- `MovementSystem` records ARRIVED/BLOCKED only for bodies with
+  `movement.announcesOutcome === true` and owns no consequence. Ordinary
+  Movement is byte-identical to the frozen golden reference
+  (`validation/r3-movement-reference.golden.json`).
+- MapData gains optional `worldMomentDefinitions` (absent when empty, so legacy
+  maps keep their byte shape). Pending moments never serialize. STOP ends
+  every pending moment without consequence. Pending moments bind to runtime
+  entity instances, so reused ids never inherit them.
+  `AuthoringReferenceValidator` gains five R3 codes.
+- Accepted V1 boundaries: pending limit 32; triggers `time | ARRIVED |
+  BLOCKED`; outcomes `met | unmet`; one `world.moment.resolved` Observation;
+  read-only diagnostics; no public cancellation; existing range semantics; the
+  P1 usage boundary is validation-only; `dueSimTime` is non-authoritative.
+- Not provided: R1, R2, R4, P1, AI, physics, general scheduling, public
+  cancellation, predicates/scripting, autonomous destination selection,
+  general spawning promotion. Gate D reproduced the original R1/R2/R4/P1
+  failure shapes with R3 active; all still fail as required.
+- Validation: Gate A 24/24, Gate B 15/15, Gate C 11/11, Gate D 16/16. The
+  complete 68-page battery runs 2996 checks; its only failure is the
+  PRE-EXISTING `ziloplayer-integration` aggregate timeout. Known risks and V1
+  limits are recorded in `CYCLOPS-HANDOFF.md`.
+
 ## Creation audit — 2026-09-21
 
 ### Added — Service-Result Handoff / Reuse v1

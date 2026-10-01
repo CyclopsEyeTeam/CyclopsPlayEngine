@@ -374,6 +374,12 @@ Full architectural detail for every system below lives in
 - **Movement Source V0** — direct Movement alone owns one optional successful
   `movement:committed` occurrence. It remains valid without Manaic and gains no
   presentation fields. Play/Zilo/Stop/interchange are green at 406/406.
+- **World-Timed Resolution (R3) V1** — accepted 2026-10-01. A world-owned
+  moment (scheduled, or an opted-in autonomous body's own ARRIVED/BLOCKED)
+  reads current authoritative World truth on the simulation clock and applies
+  authored existing effects; Observation records one `world.moment.resolved`.
+  Ordinary Movement is unchanged (frozen golden reference). See "World-Timed
+  Resolution (R3) v1" below.
 - **Reactive World Compound Proof V0** — one normal MapData composition proves
   the complete independent-owner chain, bounded cost/provenance, failure
   isolation, and explicit cleanup at 440/440.
@@ -735,6 +741,11 @@ see the Freeze decision section for why.
   rewrite of every historical note). They are harmless leftover context,
   not something currently relied on.
 
+**WORLD-TIMED RESOLUTION (R3) V1**
+- Nine known risks/V1 limits are recorded, deliberately unfixed, in "World-Timed
+  Resolution (R3) v1 → Known risks and V1 limits" below. None blocked
+  acceptance.
+
 **FUTURE CAPABILITY (explicitly NOT built this milestone, by design)**
 - Cyclops Bind or another observer-perception system. The Presentation
   Provenance section of `CYCLOPS-ARCHITECTURE.md` documents the source-
@@ -785,6 +796,13 @@ principles" section, as a scannable checklist:
   defaults.
 - STOP always disposes the entire Play-session system stack and never
   writes back into the authored editor World.
+- A world moment (R3) never touches player Intent, Actions or Movement
+  targets; it changes the World only through its authored existing effects.
+- Movement reports ARRIVED/BLOCKED only for bodies that opt in with
+  `movement.announcesOutcome`; every ordinary body, the player included,
+  moves exactly as `validation/r3-movement-reference.golden.json` records.
+- Pending world moments, their timers and recurrence position never enter
+  MapData; STOP ends every pending moment without consequence.
 
 ## Zilo readiness checkpoint
 
@@ -2780,16 +2798,178 @@ ownership, attachment hierarchy, parent transform, generalized carry, socket,
 workflow, dependency, transaction, consumable and replacement semantics remain
 unearned.
 
+## World-Timed Resolution (R3) v1 — world-owned moments resolve current truth
+
+**Status: accepted Play Engine capability (2026-10-01).** R3 was earned by game
+creation, not designed ahead of it. It was implemented through four reviewed
+gates: A scheduled, B movement-reached, C recurring, D integrated acceptance.
+The historical records are kept as written at each gate:
+`GAME-CREATION-FINDINGS-REVIEW.md`, `R3-WORLD-TIMED-RESOLUTION-REVIEW-BRIEF.md`,
+`R3-WORLD-TIMED-RESOLUTION-IMPLEMENTATION-PROPOSAL.md` (Revision 2) and
+`R3-WORLD-TIMED-RESOLUTION-IMPLEMENTATION-PLAN.md`. The five creation reports
+are `lantern-keeper-plan.md`, `tilt-marble-plan.md`, `dodge-dojo-plan.md`,
+`artillery-plan.md` and `aquarium-keeper-plan.md`. Mechanics are in
+`CYCLOPS-ARCHITECTURE.md`, "World-Timed Resolution (R3) V1".
+
+**The relationship.** A world-owned process can reach a resolution moment
+independently of player Intent. R3 gives that moment a simulation-clock path to
+be announced, to evaluate authoritative current World state, and to produce
+authoritative consequences.
+
+**Ownership model (binding):**
+
+- **Moment source owns WHEN** — an existing World timer on simulation `dt`, or
+  an opted-in autonomous body's own Movement outcome.
+- **World Resolution owns WHAT IS TRUE NOW** — `WorldMomentResolver` makes one
+  single-meaning read about the moment's own subject through the existing
+  requirement handlers (`inRange`, `targetStateIn`).
+- **Existing authoritative effects/state machinery owns WHAT CHANGES** — the
+  authored `met`/`unmet` effect list, applied through the unchanged
+  EffectSystem.
+- **Observation records THAT IT HAPPENED** — one `world.moment.resolved`
+  record, after the consequences.
+
+**Supported V1 routes:**
+
+1. scheduled world moment (`armWorldMoment {after}`);
+2. opted-in autonomous Movement `ARRIVED` (`armWorldMoment {on: 'ARRIVED'}`);
+3. opted-in autonomous Movement `BLOCKED` (`armWorldMoment {on: 'BLOCKED'}`);
+4. a consequence may arm a later scheduled moment (`after` only, subject
+   `@subject`), which makes closed-loop recurrence possible.
+
+Route 4 needed no engine code. Gate C proved recurrence entirely by composing
+the capability of Gates A and B.
+
+**Earned by three independent creation findings:**
+
+| Creation | Route | What could not be expressed before R3 |
+|---|---|---|
+| Dodge Dojo (`dodge-dojo-plan.md`) | Scheduled | A strike scheduled on the simulation clock could not read where the player actually was. Probe D3: the player is safe in lane B and is bruised anyway, because scheduled effects are fixed data chosen when scheduled. |
+| Artillery / Slingshot, top-down (`artillery-plan.md`) | Movement-reached | A released shell travels on its own, but its arrival or blockage announced and evaluated nothing. Probes A3/A5: the shell lands on the target with 0 events and the sling stays FIRING; a gate closed mid-flight leaves it stalled forever. |
+| Aquarium Keeper (`aquarium-keeper-plan.md`) | Recurring closed-loop | The open-loop schedule could not read current state. Probe Q3: the fish is fed at about 6 s and the switch-on schedule still makes it HUNGRY. |
+
+**Positive findings preserved:**
+
+- player Intent remains untouched (the same object across every resolution);
+- scheduled world resolution is deterministic and independent of the render
+  clock;
+- Movement announces movement truth and owns no gameplay consequence;
+- player → world-body handoff works: a player-owned release creates a body that
+  owns its own destination while the player stays independently controllable;
+- open-loop autonomy already existed (World timers, nested `scheduleAfter`);
+- R3 enables closed-loop world resolution through composition;
+- runtime pending moments are not saved;
+- STOP destroys runtime moment progress, and PLAY restores authored truth;
+- expression failure does not affect gameplay outcomes.
+
+**Runtime / save / STOP boundary:**
+
+- MapData may carry an optional `worldMomentDefinitions` list of authored
+  rules. It is absent when empty, so maps without R3 definitions keep their
+  legacy byte shape. Invalid definitions are dropped whole, with a warning, at
+  load.
+- Pending moments, their timers, announcements, recurrence position, sequence
+  counter and diagnostics are runtime-only and live in the Play session's
+  `WorldMomentResolver`. A runtime snapshot reloads with nothing pending and
+  never resumes a chain; a reloaded autonomous body has no destination.
+- STOP (`PlayMode.stop()` → `worldMoments.dispose()`) ends every pending moment
+  as `stopped`, without consequence. Stepping a discarded runtime applies
+  nothing. A fresh PLAY starts empty, at seq 1, from authored truth.
+- A pending moment binds to its subject's runtime entity instance, not only its
+  id. A removed subject ends the moment as `orphaned`; a replacement with the
+  same id never inherits it.
+
+**Accepted V1 boundaries (do not change without a new reviewed decision):**
+
+- pending limit 32 (`MAX_PENDING_WORLD_MOMENTS`): arming beyond it is rejected
+  visibly as `pending-limit`, and no pending moment is dropped or replaced;
+- the P1 usage boundary is validation-only (proof-content audits), not a
+  runtime minimum delay or authoring heuristic;
+- exactly one `world.moment.resolved` Observation per resolution:
+  `{category: 'world', type, entityId, momentId, trigger, outcome}`; resolution
+  detail stays in diagnostics;
+- trigger vocabulary `time | ARRIVED | BLOCKED`; outcome vocabulary
+  `met | unmet`;
+- runtime-instance binding rather than numeric-id-only binding;
+- read-only diagnostics: `inspectPending()` and `getDiagnostics()` return frozen
+  copies;
+- no public cancellation: `orphaned`, `superseded` and `stopped` are lifecycle
+  endings, not gameplay cancellation;
+- existing range semantics (`inRange`: distance ≤ value, boundary inclusive);
+- ordinary Movement behaviour, pinned by the frozen
+  `validation/r3-movement-reference.golden.json` (regenerate only for an
+  approved Movement semantics change);
+- maps without R3 definitions retain their legacy byte shape.
+
+`dueSimTime` in `inspectPending()` is an approximate, **non-authoritative**
+diagnostic. The World timer's own floating-point countdown decides the actual
+resolution step (a 6 s moment fires at step 361, not 360).
+
+**R3 V1 does NOT provide:** R1 Contested Resolution; R2 Retained Motion; R4
+State-Shaped Resolution; P1 Continuous Numeric Evolution; general AI or
+behaviour selection; physics; general scheduling; public gameplay
+cancellation; arbitrary predicates or scripting; autonomous destination
+selection; or general spawning promotion. Gate D reproduced the original
+failure shapes with R3 active: R1 (Push Square Q1/Q2/Q5), R2 (Tilt Marble T2),
+R4 (bruised dodge D2) and P1. All still fail as required.
+
+**Known risks and V1 limits (recorded, not fixed):**
+
+- synchronous EventBus/Observation subscriber errors propagate;
+  `ObservationSystem.emit` does not catch them;
+- stale bounded World timers remain after orphan/STOP; when they fire they only
+  record a `stale-announcement` diagnostic;
+- PRE-EXISTING Perceptable pixel flake (`perceptable-showcase-v0`);
+- PRE-EXISTING Zilo integration timeout (`ziloplayer-integration` in the
+  aggregate run);
+- `AuthoringReferenceValidator` is not invoked automatically before PLAY;
+  structural faults are dropped with a warning at load, and broken references
+  surface as `missingTargets` diagnostics at resolution;
+- the diagnostics buffer caps at 24 entries, so bulk counts such as a STOP of
+  32 pending moments must come from `dispose()`'s return value;
+- Observation records are shared objects between subscribers: one subscriber
+  can alter what later subscribers see, but never gameplay truth;
+- opted-in bodies can still be retargeted through the existing
+  `MovementSystem.moveTo`; R3 adds no path to it;
+- tiny positive `after` values can create one discrete moment per simulation
+  step. That still writes only discrete states, never P1 numeric evolution.
+
+V1 authoring limit: there is no Map UI for world-moment definitions or arming.
+Definitions are MapData content checked by `AuthoringReferenceValidator`;
+moments are armed by code-registered authoritative effects (interactions) or
+by outcome effects. Checks are only `withinDistance {other, distance}` and
+`stateIn {states}`, both about the moment's own subject. Outcomes are only
+`changeEntityState`, `removeEntity` and `armWorldMoment` (`after` only).
+
+**Validation.** Focused pages: `validation/r3-gate-a-scheduled-resolution.html`
+24/24, `r3-gate-b-movement-resolution.html` 15/15,
+`r3-gate-c-recurring-resolution.html` 11/11 and `r3-gate-d-acceptance.html`
+16/16. Ordinary Movement matches the 70,466-byte golden reference byte for
+byte. The complete `validation/all.html` battery runs 68 pages and 2996 checks;
+its only failure is the PRE-EXISTING `ziloplayer-integration` aggregate
+timeout. The game-word audit over `src/world-moment/`, `Engine.js`,
+`MovementSystem.js` and `MapSerializer.js` finds zero hits.
+
+**Runtime footprint.** New: `src/world-moment/WorldMomentDefinition.js` and
+`src/world-moment/WorldMomentResolver.js`. Changed: `Engine.js` (construct,
+plus one final step phase), `World.js` (one field), `MapSerializer.js`
+(conditional save, normalized load), `PlayMode.js` (Observation injection,
+STOP dispose), `MovementSystem.js` (flag-guarded outcome facts only),
+`AuthoringReferenceValidator.js` (one R3 block), plus Map PLAY cache tags in
+`map.html` and `src/map/main.js`. Two architectural concepts: world-moment
+resolution, and opt-in autonomous movement announcement. Zero game-specific
+branches.
+
 ## Current creation frontier
 
-The service result now leaves its producing machine as current physical truth:
-one ordinary object is processed, transported, qualified elsewhere, used,
-removed and reused without item/workflow architecture. Do not deepen the chain
-merely to increase its length. The next creation should add visible/user-useful
-world meaning—such as the existing B fixture's committed result being consumed
-by an ordinary independent participant—only if that use is worth creating.
-History, inventory, capability and workflow abstractions remain forbidden until
-a real creation cannot express its requirement through current World facts.
+R3 V1 is accepted and preserved. The next intended direction is to return to
+game creation: determine whether the accepted top-down Artillery / Slingshot
+can now be built with R3 V1 **without any further engine mutation**. Treat that
+as a creation test of R3, not an invitation to extend it. R1, R2, R4 and P1
+remain recorded findings, not roadmap. Side-view/gravity/wind Artillery remains
+DEFERRED. History, inventory, capability and workflow abstractions remain
+forbidden until a real creation cannot express its requirement through current
+World facts.
 
 ## Foundation Freeze decision
 

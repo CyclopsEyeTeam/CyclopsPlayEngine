@@ -18,7 +18,7 @@
 // No manual export step, no save-to-disk, no page reload — AUTHORED DATA
 // -> runtime clone -> PLAY, exactly the shape spec section 19 asks for.
 
-import { Engine } from '../engine/Engine.js?v=direct-interaction-v2-2';
+import { Engine } from '../engine/Engine.js?v=r3-gate-b-1';
 import { GameLoop } from '../engine/GameLoop.js';
 import { Camera } from '../rendering/Camera.js?v=reflection-v0-6';
 import { PresentationSystem } from '../presentation/PresentationSystem.js?v=true-inclined-service-ramp-v1-1';
@@ -39,7 +39,7 @@ import { InputSystem } from '../input/InputSystem.js?v=direct-interaction-v2-1';
 import { ContextMenu } from '../ui/ContextMenu.js?v=direct-interaction-v2-1';
 import { Toast } from '../ui/Toast.js';
 import { InventoryPanel } from '../ui/InventoryPanel.js';
-import { serializeWorld, buildWorldFromMapData } from '../content/MapSerializer.js?v=true-inclined-service-ramp-v1-1';
+import { serializeWorld, buildWorldFromMapData } from '../content/MapSerializer.js?v=r3-gate-a-1';
 import { MoveNetworkSystem } from '../move-network/MoveNetworkSystem.js?v=true-inclined-service-ramp-v1-1';
 import { MoveInteractionAdapter } from '../move-network/MoveInteractionAdapter.js?v=direct-interaction-v2-1';
 
@@ -62,6 +62,9 @@ export class PlayMode {
         this.engine = new Engine(world);
         this.camera = new Camera({ viewportWidth: this.canvas.width, viewportHeight: this.canvas.height, smoothing: 0 });
         this.observation = new ObservationSystem();
+        // R3 resolution is authoritative without an observer; Map PLAY
+        // records each resolved world moment once, after its consequences.
+        this.engine.worldMoments.observationSystem = this.observation;
         this.presentation = new PresentationSystem(this.engine.eventBus, this.observation, world);
         this.depth = new DepthSystem({ world, presentationSystem: this.presentation, getFocusEntityId: () => player.id });
         // Cyclops Light: same real LightSystem the runtime demo uses (see
@@ -339,6 +342,9 @@ export class PlayMode {
         this.scene?.exit();
         this.moveInteraction?.dispose();
         this.moveNetwork?.reset();
+        // Lifecycle, not gameplay: pending world moments end without
+        // consequence before the runtime World is discarded.
+        this.engine?.worldMoments?.dispose();
         this.manaic?.dispose();
         this.eye?.dispose();
         this.light?.reset();

@@ -108,6 +108,10 @@ export class World {
         // live current move, observed Motion phase, route cursor and request
         // history belong to MoveNetworkSystem and are never stored here.
         this.moveNetworkDefinition = null;
+        // Optional authored R3 world-moment definitions. Pending moments,
+        // their timers and resolution history are runtime-only and live in
+        // the Play session's WorldMomentResolver, never here.
+        this.worldMomentDefinitions = null;
     }
 
     static emptyGrid(w, h) {

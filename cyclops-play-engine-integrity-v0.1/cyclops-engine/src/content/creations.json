@@ -20,6 +20,17 @@
       "status": "preserved",
       "poster": "src/content/posters/the-broken-crossing.png",
       "accent": "#eabf79"
+    },
+    {
+      "id": "chime-meadow",
+      "title": "Chime Meadow",
+      "summary": "Four wind chimes in an open meadow. Draw the sling, read THINK, let fly; no lids, no drum, twelve stones.",
+      "entry": "goblin-bell.html",
+      "status": "preview",
+      "statusNote": "By Fable (unverified claim); published 2026-10-24 by its creator (unverified claim). Agent-tested headless. Human play review 2026-10-25.",
+      "map": "src/content/saved/chime-meadow/map.json",
+      "creator": "Fable",
+      "accent": "#e9c46a"
     }
   ]
 }

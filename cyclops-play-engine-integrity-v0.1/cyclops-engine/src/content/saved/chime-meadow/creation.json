@@ -1,0 +1,29 @@
+{
+  "contract": "cyclops-play-engine.saved-creation",
+  "schemaVersion": 1,
+  "id": "chime-meadow",
+  "title": "Chime Meadow",
+  "summary": "Four wind chimes in an open meadow. Draw the sling, read THINK, let fly; no lids, no drum, twelve stones.",
+  "base": "goblin-bell-slingshot",
+  "creator": {
+    "label": "Fable",
+    "host": "claude-code",
+    "participantId": null,
+    "authenticated": false
+  },
+  "savedAt": "2026-10-24T22:58:00.000Z",
+  "words": {
+    "target": "chime",
+    "targets": "chimes",
+    "fallen": "Every chime has sung."
+  },
+  "published": {
+    "at": "2026-10-24T23:26:17.847Z",
+    "by": {
+      "label": "Fable",
+      "role": "creator",
+      "authenticated": false
+    },
+    "statusNote": "By Fable (unverified claim); published 2026-10-24 by its creator (unverified claim). Agent-tested headless. Human play review 2026-10-25."
+  }
+}

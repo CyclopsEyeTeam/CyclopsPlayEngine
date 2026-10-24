@@ -35,6 +35,7 @@
     #current{font-weight:700;color:#fff3cf}
     #aim{color:#b9d9a0;font-variant-numeric:tabular-nums}
     #last{color:#e7c98a}
+    .status-note{margin:14px 0 0;font-size:12px;color:#a7b294;line-height:1.5}
     .build{margin:14px 0 0;font-size:11px;color:#7f8a6e;font-family:ui-monospace,monospace}
     .build[data-state=stale]{color:#ff9b8a;font-weight:700}
     @media(max-width:950px){.layout{grid-template-columns:1fr}.panel{max-width:768px}}
@@ -55,9 +56,9 @@
         <h2>How to sling</h2>
         <ol>
           <li>Walk up behind the sling until it is within your reach (about two of your own body lengths), then stand still, press on it and pull back. You don't need to move: the bands give out within your arm's reach. The sling starts light and gets heavier the further it is drawn; drawn hard, your pointer has to run further ahead of your hand for each bit more, and the loaded sling is slow to swing round after it. Let go to shoot. The stone flies the opposite way; the dashed line shows where the sling, as drawn right now, would send it.</li>
-          <li>Too short a pull fires nothing. Once a stone flies, it is the hill's business: a lid can still shut before it lands.</li>
+          <li>Too short a pull fires nothing. Once a stone flies, it is the hill's business<span class="goblin-only">: a lid can still shut before it lands</span>.</li>
           <li>Walk with WASD / arrow keys, or click the grass. Standing within reach, you can also choose Release from the sling's right-click menu: your arm just draws the pouch in to your body, a short lob.</li>
-          <li>Two bells sit in pits whose lids the goblins open and shut. A stone that lands on a shut lid just clonks.</li>
+          <li class="goblin-only">Two bells sit in pits whose lids the goblins open and shut. A stone that lands on a shut lid just clonks.</li>
         </ol>
         <div class="tally">
           <div><span>Stones left</span><b id="stones">–</b></div>

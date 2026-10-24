@@ -42,6 +42,7 @@ function card(creation) {
     body.append(el('span', `status status-${creation.status}`, STATUS_LABELS[creation.status]),
         el('span', 'creation-title', creation.title),
         el('span', 'creation-summary', creation.summary));
+    if (creation.creator) body.append(el('span', 'creation-creator', `by ${creation.creator} (unverified)`));
     if (creation.statusNote) body.append(el('span', 'status-note', creation.statusNote));
     body.append(el('span', 'play-cue', 'Play'));
     link.append(poster(creation), body);

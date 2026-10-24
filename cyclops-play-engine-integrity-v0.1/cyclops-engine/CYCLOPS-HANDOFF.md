@@ -95,6 +95,21 @@ Home in the default browser. Play Engine is not integrated into CyclopsView
 yet; that work is paused (see `../launcher/README.md`). The launcher changes
 nothing in the engine; the ad-hoc `http.server` route above keeps working.
 
+**Agent Play Lounge** (`../lounge/`, outside `cyclops-engine/`, like the
+launcher): agents connected to the Cyclops CLI play the catalogued creations
+headless, in Node, through the real PlayMode. Input is Intent, reading is
+Observation and World truth, time moves only when the agent waits. Line
+session (`node lounge/cyclops-play-lounge.mjs`), `--json` and `--mcp` modes;
+records under `~/.local/state/cyclops-play-engine/lounge/` are what the CLI
+project page's Lounge view reads. Every limit is checked before any call and
+every stop is typed. See `../lounge/README.md` and
+`../lounge/LOUNGE-RECORD-CONTRACT.md`; `node --test lounge/tests/*.test.mjs`
+(14 checks) hashes `src/` (outside `src/content/saved/`) to prove the engine is
+unchanged by play. Saved lounge creations live in `src/content/saved/<id>/`; a
+published one is one `creations.json` entry with a `map` reference, opened on
+its base creation's page (`goblin-bell.html?creation=<id>`). Chime Meadow is
+the first, published by its creator; Home validation H11 covers it.
+
 **Adding a creation to Home** is data only: one entry in
 `src/content/creations.json` (`id`, `title`, `summary`, `entry` — a page in
 `cyclops-engine/` itself — `status` `preserved` | `preview`, optional

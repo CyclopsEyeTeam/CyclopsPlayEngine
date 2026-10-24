@@ -5,7 +5,7 @@
 // creation's own pagehide handling then ends its play. Nothing here runs,
 // steps or reaches into a game.
 
-import { STATUS_LABELS, loadCatalogue } from './catalogue.js?v=home-1';
+import { STATUS_LABELS, loadCatalogue, pageSrc } from './catalogue.js?v=home-1';
 
 const stage = document.getElementById('frame-stage');
 const titleEl = document.getElementById('frame-title');
@@ -75,7 +75,7 @@ async function playCreation() {
         missing(creation.title, 'This creation’s page could not be opened.');
         return;
     }
-    mount(creation.entry, creation.title);
+    mount(pageSrc(creation), creation.title);
     document.body.dataset.creation = creation.id;
     document.body.dataset.state = 'ready';
     // Leaving ended this play; a page brought back from the browser's cache starts fresh.

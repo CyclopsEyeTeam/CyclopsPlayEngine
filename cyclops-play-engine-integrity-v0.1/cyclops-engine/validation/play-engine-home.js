@@ -66,15 +66,17 @@ try {
             status: a.querySelector('.status').textContent,
         }));
         const expected = CATALOGUE.creations.map((c) => ({ id: c.id, href: playHref(c), title: c.title, summary: c.summary, status: STATUS_LABELS[c.status] }));
-        const files = await Promise.all(CATALOGUE.creations.flatMap((c) => [c.entry, c.poster].filter(Boolean))
+        const files = await Promise.all(CATALOGUE.creations.flatMap((c) => [c.entry, c.poster, c.map].filter(Boolean))
             .map(async (path) => [path, (await fetch(`../${path}`, { method: 'HEAD', cache: 'no-store' })).status]));
-        await until(() => [...doc().querySelectorAll('.poster')].every((p) => p.classList.contains('has-art')), 3000);
-        const art = [...doc().querySelectorAll('.poster')].map((p) => p.classList.contains('has-art'));
+        // Art is expected exactly where the catalogue names a poster; a creation without one keeps the shared fallback (H04).
+        const wantsArt = CATALOGUE.creations.map((c) => Boolean(c.poster));
+        await until(() => [...doc().querySelectorAll('.poster')].every((p, i) => p.classList.contains('has-art') === wantsArt[i]), 3000);
+        const art = [...doc().querySelectorAll('.poster')].map((p, i) => p.classList.contains('has-art') === wantsArt[i]);
         evidence.home = { shown, files };
         check(ready && doc().title === 'Cyclops Play Engine' && CATALOGUE.issues.length === 0 && CATALOGUE.creations.length === RAW.creations.length
             && json(shown) === json(expected) && files.every(([, status]) => status === 200) && art.every(Boolean)
             && doc().getElementById('catalogue-notice').hidden && doc().getElementById('creations-empty').hidden,
-            `H01 Home ("Cyclops Play Engine") lists exactly the ${CATALOGUE.creations.length} catalogued creations, in catalogue order, with their titles, descriptions and truthful status labels; every entry page and poster is served; no catalogue issue`,
+            `H01 Home ("Cyclops Play Engine") lists exactly the ${CATALOGUE.creations.length} catalogued creations, in catalogue order, with their titles, descriptions and truthful status labels; every entry page, poster and saved map is served; no catalogue issue`,
             json({ shown, files, art, issues: CATALOGUE.issues }));
         const preview = CATALOGUE.creations.find((c) => c.id === 'goblin-bell-slingshot');
         const preserved = CATALOGUE.creations.find((c) => c.id === 'the-broken-crossing');
@@ -151,14 +153,14 @@ try {
         const items = [...doc().querySelectorAll('#creations > li')];
         const widths = items.map((li) => Math.round(li.getBoundingClientRect().width));
         const listEl = doc().getElementById('creations');
-        const third = items[2];
+        const added = items.at(-1);
         const ok = items.length === RAW.creations.length + 1 && new Set(widths).size === 1 && listEl.scrollWidth <= listEl.clientWidth
             && doc().documentElement.scrollWidth <= doc().documentElement.clientWidth
-            && third?.querySelector('a').getAttribute('href') === 'play.html?creation=test-entry'
-            && !third.querySelector('img') && third.querySelector('.poster-fallback').textContent === 'A'
-            && win().getComputedStyle(third.querySelector('.poster-fallback')).visibility === 'visible';
+            && added?.querySelector('a').getAttribute('href') === 'play.html?creation=test-entry'
+            && !added.querySelector('img') && added.querySelector('.poster-fallback').textContent === 'A'
+            && win().getComputedStyle(added.querySelector('.poster-fallback')).visibility === 'visible';
         api.show(RAW);
-        check(ok, 'H04 adding a third creation to the data renders a third card at the same width, with the shared poster fallback, without horizontal overflow — no markup, style or code change',
+        check(ok, `H04 adding a ${RAW.creations.length + 1}th creation to the data renders another card at the same width, with the shared poster fallback, without horizontal overflow — no markup, style or code change`,
             json({ widths, overflow: listEl.scrollWidth - listEl.clientWidth }));
     }
 
@@ -338,6 +340,55 @@ try {
         check(bar.top === 0 && bar.bottom <= frame.top && Math.abs(frame.bottom - view.height) <= 1 && Math.abs(frame.width - view.width) <= 1 && focus && keysIgnored,
             'H10 the bar sits above the creation and never overlaps it (the creation fills the rest of the window); focus goes into the creation on launch; the shell binds no keys, so game keys never navigate',
             json({ geometry, focus, keysIgnored }));
+    }
+    // H11 — a published lounge creation: listed with its creator, opened on its base page over the saved map by reference.
+    {
+        // Re-opening Home while already there would race the click below with the pending navigation (the guard the other checks use).
+        if (!at('/home.html')) await openHome();
+        const card = doc().querySelector('a[data-creation="chime-meadow"]');
+        const listed = {
+            creator: card?.querySelector('.creation-creator')?.textContent,
+            note: card?.querySelector('.status-note')?.textContent,
+            status: card?.querySelector('.status')?.textContent,
+            href: card?.getAttribute('href'),
+        };
+        const savedMap = await (await fetch('../src/content/saved/chime-meadow/map.json', { cache: 'no-store' })).json();
+        const navigated = card && await follow(card, '/play.html');
+        const booted = navigated && await until(() => gameWin()?.__goblinBell?.play?.active && gameWin().document.getElementById('stones').textContent === '12');
+        const page = gameWin();
+        const { play, authoredMap, saved } = page?.__goblinBell ?? {};
+        const seen = booted ? {
+            src: gameFrame().getAttribute('src'),
+            shellTitle: doc().title,
+            pageTitle: page.document.title,
+            h1: page.document.querySelector('h1').textContent,
+            eyebrow: page.document.querySelector('.eyebrow').textContent,
+            note: page.document.querySelector('.status-note')?.textContent,
+            goblinOnly: page.document.querySelectorAll('.goblin-only').length,
+            savedId: saved?.id,
+            sameMap: json(authoredMap.entities) === json(savedMap.entities) && json(authoredMap.worldMomentDefinitions) === json(savedMap.worldMomentDefinitions),
+            lids: [...play.world.allEntities()].filter((e) => e.type === 'goblin-lid' || e.type === 'goblin-drum').length,
+            chimes: [...play.world.allEntities()].filter((e) => e.type === 'goblin-bell').map((e) => e.id).sort(),
+            last: page.document.getElementById('last').textContent,
+        } : null;
+        const home = booted && await returnHome();
+        evidence.chimeMeadow = { listed, seen };
+        check(listed.creator === 'by Fable (unverified)' && /^By Fable \(unverified claim\); published \d{4}-\d{2}-\d{2} by its creator \(unverified claim\)\. Agent-tested headless\./.test(listed.note ?? '')
+            && listed.status === 'Development preview' && listed.href === 'play.html?creation=chime-meadow'
+            && booted && seen.src === 'goblin-bell.html?creation=chime-meadow' && seen.shellTitle === 'Chime Meadow — Cyclops Play Engine' && seen.pageTitle === 'Chime Meadow — Cyclops Play Engine'
+            && seen.h1 === 'Chime Meadow' && seen.eyebrow === 'Cyclops Play Engine · A lounge creation by Fable (unverified)' && seen.note === listed.note && seen.goblinOnly === 0
+            && seen.savedId === 'chime-meadow' && seen.sameMap && seen.lids === 0 && json(seen.chimes) === json(['chime-1', 'chime-2', 'chime-3', 'chime-4'])
+            && seen.last === 'The sling is ready.' && home && !play.active,
+            'H11 a published lounge creation (Chime Meadow) is listed on Home with its creator and a truthful status note, opens on its base page (Goblin Bell\'s) over the saved map by reference (no copy, no lids, no drum, no goblin instructions), says whose it is, and "← Play Engine" ends its play',
+            json({ listed, seen, home }));
+        // The default Goblin Bell page is unchanged by this: no saved creation, the authored seed, the goblin lines.
+        const plain = await launchGoblinBell();   // it opens Home itself when the shell is elsewhere
+        const goblin = gameWin()?.__goblinBell;
+        const unchanged = plain.booted && goblin.saved === null && json(goblin.authoredMap.entities) === json(SEED.entities)
+            && gameWin().document.querySelectorAll('.goblin-only').length === 2 && gameWin().document.getElementById('last').textContent === 'Your first stone will wake the goblins.'
+            && gameWin().document.querySelector('h1').textContent === 'Goblin Bell Slingshot';
+        await returnHome();
+        check(unchanged, 'H11b Goblin Bell Slingshot itself is unchanged: no saved creation, its own seed map, its goblin instructions and opening line', json({ plain, saved: goblin?.saved, lines: gameWin()?.document.querySelectorAll('.goblin-only').length }));
     }
 } catch (error) {
     check(false, 'Play Engine Home validation completed without an exception', String(error?.stack ?? error));

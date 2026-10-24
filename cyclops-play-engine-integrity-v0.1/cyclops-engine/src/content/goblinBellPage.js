@@ -8,10 +8,26 @@ import { CanvasRenderer } from '../rendering/CanvasRenderer.js';
 import { ObservationSystem } from '../observation/ObservationSystem.js';
 import { PlayMode } from '../map/PlayMode.js?v=r3-gate-b-1';
 
-const MAP_URL = new URL('./seed/goblin-bell-slingshot.map.json', import.meta.url);
+import { loadCatalogue } from '../home/catalogue.js?v=home-1';
+
 const canvas = document.getElementById('range-canvas');
 const hostElement = document.getElementById('range-host');
 const ui = Object.fromEntries(['current', 'aim', 'last', 'stones', 'bells', 'restart', 'build'].map((id) => [id, document.getElementById(id)]));
+
+// Opened from Home as a published lounge creation (?creation=<id>), this page plays that
+// creation's saved map by reference and says whose it is. Otherwise it is Goblin Bell, unchanged.
+const savedId = new URLSearchParams(location.search).get('creation');
+const saved = savedId ? (await loadCatalogue(new URL('../content/creations.json', import.meta.url))).creations.find((entry) => entry.id === savedId && entry.map) ?? null : null;
+if (savedId && !saved) throw new Error(`"${savedId}" is not a published lounge creation`);
+const MAP_URL = saved ? new URL(`../../${saved.map}`, import.meta.url) : new URL('./seed/goblin-bell-slingshot.map.json', import.meta.url);
+if (saved) {
+    document.title = `${saved.title} — Cyclops Play Engine`;
+    document.querySelector('.eyebrow').textContent = `Cyclops Play Engine · A lounge creation${saved.creator ? ` by ${saved.creator} (unverified)` : ''}`;
+    document.querySelector('h1').textContent = saved.title;
+    document.querySelector('.lede').textContent = saved.summary;
+    for (const node of document.querySelectorAll('.goblin-only')) node.remove();
+    if (saved.statusNote) document.querySelector('.status').insertAdjacentHTML('beforebegin', '<p class="status-note"></p>'), document.querySelector('.status-note').textContent = saved.statusNote;
+}
 
 const authoredMap = await (await fetch(MAP_URL, { cache: 'no-store' })).json();
 const { world: authoredWorld } = buildWorldFromMapData(authoredMap);
@@ -38,6 +54,9 @@ const SAYING = {
     'ring-bell-4': (record) => (record.outcome === 'met' ? 'CLANG! Straight through the open pit!' : 'Clonk — the lid was shut.'),
     'range-wake': () => 'BOOM — the first stone woke the goblin camp. The pit lids start moving.',
 };
+// A saved map names its own moments; any `ring-…` moment is a bell (or chime) ringing.
+const sayingFor = (record) => SAYING[record.momentId]?.(record)
+    ?? (record.momentId.startsWith('ring-') ? (record.outcome === 'met' ? 'CLANG! It rings.' : 'That one has already rung.') : undefined);
 let lastLine = '';
 let unsubscribe = null;
 let statusFrame = 0;
@@ -53,11 +72,11 @@ function restart() {
     // after this run's GameLoop frame, so both read the same camera.
     cancelAnimationFrame(statusFrame);
     statusFrame = requestAnimationFrame(statusLoop);
-    lastLine = 'Your first stone will wake the goblins.';
+    lastLine = [...play.world.allEntities()].some((entity) => entity.type === 'goblin-drum') ? 'Your first stone will wake the goblins.' : 'The sling is ready.';
     // Read-only listening: the page narrates resolutions; it never decides them.
     unsubscribe = play.observation.subscribe('world', (record) => {
         if (record.type !== 'world.moment.resolved') return;
-        const say = SAYING[record.momentId]?.(record);
+        const say = sayingFor(record);
         if (say) lastLine = say;
         else if (record.momentId.startsWith('stone-') && record.outcome === 'unmet' && !play.world.getEntity(record.entityId)) lastLine = 'Thud. Nothing there but grass.';
     });
@@ -129,4 +148,4 @@ restart();
 
 // Read-only inspection handle for the project-local playtest. It is never
 // consulted for gameplay authority; all requests go through PlayMode input.
-window.__goblinBell = { play, authoredMap, restart, think, hold };
+window.__goblinBell = { play, authoredMap, restart, think, hold, saved };

@@ -1,0 +1,37 @@
+// Saved lounge creations as lounge adapters. A saved creation (lounge/saved.mjs)
+// plays with its base creation's content; today the one base is the Goblin Bell
+// sling. Published or not, it is playable here; Home lists it only once it is
+// published, and then by reference to the same saved map.
+import { aim, bearingFrom, loadSling, release, status, WORDS } from './goblin-bell-slingshot.mjs';
+import { listSaved, savedMapPath } from '../saved.mjs';
+
+const SLING_HELP = [
+    '`aim <bearing°> <pull px>` draws the sling: bearing is the throw direction (0° = +x, 90° = up the map, counter-clockwise), pull is how far back the pouch is drawn.',
+    'The reply is THINK: strain %, throw distance, aiming angle and the landing point. Adjust and `aim` again, or `release`. `look` lists the targets with their bearing and distance from the sling.',
+];
+
+/** The lounge adapter for one saved creation record. */
+export function savedAdapter(record) {
+    if (record.base !== 'goblin-bell-slingshot') return null;
+    const words = record.words ?? WORDS;
+    return {
+        id: record.id,
+        title: record.title,
+        summary: record.summary,
+        saved: record,
+        loungeOnly: !record.published,
+        load: (context) => loadSling(context, { mapPath: savedMapPath(record.id), words }),
+        afterStart: (play, loaded) => loaded.content.registerGoblinBellHeldRelease(play.engine.interactionSystem, play.engine.intentSystem),
+        help: [record.summary, ...SLING_HELP],
+        status,
+        aim,
+        release,
+        bearingFrom,
+    };
+}
+
+/** Every saved creation the lounge can play, with the store's issues. */
+export function savedAdapters(engineRoot) {
+    const { saved, issues } = listSaved(engineRoot);
+    return { adapters: saved.map(savedAdapter).filter(Boolean), issues };
+}

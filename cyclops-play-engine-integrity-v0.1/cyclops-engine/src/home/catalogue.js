@@ -17,6 +17,8 @@ const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 // A creation's entry is a page in Play Engine's own root: same origin, no path.
 const ENTRY = /^[a-z0-9]+(?:-[a-z0-9]+)*\.html$/;
 const POSTER = /^src\/content\/posters\/[a-z0-9]+(?:-[a-z0-9]+)*\.(?:png|webp|jpe?g)$/;
+// A published lounge creation references its saved map (never a copy) and names its creator.
+const SAVED_MAP = /^src\/content\/saved\/[a-z0-9]+(?:-[a-z0-9]+)*\/map\.json$/;
 const ACCENT = /^#[0-9a-f]{6}$/i;
 
 const UNREADABLE = 'The list of creations could not be read.';
@@ -33,6 +35,8 @@ function entryIssues(entry) {
     if (entry.statusNote !== undefined && !text(entry.statusNote, 140)) issues.push('has an empty or overlong status note');
     if (entry.poster !== undefined && (typeof entry.poster !== 'string' || !POSTER.test(entry.poster))) issues.push('has a picture outside the posters folder');
     if (entry.accent !== undefined && (typeof entry.accent !== 'string' || !ACCENT.test(entry.accent))) issues.push('has an unreadable accent colour');
+    if (entry.map !== undefined && (typeof entry.map !== 'string' || !SAVED_MAP.test(entry.map))) issues.push('has a saved map outside the saved folder');
+    if (entry.creator !== undefined && !text(entry.creator, 60)) issues.push('has an empty or overlong creator');
     return issues;
 }
 
@@ -62,6 +66,8 @@ export function normalizeCatalogue(raw) {
             ...(entry.statusNote ? { statusNote: entry.statusNote.trim() } : {}),
             ...(entry.poster ? { poster: entry.poster } : {}),
             ...(entry.accent ? { accent: entry.accent } : {}),
+            ...(entry.map ? { map: entry.map } : {}),
+            ...(entry.creator ? { creator: entry.creator.trim() } : {}),
         }));
     });
     return { creations: Object.freeze(creations), issues: Object.freeze(issues) };
@@ -79,3 +85,5 @@ export async function loadCatalogue(url = CATALOGUE_URL) {
 }
 
 export const playHref = (creation) => `play.html?creation=${encodeURIComponent(creation.id)}`;
+/** The page the frame opens: a creation's own page, told which saved map to load when it has one. */
+export const pageSrc = (creation) => (creation.map ? `${creation.entry}?creation=${encodeURIComponent(creation.id)}` : creation.entry);

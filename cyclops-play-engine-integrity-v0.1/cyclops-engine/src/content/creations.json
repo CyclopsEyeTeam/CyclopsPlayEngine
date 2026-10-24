@@ -1,0 +1,25 @@
+{
+  "contract": "cyclops-play-engine.creations",
+  "schemaVersion": 1,
+  "creations": [
+    {
+      "id": "goblin-bell-slingshot",
+      "title": "Goblin Bell Slingshot",
+      "summary": "Pull the sling, let fly, and ring all four goblin bells with as few stones as you can.",
+      "entry": "goblin-bell.html",
+      "status": "preview",
+      "statusNote": "In development — waiting for its first human play review.",
+      "poster": "src/content/posters/goblin-bell-slingshot.png",
+      "accent": "#e9c46a"
+    },
+    {
+      "id": "the-broken-crossing",
+      "title": "The Broken Crossing",
+      "summary": "Seat the loose timber, turn it across the gap, latch the deck, and cross to the far lantern.",
+      "entry": "workshop-repair.html",
+      "status": "preserved",
+      "poster": "src/content/posters/the-broken-crossing.png",
+      "accent": "#eabf79"
+    }
+  ]
+}

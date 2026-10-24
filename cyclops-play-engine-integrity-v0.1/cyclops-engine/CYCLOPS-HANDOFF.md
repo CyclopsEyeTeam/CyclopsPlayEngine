@@ -32,6 +32,7 @@ source/tests win — fix the doc, not your understanding of the code.
 
 ```
 cyclops-engine/
+  home.html, play.html, workshop.html                       # player shell: Home, a creation, the Workshop
   index.html, map.html, art.html, motion.html, scene.html   # entry points
   style.css, map-style.css, art-style.css, motion-style.css # chrome-only CSS
   src/
@@ -77,10 +78,30 @@ python3 -m http.server 8000
 ```
 
 Then open, in a browser:
+- `http://localhost:8000/home.html` — Play Engine Home: the player's list of
+  playable creations (`src/content/creations.json`); each opens through
+  `play.html?creation=<id>` and returns with "← Play Engine"; the Workshop
+  (`workshop.html`, the unchanged Cyclops Map under the same bar) is one
+  quiet link away
 - `http://localhost:8000/index.html` — the standalone runtime demo
 - `http://localhost:8000/map.html` — Cyclops Map (editor + PLAY/STOP)
 - `http://localhost:8000/art.html`, `motion.html`, `scene.html` — the
   content tools
+
+For everyday use, the Play Engine launcher (`../launcher/`, outside
+`cyclops-engine/`) owns a stable local service at `http://127.0.0.1:8790`,
+whose `/` opens Play Engine Home. Its "Cyclops Play Engine" menu entry opens
+Home in the default browser. Play Engine is not integrated into CyclopsView
+yet; that work is paused (see `../launcher/README.md`). The launcher changes
+nothing in the engine; the ad-hoc `http.server` route above keeps working.
+
+**Adding a creation to Home** is data only: one entry in
+`src/content/creations.json` (`id`, `title`, `summary`, `entry` — a page in
+`cyclops-engine/` itself — `status` `preserved` | `preview`, optional
+`statusNote`, `poster` under `src/content/posters/`, `accent`). List only a
+creation that genuinely plays from its own page, with a truthful status.
+`src/home/catalogue.js` validates the list; an invalid entry is dropped and
+named on Home, never half-shown. `validation/play-engine-home.html` covers it.
 
 ### Automated tests
 
@@ -744,7 +765,33 @@ see the Freeze decision section for why.
 **WORLD-TIMED RESOLUTION (R3) V1**
 - Nine known risks/V1 limits are recorded, deliberately unfixed, in "World-Timed
   Resolution (R3) v1 → Known risks and V1 limits" below. None blocked
-  acceptance.
+  acceptance. The first of them is now promoted to the EXPRESSION ISOLATION
+  debt below.
+
+**EXPRESSION ISOLATION — production-reachable debt (promoted 2026-10-01)**
+- Expression runs synchronously inside authoritative state changes:
+  `EffectSystem` → `EventBus.emit` → `PresentationSystem` → a content
+  response's `visual.audio` / `visual.particles` / `visual.lightFlash`.
+  Nothing catches an error on that path. Goblin Bell Slingshot (uncommitted
+  creation, `goblin-bell-slingshot-report.md`) makes this reachable from
+  ordinary production content.
+- **Reproduction:** on `goblin-bell.html`, make `play.audio.trigger` (or
+  `particles.triggerBurst` / `light.fireLightning`) throw, then release the
+  sling.
+- **Consequence:**
+  - The release's effect list stops after `sling-1 → FIRING`. The pouch is
+    unspent, no stone is created, nothing is armed, and the round is
+    soft-locked.
+  - In live PLAY the exception also escapes `GameLoop._frame` before it
+    schedules the next frame. The simulation and canvas halt: 0 further
+    steps, and the player cannot move.
+  - Only STOP → PLAY recovers.
+- Graceful failure modes are unaffected and identical to normal play: Web Audio
+  unavailable (AudioSystem's designed no-op path), particles off, flash off,
+  muted, or absent.
+- **Not fixed.** Remediation is a separate architectural/debt task requiring
+  its own review. Do not patch EventBus, EffectSystem, audio, particles,
+  presentation or interaction processing inside a creation run.
 
 **FUTURE CAPABILITY (explicitly NOT built this milestone, by design)**
 - Cyclops Bind or another observer-perception system. The Presentation
@@ -2916,7 +2963,9 @@ R4 (bruised dodge D2) and P1. All still fail as required.
 **Known risks and V1 limits (recorded, not fixed):**
 
 - synchronous EventBus/Observation subscriber errors propagate;
-  `ObservationSystem.emit` does not catch them;
+  `ObservationSystem.emit` does not catch them. **Promoted 2026-10-01 to
+  production-reachable expression isolation debt** (see Debt register,
+  EXPRESSION ISOLATION);
 - stale bounded World timers remain after orphan/STOP; when they fire they only
   record a `stale-announcement` diagnostic;
 - PRE-EXISTING Perceptable pixel flake (`perceptable-showcase-v0`);
@@ -2962,14 +3011,141 @@ branches.
 
 ## Current creation frontier
 
-R3 V1 is accepted and preserved. The next intended direction is to return to
-game creation: determine whether the accepted top-down Artillery / Slingshot
-can now be built with R3 V1 **without any further engine mutation**. Treat that
-as a creation test of R3, not an invitation to extend it. R1, R2, R4 and P1
-remain recorded findings, not roadmap. Side-view/gravity/wind Artillery remains
-DEFERRED. History, inventory, capability and workflow abstractions remain
-forbidden until a real creation cannot express its requirement through current
-World facts.
+**Goblin Bell Slingshot** (top-down Artillery V1 return) is accepted as a
+successful resurrection of Artillery V1. It is **uncommitted, awaiting human
+play**. See `goblin-bell-slingshot-report.md`.
+
+| Item | Status |
+|---|---|
+| Artillery V1 resurrected by R3 | YES |
+| Zero Play Engine mutation | YES |
+| Core ownership loop expressible | YES |
+| Human feel | UNVERIFIED (human play drove THINK, the direct hold, the physical sling, the relational sling, the live held pull, player reach with stronger resistance, possibility, drawn scale, scale reconciliation (approved in play) and loaded direction; next play pending) |
+| R5 — Contact Termination | single-game finding (provisional) |
+| P2 — Multi-Entity World Query | pressure under observation |
+| P3 — Held Relational Pre-Commit Resolution | single-game pressure (provisional; content and page only) |
+| P4 — Possibility Assertion | single-game pressure (provisional; content and page only) |
+| P5 — Represented Scale Constraint | single-game pressure (provisional; content only) |
+| Expression isolation failure | production-reachable debt (see Debt register) |
+| Artillery V2 (side-view / gravity / wind) | DEFERRED |
+
+**Next gate: the owner's next human play** of the loaded sling turning (build
+`loaded-turn-1`):
+1. With little tension, can I redirect naturally?
+2. Under heavy tension, does spinning the mouse now feel resisted?
+3. Does a fast sweep visibly outrun the loaded sling?
+4. Can I regain directional freedom by relaxing first?
+5. If I release mid-turn, does the shot come from where the sling actually was
+   rather than where my cursor jumped?
+
+Loaded direction (2026-10-03, after play approved the reconciled scale and the
+stationary draw):
+- Once the hand carries a load, each step of the hold moves it along the line
+  the sling pulls exactly as before (straight draws and every settled hold are
+  unchanged). Across that line it moves only by the turn's yield (`holdTurning`).
+- The yield is the arm's spare strength share × the bands' spare energy share.
+  It is read from the relationship each step; nothing is authored. It is 1
+  unloaded and 0 at full stretch.
+- Loaded, the draw is read from how far the pointer is from the sling (behind
+  it), so swinging the pointer round does not let the bands take the draw back.
+  Along the line, a request off to one side never pulls harder than one
+  straight behind.
+- A hard draw (336 px) flicked 60° turns 4.7° in the first 0.1 s and takes
+  0.77 s to come round. Relaxed first, it takes 0.52 s.
+- Circling never stores more than holding still: the previous model allowed up
+  to 1.1%.
+- Letting go mid-turn commits where the sling has turned to.
+- The pointer request is untouched. G82–G89 cover it: 89/89 checks, and 8
+  mutants caught.
+
+The sling is now reconciled to the frozen body (20 px across, 40 px reach).
+`bandExtensionLimit` 157 is replaced by the dimensionless `bandMaxStretch` 3.
+Bands are 14 px at rest and stretch to at most 42 px, so the pouch draws back
+39.6 px, about one reach.
+
+The new values:
+- band stiffness 19: half the hand's strength at full stretch;
+- grip 200: gives one body radius at full strength;
+- stone mass 0.153: full stretch still throws 353 px;
+- `armGive` removed: the arm puts half its strength behind a request one reach
+  ahead of the hand.
+
+What this gives:
+- Standing still from 25–40 px behind the sling reaches full power. Walking
+  while holding adds nothing (G79).
+- Every bell rings from a stationary stance (G78).
+- Comfortable, at most half strength, up to 287 px. Bells 1–3 are naturally
+  reachable; bell-4 (292 px) is marginal: 52% strain from where players take
+  hold.
+- The right-click Release no longer walks the player in. It reaches no bell
+  (at most a 184 px lob); recommended for removal after play.
+
+What is in place:
+- In `src/content/goblinBellSling.js` (`advanceHold`), the pointer only
+  requests. The hand follows it as far as the arm lets it from where the body
+  stands: all its strength drawing in, less the further out it reaches,
+  within its reach (derived from the drawn body: `reachOf`). The pouch rests where the grip and the bands balance.
+- Three places are kept apart throughout: the pointer request, the reachable
+  hand and the resolved pouch.
+- Every held update first asks whether the hold can exist (VALID /
+  CONSTRAINED / BROKEN):
+  - the arm's reach from the true body;
+  - the sling's frame, which the arm may not pass through;
+  - the bands' limit (`bandMaxStretch` 3 × the 14 px resting length), which
+    caps every stance at the full stretch, 353 px, reached standing still.
+- Walking out of reach or through the sling loses the grip in that frame. The
+  player's movement is never blocked.
+- The held release has no distance range (the engine would otherwise walk the
+  player). It re-checks possibility as a defence.
+- Each further pointer pixel moves the pouch, and the landing, progressively
+  less as the strain grows.
+- The shot is the bands resolved at that pouch: extension and tension →
+  resultant and stored energy → landing.
+- The page shows its build identity (`loaded-turn-1`) and flags a stale tab.
+- `validation/goblin-bell-sling-inspector.html` explains any hold, with a
+  draggable body.
+- The mouse holds the sling's pouch: press, drag, let go
+  (`src/content/goblinBellHold.js`). It reads the player's position and never
+  moves the player.
+- `src/content/goblinBellThink.js` draws, all as presentation:
+  - the sling physically: fixed forks, stretched bands, the pouch;
+  - the arm from the body to the hand;
+  - the strain from the hand to the pointer;
+  - a release snap, with the stone departing from the pouch.
+- THINK draws the held, uncommitted request.
+- Hold and standing release share one hold process, one set of rules and one
+  set of release effects.
+- The held pouch travels in the release Intent.
+- Neither owns World state before the release.
+
+Reported, not hidden:
+- the hand is very quick at this scale (2500 px/s, unchanged). A one-frame yank
+  throws 205 of 344 px;
+- the release threshold is now 6.9 px of draw;
+- off-axis draws lose power: the bands' limit is a lens between the forks;
+- taking hold right against the frame (17 px), the throw tops out at 305 px
+  instead of 353. Stepping back while holding recovers only what standing at
+  25–40 px draws anyway;
+- walking round a fork end while holding stays possible;
+- the request ring sits up to 21 px from the cursor;
+- (loaded direction) a hard draw turned off-axis loses throw to the bands'
+  pointed limit (336 → 255 px at 60°), and at full stretch it does not turn
+  until some draw is let go. There is no tuning number for the turn.
+
+See the report.
+
+Keep the game and engine unchanged until that play.
+- After feedback, only content-side tuning is in scope.
+- Then rerun the Goblin Bell validation, Play Engine Home validation, R3 Gates
+  A–D, the Movement golden and the complete suite, and stop for preservation
+  review.
+
+Standing limits:
+- Do not solve R5, broaden R3, or begin Artillery V2.
+- R1, R2, R4, R5, P1, P2, P3, P4 and P5 are recorded findings and patterns, not roadmap.
+- History, inventory, capability and workflow abstractions remain forbidden
+  until a real creation cannot express its requirement through current World
+  facts.
 
 ## Foundation Freeze decision
 

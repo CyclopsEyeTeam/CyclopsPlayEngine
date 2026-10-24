@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Goblin Bell — sling inspector</title>
+  <link rel="icon" href="data:," />
+  <style>
+    body{margin:20px;background:#11151b;color:#dbe4ee;font:13px/1.45 monospace}
+    h1{font-size:16px;margin:0 0 4px}
+    p{margin:0 0 12px;color:#9fb0c0;max-width:900px}
+    .layout{display:grid;grid-template-columns:auto minmax(360px,1fr);gap:18px;align-items:start}
+    @media(max-width:1100px){.layout{grid-template-columns:1fr}}
+    canvas{background:#1c2617;border:1px solid #3b4a30;cursor:crosshair;touch-action:none}
+    table{border-collapse:collapse;width:100%}
+    td,th{border-bottom:1px solid #263142;padding:3px 8px;text-align:left;vertical-align:top}
+    th{color:#e9c46a;font-weight:normal}
+    .muted{color:#7d8b99}
+    #trace{display:block;margin-top:10px;background:#141b14;border:1px solid #3b4a30}
+    .legend{margin:6px 0 0;font-size:12px;color:#9fb0c0}
+    .legend b{font-weight:normal}
+  </style>
+</head>
+<body>
+  <h1>Goblin Bell — sling inspector (development only)</h1>
+  <p>Press and drag: the pointer is the request. The hold first asks whether it can exist (VALID, CONSTRAINED or BROKEN), then the
+     hand follows the pointer only as far as the arm lets it from the body (the figure; drag the figure to move it) and never
+     through the sling's frame, and the pouch yields to the hand against the bands, no band past its limit — the live held pull of
+     src/content/goblinBellSling.js, exactly as in the game. Let go to freeze the state and read why this pouch makes this landing;
+     a lost grip freezes it too, until the next press. Swing the pointer round a hard draw: the loaded sling turns only as
+     freely as it yields (the arm's spare strength × the bands' spare energy), so the request runs ahead and the pouch follows
+     over time — the strip below traces the last three seconds. The old direct mapping is shown for comparison only.</p>
+  <div class="layout">
+    <div>
+      <canvas id="view" width="640" height="640"></canvas>
+      <canvas id="trace" width="640" height="170"></canvas>
+      <p class="legend"><b style="color:#fff6d6">— requested direction</b> · <b style="color:#f0a050">— the pouch's direction</b> (degrees round the sling, 0 straight back; ±90 at the edges) · <b style="color:#7fdcff">— the turn's yield</b> (0–1) · <b style="color:#9fe0a0">— stored energy</b> (share of the bands' full energy)</p>
+    </div>
+    <table id="values"></table>
+  </div>
+  <script type="module">
+    import '../src/content/entities.js';
+    import { GOBLIN_BELL, bodyOf, holdProperties, reachOf, solveSling } from '../src/content/goblinBellContent.js';
+    import { getEntityDefinition } from '../src/content/ContentRegistry.js';
+    import { grabReach } from '../src/content/goblinBellHold.js';
+    import { advanceHold, aroundSling, armStrength, bandLimit, holdStrain, holdTurning, restingHold, slingFrame } from '../src/content/goblinBellSling.js';
+    const STATUS_COLOUR = { VALID: '#9fe0a0', CONSTRAINED: '#f2c14e', BROKEN: '#ff7a6e' };
+
+    const canvas = document.getElementById('view');
+    const ctx = canvas.getContext('2d');
+    const table = document.getElementById('values');
+    const scale = 1.2;                                   // 1 world px = 1.2 canvas px; the sling sits right of centre
+    const centre = { x: canvas.width / 2 + 150, y: canvas.height / 2 };
+    // The real sling and the real player, as drawn in the game: everything here is read from them.
+    const sling = { ...getEntityDefinition('goblin-sling').create({ x: 0, y: 0 }, 'sling'), position: { x: 0, y: 0 } };
+    const player = getEntityDefinition('player').create({ x: 0, y: 0 });
+    const BODY = bodyOf(player);
+    const REACH = reachOf(player);
+    const PROPS = holdProperties(player);
+    const LIMIT = bandLimit(sling, GOBLIN_BELL);
+    const FULL = solveSling(sling, { x: -LIMIT.draw, y: 0 });
+    const toCanvas = (p) => ({ x: centre.x + p.x * scale, y: centre.y + p.y * scale });
+    const fromCanvas = (p) => ({ x: (p.x - centre.x) / scale, y: (p.y - centre.y) / scale });
+    let body = { x: -30, y: 0 };                         // where the player stands: a step inside reach, behind the sling
+    let request = { x: -90, y: 10 };
+    let state = { ...restingHold(), status: 'VALID', reason: null };
+    let last = performance.now();
+    const history = [];                                  // the last three seconds of the hold, for the trace strip
+    const turnOf = (from, to) => ((to - from + 540) % 360) - 180;
+
+    // The old direct mapping, reproduced for comparison only.
+    function oldModel(hold) {
+        const pull = { x: -hold.x, y: -hold.y };
+        const length = Math.hypot(pull.x, pull.y);
+        if (length < 40) return 'no shot (under 40 px)';
+        return `${(Math.min(length, 110) * 3.2).toFixed(1)} px (pull × 3.2${length > 110 ? ', clamped at 110' : ''})`;
+    }
+    const line = (a, b, style, width, dash = []) => { ctx.setLineDash(dash); ctx.strokeStyle = style; ctx.lineWidth = width; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); ctx.setLineDash([]); };
+
+    function draw() {
+        const s = solveSling(sling, state.pouch);
+        const { forks, halfLength } = slingFrame(sling);
+        const strain = holdStrain(sling, state, body, PROPS, request);
+        const armLength = Math.hypot(state.hand.x - body.x, state.hand.y - body.y);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        // The body and the arm's reach.
+        const b = toCanvas(body);
+        ctx.strokeStyle = 'rgba(160, 200, 255, 0.25)'; ctx.setLineDash([4, 6]); ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(b.x, b.y, REACH * scale, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+        // The player at its true drawn size.
+        ctx.fillStyle = player.components.renderable.color ?? '#3aa3ff'; ctx.beginPath(); ctx.arc(b.x, b.y, BODY.radius * scale, 0, Math.PI * 2); ctx.fill();
+        const pouch = toCanvas(s.pouch);
+        const hand = toCanvas(state.hand);
+        const pointer = toCanvas(request);
+        const t = Math.min(1, strain);
+        line(b, hand, `rgba(236, 206, 160, ${0.3 + 0.6 * armLength / REACH})`, 2.5);
+        line(hand, pointer, `rgba(255, ${Math.round(214 - 94 * t)}, 90, 0.8)`, 1 + 2 * t);
+        ctx.strokeStyle = '#fff6d6'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(pointer.x, pointer.y, 5, 0, Math.PI * 2); ctx.stroke();
+        line(hand, pouch, '#fff6d6', 1.5);
+        s.bands.forEach((band, i) => {
+            const f = toCanvas(forks[i]);
+            const load = s.pullStrength > 0 ? Math.min(1, (2 * band.tension * strain) / s.pullStrength) : 0;
+            line(f, pouch, `hsl(${30 - 25 * load}, 75%, ${60 - 10 * load}%)`, 3 - 1.6 * load);
+            line(pouch, { x: pouch.x + band.force.x * 0.08, y: pouch.y + band.force.y * 0.08 }, 'rgba(120,200,255,0.6)', 1);
+        });
+        line(pouch, { x: pouch.x + s.resultant.x * 0.08, y: pouch.y + s.resultant.y * 0.08 }, '#7fdcff', 2);
+        // The frame: the arm may come up to it, never pass through it.
+        line(toCanvas({ x: 0, y: -halfLength }), toCanvas({ x: 0, y: halfLength }), '#c9a46a', 4);
+        ctx.fillStyle = '#c9a46a';
+        for (const fork of forks) { const c = toCanvas(fork); ctx.fillRect(c.x - 3, c.y - 3, 6, 6); }
+        // The bands' limit: where both can still hold the pouch.
+        const limit = LIMIT.length;
+        ctx.strokeStyle = 'rgba(201, 164, 106, 0.18)'; ctx.setLineDash([2, 6]); ctx.lineWidth = 1;
+        for (const fork of forks) { const c = toCanvas(fork); ctx.beginPath(); ctx.arc(c.x, c.y, limit * scale, 0, Math.PI * 2); ctx.stroke(); }
+        ctx.setLineDash([]);
+        ctx.fillStyle = STATUS_COLOUR[state.status] ?? '#dbe4ee'; ctx.font = '14px monospace';
+        ctx.fillText(`${state.status}${state.reason ? ` — ${state.reason}` : ''}`, 12, 22);
+        ctx.fillStyle = '#6b4a2e'; ctx.beginPath(); ctx.arc(pouch.x, pouch.y, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#f0c890'; ctx.beginPath(); ctx.arc(hand.x, hand.y, 4.5, 0, Math.PI * 2); ctx.fill();
+        const landing = toCanvas(s.reach);
+        ctx.strokeStyle = s.releasable ? '#fff6d6' : 'rgba(255,120,110,0.8)';
+        ctx.setLineDash([6, 6]);
+        ctx.beginPath(); ctx.moveTo(centre.x, centre.y); ctx.lineTo(landing.x, landing.y); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.beginPath(); ctx.arc(landing.x, landing.y, 7, 0, Math.PI * 2); ctx.stroke();
+        const row = (k, v, note = '') => `<tr><th>${k}</th><td>${v}</td><td class="muted">${note}</td></tr>`;
+        const n = (x, d = 2) => x.toFixed(d);
+        const holding = s.pullStrength > 0 ? armStrength(state.hand, body, { x: -s.resultant.x / s.pullStrength, y: -s.resultant.y / s.pullStrength }, PROPS) : GOBLIN_BELL.handStrength;
+        const turning = holdTurning(sling, state, body, PROPS);
+        const bearing = { request: aroundSling(request), hand: aroundSling(state.hand), pouch: aroundSling(s.pouch) };
+        const stillToTurn = turnOf(bearing.pouch, bearing.request);
+        const frameRenderable = sling.components.renderable;
+        const forkSpacing = Math.abs(forks[1].y - forks[0].y);
+        table.innerHTML = [
+            row('<b>scale</b>', '', 'all in the same World pixels'),
+            row('player body', `${BODY.diameter} px across (radius ${BODY.radius})`, 'its drawn circle'),
+            row('derived reach', `${REACH} px from its centre`, `${GOBLIN_BELL.reachInBodyLengths} body lengths (reach / body = ${n(REACH / BODY.diameter, 2)})`),
+            row('player → hand', `${n(armLength, 1)} px`, `${n(armLength / BODY.diameter, 2)} body lengths; ${n(armLength / REACH * 100, 0)}% of its reach`),
+            row('sling frame', `${frameRenderable.width} × ${frameRenderable.height} px`, `${n(frameRenderable.height / BODY.diameter, 2)} body lengths tall`),
+            row('fork spacing', `${forkSpacing} px`, `${n(forkSpacing / frameRenderable.width, 2)} × the frame's width; ${n(forkSpacing / BODY.diameter, 2)} body lengths`),
+            row('press lands on the sling within', `${grabReach(sling)} px of its centre`, 'its drawn half-length + the engine\'s 6 px click allowance'),
+            row('resting band', `${n(LIMIT.length - LIMIT.extension, 0)} px`, `fork to the frame's centre; ${n((LIMIT.length - LIMIT.extension) / REACH, 2)} × the reach`),
+            row('longest band', `${n(LIMIT.length, 0)} px`, `${GOBLIN_BELL.bandMaxStretch} × its resting length (bandMaxStretch); ${n(LIMIT.length / frameRenderable.height, 2)} × the sling's height`),
+            row('most band extension', `${n(LIMIT.extension, 0)} px`, `${n(LIMIT.extension / REACH, 2)} × the reach; ${n(LIMIT.extension / BODY.diameter, 2)} body lengths`),
+            row('full draw, straight back', `${n(LIMIT.draw, 1)} px behind the frame`, `${n(LIMIT.draw / REACH, 2)} × the reach: drawn standing still`),
+            row('fully stretched, the bands pull', n(FULL.pullStrength, 0), `${n(FULL.pullStrength / GOBLIN_BELL.handStrength, 2)} of the hand's strength (${GOBLIN_BELL.handStrength}); stiffness ${GOBLIN_BELL.bandStiffness} per px`),
+            row('fully stretched, the stone flies', `${n(FULL.distance, 1)} px`, `stone mass ${GOBLIN_BELL.stoneMass}: the sling's strongest shot`),
+            row('the grip gives', `${n(GOBLIN_BELL.handStrength / GOBLIN_BELL.gripStiffness, 1)} px at the hand's full strength`, `${n(GOBLIN_BELL.handStrength / GOBLIN_BELL.gripStiffness / BODY.radius, 2)} body radius (${GOBLIN_BELL.gripStiffness} per px)`),
+            row('the arm pulls half its strength', `${REACH} px ahead of the hand`, 'its own reach: the request is measured in the arm\'s length'),
+            row('<b>hold</b>', `<span style="color:${STATUS_COLOUR[state.status]}">${state.status}</span>`, state.reason ?? 'possible as requested'),
+            row('the body stands at', `(${n(body.x)}, ${n(body.y)})`, 'offset from the sling\'s centre (drag the figure)'),
+            row('the pointer requests', `(${n(request.x)}, ${n(request.y)}) · ${n(bearing.request, 1)}°`, `${n(Math.hypot(request.x - body.x, request.y - body.y), 1)} px from the body; ${n(Math.hypot(request.x, request.y), 1)} px from the sling; degrees round the sling, 0 straight back`),
+            row('the hand has reached', `(${n(state.hand.x)}, ${n(state.hand.y)}) · ${n(bearing.hand, 1)}°`, `${n(armLength, 1)} of ${REACH} px from the body; ${n(Math.hypot(request.x - state.hand.x, request.y - state.hand.y), 1)} px behind the pointer`),
+            row('the pouch has yielded to', `(${n(s.pouch.x)}, ${n(s.pouch.y)}) · ${n(bearing.pouch, 1)}°`, `${n(Math.hypot(state.hand.x - s.pouch.x, state.hand.y - s.pouch.y), 1)} px behind the hand (the grip, ${GOBLIN_BELL.gripStiffness} per px)`),
+            row('still to turn', `${n(stillToTurn, 1)}°`, 'the requested direction less the pouch\'s: how far the pointer has swung ahead of the loaded sling'),
+            row('the turn yields this step', n(turning.yield, 3), `across the line the sling pulls, the hand moves this share as far as it would unloaded: the arm's spare ${n(turning.armSpare, 3)} × the bands' spare ${n(turning.bandSpare, 3)}`),
+            row('the arm can pull there', n(holding, 0), `${GOBLIN_BELL.handStrength} drawing in to the body; less the further out it reaches (none at ${REACH} px)`),
+            row('strain', `${n(100 * strain, 1)}%`, `the bands' pull ${n(s.pullStrength)} against what the arm can pull there`),
+            ...s.bands.map((band, i) => row(`band ${i ? 'B (bottom fork)' : 'A (top fork)'}`, `length ${n(band.length)}, extension ${n(band.extension)}`, `rest ${n(band.length - band.extension)}; tension ${n(band.tension)} = ${GOBLIN_BELL.bandStiffness} × ${n(band.extension)}; limit ${n(LIMIT.extension, 0)}`)),
+            row('resultant pull on the pouch', `${n(s.pullStrength)} towards ${n(Math.atan2(s.direction.y, s.direction.x) * 180 / Math.PI, 1)}°`, 'sum of both band forces'),
+            row('stored energy', `${n(s.energy, 0)} (${n(100 * (1 - turning.bandSpare), 1)}% of the bands' full ${n(FULL.energy, 0)})`, '½ · k · (eA² + eB²)'),
+            row('launch speed', `${n(s.speed)} px/s`, `√(2E / m), m = ${GOBLIN_BELL.stoneMass}`),
+            row('landing distance', `${n(s.distance)} px`, `speed × ${GOBLIN_BELL.flightSeconds} s flight`),
+            row('prospective landing', `(${n(s.reach.x, 1)}, ${n(s.reach.y, 1)}) from the sling`, 'where letting go now would send the stone: the sling where it has turned to, never the pointer'),
+            row('releases', s.releasable ? 'yes' : 'no', `needs ≥ ${s.clearance} px to clear the sling's frame`),
+            row('old model (comparison only)', oldModel(request), 'direct displacement × 3.2, 40–110 px, at the pointer'),
+        ].join('');
+        // The requested direction, faintly, from the sling's centre: the pointer may swing ahead of the loaded sling.
+        const requestedRay = { x: -Math.cos(bearing.request * Math.PI / 180) * 120, y: Math.sin(bearing.request * Math.PI / 180) * 120 };
+        line(centre, toCanvas(requestedRay), 'rgba(255, 246, 214, 0.25)', 1, [2, 5]);
+        drawTrace();
+        window.__slingInspector = { body, request, hand: state.hand, held: state.pouch, status: state.status, reason: state.reason, solution: s, strain, turning, bearing, stillToTurn };
+    }
+
+    // The trace strip: the last three seconds of requested and resolved direction, the turn's yield and the stored energy.
+    const strip = document.getElementById('trace');
+    const sctx = strip.getContext('2d');
+    function drawTrace() {
+        const { width, height } = strip;
+        sctx.clearRect(0, 0, width, height);
+        sctx.strokeStyle = 'rgba(255,255,255,0.08)'; sctx.lineWidth = 1;
+        for (const level of [0, 0.5, 1]) { sctx.beginPath(); sctx.moveTo(0, 4 + (height - 8) * level); sctx.lineTo(width, 4 + (height - 8) * level); sctx.stroke(); }
+        if (history.length < 2) return;
+        const t0 = history.at(-1).t - 3;
+        const xOf = (t) => ((t - t0) / 3) * width;
+        const yOf = (share) => 4 + (height - 8) * (1 - share);
+        const plot = (value, style, width_) => {
+            sctx.strokeStyle = style; sctx.lineWidth = width_; sctx.beginPath();
+            history.forEach((entry, i) => { const p = [xOf(entry.t), yOf(value(entry))]; if (i) sctx.lineTo(...p); else sctx.moveTo(...p); });
+            sctx.stroke();
+        };
+        const angle = (degrees) => Math.max(0, Math.min(1, 0.5 + degrees / 180));
+        plot((entry) => entry.energy, '#9fe0a0', 1);
+        plot((entry) => entry.yield, '#7fdcff', 1);
+        plot((entry) => angle(entry.request), '#fff6d6', 1);
+        plot((entry) => angle(entry.pouch), '#f0a050', 2);
+    }
+
+    let dragging = null;                                 // 'hand' or 'body'
+    const at = (event) => { const r = canvas.getBoundingClientRect(); return fromCanvas({ x: (event.clientX - r.left) * canvas.width / r.width, y: (event.clientY - r.top) * canvas.height / r.height }); };
+    canvas.addEventListener('pointerdown', (event) => {
+        const point = at(event);
+        canvas.setPointerCapture(event.pointerId);
+        if (Math.hypot(point.x - body.x, point.y - body.y) < BODY.radius + 2) { dragging = 'body'; return; }
+        dragging = 'hand';
+        // Taking hold: the hand must reach the pouch from where the body stands (the pointer alone grants nothing).
+        state = Math.hypot(body.x, body.y) <= REACH ? { ...restingHold(), status: 'VALID', reason: null } : { ...restingHold(), status: 'BROKEN', reason: 'the sling is out of reach' };
+        request = point;
+    });
+    canvas.addEventListener('pointermove', (event) => { if (dragging === 'hand') request = at(event); else if (dragging === 'body') body = at(event); });
+    canvas.addEventListener('pointerup', () => { dragging = null; });
+    // The held pull resolves every frame while held, or while the body is dragged under the last request; let go and it stays put to be read.
+    function frame(now) {
+        const dt = Math.min(2, (now - last) / 1000);
+        last = now;
+        // A lost grip stays lost (frozen, as it was lost) until the next press.
+        if (dragging && state.status !== 'BROKEN') {
+            state = advanceHold(sling, state, request, body, dt, PROPS);
+            const turning = holdTurning(sling, state, body, PROPS);
+            history.push({ t: now / 1000, request: aroundSling(request), pouch: aroundSling(state.pouch), yield: turning.yield, energy: 1 - turning.bandSpare });
+            while (history.length && history[0].t < now / 1000 - 3) history.shift();
+        }
+        draw();
+        requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  </script>
+</body>
+</html>

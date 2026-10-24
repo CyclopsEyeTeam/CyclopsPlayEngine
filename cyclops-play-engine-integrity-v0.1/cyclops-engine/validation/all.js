@@ -8,6 +8,8 @@ const suites = [
     'r3-gate-b-movement-resolution.html',
     'r3-gate-c-recurring-resolution.html',
     'r3-gate-d-acceptance.html',
+    'goblin-bell-slingshot.html',
+    'play-engine-home.html',
     'workshop-repair.html',
     'campfire-map-composition.html',
     'compound-composition.html',

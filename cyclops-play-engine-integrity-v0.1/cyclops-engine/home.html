@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cyclops Play Engine</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="src/home/home.css?v=home-1" />
+</head>
+<body class="home">
+  <main class="home-shell">
+    <header class="home-header">
+      <svg class="eye-mark" viewBox="0 0 46 22" aria-hidden="true">
+        <path class="lid" d="M2 11 Q23 -3 44 11 Q23 25 2 11 Z" />
+        <circle class="iris" cx="23" cy="11" r="5.4" />
+        <circle class="pupil" cx="23" cy="11" r="2.2" />
+      </svg>
+      <div>
+        <h1>Cyclops Play Engine</h1>
+        <p>Little worlds, each one complete. Choose one and step inside.</p>
+      </div>
+    </header>
+
+    <section aria-labelledby="play-heading">
+      <h2 id="play-heading" class="section-title">Play</h2>
+      <div id="catalogue-notice" class="notice" role="status" hidden>
+        <p>Some creations could not be listed.</p>
+        <ul id="catalogue-issues"></ul>
+      </div>
+      <ul id="creations" class="creations"></ul>
+      <p id="creations-empty" class="empty" hidden>No creations are ready to play yet.</p>
+    </section>
+
+    <footer class="home-footer">
+      <a id="workshop-link" class="workshop-link" href="workshop.html">Workshop <span>· make and change creations</span></a>
+    </footer>
+  </main>
+  <script type="module" src="src/home/home.js?v=home-1"></script>
+</body>
+</html>

@@ -101,6 +101,9 @@ import './serviceResultHandoffContent.js?v=service-result-handoff-v1-1';
 // Independent workshop repair: only ordinary geometry. Its authored map owns
 // the finite Move links and Scene responses.
 import './workshopRepairContent.js';
+// Goblin Bell Slingshot: ordinary sling, pouch, bells, lids, drum, banner and
+// the runtime stone. Its authored map owns every resolution consequence.
+import './goblinBellContent.js';
 // Side-effect import: registers Cyclops Audio's authored definitions. Map
 // needs the same registry data as runtime so an Audio Source Inspector
 // dropdown is discovered from real content, never a hand-written UI list.

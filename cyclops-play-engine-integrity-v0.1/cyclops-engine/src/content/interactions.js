@@ -12,6 +12,8 @@
 // close) before "inspect" means the verb wins as the left-click default
 // whenever it's possible, and inspect is the sensible fallback otherwise.
 
+import { registerGoblinBellInteractions } from './goblinBellContent.js';
+
 export function registerContentInteractions(interactionSystem) {
     interactionSystem.register({
         id: 'chop',
@@ -136,4 +138,8 @@ export function registerContentInteractions(interactionSystem) {
             },
         ],
     });
+
+    // Goblin Bell Slingshot's release: inert for every entity without the
+    // `goblin-sling` tag. Its definition lives with the creation's content.
+    registerGoblinBellInteractions(interactionSystem);
 }

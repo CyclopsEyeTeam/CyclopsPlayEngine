@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Workshop — Cyclops Play Engine</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="src/home/home.css?v=home-1" />
+</head>
+<body class="frame" data-frame="workshop">
+  <nav class="frame-bar" aria-label="Cyclops Play Engine">
+    <a id="home-link" class="home-link" href="home.html">
+      <svg class="eye-mark" viewBox="0 0 46 22" aria-hidden="true">
+        <path class="lid" d="M2 11 Q23 -3 44 11 Q23 25 2 11 Z" />
+        <circle class="iris" cx="23" cy="11" r="5.4" />
+        <circle class="pupil" cx="23" cy="11" r="2.2" />
+      </svg>← Play Engine</a>
+    <span id="frame-title" class="frame-title"></span>
+    <span id="leave-check" class="leave-check" role="alert" hidden>Unsaved Workshop changes will be lost.
+      <a href="home.html">Leave anyway</a><button type="button">Stay</button></span>
+  </nav>
+  <main id="frame-stage" class="frame-stage"></main>
+  <script type="module" src="src/home/frame.js?v=home-1"></script>
+</body>
+</html>

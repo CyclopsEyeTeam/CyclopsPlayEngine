@@ -1,0 +1,1500 @@
+{
+  "formatVersion": 1,
+  "size": {
+    "width": 24,
+    "height": 24
+  },
+  "tiles": [
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ]
+  ],
+  "playerSpawn": {
+    "x": 312,
+    "y": 384
+  },
+  "entities": [
+    {
+      "definition": "goblin-sling",
+      "id": "sling-1",
+      "position": {
+        "x": 384,
+        "y": 384
+      },
+      "initialState": "READY"
+    },
+    {
+      "definition": "goblin-pouch",
+      "id": "pouch-1",
+      "position": {
+        "x": 344,
+        "y": 440
+      },
+      "initialState": "STONES-7"
+    },
+    {
+      "definition": "goblin-bell",
+      "id": "bell-1",
+      "position": {
+        "x": 544,
+        "y": 256
+      },
+      "initialState": "HUNG"
+    },
+    {
+      "definition": "goblin-bell",
+      "id": "bell-2",
+      "position": {
+        "x": 576,
+        "y": 480
+      },
+      "initialState": "HUNG"
+    },
+    {
+      "definition": "goblin-bell",
+      "id": "bell-3",
+      "position": {
+        "x": 640,
+        "y": 320
+      },
+      "initialState": "HUNG"
+    },
+    {
+      "definition": "goblin-lid",
+      "id": "lid-3",
+      "position": {
+        "x": 640,
+        "y": 320
+      },
+      "initialState": "OPEN"
+    },
+    {
+      "definition": "goblin-bell",
+      "id": "bell-4",
+      "position": {
+        "x": 672,
+        "y": 432
+      },
+      "initialState": "HUNG"
+    },
+    {
+      "definition": "goblin-lid",
+      "id": "lid-4",
+      "position": {
+        "x": 672,
+        "y": 432
+      },
+      "initialState": "OPEN"
+    },
+    {
+      "definition": "goblin-drum",
+      "id": "drum-1",
+      "position": {
+        "x": 624,
+        "y": 568
+      },
+      "initialState": "SILENT"
+    },
+    {
+      "definition": "goblin-banner",
+      "id": "banner-1",
+      "position": {
+        "x": 640,
+        "y": 192
+      },
+      "initialState": "RAISED"
+    }
+  ],
+  "sceneId": null,
+  "sceneDefinition": null,
+  "particleDefinitions": [
+    {
+      "id": "goblin-stone-dust",
+      "label": "Goblin Bell stone dust",
+      "space": "world",
+      "shape": "point",
+      "shapeSize": {
+        "width": 0,
+        "height": 0
+      },
+      "screenArea": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 0.05
+      },
+      "emission": {
+        "mode": "burst",
+        "rate": 10,
+        "burstCount": 9
+      },
+      "previewSeed": null,
+      "maxParticles": 9,
+      "lifetimeMs": [
+        250,
+        520
+      ],
+      "speed": [
+        25,
+        70
+      ],
+      "angleDeg": [
+        -170,
+        -10
+      ],
+      "size": [
+        2,
+        4
+      ],
+      "gravity": {
+        "x": 0,
+        "y": 240
+      },
+      "visualDepth": 0,
+      "depthJitter": 0,
+      "color": {
+        "base": "orange",
+        "influence": {
+          "lightness": -0.25,
+          "saturation": -0.08
+        }
+      },
+      "opacityStops": [
+        {
+          "t": 0,
+          "value": 1
+        },
+        {
+          "t": 0.6,
+          "value": 0.75
+        },
+        {
+          "t": 1,
+          "value": 0
+        }
+      ],
+      "scaleStops": [
+        {
+          "t": 0,
+          "value": 1
+        },
+        {
+          "t": 1,
+          "value": 0.6
+        }
+      ],
+      "emissive": false,
+      "blend": "normal",
+      "renderShape": "rect",
+      "assetId": null
+    },
+    {
+      "id": "goblin-bell-sparks",
+      "label": "Goblin bell sparks",
+      "space": "world",
+      "shape": "point",
+      "shapeSize": {
+        "width": 0,
+        "height": 0
+      },
+      "screenArea": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 0.05
+      },
+      "emission": {
+        "mode": "burst",
+        "rate": 10,
+        "burstCount": 18
+      },
+      "previewSeed": null,
+      "maxParticles": 18,
+      "lifetimeMs": [
+        350,
+        750
+      ],
+      "speed": [
+        70,
+        170
+      ],
+      "angleDeg": [
+        -170,
+        -10
+      ],
+      "size": [
+        2,
+        4
+      ],
+      "gravity": {
+        "x": 0,
+        "y": 240
+      },
+      "visualDepth": 0,
+      "depthJitter": 0,
+      "color": {
+        "base": "yellow",
+        "influence": {
+          "warmth": 0.2
+        }
+      },
+      "opacityStops": [
+        {
+          "t": 0,
+          "value": 1
+        },
+        {
+          "t": 0.6,
+          "value": 0.75
+        },
+        {
+          "t": 1,
+          "value": 0
+        }
+      ],
+      "scaleStops": [
+        {
+          "t": 0,
+          "value": 1
+        },
+        {
+          "t": 1,
+          "value": 0.6
+        }
+      ],
+      "emissive": true,
+      "blend": "additive",
+      "renderShape": "circle",
+      "assetId": null
+    },
+    {
+      "id": "goblin-victory",
+      "label": "Goblin Bell victory",
+      "space": "world",
+      "shape": "point",
+      "shapeSize": {
+        "width": 0,
+        "height": 0
+      },
+      "screenArea": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 0.05
+      },
+      "emission": {
+        "mode": "burst",
+        "rate": 10,
+        "burstCount": 42
+      },
+      "previewSeed": null,
+      "maxParticles": 42,
+      "lifetimeMs": [
+        700,
+        1300
+      ],
+      "speed": [
+        90,
+        220
+      ],
+      "angleDeg": [
+        -170,
+        -10
+      ],
+      "size": [
+        3,
+        5
+      ],
+      "gravity": {
+        "x": 0,
+        "y": 240
+      },
+      "visualDepth": 0,
+      "depthJitter": 0,
+      "color": {
+        "base": "yellow",
+        "influence": {
+          "warmth": 0.1,
+          "lightness": 0.05
+        }
+      },
+      "opacityStops": [
+        {
+          "t": 0,
+          "value": 1
+        },
+        {
+          "t": 0.6,
+          "value": 0.75
+        },
+        {
+          "t": 1,
+          "value": 0
+        }
+      ],
+      "scaleStops": [
+        {
+          "t": 0,
+          "value": 1
+        },
+        {
+          "t": 1,
+          "value": 0.6
+        }
+      ],
+      "emissive": false,
+      "blend": "normal",
+      "renderShape": "rect",
+      "assetId": null
+    }
+  ],
+  "manaicDefinition": null,
+  "eyePerformanceDefinition": null,
+  "worldMomentDefinitions": [
+    {
+      "id": "stone-lands",
+      "check": {
+        "kind": "withinDistance",
+        "other": "bell-3",
+        "distance": 22
+      },
+      "met": [
+        {
+          "type": "changeEntityState",
+          "targetId": "@subject",
+          "state": "LANDED"
+        },
+        {
+          "type": "removeEntity",
+          "targetId": "@subject"
+        },
+        {
+          "type": "armWorldMoment",
+          "momentId": "ring-bell-3",
+          "subjectId": "lid-3",
+          "after": 0.04
+        }
+      ],
+      "unmet": [
+        {
+          "type": "armWorldMoment",
+          "momentId": "stone-near-bell-4",
+          "subjectId": "@subject",
+          "after": 0.04
+        }
+      ]
+    },
+    {
+      "id": "stone-near-bell-4",
+      "check": {
+        "kind": "withinDistance",
+        "other": "bell-4",
+        "distance": 22
+      },
+      "met": [
+        {
+          "type": "changeEntityState",
+          "targetId": "@subject",
+          "state": "LANDED"
+        },
+        {
+          "type": "removeEntity",
+          "targetId": "@subject"
+        },
+        {
+          "type": "armWorldMoment",
+          "momentId": "ring-bell-4",
+          "subjectId": "lid-4",
+          "after": 0.04
+        }
+      ],
+      "unmet": [
+        {
+          "type": "armWorldMoment",
+          "momentId": "stone-near-bell-1",
+          "subjectId": "@subject",
+          "after": 0.04
+        }
+      ]
+    },
+    {
+      "id": "stone-near-bell-1",
+      "check": {
+        "kind": "withinDistance",
+        "other": "bell-1",
+        "distance": 22
+      },
+      "met": [
+        {
+          "type": "changeEntityState",
+          "targetId": "@subject",
+          "state": "LANDED"
+        },
+        {
+          "type": "removeEntity",
+          "targetId": "@subject"
+        },
+        {
+          "type": "armWorldMoment",
+          "momentId": "ring-bell-1",
+          "subjectId": "bell-1",
+          "after": 0.04
+        }
+      ],
+      "unmet": [
+        {
+          "type": "armWorldMoment",
+          "momentId": "stone-near-bell-2",
+          "subjectId": "@subject",
+          "after": 0.04
+        }
+      ]
+    },
+    {
+      "id": "stone-near-bell-2",
+      "check": {
+        "kind": "withinDistance",
+        "other": "bell-2",
+        "distance": 22
+      },
+      "met": [
+        {
+          "type": "changeEntityState",
+          "targetId": "@subject",
+          "state": "LANDED"
+        },
+        {
+          "type": "removeEntity",
+          "targetId": "@subject"
+        },
+        {
+          "type": "armWorldMoment",
+          "momentId": "ring-bell-2",
+          "subjectId": "bell-2",
+          "after": 0.04
+        }
+      ],
+      "unmet": [
+        {
+          "type": "changeEntityState",
+          "targetId": "@subject",
+          "state": "LANDED"
+        },
+        {
+          "type": "removeEntity",
+          "targetId": "@subject"
+        },
+        {
+          "type": "changeEntityState",
+          "targetId": "sling-1",
+          "state": "READY"
+        }
+      ]
+    },
+    {
+      "id": "stone-blocked",
+      "check": {
+        "kind": "withinDistance",
+        "other": "player",
+        "distance": 48
+      },
+      "met": [
+        {
+          "type": "changeEntityState",
+          "targetId": "player",
+          "state": "BONKED"
+        },
+        {
+          "type": "changeEntityState",
+          "targetId": "@subject",
+          "state": "LANDED"
+        },
+        {
+          "type": "removeEntity",
+          "targetId": "@subject"
+        },
+        {
+          "type": "changeEntityState",
+          "targetId": "sling-1",
+          "state": "READY"
+        }
+      ],
+      "unmet": [
+        {
+          "type": "changeEntityState",
+          "targetId": "@subject",
+          "state": "LANDED"
+        },
+        {
+          "type": "removeEntity",
+          "targetId": "@subject"
+        },
+        {
+          "type": "changeEntityState",
+          "targetId": "sling-1",
+          "state": "READY"
+        }
+      ]
+    },
+    {
+      "id": "ring-bell-1",
+      "check": {
+        "kind": "stateIn",
+        "states": [
+          "HUNG"
+        ]
+      },
+      "met": [
+        {
+          "type": "changeEntityState",
+          "targetId": "@subject",
+          "state": "RUNG"
+        },
+        {
+          "type": "changeEntityState",
+          "targetId": "sling-1",
+          "state": "READY"
+        },
+        {
+          "type": "armWorldMoment",
+          "momentId": "all-rung-1",
+          "subjectId": "bell-1",
+          "after": 0.04
+        }
+      ],
+      "unmet": [
+        {
+          "type": "changeEntityState",
+          "targetId": "sling-1",
+          "state": "READY"
+        }
+      ]
+    },
+    {
+      "id": "ring-bell-2",
+      "check": {
+        "kind": "stateIn",
+        "states": [
+          "HUNG"
+        ]
+      },
+      "met": [
+        {
+          "type": "changeEntityState",
+          "targetId": "@subject",
+          "state": "RUNG"
+        },
+        {
+          "type": "changeEntityState",
+          "targetId": "sling-1",
+          "state": "READY"
+        },
+        {
+          "type": "armWorldMoment",
+          "momentId": "all-rung-1",
+          "subjectId": "bell-1",
+          "after": 0.04
+        }
+      ],
+      "unmet": [
+        {
+          "type": "changeEntityState",
+          "targetId": "sling-1",
+          "state": "READY"
+        }
+      ]
+    },
+    {
+      "id": "ring-bell-3",
+      "check": {
+        "kind": "stateIn",
+        "states": [
+          "OPEN"
+        ]
+      },
+      "met": [
+        {
+          "type": "changeEntityState",
+          "targetId": "bell-3",
+          "state": "RUNG"
+        },
+        {
+          "type": "changeEntityState",
+          "targetId": "@subject",
+          "state": "BROKEN"
+        },
+        {
+          "type": "changeEntityState",
+          "targetId": "sling-1",
+          "state": "READY"
+        },
+        {
+          "type": "armWorldMoment",
+          "momentId": "all-rung-1",
+          "subjectId": "bell-1",
+          "after": 0.04
+        }
+      ],
+      "unmet": [
+        {
+          "type": "changeEntityState",
+          "targetId": "sling-1",
+          "state": "READY"
+        }
+      ]
+    },
+    {
+      "id": "ring-bell-4",
+      "check": {
+        "kind": "stateIn",
+        "states": [
+          "OPEN"
+        ]
+      },
+      "met": [
+        {
+          "type": "changeEntityState",
+          "targetId": "bell-4",
+          "state": "RUNG"
+        },
+        {
+          "type": "changeEntityState",
+          "targetId": "@subject",
+          "state": "BROKEN"
+        },
+        {
+          "type": "changeEntityState",
+          "targetId": "sling-1",
+          "state": "READY"
+        },
+        {
+          "type": "armWorldMoment",
+          "momentId": "all-rung-1",
+          "subjectId": "bell-1",
+          "after": 0.04
+        }
+      ],
+      "unmet": [
+        {
+          "type": "changeEntityState",
+          "targetId": "sling-1",
+          "state": "READY"
+        }
+      ]
+    },
+    {
+      "id": "all-rung-1",
+      "check": {
+        "kind": "stateIn",
+        "states": [
+          "RUNG"
+        ]
+      },
+      "met": [
+        {
+          "type": "armWorldMoment",
+          "momentId": "all-rung-2",
+          "subjectId": "bell-2",
+          "after": 0.04
+        }
+      ],
+      "unmet": []
+    },
+    {
+      "id": "all-rung-2",
+      "check": {
+        "kind": "stateIn",
+        "states": [
+          "RUNG"
+        ]
+      },
+      "met": [
+        {
+          "type": "armWorldMoment",
+          "momentId": "all-rung-3",
+          "subjectId": "lid-3",
+          "after": 0.04
+        }
+      ],
+      "unmet": []
+    },
+    {
+      "id": "all-rung-3",
+      "check": {
+        "kind": "stateIn",
+        "states": [
+          "BROKEN"
+        ]
+      },
+      "met": [
+        {
+          "type": "armWorldMoment",
+          "momentId": "all-rung-4",
+          "subjectId": "lid-4",
+          "after": 0.04
+        }
+      ],
+      "unmet": []
+    },
+    {
+      "id": "all-rung-4",
+      "check": {
+        "kind": "stateIn",
+        "states": [
+          "BROKEN"
+        ]
+      },
+      "met": [
+        {
+          "type": "changeEntityState",
+          "targetId": "banner-1",
+          "state": "FALLEN"
+        }
+      ],
+      "unmet": []
+    },
+    {
+      "id": "range-wake",
+      "check": {
+        "kind": "stateIn",
+        "states": [
+          "SILENT"
+        ]
+      },
+      "met": [
+        {
+          "type": "changeEntityState",
+          "targetId": "@subject",
+          "state": "BEATING"
+        },
+        {
+          "type": "armWorldMoment",
+          "momentId": "pit-3-shut",
+          "subjectId": "bell-3",
+          "after": 1.2
+        },
+        {
+          "type": "armWorldMoment",
+          "momentId": "pit-4-shut",
+          "subjectId": "bell-4",
+          "after": 0.7
+        }
+      ],
+      "unmet": []
+    },
+    {
+      "id": "pit-3-shut",
+      "check": {
+        "kind": "stateIn",
+        "states": [
+          "HUNG"
+        ]
+      },
+      "met": [
+        {
+          "type": "changeEntityState",
+          "targetId": "lid-3",
+          "state": "SHUT"
+        },
+        {
+          "type": "armWorldMoment",
+          "momentId": "pit-3-open",
+          "subjectId": "@subject",
+          "after": 1.3
+        }
+      ],
+      "unmet": []
+    },
+    {
+      "id": "pit-3-open",
+      "check": {
+        "kind": "stateIn",
+        "states": [
+          "HUNG"
+        ]
+      },
+      "met": [
+        {
+          "type": "changeEntityState",
+          "targetId": "lid-3",
+          "state": "OPEN"
+        },
+        {
+          "type": "armWorldMoment",
+          "momentId": "pit-3-shut",
+          "subjectId": "@subject",
+          "after": 1.9
+        }
+      ],
+      "unmet": []
+    },
+    {
+      "id": "pit-4-shut",
+      "check": {
+        "kind": "stateIn",
+        "states": [
+          "HUNG"
+        ]
+      },
+      "met": [
+        {
+          "type": "changeEntityState",
+          "targetId": "lid-4",
+          "state": "SHUT"
+        },
+        {
+          "type": "armWorldMoment",
+          "momentId": "pit-4-open",
+          "subjectId": "@subject",
+          "after": 0.9
+        }
+      ],
+      "unmet": []
+    },
+    {
+      "id": "pit-4-open",
+      "check": {
+        "kind": "stateIn",
+        "states": [
+          "HUNG"
+        ]
+      },
+      "met": [
+        {
+          "type": "changeEntityState",
+          "targetId": "lid-4",
+          "state": "OPEN"
+        },
+        {
+          "type": "armWorldMoment",
+          "momentId": "pit-4-shut",
+          "subjectId": "@subject",
+          "after": 1.4
+        }
+      ],
+      "unmet": []
+    }
+  ],
+  "compounds": []
+}

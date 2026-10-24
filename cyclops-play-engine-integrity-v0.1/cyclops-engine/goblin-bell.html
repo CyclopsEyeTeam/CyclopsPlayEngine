@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Goblin Bell Slingshot — Cyclops Play Engine</title>
+  <link rel="icon" href="data:," />
+  <style>
+    :root{color-scheme:dark;font-family:system-ui,sans-serif;background:#141a12;color:#ece6cf}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 15%,#2c3a24 0,#141a12 66%)}
+    .shell{max-width:1180px;margin:auto;padding:24px}
+    header{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:18px}
+    .eyebrow{color:#e9c46a;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+    h1{font-size:clamp(28px,4vw,48px);letter-spacing:-.04em;margin:3px 0 5px}
+    .lede{color:#bfc7ae;line-height:1.5;max-width:740px;margin:0}
+    button{font:inherit;color:#1d2414;background:#e9c46a;border:0;border-radius:8px;padding:11px 17px;font-weight:700;cursor:pointer}
+    button:hover{background:#f5d68b}
+    .layout{display:grid;grid-template-columns:minmax(0,768px) minmax(245px,1fr);gap:18px;align-items:start}
+    #range-host{position:relative;overflow:hidden;border:2px solid #5d6e45;border-radius:12px;background:#1c2617;box-shadow:0 16px 42px #0008;max-width:768px}
+    canvas{display:block;width:100%;height:auto;aspect-ratio:8/5;cursor:crosshair}
+    #think-canvas{position:absolute;left:0;top:0;pointer-events:none}
+    #range-canvas{touch-action:none}
+    #range-host .cyclops-inventory{display:none}
+    .panel{background:#1e2719;border:1px solid #46573a;border-radius:12px;padding:18px}
+    .panel h2{font-size:16px;margin:0 0 12px;color:#f0c86e}
+    .panel p,.panel li{color:#d3d9c4;line-height:1.5;font-size:14px}
+    .panel ol{padding-left:20px;margin:0}
+    .panel li{margin:7px 0}
+    .tally{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+    .tally div{background:#151d11;border:1px solid #3b4a30;border-radius:8px;padding:10px}
+    .tally b{display:block;font-size:24px;color:#fff3cf}
+    .tally span{font-size:12px;color:#a7b294;text-transform:uppercase;letter-spacing:.08em}
+    .status{border-top:1px solid #46573a;margin-top:16px;padding-top:14px}
+    #current{font-weight:700;color:#fff3cf}
+    #aim{color:#b9d9a0;font-variant-numeric:tabular-nums}
+    #last{color:#e7c98a}
+    .build{margin:14px 0 0;font-size:11px;color:#7f8a6e;font-family:ui-monospace,monospace}
+    .build[data-state=stale]{color:#ff9b8a;font-weight:700}
+    @media(max-width:950px){.layout{grid-template-columns:1fr}.panel{max-width:768px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div><div class="eyebrow">Cyclops Play Engine · A small creation</div>
+        <h1>Goblin Bell Slingshot</h1>
+        <p class="lede">The goblins have hung their bells across the hilltop. Pull the sling, let fly, and ring all four with as few stones as you can.</p>
+      </div>
+      <button id="restart" type="button">New round</button>
+    </header>
+    <div class="layout">
+      <div id="range-host"><canvas id="range-canvas" width="768" height="480" aria-label="Goblin Bell Slingshot range"></canvas><canvas id="think-canvas" width="768" height="480" aria-hidden="true"></canvas></div>
+      <aside class="panel">
+        <h2>How to sling</h2>
+        <ol>
+          <li>Walk up behind the sling until it is within your reach (about two of your own body lengths), then stand still, press on it and pull back. You don't need to move: the bands give out within your arm's reach. The sling starts light and gets heavier the further it is drawn; drawn hard, your pointer has to run further ahead of your hand for each bit more, and the loaded sling is slow to swing round after it. Let go to shoot. The stone flies the opposite way; the dashed line shows where the sling, as drawn right now, would send it.</li>
+          <li>Too short a pull fires nothing. Once a stone flies, it is the hill's business: a lid can still shut before it lands.</li>
+          <li>Walk with WASD / arrow keys, or click the grass. Standing within reach, you can also choose Release from the sling's right-click menu: your arm just draws the pouch in to your body, a short lob.</li>
+          <li>Two bells sit in pits whose lids the goblins open and shut. A stone that lands on a shut lid just clonks.</li>
+        </ol>
+        <div class="tally">
+          <div><span>Stones left</span><b id="stones">–</b></div>
+          <div><span>Bells rung</span><b id="bells">–</b></div>
+        </div>
+        <div class="status"><div id="current">Preparing the range…</div><p id="aim"></p><p id="last"></p></div>
+        <p id="build" class="build"></p>
+      </aside>
+    </div>
+  </main>
+  <script type="module" src="src/content/goblinBellPage.js"></script>
+</body>
+</html>

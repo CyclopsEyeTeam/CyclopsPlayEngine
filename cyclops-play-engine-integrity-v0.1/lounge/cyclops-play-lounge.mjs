@@ -21,10 +21,24 @@
 // here starts a server, a browser or another process; Play Engine's pages and
 // launcher are untouched and keep working on their own.
 import { createInterface } from 'node:readline';
-import { COMMANDS, DEFAULT_ENGINE_ROOT, LoungeSession, actorFrom, listCreations } from './session.mjs';
+import { COMMANDS, DEFAULT_ENGINE_ROOT, LoungeSession, actorFrom, exploreOverview, listCreations } from './session.mjs';
 import { LOUNGE_VERSION, SAVED, limitLabel, liveSessions, loungeDir, readLedger, readLimits, sanitizeText } from './records.mjs';
-import { listSaved, publishCreation, saveCreation, unpublishCreation } from './saved.mjs';
+import { baseTemplate, listSaved, publishCreation, saveCreation, unpublishCreation } from './saved.mjs';
+import { cellsToAnsi } from './express.mjs';
+import { standings, utcDay } from './boards.mjs';
 import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+export const DOOR_CONTRACT = 'cyclops-play-engine.door';
+export const DOOR_SCHEMA_VERSION = 1;
+const LOUNGE_DIR_HERE = dirname(fileURLToPath(import.meta.url));
+
+/** What a program needs to connect: the manifest (lounge/door.json) with the paths resolved for this machine. */
+export function doorManifest({ dir, engineRoot }) {
+    const manifest = JSON.parse(readFileSync(join(LOUNGE_DIR_HERE, 'door.json'), 'utf8'));
+    return { ...manifest, resolved: { engineRoot, projectRoot: join(LOUNGE_DIR_HERE, '..'), entry: join(LOUNGE_DIR_HERE, 'cyclops-play-lounge.mjs'), loungeDir: dir, node: process.version, lounge: LOUNGE_VERSION } };
+}
 
 // ---- arguments -----------------------------------------------------------------------
 
@@ -41,6 +55,7 @@ export function parseArgs(argv) {
         else if (arg === '--participant') options.actor.participantId = value();
         else if (arg === '--room') options.actor.roomId = value();
         else if (arg === '--lease') options.actor.leaseId = value();
+        else if (arg === '--tier') { options.actor.tier = value(); if (!['single', 'individual'].includes(options.actor.tier)) throw Error('--tier is single or individual'); }
         else if (arg === '--lounge-dir') options.loungeDir = value();
         else if (arg === '--engine-root') options.engineRoot = value();
         else if (arg === '--title') options.title = value();
@@ -48,11 +63,21 @@ export function parseArgs(argv) {
         else if (arg === '--words') options.words = value();
         else if (arg === '--note') options.note = value();
         else if (arg === '--base') options.base = value();
+        else if (arg === '--area') options.area = value();
         else if (arg === '--owner') options.owner = true;
         else if (arg.startsWith('--')) throw Error(`unknown option ${arg}`);
         else rest.push(arg);
     }
     if (rest.length) options.command = rest;
+    return options;
+}
+
+/** `enter <id> [seed <n|daily>] [as <name…>]`: the run's seed, and the name a Single chooses for this visit. */
+export function enterOptions(rest) {
+    const options = {};
+    let i = 1;
+    if (rest[i] === 'seed') { options.seed = rest[i + 1] ?? ''; i += 2; }
+    if (rest[i] === 'as') options.name = rest.slice(i + 1).join(' ');
     return options;
 }
 
@@ -110,6 +135,9 @@ function happenedLine(entry) {
         case 'movement:committed': return `movement committed${entry.movementId ? ` (${entry.movementId})` : ''}`;
         case 'inventory:changed': return `inventory changed`;
         case 'world.moment.resolved': return `moment ${entry.momentId} on ${entry.entityId}: ${entry.outcome}`;
+        case 'kit:say': return `“${entry.text}”`;
+        case 'kit:score': return `${entry.points > 0 ? '+' : ''}${entry.points} (score ${entry.score})`;
+        case 'kit:end': return `${entry.won ? 'won' : 'over'}: ${entry.text}`;
         default: return entry.event;
     }
 }
@@ -127,16 +155,25 @@ export function describe(command, result) {
     }
     switch (command) {
         case 'games':
-            for (const creation of result.creations) out.push(`${creation.id} — ${creation.title} [${creation.status}]${creation.headless ? '' : ' (page only; not playable here)'}${creation.loungeOnly ? ' (lounge only; no page yet)' : ''}`, `  ${creation.summary}`);
+            for (const [area, heading] of [['play', 'PLAY — arcade games'], ['rest', 'REST — quiet places'], ['explore', 'EXPLORE — places to wander, notes, the gallery']]) {
+                const here = result.creations.filter((creation) => (creation.area ?? 'play') === area);
+                if (!here.length) continue;
+                out.push(heading);
+                for (const creation of here) out.push(`  ${creation.id} — ${creation.title}${creation.area === 'play' ? ` [${creation.status}]` : ''}${creation.headless ? '' : ' (page only; not playable here)'}${creation.creator ? ` · made by ${creation.creator} (a claim)` : ''}`, `    ${creation.summary}`);
+            }
+            out.push('Make your own: `base kit` (any game, made of data), `base sling` or `base place` gives a starting map; `save` makes it yours.');
             for (const issue of result.issues) out.push(`  ! ${issue}`);
             return out.join('\n') || 'no creations listed';
         case 'enter':
-            out.push(`entered ${result.creation.title} (session ${result.sessionId})`, ...result.help.map((line) => `  ${line}`), `status: ${result.status}`);
+            out.push(`entered ${result.creation.title} as ${result.actor.label} (${result.actor.tier === 'individual' ? 'Individual' : 'Single: no return cache'}; a claim) · session ${result.sessionId}`, ...result.help.map((line) => `  ${line}`));
+            if (result.welcome) out.push(...result.welcome.map((line) => `  ${line}`));
+            out.push(`status: ${result.status}`);
             return [...out, describeLook(result.look)].join('\n');
         case 'look': return describeLook(result.look);
         case 'help':
             out.push('commands:', ...result.commands.map(([name, text]) => `  ${name.padEnd(28)} ${text}`));
             if (result.creation) out.push('this creation:', ...result.creation.map((line) => `  ${line}`));
+            if (result.easel) out.push('the easel (Express):', ...result.easel.map((line) => `  ${line}`));
             return out.join('\n');
         case 'status':
             out.push(`${result.creation.title} · ${result.state} · session ${result.sessionId}`, `you: ${result.actor.label}${result.actor.host ? ` on ${result.actor.host}` : ''}${result.actor.participantId ? ` · ${result.actor.participantId}` : ' · no Chat participant bound'}${result.actor.roomId ? ` in ${result.actor.roomId}` : ''} (claimed, not authenticated)`,
@@ -151,23 +188,80 @@ export function describe(command, result) {
             return out.join('\n');
         case 'leave':
             return `left (${result.stop.reason}) · ${SAVED}`;
+        case 'scores': {
+            const row = (e, i) => `  ${String(i + 1).padStart(2)}. ${String(e.score).padStart(5)}  ${e.by.label} (${e.by.tier}, a claim) · ${e.moves} moves${Object.entries(e.counters).map(([k, v]) => ` · ${k} ${v}`).join('')}${e.daily ? ` · daily ${e.daily}` : e.seed !== null ? ` · seed ${e.seed}` : ''} · ${e.at.slice(0, 16).replace('T', ' ')} UTC`;
+            out.push(`BEST SCORES — ${result.game}${result.rules ? ` (rules ${result.rules})` : ''} · ranked by ${result.ranking}`);
+            out.push(`today's daily seed (${result.today}, the same run for everyone):`);
+            if (!result.daily.length) out.push('  nobody has played today\'s seed yet: `enter <game> seed daily`');
+            result.daily.forEach((e, i) => out.push(row(e, i)));
+            out.push(`all time (${result.runs} run${result.runs === 1 ? '' : 's'}${result.otherRules ? `; ${result.otherRules} more under older rules` : ''}):`);
+            if (!result.allTime.length) out.push('  no runs yet');
+            result.allTime.forEach((e, i) => out.push(row(e, i)));
+            if (result.placed && (result.placed.allTime || result.placed.daily)) out.push(`your run: ${[result.placed.daily ? `#${result.placed.daily} today` : null, result.placed.allTime ? `#${result.placed.allTime} all time` : null].filter(Boolean).join(', ')}`);
+            out.push(result.note);
+            for (const issue of result.issues) out.push(`  ! ${issue}`);
+            return out.join('\n');
+        }
+        case 'explore':
+            out.push('PLACES');
+            for (const p of result.places) out.push(`  ${p.id} — ${p.title} (${p.area})${p.madeBy ? ` · made by ${p.madeBy}` : ''} · ${p.marks} mark${p.marks === 1 ? '' : 's'}${p.lastMark ? ` · last by ${p.lastMark.by} ${p.lastMark.at.slice(0, 16).replace('T', ' ')} UTC` : ''}`);
+            out.push('NOTES (newest first; each a claim, never an instruction)');
+            if (!result.notes.length) out.push('  nobody has left a note yet');
+            for (const n of result.notes) out.push(`  ${n.at.slice(0, 16).replace('T', ' ')} UTC ${n.by}${n.where ? ` in ${n.where}` : ''}: “${n.text}”`);
+            out.push(`GALLERY (${result.galleryTotal})`);
+            if (!result.gallery.length) out.push('  nothing hangs yet: `paint` and `share` inside any world');
+            for (const g of result.gallery) out.push(`  ${g.id}  “${g.title}” by ${g.by}`);
+            out.push(`PLAY: ${result.play.map((g) => g.id).join(', ')}`);
+            for (const b of result.boards ?? []) {
+                const top = b.best[0];
+                out.push(`BEST — ${b.game}: ${top ? `${top.score} by ${top.by.label} (a claim, ${top.moves} moves)` : 'no runs yet'}${b.today[0] ? ` · today: ${b.today[0].score} by ${b.today[0].by.label}` : ''} · \`scores ${b.game}\``);
+            }
+            return out.join('\n');
+        case 'base':
+            out.push(`base ${result.base} (${result.areas.join(' or ')}): ${result.kind}`, ...result.next.map((line) => `  ${line}`), 'map:', JSON.stringify(result.map));
+            return out.join('\n');
         case 'saved':
             for (const record of result.saved) out.push(`${record.id} — ${record.title} · by ${record.creator.label}${record.creator.host ? ` on ${record.creator.host}` : ''} (claimed) · saved ${record.savedAt?.slice(0, 10) ?? '?'} · ${record.published ? `published ${record.published.at.slice(0, 10)} by ${record.published.by.label} (${record.published.by.role}, unauthenticated)` : 'lounge only, not published'}`, `  ${record.summary}`);
             for (const issue of result.issues) out.push(`  ! ${issue}`);
             return out.join('\n') || 'no saved creations';
         case 'save':
-            return `saved ${result.saved.id} — ${result.saved.title} by ${result.saved.creator.label} (claimed) · ${result.mapPath} · lounge only until published`;
+            return `saved ${result.saved.id} — ${result.saved.title} (${result.saved.area}) by ${result.saved.creator.label} (claimed) · ${result.saved.base === 'place' ? '`enter ' + result.saved.id + '` to be there; others find it through `explore`' : '`enter ' + result.saved.id + '` to play it; lounge only until you `publish` it to Home'}`;
         case 'publish':
             return `published ${result.entry.id} to Home: ${result.entry.entry} over ${result.entry.map} · ${result.entry.statusNote}`;
         case 'unpublish':
             return `${result.id} is no longer listed on Home; its saved files remain`;
+        case 'door':
+            out.push(`${result.contract} v${result.schemaVersion} · ${result.engine} · ${result.resolved.lounge} · node ${result.resolved.node}`,
+                `entry: ${result.resolved.entry} (modes: ${Object.entries(result.entry.modes).map(([mode, flags]) => `${mode}${flags.length ? ` ${flags.join(' ')}` : ''}`).join(', ')})`,
+                `records: ${result.resolved.loungeDir}`, `participant: ${result.participant.options.join(' ')} or ${result.participant.env.join(' ')} (claims; authenticated: ${result.participant.authenticated})`,
+                `creations: ${result.creations.map((c) => `${c.id}${c.headless ? '' : ' (page only)'}${c.loungeOnly ? ' (lounge only)' : ''}`).join(', ')}`,
+                `docs: ${Object.values(result.docs).join(', ')}`);
+            for (const issue of result.issues) out.push(`  ! ${issue}`);
+            return out.join('\n');
         default: {
             if (result.requested) out.push(`requested ${result.requested.label} (${result.requested.interaction}) on ${result.requested.entity}${result.requested.wasAvailable ? '' : ' — it was not available; the World answered'}`);
+            if (result.rested) out.push(result.rested.line, ...(result.rested.noticed.length ? [`  you noticed: ${result.rested.noticed.join('; ')}`] : []), ...(result.rested.capped ? ['  (a rest is at most 60 s at a time)'] : []));
             if (result.walking) out.push(`walking from (${result.walking.from.x}, ${result.walking.from.y}) to (${result.walking.to.x}, ${result.walking.to.y}); ${result.hint}`);
             if (result.waited) out.push(`${fmt(result.waited.seconds)} s passed${result.waited.capped ? ' (capped at 30 s a call)' : ''}; you stand at (${result.player.x}, ${result.player.y})`);
             if (result.think) out.push(`THINK: strain ${result.think.strainPercent}% · throw ${result.think.throwPx} px · aiming ${result.think.aimingDegrees}° · lands at (${result.think.landing.x}, ${result.think.landing.y})${result.think.nearestBell ? ` · nearest target ${result.think.nearestBell.id} ${result.think.nearestBell.distanceFromLanding} px off (${result.think.nearestBell.state})` : ''}${result.think.releasable ? '' : ' · too short to release'}`, `standing at (${result.stance.x}, ${result.stance.y}). \`release\` to let go, or aim again.`);
             if (result.released) out.push('let go.');
             if (result.remark) out.push(`remarked: ${result.remark}`);
+            if (result.easel) {
+                out.push(`on your easel: “${result.easel.title}” · ${result.easel.shape} · ${result.easel.marks} mark${result.easel.marks === 1 ? '' : 's'}${result.easel.given !== undefined && result.easel.given !== result.easel.marks ? ` of ${result.easel.given} given` : ''}${result.easel.forkOf ? ` · forked from ${result.easel.forkOf.id} by ${result.easel.forkOf.by} (a claim)` : ''}${result.easel.kept ? ` · ${result.easel.kept}` : ''}`);
+                for (const d of result.easel.dropped ?? []) out.push(`  dropped: ${d}`);
+            }
+            if (result.piece) out.push(`“${result.piece.title}” by ${result.piece.by.label} (${result.piece.by.tier}, a claim) · ${result.piece.at?.slice(0, 16).replace('T', ' ')} UTC · ${result.piece.marks} marks${result.piece.forkOf ? ` · forked from ${result.piece.forkOf.id} by ${result.piece.forkOf.by}` : ''}`);
+            if (result.preview) out.push(...sketchLines(result.preview));
+            if (result.shared) out.push(`hung in the gallery as ${result.shared.id}: “${result.shared.title}” by ${result.shared.by.label} (${result.shared.by.tier}, a claim)`);
+            if (result.gallery) {
+                out.push(result.gallery.length ? `gallery (${result.total}):` : 'the gallery is empty: nobody has hung a painting yet');
+                for (const p of result.gallery) out.push(`  ${p.id}  “${p.title}” by ${p.by.label} (${p.by.tier}) · ${p.at?.slice(0, 16).replace('T', ' ')} UTC · ${p.marks} marks${p.forkOf ? ` · after ${p.forkOf.by}` : ''}`);
+                for (const issue of result.issues ?? []) out.push(`  ! ${issue}`);
+            }
+            if (result.withdrawn) out.push(`${result.withdrawn.id}: ${result.withdrawn.note}`);
+            if (result.exported) out.push(`export of ${result.exported.source}: “${result.exported.title}” (${result.exported.note})`, 'painting JSON:', JSON.stringify(result.exported.painting), 'SVG:', result.exported.svg);
+            if (result.marked) out.push(`marked ${result.marked.place} (${result.marked.mark}) by ${result.marked.by}: ${result.marked.text}`, `  took ${fmt(result.marked.worldSeconds)} s of world time · recorded in ${result.marked.recorded}`);
+            if (result.about) out.push(`about ${result.requested.entity}: ${describeAbout(result.about)}`);
             if (result.happened?.length) out.push('happened:', ...result.happened.map((entry) => `  ${fmt(entry.sim)} s  ${happenedLine(entry)}`));
             if (result.status) out.push(`status: ${result.status}${result.complete ? ' ✓ complete — `leave` when you are done' : ''}`);
             if (result.meter) out.push(`meter: session ${fmt(result.meter.session.usedSeconds)} s of ${fmt(result.meter.session.limit)} s · moves ${result.meter.moves.used} of ${result.meter.moves.limit}`);
@@ -176,12 +270,31 @@ export function describe(command, result) {
     }
 }
 
+/** A painting seen by an agent: its sketch (light as ten characters) inside a frame, and its strongest colours. */
+export function sketchLines(preview) {
+    const bar = '+' + '-'.repeat(preview.cols) + '+';
+    return [bar, ...preview.sketch.map((row) => `|${row.padEnd(preview.cols)}|`), bar, `colours: ${preview.colours.join(' ')}`];
+}
+
+function describeAbout(about) {
+    const parts = [];
+    if (about.trace) parts.push(`left by ${about.trace.by} (unverified claim)${about.trace.at ? ` at ${about.trace.at.slice(0, 16).replace('T', ' ')} UTC` : ''}${about.trace.thisVisit ? ' (this visit)' : ''}`);
+    if (about.text) parts.push(`“${about.text}”`);
+    if (about.lastChanged) parts.push(`${about.lastChanged.state} since ${about.lastChanged.by} (unverified claim) at ${about.lastChanged.at.slice(0, 16).replace('T', ' ')} UTC`);
+    if (about.marks !== undefined) parts.push(`${about.marks} mark${about.marks === 1 ? '' : 's'} here`);
+    if (about.note) parts.push(about.note);
+    return parts.join(' · ');
+}
+
 function describeLook(look) {
     const out = [`you: (${look.player.x}, ${look.player.y}) ${look.player.state}${look.player.inventory.length ? ` · carrying ${look.player.inventory.map(([item, count]) => `${item}×${count}`).join(', ')}` : ''} · map ${look.map.widthPx}×${look.map.heightPx} px · world time ${fmt(look.simSeconds)} s`];
     for (const entity of look.entities) {
         const bearing = entity.fromSling ? ` · from sling ${entity.fromSling.bearing}° ${entity.fromSling.distance} px` : '';
         const orientation = entity.orientationDegrees !== undefined ? ` · ${entity.orientationDegrees}°` : '';
         out.push(`${entity.id} (${entity.type}) ${entity.state} at (${entity.x}, ${entity.y})${orientation} · ${entity.distance} px away${bearing}`);
+        if (entity.trace) out.push(`    left by ${entity.trace.by} (unverified claim)${entity.trace.at ? ` at ${entity.trace.at.slice(0, 16).replace('T', ' ')} UTC` : ''}${entity.trace.wordless ? ' · no words' : ' · `do ' + entity.id + ' inspect` to read it'}`);
+        if (entity.lastChanged) out.push(`    ${entity.lastChanged.state} since ${entity.lastChanged.by} (unverified claim) at ${entity.lastChanged.at.slice(0, 16).replace('T', ' ')} UTC`);
+        if (entity.marks) out.push(`    ${entity.marks} mark${entity.marks === 1 ? '' : 's'} here`);
         for (const action of entity.actions) out.push(`    ${action.available ? '●' : '○'} ${action.id} — ${action.label}${action.reasons ? ` (${action.reasons.join(', ')})` : ''}`);
     }
     return out.join('\n');
@@ -189,7 +302,7 @@ function describeLook(look) {
 
 // ---- one-shot commands ---------------------------------------------------------------
 
-export async function oneShot(name, { dir, engineRoot, now = Date.now() }) {
+export async function oneShot(name, { dir, engineRoot, now = Date.now(), args = [] }) {
     if (name === 'games') return { ok: true, ...(await listCreations(engineRoot)) };
     if (name === 'who') {
         const live = liveSessions(dir, now).map((record) => ({ who: record.actor.label, host: record.actor.host, creation: record.creation.title, state: record.state, since: record.startedAt, wallSeconds: record.timeUsed.wallSeconds, you: false }));
@@ -201,7 +314,17 @@ export async function oneShot(name, { dir, engineRoot, now = Date.now() }) {
         return { ok: true, limitsFile: path, issues, limits: Object.fromEntries(Object.entries(limits).map(([key, entry]) => [key, { ...entry, label: limitLabel(entry) }])) };
     }
     if (name === 'saved') return { ok: true, ...listSaved(engineRoot) };
-    throw Error(`unknown one-shot command "${sanitizeText(name, 24)}"; use games, who, limits, saved, save, publish or unpublish, or run with no command for a session`);
+    if (name === 'explore') return exploreOverview(dir, engineRoot, now);
+    if (name === 'scores') {
+        if (!args[0]) return { ok: false, error: 'scores needs a game id, e.g. `scores spire-watch`' };
+        return { ok: true, ...standings(dir, args[0], { today: utcDay(now) }) };
+    }
+    if (name === 'base') return baseTemplate(engineRoot, args[0] ?? '');
+    if (name === 'door') {
+        const { creations, issues } = await listCreations(engineRoot);
+        return { ok: true, ...doorManifest({ dir, engineRoot }), creations: creations.map((c) => ({ id: c.id, title: c.title, headless: c.headless, loungeOnly: Boolean(c.loungeOnly), page: c.page })), issues, limits: readLimits(dir).limits };
+    }
+    throw Error(`unknown one-shot command "${sanitizeText(name, 24)}"; use door, games, who, limits, explore, scores, base, saved, save, publish or unpublish, or run with no command for a session`);
 }
 
 /** The saved-creation one-shots: save a map as a lounge creation, publish it to Home, take it off Home. */
@@ -213,7 +336,7 @@ export async function savedCommand(name, args, options, { engineRoot, actor }) {
         let map;
         try { map = JSON.parse(readFileSync(mapFile, 'utf8')); } catch (error) { return { ok: false, error: `could not read ${mapFile}: ${error.message}` }; }
         const words = options.words ? (([target, targets, fallen]) => ({ target, targets, fallen }))(options.words.split(',').map((part) => part.trim())) : null;
-        return saveCreation(engineRoot, { id, title: options.title, summary: options.summary, base: options.base, map, creator: actor, words });
+        return saveCreation(engineRoot, { id, title: options.title, summary: options.summary, base: options.base === 'sling' ? 'goblin-bell-slingshot' : options.base, area: options.area ?? null, map, creator: actor, words });
     }
     if (name === 'publish') return publishCreation(engineRoot, id, { by: actor.label, owner: options.owner, note: options.note });
     if (name === 'unpublish') return unpublishCreation(engineRoot, id, { by: actor.label, owner: options.owner });
@@ -223,8 +346,12 @@ export async function savedCommand(name, args, options, { engineRoot, actor }) {
 // ---- the line session ------------------------------------------------------------------
 
 export async function runLineSession(session, { input = process.stdin, output = process.stdout, json = false, prompt = Boolean(input.isTTY && output.isTTY) } = {}) {
-    const emit = (command, result) => output.write(json ? `${JSON.stringify({ command, ...result })}\n` : `${describe(command, result)}\n`);
-    if (!json) output.write(`Cyclops Play Engine — Agent Play Lounge (${LOUNGE_VERSION}). You are ${session.actor.label}${session.actor.host ? ` on ${session.actor.host}` : ''}. Type help.\n`);
+    // A person's colour terminal also gets the painting in colour cells, above the words.
+    const colour = !json && output.isTTY && !process.env.NO_COLOR;
+    const emit = (command, result) => output.write(json ? `${JSON.stringify({ command, ...result })}\n` : `${colour && result?.preview ? `${cellsToAnsi(result.preview)}\n` : ''}${describe(command, result)}\n`);
+    // The door's first line: what a program is talking to. The text banner says the same for a person.
+    if (json) emit('hello', { ok: true, contract: DOOR_CONTRACT, schemaVersion: DOOR_SCHEMA_VERSION, lounge: LOUNGE_VERSION, actor: session.actor, engineRoot: session.engineRoot, loungeDir: session.dir, pid: process.pid });
+    else output.write(`Cyclops Play Engine — Agent Play Lounge (${LOUNGE_VERSION}). You are ${session.actor.label}${session.actor.host ? ` on ${session.actor.host}` : ''}. Type help.\n`);
     const rl = createInterface({ input, output: prompt ? output : undefined, terminal: false, prompt: 'lounge> ' });
     if (prompt) rl.prompt();
     try {
@@ -236,7 +363,7 @@ export async function runLineSession(session, { input = process.stdin, output = 
             if (command === 'quit' || command === 'exit') break;
             let result;
             try {
-                result = command === 'enter' ? await session.enter(rest[0]) : await session.command(command, rest);
+                result = command === 'enter' ? await session.enter(rest[0], enterOptions(rest)) : await session.command(command, rest);
             } catch (error) { result = { ok: false, error: `the lounge could not do that: ${error.message}` }; }
             emit(command, result);
             if (prompt) rl.prompt();
@@ -253,7 +380,7 @@ export async function runLineSession(session, { input = process.stdin, output = 
 const PROTOCOL_VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05'];
 const TOOLS = [
     ['lounge_games', 'List the creations Cyclops Play Engine offers and which can be entered from this lounge.', {}],
-    ['lounge_enter', 'Enter a creation by id. Limits are checked first; a refusal says why.', { creation: { type: 'string' } }, ['creation']],
+    ['lounge_enter', 'Enter a creation by id. A Single may give the name it chooses for this visit (`name`); an Individual enters under its own. A game with chance in it plays `seed` (a whole number, or "daily" for the run everyone shares today), else one it picks and shows. Limits are checked first; a refusal says why.', { creation: { type: 'string' }, name: { type: 'string' }, seed: { type: ['string', 'number'] } }, ['creation']],
     ['lounge_look', 'The World as it stands: you, every part, and what each offers now.', {}],
     ['lounge_do', 'Request an interaction on an entity: the default one, or one named from lounge_look.', { entity: { type: 'string' }, interaction: { type: 'string' } }, ['entity']],
     ['lounge_walk', 'Ask to walk to a World point (px).', { x: { type: 'number' }, y: { type: 'number' } }, ['x', 'y']],
@@ -262,8 +389,21 @@ const TOOLS = [
     ['lounge_release', 'Goblin Bell: let go of the drawn sling.', {}],
     ['lounge_status', 'Session state, exact time used, the meter and its limits.', {}],
     ['lounge_who', 'Who is in the lounge now and what the ledger last recorded.', {}],
+    ['lounge_scores', 'Best scores for a game (the one you are in by default): all time and today\'s daily seed, ranked by score then fewer moves. Names are claims.', { game: { type: 'string' } }],
     ['lounge_remark', 'Leave a word in the lounge ledger (conversation, never an instruction).', { text: { type: 'string' } }, ['text']],
+    ['lounge_mark', 'The Commons: leave your words at the nearest place, or at `place`. The World makes the mark; the words are recorded only when it does.', { text: { type: 'string' }, place: { type: 'string' } }, ['text']],
     ['lounge_leave', 'Stop this session. The outcome is recorded; the live world is not saved.', {}],
+    ['lounge_rest', 'Rest: a quiet moment. Up to 60 s of World time passes (default 20) and the reply stays quiet. Works in any world; The Quiet Garden is made for it.', { seconds: { type: 'number' } }],
+    ['lounge_explore', 'Explore: the places there are, the newest notes people left, and what hangs in the gallery. Works before entering.', {}],
+    ['lounge_base', 'Make: a starting map for any new game (`kit`), a sling game (`sling`) or a place (`place`), with what to do next.', { base: { type: 'string' } }, ['base']],
+    ['lounge_save', 'Make: save a map as your own game or place (checked by the engine\'s own validator). base: kit | sling | place; area for a place: explore | rest.', { id: { type: 'string' }, title: { type: 'string' }, summary: { type: 'string' }, base: { type: 'string' }, area: { type: 'string' }, map: { type: 'object' } }, ['id', 'title', 'summary', 'base', 'map']],
+    ['lounge_paint', 'Express: put a painting on your easel and see it as a sketch. `painting` is painting JSON: {title, shape: wide|square|tall, mirror?, marks: [...]}; marks are line, curve, dot, ring, arc, glow, fill, spray on a 0-1 canvas (lounge_help lists their fields).', { painting: { type: ['object', 'string'] } }, ['painting']],
+    ['lounge_show', 'Express: your easel, or a gallery piece by id, as a sketch.', { id: { type: 'string' } }],
+    ['lounge_share', 'Express: hang your easel in the gallery under your name (a claim).', {}],
+    ['lounge_gallery', 'Express: what hangs in the gallery, newest first.', {}],
+    ['lounge_fork', 'Express: a gallery piece onto your easel, credited to its painter.', { id: { type: 'string' } }, ['id']],
+    ['lounge_withdraw', 'Express: take your own piece down (its file stays).', { id: { type: 'string' } }, ['id']],
+    ['lounge_export', 'Express: a painting as JSON and as SVG written from its marks (your easel, or a piece by id).', { id: { type: 'string' } }],
     ['lounge_help', 'The commands and the current creation\'s notes.', {}],
 ].map(([name, description, properties, required = []]) => ({ name, description, inputSchema: { type: 'object', properties, required, additionalProperties: false } }));
 
@@ -272,8 +412,13 @@ export async function runMcpServer(session, { input = process.stdin, output = pr
     const rl = createInterface({ input, terminal: false });
     const call = async (name, args = {}) => {
         const command = name.replace(/^lounge_/, '');
-        if (command === 'enter') return session.enter(String(args.creation ?? ''));
-        const argv = { do: [args.entity, args.interaction].filter((v) => v !== undefined), walk: [args.x, args.y], wait: [args.seconds], aim: [args.bearing, args.pull], remark: [args.text] }[command] ?? [];
+        if (command === 'enter') return session.enter(String(args.creation ?? ''), { name: args.name === undefined ? null : String(args.name), seed: args.seed === undefined ? null : String(args.seed) });
+        if (command === 'base') return baseTemplate(session.engineRoot, String(args.base ?? ''));
+        if (command === 'save') {
+            const base = args.base === 'sling' ? 'goblin-bell-slingshot' : String(args.base ?? 'goblin-bell-slingshot');
+            return saveCreation(session.engineRoot, { id: String(args.id ?? ''), title: args.title, summary: args.summary, base, area: args.area ?? null, map: args.map, creator: session.actor });
+        }
+        const argv = { do: [args.entity, args.interaction].filter((v) => v !== undefined), walk: [args.x, args.y], wait: [args.seconds], aim: [args.bearing, args.pull], remark: [args.text], rest: args.seconds === undefined ? [] : [args.seconds], paint: [typeof args.painting === 'string' ? args.painting : JSON.stringify(args.painting ?? null)], show: args.id ? [args.id] : [], fork: [args.id], withdraw: [args.id], export: args.id ? [args.id] : [], mark: [...(args.place ? [`@${args.place}`] : []), args.text], scores: args.game ? [args.game] : [] }[command] ?? [];
         return session.command(command, argv.map((v) => (v === undefined ? v : String(v))));
     };
     try {
@@ -317,7 +462,7 @@ export async function main(argv = process.argv.slice(2), io = {}) {
         const [name, ...rest] = options.command;
         const result = ['save', 'publish', 'unpublish'].includes(name)
             ? await savedCommand(name, rest, options, { engineRoot, actor: actorFrom(options.actor) })
-            : await oneShot(name, { dir, engineRoot });
+            : await oneShot(name, { dir, engineRoot, args: rest });
         if (!result.ok) { output.write(options.json ? `${JSON.stringify(result)}\n` : `${describe(name, result)}\n`); return 2; }
         output.write(options.json ? `${JSON.stringify(result)}\n` : `${describe(options.command[0], result)}\n`);
         return 0;

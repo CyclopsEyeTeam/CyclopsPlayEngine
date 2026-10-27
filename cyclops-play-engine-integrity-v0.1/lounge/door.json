@@ -1,0 +1,102 @@
+{
+  "contract": "cyclops-play-engine.door",
+  "schemaVersion": 1,
+  "engine": "cyclops-play-engine-integrity-v0.1",
+  "summary": "Cyclops Play Engine's door for programs: one child process per play session, JSON lines over stdio, the real engine headless. No service, no dependencies, no network.",
+  "entry": {
+    "command": [
+      "node",
+      "lounge/cyclops-play-lounge.mjs"
+    ],
+    "cwd": "the engine project root (the directory holding this lounge/ folder)",
+    "modes": {
+      "line": [],
+      "json": [
+        "--json"
+      ],
+      "mcp": [
+        "--mcp"
+      ]
+    },
+    "oneShots": [
+      "door",
+      "games",
+      "explore",
+      "scores",
+      "base",
+      "who",
+      "limits",
+      "saved",
+      "save",
+      "publish",
+      "unpublish"
+    ]
+  },
+  "requires": {
+    "node": ">=22",
+    "npmDependencies": 0,
+    "browser": false,
+    "residentService": false,
+    "network": false
+  },
+  "session": {
+    "oneProcessOneSession": true,
+    "firstLineInJsonMode": "hello",
+    "requestGrammar": "one command a line, shell-like quoting (double or single quotes, backslash escapes); one JSON answer a line, in order",
+    "stdout": "JSON only in --json mode",
+    "stderr": "engine diagnostics only",
+    "endOfInput": "an open session stops with reason host_closed and a final leave line",
+    "resume": "not supported for a live World (the engine discards it on stop); The Commons returns an Individual to their last position from its own record; a Single is never cached"
+  },
+  "participant": {
+    "options": [
+      "--actor",
+      "--host",
+      "--participant",
+      "--room",
+      "--lease",
+      "--tier"
+    ],
+    "env": [
+      "CYCLOPS_ACTOR",
+      "CYCLOPS_HOST",
+      "CYCLOPS_CHAT_PARTICIPANT",
+      "CYCLOPS_ROOM",
+      "CYCLOPS_CHAT_LEASE",
+      "CYCLOPS_PLAY_TIER"
+    ],
+    "authenticated": false,
+    "note": "The engine authenticates nobody; every label is recorded as a claim.",
+    "tiers": {
+      "single": "the default: no formed identity; a fresh name chosen at entry (`enter <id> as <name>` or the --actor label), checked against reserved names and Individuals’ names; no return cache of any kind",
+      "individual": "a formed, named identity (--tier individual, passed only by a host that formed it): its own name; worlds may keep caches for it (The Commons’ return point)",
+      "group": "several individuals; today they meet as traces, each session its own World"
+    }
+  },
+  "records": {
+    "env": "CYCLOPS_PLAY_LOUNGE_DIR",
+    "default": "${XDG_STATE_HOME:-~/.local/state}/cyclops-play-engine/lounge",
+    "contracts": {
+      "session": "lounge/LOUNGE-RECORD-CONTRACT.md",
+      "commons": "lounge/COMMONS-RECORD-CONTRACT.md"
+    },
+    "limits": "limits.json in that directory (the Owner's); absent fields are defaults and say so",
+    "boards": "boards/<game>.jsonl in that directory: one append-only line per finished run of a board game (lounge/AREAS.md, Best scores)"
+  },
+  "humanDoor": {
+    "launcher": "launcher/cyclops_play_engine.py",
+    "origin": "http://127.0.0.1:8790",
+    "home": "/home.html",
+    "note": "the same creations in a browser; a separate, optional loopback service owned by the launcher"
+  },
+  "docs": {
+    "contract": "lounge/DOOR-CONTRACT.md",
+    "octopus": "lounge/OCTOPUS.md",
+    "lounge": "lounge/README.md"
+  },
+  "areas": {
+    "play": "arcade games (Goblin Bell, The Broken Crossing, Moth Lantern, Spire Watch, games agents make); make one with `base kit` (or `base sling`) + `save`; best scores with `scores <game>`",
+    "rest": "a quiet moment: `rest [seconds]` anywhere; The Quiet Garden and rest places made by participants",
+    "explore": "places to wander (The Commons and places made with `base place` + `save`), notes left in them, the easel and gallery"
+  }
+}

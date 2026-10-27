@@ -1,0 +1,545 @@
+// Play Kit — games made of data.
+//
+// A Play Kit game is an ordinary authored map plus a `kit` section: the KINDS of
+// thing in it (shape, size, colour by state, tags, solid or not, how fast it
+// travels when sent somewhere), the ITEMS a player can carry, the VERBS the
+// player can use on things (each with plain conditions and plain effects), a
+// START (effects applied when play begins) and an optional GOAL. Nothing in a
+// kit is code: every field is checked here, and anything unknown is refused
+// with a reason before a game is saved or played.
+//
+// This module only translates that data onto the engine's existing seams:
+//   kinds  → entity definitions in the ContentRegistry (`kit:<kind>`), so a map
+//            places them like any content and the renderer draws them by state;
+//   verbs  → InteractionDefinitions (`kit:<verb>`), so a player reaches them by
+//            the same Input → Intent → Interaction → Action path as every verb,
+//            and `discover` lists them with their reasons;
+//   effects→ the EffectSystem's own effects (changeEntityState, giveItem,
+//            removeItem, spawnEntity, removeEntity, changeCollision,
+//            scheduleAfter, armWorldMoment, emitEvent), plus one session-level
+//            effect, `kitDecide`, that makes its effects when it is applied (a
+//            routine's run, an `if` judged in order);
+//   routines, reactions (`when`), `repeat` and seeded `pick` → games that go on
+//            and differ run to run: a run's chance comes only from its seed, so
+//            the same seed and the same moves always play the same.
+// Travel is the MovementSystem's own (a body sent to a point, ARRIVED/BLOCKED
+// announced to R3 world moments). No physics, no pathfinding, no new engine
+// state: a kit game can be anything those seams can express, and says so when
+// it asks for more.
+import { createEntity } from '../world/Entity.js';
+import { registerEntityDefinition } from './ContentRegistry.js';
+
+export const KIT_PREFIX = 'kit:';
+export const KIT_EVENTS = Object.freeze({ say: 'kit:say', score: 'kit:score', end: 'kit:end' });
+export const KIT_DECIDE = 'kitDecide';
+export const LIMITS = Object.freeze({ kinds: 40, items: 40, verbs: 60, effects: 16, depth: 4, text: 120, conditions: 8, routines: 16, when: 16, repeat: 50, pick: 8, runs: 5000 });
+const ID = /^[a-z][a-z0-9-]{0,31}$/;
+const HEX = /^#[0-9a-fA-F]{6}$/;
+const STATE = /^[A-Z][A-Z0-9_-]{0,23}$/;
+const SHAPES = ['circle', 'rect'];
+const TOKENS = ['@target', '@actor'];
+
+const text = (value, max = LIMITS.text) => String(value ?? '').replace(/[\x00-\x1f\x7f-\x9f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
+const num = (value, lo, hi) => (Number.isFinite(value) && value >= lo && value <= hi ? value : null);
+const point = (value) => (value && Number.isFinite(value.x) && Number.isFinite(value.y) ? { x: value.x, y: value.y } : null);
+
+// ---- checking a kit ----------------------------------------------------------------------
+
+/**
+ * Check a kit against the map it belongs to. Returns { kit, issues }: `kit` is the normalized, safe form;
+ * `issues` names everything refused (a game with issues is not saved or played). `mapEntityIds` are the ids
+ * the map places; `momentIds` the world-moment definitions it authors.
+ */
+export function checkKit(raw, { mapEntityIds = [], momentIds = [] } = {}) {
+    const issues = [];
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { kit: null, issues: ['the map has no "kit" section (an object)'] };
+    const kit = { title: text(raw.title, 60), kinds: {}, items: {}, verbs: [], start: [], goal: null, routines: {}, when: [], counters: [], board: false, moves: null, random: false };
+
+    // kinds
+    const kinds = raw.kinds && typeof raw.kinds === 'object' ? Object.entries(raw.kinds) : [];
+    if (!kinds.length) issues.push('kit.kinds: at least one kind of thing');
+    if (kinds.length > LIMITS.kinds) issues.push(`kit.kinds: at most ${LIMITS.kinds}`);
+    for (const [name, k] of kinds.slice(0, LIMITS.kinds)) {
+        const where = `kit.kinds.${text(name, 32)}`;
+        if (!ID.test(name)) { issues.push(`${where}: a kind's name is lower-case letters, digits and -`); continue; }
+        if (!k || typeof k !== 'object') { issues.push(`${where}: an object`); continue; }
+        const shape = k.shape ?? 'circle';
+        if (!SHAPES.includes(shape)) issues.push(`${where}.shape: circle or rect`);
+        const size = num(k.size ?? 10, 2, 64);
+        if (size === null) issues.push(`${where}.size: 2 to 64 px`);
+        const colour = k.color ?? '#cccccc';
+        if (!HEX.test(colour)) issues.push(`${where}.color: #rrggbb`);
+        const states = {};
+        for (const [state, c] of Object.entries(k.states ?? {})) {
+            if (!STATE.test(state)) issues.push(`${where}.states.${text(state, 24)}: a state is UPPER_CASE`);
+            else if (!HEX.test(c)) issues.push(`${where}.states.${state}: #rrggbb`);
+            else states[state] = c;
+        }
+        const tags = (Array.isArray(k.tags) ? k.tags : []).filter((t) => typeof t === 'string');
+        for (const t of tags) if (!ID.test(t)) issues.push(`${where}.tags: "${text(t, 32)}" is not a tag (lower-case, digits, -)`);
+        const speed = k.speed === undefined ? 0 : num(k.speed, 0, 400);
+        if (speed === null) issues.push(`${where}.speed: 0 to 400 px/s`);
+        kit.kinds[name] = {
+            label: text(k.label ?? name, 40) || name,
+            shape, size: size ?? 10, color: colour, states,
+            initial: STATE.test(k.initial ?? '') ? k.initial : (Object.keys(states)[0] ?? 'HERE'),
+            tags: [...new Set([name, ...tags.filter((t) => ID.test(t))])],
+            solid: k.solid === true,
+            speed: speed ?? 0,
+        };
+    }
+    const kindNames = new Set(Object.keys(kit.kinds));
+
+    // items
+    for (const [name, label] of Object.entries(raw.items && typeof raw.items === 'object' ? raw.items : {}).slice(0, LIMITS.items)) {
+        if (!ID.test(name)) issues.push(`kit.items.${text(name, 32)}: an item's name is lower-case letters, digits and -`);
+        else kit.items[name] = text(label, 40) || name;
+    }
+    const rawRoutines = raw.routines && typeof raw.routines === 'object' && !Array.isArray(raw.routines) ? Object.entries(raw.routines) : [];
+    if (raw.routines !== undefined && (typeof raw.routines !== 'object' || Array.isArray(raw.routines))) issues.push('kit.routines: an object of named effect lists');
+    if (rawRoutines.length > LIMITS.routines) issues.push(`kit.routines: at most ${LIMITS.routines}`);
+    const known = { kinds: kindNames, items: new Set(Object.keys(kit.items)), entities: new Set(mapEntityIds), moments: new Set(momentIds), spawned: new Set(), kindTags: Object.fromEntries(Object.entries(kit.kinds).map(([name, k]) => [name, k.tags])),
+        routines: new Set(rawRoutines.slice(0, LIMITS.routines).map(([name]) => name).filter((name) => ID.test(name))), random: false };
+
+    // verbs
+    const verbs = Array.isArray(raw.verbs) ? raw.verbs : [];
+    if (verbs.length > LIMITS.verbs) issues.push(`kit.verbs: at most ${LIMITS.verbs}`);
+    const seen = new Set();
+    // Spawn ids are known before any verb is checked, so a verb may name a thing another verb or the start spawns.
+    const collectSpawns = (list) => { for (const e of Array.isArray(list) ? list : []) { if (e && typeof e === 'object') { if (typeof e.spawn === 'string' && ID.test(e.id ?? '')) known.spawned.add(e.id); if (Array.isArray(e.do)) collectSpawns(e.do); if (Array.isArray(e.else)) collectSpawns(e.else); if (Array.isArray(e.pick)) for (const o of e.pick) collectSpawns(o?.do); } } };
+    for (const v of verbs) collectSpawns(v?.do);
+    collectSpawns(raw.start);
+    for (const [, list] of rawRoutines) collectSpawns(list);
+    verbs.slice(0, LIMITS.verbs).forEach((v, index) => {
+        const where = `kit.verbs[${index}]`;
+        if (!v || typeof v !== 'object') { issues.push(`${where}: an object`); return; }
+        if (!ID.test(v.id ?? '')) { issues.push(`${where}.id: lower-case letters, digits and -`); return; }
+        if (seen.has(v.id)) { issues.push(`${where}.id: "${v.id}" is used twice`); return; }
+        seen.add(v.id);
+        const on = (Array.isArray(v.on) ? v.on : [v.on]).filter((t) => typeof t === 'string');
+        if (!on.length || on.some((t) => !ID.test(t))) issues.push(`${where}.on: one or more tags (a kind's name is also its tag)`);
+        const allTags = new Set(Object.values(kit.kinds).flatMap((k) => k.tags));
+        for (const t of on) if (ID.test(t) && !allTags.has(t)) issues.push(`${where}.on: no kind carries the tag "${t}"`);
+        const range = num(v.range ?? 32, 4, 2000);
+        const seconds = num(v.seconds ?? 0.3, 0, 10);
+        if (range === null) issues.push(`${where}.range: 4 to 2000 px`);
+        if (seconds === null) issues.push(`${where}.seconds: 0 to 10`);
+        const conditions = checkConditions(v.if ?? [], `${where}.if`, known, issues);
+        const effects = checkEffects(v.do ?? [], `${where}.do`, known, issues, 0);
+        if (!effects.length) issues.push(`${where}.do: at least one effect`);
+        kit.verbs.push({ id: v.id, label: text(v.label ?? v.id, 40) || v.id, on, range: range ?? 32, seconds: seconds ?? 0.3, if: conditions, do: effects });
+    });
+    if (!kit.verbs.length) issues.push('kit.verbs: at least one verb, or there is nothing to play');
+
+    kit.start = checkEffects(raw.start ?? [], 'kit.start', known, issues, 0, { start: true });
+
+    // routines: named effect lists, run by `run` (from the start, a verb, a reaction or another routine, after a delay)
+    for (const [name, list] of rawRoutines.slice(0, LIMITS.routines)) {
+        const where = `kit.routines.${text(name, 32)}`;
+        if (!ID.test(name)) { issues.push(`${where}: a routine's name is lower-case letters, digits and -`); continue; }
+        const effects = checkEffects(list, where, known, issues, 0, { routine: true });
+        if (!effects.length) issues.push(`${where}: at least one effect`);
+        kit.routines[name] = effects;
+    }
+    // reactions: when a thing with this tag comes to this state, run a routine on it (it is that run's @target)
+    const when = raw.when === undefined ? [] : raw.when;
+    if (!Array.isArray(when)) issues.push('kit.when: a list of {tag, state, run}');
+    else {
+        if (when.length > LIMITS.when) issues.push(`kit.when: at most ${LIMITS.when}`);
+        const allTags = new Set(Object.values(kit.kinds).flatMap((k) => k.tags));
+        when.slice(0, LIMITS.when).forEach((w, i) => {
+            const at = `kit.when[${i}]`;
+            if (!w || typeof w !== 'object' || !ID.test(w.tag ?? '') || !STATE.test(w.state ?? '') || !ID.test(w.run ?? '')) { issues.push(`${at}: {tag, state: "STATE", run: routine}`); return; }
+            if (!allTags.has(w.tag)) issues.push(`${at}.tag: no kind carries the tag "${w.tag}"`);
+            else if (!known.routines.has(w.run)) issues.push(`${at}.run: "${text(w.run, 32)}" is not one of kit.routines`);
+            else kit.when.push({ tag: w.tag, state: w.state, run: w.run });
+        });
+    }
+    // counters: routines whose number of runs the status shows ("wave 7")
+    for (const name of Array.isArray(raw.counters) ? raw.counters : raw.counters === undefined ? [] : [null]) {
+        if (!known.routines.has(name)) issues.push(`kit.counters: "${text(name, 32)}" is not one of kit.routines`);
+        else if (!kit.counters.includes(name)) kit.counters.push(name);
+    }
+    // board: this game keeps a best-scores board. moves: a fixed allowance of moves per run, the same for everyone.
+    if (raw.board !== undefined) { if (typeof raw.board !== 'boolean') issues.push('kit.board: true or false'); else kit.board = raw.board; }
+    if (raw.moves !== undefined) { kit.moves = num(raw.moves, 10, 10000); if (kit.moves === null || !Number.isInteger(raw.moves)) { issues.push('kit.moves: a whole number of moves per run, 10 to 10000'); kit.moves = null; } }
+    kit.random = known.random;
+
+    // goal (optional): a game may be endless
+    if (raw.goal !== undefined && raw.goal !== null) {
+        const g = raw.goal;
+        const goal = { text: text(g?.text ?? '', 80) };
+        if (g && typeof g === 'object') {
+            if (g.score !== undefined) { goal.score = num(g.score, 1, 100000); if (goal.score === null) issues.push('kit.goal.score: 1 or more'); }
+            if (g.states !== undefined) {
+                goal.states = (Array.isArray(g.states) ? g.states : []).map((s, i) => {
+                    if (!s || !known.entities.has(s.id) && !known.spawned.has(s.id) || !STATE.test(s.state ?? '')) { issues.push(`kit.goal.states[${i}]: {id of a thing in the map, state}`); return null; }
+                    return { id: s.id, state: s.state };
+                }).filter(Boolean);
+            }
+            if (g.items !== undefined) {
+                goal.items = Object.entries(g.items ?? {}).map(([item, count]) => {
+                    if (!known.items.has(item) || num(count, 1, 1000) === null) { issues.push(`kit.goal.items.${text(item, 32)}: a known item and a count`); return null; }
+                    return { item, count };
+                }).filter(Boolean);
+            }
+        } else issues.push('kit.goal: an object');
+        if (g && typeof g === 'object' && g.lose !== undefined) {
+            goal.lose = (Array.isArray(g.lose) ? g.lose : []).map((s, i) => {
+                if (!s || !(known.entities.has(s.id) || known.spawned.has(s.id)) || !STATE.test(s.state ?? '')) { issues.push(`kit.goal.lose[${i}]: {id of a thing in the map, state}`); return null; }
+                return { id: s.id, state: s.state };
+            }).filter(Boolean);
+        }
+        if (goal.score === undefined && !goal.states?.length && !goal.items?.length && !goal.lose?.length) issues.push('kit.goal: needs score, states, items or lose (or leave the goal out for an endless game; a `win` effect can also end it)');
+        kit.goal = goal;
+    }
+    return { kit: issues.length ? null : kit, issues };
+}
+
+function checkConditions(list, where, known, issues) {
+    const out = [];
+    if (!Array.isArray(list)) { issues.push(`${where}: a list`); return out; }
+    if (list.length > LIMITS.conditions) issues.push(`${where}: at most ${LIMITS.conditions}`);
+    list.slice(0, LIMITS.conditions).forEach((c, i) => {
+        const at = `${where}[${i}]`;
+        if (!c || typeof c !== 'object') { issues.push(`${at}: an object`); return; }
+        if (c.targetState !== undefined) {
+            const states = Array.isArray(c.targetState) ? c.targetState : [c.targetState];
+            if (!states.length || states.some((s) => !STATE.test(s))) issues.push(`${at}.targetState: UPPER_CASE states`);
+            else out.push({ targetState: states });
+        } else if (c.has !== undefined || c.lacks !== undefined) {
+            const item = c.has ?? c.lacks;
+            if (!known.items.has(item)) issues.push(`${at}: "${text(item, 32)}" is not one of kit.items`);
+            else out.push({ [c.has !== undefined ? 'has' : 'lacks']: item, count: num(c.count ?? 1, 1, 1000) ?? 1 });
+        } else if (c.state !== undefined) {
+            const s = c.state;
+            const ok = s && typeof s === 'object' && (known.entities.has(s.id) || known.spawned.has(s.id)) && Array.isArray(s.in) && s.in.length && s.in.every((x) => STATE.test(x));
+            if (!ok) issues.push(`${at}.state: {id of a thing, in: [STATES]}`);
+            else out.push({ state: { id: s.id, in: s.in } });
+        } else if (c.near !== undefined) {
+            // Some other thing with this tag (and state) within `within` px of the target: a tower in range, a light nearby.
+            const n = c.near;
+            const allTags = new Set(Object.values(known.kindTags ?? {}).flat());
+            const ok = n && typeof n === 'object' && ID.test(n.tag ?? '') && (n.state === undefined || STATE.test(n.state)) && num(n.within, 1, 2000) !== null;
+            if (!ok) issues.push(`${at}.near: {tag, state?, within: px}`);
+            else if (!allTags.has(n.tag)) issues.push(`${at}.near: no kind carries the tag "${n.tag}"`);
+            else out.push({ near: { tag: n.tag, ...(n.state ? { state: n.state } : {}), within: n.within } });
+        } else if (c.things !== undefined) {
+            // How many things with this tag (and state) the World holds: at least / at most so many.
+            const t = c.things;
+            const allTags = new Set(Object.values(known.kindTags ?? {}).flat());
+            const ok = t && typeof t === 'object' && ID.test(t.tag ?? '') && (t.state === undefined || STATE.test(t.state))
+                && (t.atLeast !== undefined || t.atMost !== undefined)
+                && (t.atLeast === undefined || num(t.atLeast, 0, 10000) !== null) && (t.atMost === undefined || num(t.atMost, 0, 10000) !== null);
+            if (!ok) issues.push(`${at}.things: {tag, state?, atLeast?, atMost?}`);
+            else if (!allTags.has(t.tag)) issues.push(`${at}.things: no kind carries the tag "${t.tag}"`);
+            else out.push({ things: { tag: t.tag, ...(t.state ? { state: t.state } : {}), ...(t.atLeast !== undefined ? { atLeast: t.atLeast } : {}), ...(t.atMost !== undefined ? { atMost: t.atMost } : {}) } });
+        } else if (c.score !== undefined) {
+            const n = num(c.score?.atLeast, 0, 100000);
+            if (n === null) issues.push(`${at}.score: {atLeast: n}`);
+            else out.push({ score: { atLeast: n } });
+        } else issues.push(`${at}: a condition is targetState, has, lacks, state, near, things or score`);
+    });
+    return out;
+}
+
+const TARGET = (value, known) => TOKENS.includes(value) || known.entities.has(value) || known.spawned.has(value);
+
+function checkEffects(list, where, known, issues, depth, { start = false, routine = false, delayed = false } = {}) {
+    const inner = (sub, at, more = {}) => {
+        if (depth + 1 > LIMITS.depth) { issues.push(`${at}: effects nest at most ${LIMITS.depth} deep`); return []; }
+        return checkEffects(sub ?? [], at, known, issues, depth + 1, { start, routine, delayed, ...more });
+    };
+    const out = [];
+    if (!Array.isArray(list)) { issues.push(`${where}: a list`); return out; }
+    if (list.length > LIMITS.effects) issues.push(`${where}: at most ${LIMITS.effects}`);
+    list.slice(0, LIMITS.effects).forEach((e, i) => {
+        const at = `${where}[${i}]`;
+        if (!e || typeof e !== 'object') { issues.push(`${at}: an object`); return; }
+        const targetOk = (value) => (start ? (known.entities.has(value) || known.spawned.has(value) || value === '@actor') : TARGET(value, known));
+        if (e.set !== undefined) {
+            if (!targetOk(e.set) || !STATE.test(e.state ?? '')) issues.push(`${at}: {set: "@target" | "@actor" | an id, state: "STATE"}`);
+            else out.push({ set: e.set, state: e.state });
+        } else if (e.give !== undefined || e.take !== undefined) {
+            const item = e.give ?? e.take;
+            if (!known.items.has(item)) issues.push(`${at}: "${text(item, 32)}" is not one of kit.items`);
+            else out.push({ [e.give !== undefined ? 'give' : 'take']: item, count: num(e.count ?? 1, 1, 1000) ?? 1 });
+        } else if (e.remove !== undefined) {
+            if (!targetOk(e.remove)) issues.push(`${at}: {remove: "@target" | an id}`);
+            else out.push({ remove: e.remove });
+        } else if (e.solid !== undefined) {
+            if (!targetOk(e.target ?? '@target') || typeof e.solid !== 'boolean') issues.push(`${at}: {solid: true|false, target?}`);
+            else out.push({ solid: e.solid, target: e.target ?? '@target' });
+        } else if (e.spawn !== undefined) {
+            if (!known.kinds.has(e.spawn)) { issues.push(`${at}: "${text(e.spawn, 32)}" is not one of kit.kinds`); return; }
+            const at2 = typeof e.at === 'string' ? (TOKENS.includes(e.at) || known.entities.has(e.at) ? e.at : null) : point(e.at);
+            if (!at2 || (start && e.at === '@target')) { issues.push(`${at}.at: "@target", "@actor", an id, or {x, y}`); return; }
+            const towards = e.towards === undefined ? null : (typeof e.towards === 'string' ? (TOKENS.includes(e.towards) || known.entities.has(e.towards) ? e.towards : undefined) : point(e.towards) ?? undefined);
+            if (towards === undefined) { issues.push(`${at}.towards: "@actor", an id, or {x, y}`); return; }
+            for (const key of ['onArrive', 'onBlocked']) if (e[key] !== undefined && !known.moments.has(e[key])) issues.push(`${at}.${key}: "${text(e[key], 40)}" is not one of the map's worldMomentDefinitions`);
+            if (e.id !== undefined && !ID.test(e.id)) issues.push(`${at}.id: lower-case letters, digits and -`);
+            if (e.state !== undefined && !STATE.test(e.state)) issues.push(`${at}.state: UPPER_CASE`);
+            out.push({ spawn: e.spawn, at: at2, ...(towards ? { towards } : {}), ...(e.id ? { id: e.id } : {}), ...(e.state ? { state: e.state } : {}), ...(e.onArrive ? { onArrive: e.onArrive } : {}), ...(e.onBlocked ? { onBlocked: e.onBlocked } : {}) });
+        } else if (e.after !== undefined) {
+            const seconds = num(e.after, 0.05, 600);
+            if (seconds === null) issues.push(`${at}.after: 0.05 to 600 seconds`);
+            if (depth + 1 > LIMITS.depth) { issues.push(`${at}: "after" nests at most ${LIMITS.depth} deep`); return; }
+            out.push({ after: seconds ?? 1, do: inner(e.do, `${at}.do`, { delayed: true }) });
+        } else if (e.moment !== undefined) {
+            const subject = e.on ?? '@target';
+            if (!known.moments.has(e.moment)) issues.push(`${at}: "${text(e.moment, 40)}" is not one of the map's worldMomentDefinitions`);
+            else if (!targetOk(subject)) issues.push(`${at}.on: "@target" | an id`);
+            else if (num(e.in ?? 1, 0.01, 600) === null) issues.push(`${at}.in: seconds until the moment, 0.01 to 600`);
+            else out.push({ moment: e.moment, on: subject, in: e.in ?? 1 });
+        } else if (e.score !== undefined) {
+            const n = num(e.score, -100000, 100000);
+            if (n === null || n === 0) issues.push(`${at}.score: a number of points (not 0)`);
+            else out.push({ score: n });
+        } else if (e.say !== undefined) {
+            const said = text(e.say);
+            if (!said) issues.push(`${at}.say: some words`);
+            else out.push({ say: said });
+        } else if (e.win !== undefined || e.lose !== undefined) {
+            out.push({ [e.win !== undefined ? 'win' : 'lose']: text(e.win ?? e.lose) || (e.win !== undefined ? 'You won.' : 'Game over.') });
+        } else if (e.run !== undefined) {
+            // A routine may not run another straight away (that could never end): from a routine, `run` sits in an `after`.
+            if (!known.routines.has(e.run)) issues.push(`${at}: "${text(e.run, 32)}" is not one of kit.routines`);
+            else if (routine && !delayed) issues.push(`${at}: inside a routine, \`run\` must sit in an \`after\` (at least 0.05 s later)`);
+            else out.push({ run: e.run });
+        } else if (e.repeat !== undefined) {
+            // repeat: n copies, or {base, perRun, max}: base copies on a routine's first run, perRun more each run after, never more than max.
+            const r = e.repeat;
+            const count = typeof r === 'number'
+                ? (Number.isInteger(r) && r >= 1 && r <= LIMITS.repeat ? { base: r, perRun: 0, max: r } : null)
+                : (r && typeof r === 'object' && num(r.base, 0, LIMITS.repeat) !== null && num(r.perRun ?? 0, 0, 10) !== null && num(r.max ?? LIMITS.repeat, 1, LIMITS.repeat) !== null
+                    ? { base: r.base, perRun: r.perRun ?? 0, max: r.max ?? LIMITS.repeat } : null);
+            if (!count) issues.push(`${at}.repeat: 1 to ${LIMITS.repeat}, or {base, perRun?, max?}`);
+            const every = num(e.every ?? 0, 0, 60);
+            if (every === null) issues.push(`${at}.every: 0 to 60 seconds between copies`);
+            const body = inner(e.do, `${at}.do`);
+            if (!body.length) issues.push(`${at}.do: at least one effect`);
+            if (count && every !== null) out.push({ repeat: count, every, do: body });
+        } else if (e.pick !== undefined) {
+            // pick: one of these, by weight, drawn from the run's seed. weight grows by perRun each run; from: not before that run.
+            if (!Array.isArray(e.pick) || e.pick.length < 2 || e.pick.length > LIMITS.pick) { issues.push(`${at}.pick: 2 to ${LIMITS.pick} options`); return; }
+            known.random = true;
+            const options = e.pick.map((o, j) => {
+                const there = `${at}.pick[${j}]`;
+                if (!o || typeof o !== 'object') { issues.push(`${there}: {weight?, perRun?, from?, do}`); return null; }
+                const weight = num(o.weight ?? 1, 0, 1000), perRun = num(o.perRun ?? 0, -100, 100), from = num(o.from ?? 1, 1, 100000);
+                if (weight === null || perRun === null || from === null) { issues.push(`${there}: weight 0-1000, perRun -100 to 100, from a run number`); return null; }
+                return { weight, perRun, from, do: inner(o.do, `${there}.do`) };
+            }).filter(Boolean);
+            if (options.length === e.pick.length) out.push({ pick: options });
+        } else if (e.if !== undefined) {
+            // if: judged when it is applied, in order with the effects around it.
+            const conditions = checkConditions(e.if, `${at}.if`, known, issues);
+            if (!conditions.length) issues.push(`${at}.if: at least one condition`);
+            out.push({ if: conditions, do: inner(e.do, `${at}.do`), else: inner(e.else, `${at}.else`) });
+        } else issues.push(`${at}: an effect is set, give, take, remove, solid, spawn, after, moment, score, say, win, lose, run, repeat, pick or if`);
+    });
+    return out;
+}
+
+// ---- installing a kit ---------------------------------------------------------------------
+
+const kindId = (name) => `${KIT_PREFIX}${name}`;
+let spawnSerial = 0;
+
+function makeThing(kind, name, position, id, { state = null, towards = null } = {}) {
+    const renderable = kind.shape === 'rect'
+        ? { shape: 'rect', width: kind.size * 2, height: kind.size * 2, color: kind.color, colorByState: kind.states, castsShadow: true }
+        : { shape: 'circle', radius: kind.size, color: kind.color, colorByState: kind.states, castsShadow: true };
+    return createEntity({
+        id, type: kindId(name), position, state: state ?? kind.initial,
+        tags: ['inspectable', ...kind.tags],
+        components: {
+            renderable,
+            ...(kind.solid ? { collision: { blocksMovement: true } } : {}),
+            // A thing that travels owns its destination, announced to R3 world moments when it arrives or is blocked.
+            ...(towards && kind.speed > 0 ? { movement: { speed: kind.speed, target: { ...towards }, arrivalRadius: 2, announcesOutcome: true } } : {}),
+            presentation: { responses: { stateChanged: { durationMs: 260, visual: { scale: 1.2 } } } },
+        },
+    });
+}
+
+/** Register every kind as a placeable entity definition (`kit:<kind>`), so the map and the renderer know them. */
+export function registerKitKinds(kit) {
+    for (const [name, kind] of Object.entries(kit.kinds)) {
+        registerEntityDefinition({ id: kindId(name), label: kind.label, category: 'entity', create: (position, id) => makeThing(kind, name, position, id) });
+    }
+}
+
+function resolvePoint(value, ctx) {
+    if (value === '@target') return ctx.target ? { ...ctx.target.position } : null;
+    if (value === '@actor') return { ...ctx.actor.position };
+    if (typeof value === 'string') { const e = ctx.world.getEntity(value); return e ? { ...e.position } : null; }
+    return { ...value };
+}
+const resolveId = (value, ctx) => (value === '@target' ? ctx.target?.id : value === '@actor' ? ctx.actor.id : value);
+
+/** The kit's effects as the EffectSystem's own effects, for one act (`ctx`: { actor, target?, world, kit }). */
+export function compileEffects(list, ctx) {
+    const out = [];
+    for (const e of list) {
+        if (e.set) out.push({ type: 'changeEntityState', targetId: resolveId(e.set, ctx), state: e.state });
+        else if (e.give) out.push({ type: 'giveItem', actorId: ctx.actor.id, itemId: e.give, amount: e.count });
+        else if (e.take) out.push({ type: 'removeItem', actorId: ctx.actor.id, itemId: e.take, amount: e.count });
+        else if (e.remove) out.push({ type: 'removeEntity', targetId: resolveId(e.remove, ctx) });
+        else if (e.solid !== undefined) out.push({ type: 'changeCollision', targetId: resolveId(e.target, ctx), blocksMovement: e.solid });
+        else if (e.spawn) {
+            const kind = ctx.kit.kinds[e.spawn];
+            const at = resolvePoint(e.at, ctx);
+            const towards = e.towards ? resolvePoint(e.towards, ctx) : null;
+            if (!at) continue;
+            let id = e.id;
+            if (!id || ctx.world.getEntity(id)) { do { spawnSerial++; id = `${e.spawn}-${spawnSerial}`; } while (ctx.world.getEntity(id)); }
+            out.push({ type: 'spawnEntity', factory: () => makeThing(kind, e.spawn, at, id, { state: e.state ?? null, towards }) });
+            if (towards && kind.speed > 0) {
+                if (e.onArrive) out.push({ type: 'armWorldMoment', momentId: e.onArrive, subjectId: id, on: 'ARRIVED', cause: 'kit' });
+                if (e.onBlocked) out.push({ type: 'armWorldMoment', momentId: e.onBlocked, subjectId: id, on: 'BLOCKED', cause: 'kit' });
+            }
+        } else if (e.after !== undefined) {
+            // Resolved now (so "@target" means this act's target), applied after World time passes.
+            out.push({ type: 'scheduleAfter', delaySeconds: e.after, effects: compileEffects(e.do, ctx) });
+        } else if (e.moment) out.push({ type: 'armWorldMoment', momentId: e.moment, subjectId: resolveId(e.on, ctx), after: e.in, cause: 'kit' });
+        else if (e.score !== undefined) out.push({ type: 'emitEvent', eventName: KIT_EVENTS.score, payload: { points: e.score } });
+        else if (e.say) out.push({ type: 'emitEvent', eventName: KIT_EVENTS.say, payload: { text: e.say.replaceAll('{run}', String(ctx.run ?? 1)) } });
+        else if (e.win || e.lose) out.push({ type: 'emitEvent', eventName: KIT_EVENTS.end, payload: { won: Boolean(e.win), text: e.win ?? e.lose } });
+        else if (e.run) out.push({ type: KIT_DECIDE, decide: () => ctx.runtime?.run(e.run, ctx.target ?? null) ?? [] });
+        else if (e.repeat) {
+            const n = Math.min(e.repeat.max, Math.floor(e.repeat.base + e.repeat.perRun * ((ctx.run ?? 1) - 1)));
+            for (let i = 0; i < n; i++) {
+                const copy = compileEffects(e.do, ctx);   // each copy draws its own picks
+                if (i * e.every > 0) out.push({ type: 'scheduleAfter', delaySeconds: i * e.every, effects: copy });
+                else out.push(...copy);
+            }
+        } else if (e.pick) {
+            const run = ctx.run ?? 1;
+            const open = e.pick.map((o) => ({ o, w: o.from <= run ? Math.max(0, o.weight + o.perRun * (run - 1)) : 0 }));
+            const total = open.reduce((sum, x) => sum + x.w, 0);
+            if (total > 0) {
+                let r = (ctx.rng ?? makeRng(0, 'unseeded'))() * total;
+                const chosen = open.find((x) => (r -= x.w) < 0 && x.w > 0) ?? open.filter((x) => x.w > 0).at(-1);
+                out.push(...compileEffects(chosen.o.do, ctx));
+            }
+        } else if (e.if) {
+            // Once the game is over, a choice still waiting decides nothing.
+            out.push({ type: KIT_DECIDE, decide: () => (ctx.runtime?.isOver() ? [] : compileEffects(conditionFailures(e.if, ctx, ctx.runtime?.score ?? (() => 0)).length ? e.else : e.do, ctx)) });
+        }
+    }
+    return out;
+}
+
+// ---- chance, routines and reactions -----------------------------------------------------------
+
+/** A 32-bit hash of some text (FNV-1a): seeds from words, the daily seed from a date. */
+export function seedFrom(value) {
+    let h = 0x811c9dc5;
+    for (const ch of String(value)) { h ^= ch.codePointAt(0); h = Math.imul(h, 0x01000193); }
+    return h >>> 0;
+}
+/** The seed every player shares on one UTC day ("2026-10-27"). */
+export const dailySeed = (date) => seedFrom(`daily:${date}`);
+/** A seeded stream of numbers in [0, 1) (mulberry32). Each routine run draws from its own stream, so the waves of a
+ *  seed are the same whatever the player does between them. */
+export function makeRng(seed, stream = '') {
+    let a = seedFrom(`${seed >>> 0}:${stream}`);
+    return () => {
+        a = (a + 0x6d2b79f5) >>> 0;
+        let t = a;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+}
+
+/** Register the one session-level effect a kit needs (`kitDecide`: make the effects when applied, apply them). */
+export function registerKitEffects(effectSystem) {
+    effectSystem.register(KIT_DECIDE, (effect) => effectSystem.apply(effect.decide()));
+}
+
+/**
+ * One play session's kit runtime: counts each routine's runs and gives each run its own seeded stream.
+ * `isOver()` stops routines once the game has ended; at most LIMITS.runs runs a session.
+ */
+export function makeKitRuntime(kit, { world, actor, seed = 0, score = () => 0, isOver = () => false }) {
+    const runtime = {
+        seed, score, isOver, runs: {}, total: 0, refused: 0,
+        verbRng: makeRng(seed, 'verbs'),
+        run(name, target = null) {
+            if (isOver() || !kit.routines[name]) return [];
+            if (runtime.total >= LIMITS.runs) { runtime.refused++; return []; }
+            runtime.total++;
+            const n = (runtime.runs[name] = (runtime.runs[name] ?? 0) + 1);
+            return compileEffects(kit.routines[name], { actor, target, world, kit, runtime, run: n, rng: makeRng(seed, `${name}#${n}`) });
+        },
+        /** The start's effects, drawn from the seed's own "start" stream. */
+        start() { return compileEffects(kit.start, { actor, target: null, world, kit, runtime, run: 1, rng: makeRng(seed, 'start') }); },
+        /** Reactions: a thing that came to a state runs its routine with itself as @target. */
+        react(entity, state) {
+            const out = [];
+            for (const w of kit.when) if (w.state === state && entity?.tags?.has(w.tag)) out.push(...runtime.run(w.run, entity));
+            return out;
+        },
+    };
+    return runtime;
+}
+
+/** Why the verb cannot be used right now ([] when it can). `score()` reads the session's current score. */
+export function conditionFailures(conditions, { actor, target, world }, score = () => 0) {
+    const failures = [];
+    const inventory = actor.components.inventory;
+    for (const c of conditions) {
+        if (c.targetState && !target) failures.push('nothing is targeted');
+        else if (c.targetState && !c.targetState.includes(target.state)) failures.push(`it is ${target.state.toLowerCase()}, not ${c.targetState.map((s) => s.toLowerCase()).join(' or ')}`);
+        else if (c.has && !inventory?.has(c.has, c.count)) failures.push(`you need ${c.count > 1 ? `${c.count} × ` : ''}${c.has}`);
+        else if (c.lacks && inventory?.has(c.lacks, c.count)) failures.push(`not while you carry ${c.lacks}`);
+        else if (c.state) { const e = world.getEntity(c.state.id); if (!e || !c.state.in.includes(e.state)) failures.push(`${c.state.id} is ${e ? e.state.toLowerCase() : 'gone'}`); }
+        else if (c.near && !target) failures.push('nothing is targeted');
+        else if (c.near) {
+            const found = world.entitiesNear(target.position, c.near.within, target.id).some((e) => e.tags.has(c.near.tag) && (!c.near.state || e.state === c.near.state));
+            if (!found) failures.push(`no ${c.near.tag}${c.near.state ? ` (${c.near.state.toLowerCase()})` : ''} within ${c.near.within} px`);
+        }
+        else if (c.things) {
+            let n = 0;
+            for (const e of world.allEntities()) if (e.tags.has(c.things.tag) && (!c.things.state || e.state === c.things.state)) n++;
+            const what = `${c.things.tag}${c.things.state ? ` (${c.things.state.toLowerCase()})` : ''}`;
+            if (c.things.atLeast !== undefined && n < c.things.atLeast) failures.push(`${n} ${what}, not yet ${c.things.atLeast}`);
+            else if (c.things.atMost !== undefined && n > c.things.atMost) failures.push(`${n} ${what}, more than ${c.things.atMost}`);
+        }
+        else if (c.score && score() < c.score.atLeast) failures.push(`it needs a score of ${c.score.atLeast}`);
+    }
+    return failures;
+}
+
+/** Register the kit's verbs on one PLAY session's InteractionSystem. `score()` gives the session's current score. */
+export function registerKitVerbs(interactionSystem, kit, { score = () => 0, runtime = null } = {}) {
+    for (const verb of kit.verbs) {
+        interactionSystem.register({
+            id: `${KIT_PREFIX}${verb.id}`,
+            label: verb.label,
+            targetTags: verb.on,
+            requirements: [{ type: 'inRange' }],
+            range: verb.range,
+            duration: verb.seconds,
+            priority: 5,
+            // Listed even when not yet usable, with the reason; asking anyway gets the World's refusal, never a fake success.
+            requestableWhenUnavailable: true,
+            getAvailability: (ctx) => { const failures = conditionFailures(verb.if, ctx, score); return failures.length ? { ok: false, failures } : { ok: true, failures: [] }; },
+            getEffects: (ctx) => compileEffects(verb.do, { ...ctx, kit, runtime, run: 1, rng: runtime?.verbRng }),
+        });
+    }
+}
+
+/** Where the goal stands: { met, parts: [...] } (null for an endless game). */
+export function goalProgress(kit, { world, actor, score }) {
+    if (!kit.goal) return null;
+    const parts = [];
+    if (kit.goal.score !== undefined) parts.push({ what: `score ${score} / ${kit.goal.score}`, met: score >= kit.goal.score });
+    for (const s of kit.goal.states ?? []) { const e = world.getEntity(s.id); parts.push({ what: `${s.id} ${s.state.toLowerCase()}`, met: e?.state === s.state }); }
+    for (const it of kit.goal.items ?? []) { const n = actor.components.inventory?.count(it.item) ?? 0; parts.push({ what: `${it.item} ${n} / ${it.count}`, met: n >= it.count }); }
+    // A lose condition is met when any of its things reaches its state.
+    const lost = (kit.goal.lose ?? []).find((s) => world.getEntity(s.id)?.state === s.state) ?? null;
+    return { met: parts.length > 0 && parts.every((p) => p.met), parts, lost: lost ? `${lost.id} ${lost.state.toLowerCase()}` : null };
+}

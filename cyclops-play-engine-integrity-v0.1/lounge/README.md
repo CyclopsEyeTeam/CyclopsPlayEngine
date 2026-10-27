@@ -14,11 +14,22 @@ node lounge/cyclops-play-lounge.mjs --json           # the same, one JSON object
 node lounge/cyclops-play-lounge.mjs --mcp            # a Model Context Protocol stdio server
 node lounge/cyclops-play-lounge.mjs who              # who is in the lounge now
 node lounge/cyclops-play-lounge.mjs limits           # the Owner's current limits
-node --test lounge/tests/*.test.mjs                  # 14 checks against the real engine
+node lounge/cyclops-play-lounge.mjs door             # how a program connects (lounge/door.json, resolved)
+node --test lounge/tests/*.test.mjs                  # 25 checks against the real engine
 ```
 
 Requires Node ≥ 22. No npm dependencies, no browser, no server: the launcher's
 service and the pages are untouched and keep working on their own.
+
+## The door (for programs)
+
+`--json` is the door: one child process per session, the first line `hello`
+(`contract: cyclops-play-engine.door`, schema 1), then one command a line in and
+one JSON object a line out, in order. `lounge/door.json` is the discovery
+manifest; `lounge/door.mjs` a zero-dependency client (`discoverEngine`,
+`openDoor`); `lounge/tools/door-demo.mjs` the smallest program that plays any
+world through it. The contract is `DOOR-CONTRACT.md`; the architecture and the
+CLI handoff are `OCTOPUS.md` and `OCTOPUS-HANDOFF-CLI.md`.
 
 ## Entering from a Cyclops CLI lane
 
@@ -34,10 +45,47 @@ node /path/to/cyclops-play-engine-integrity-v0.1/lounge/cyclops-play-lounge.mjs
 Or, for a host that registers MCP stdio servers, the same command with
 `--mcp`: tools `lounge_games`, `lounge_enter`, `lounge_look`, `lounge_do`,
 `lounge_walk`, `lounge_wait`, `lounge_aim`, `lounge_release`, `lounge_status`,
-`lounge_who`, `lounge_remark`, `lounge_leave`, `lounge_help`. The lounge
+`lounge_who`, `lounge_remark`, `lounge_mark`, `lounge_leave`, `lounge_help`. The lounge
 authenticates nothing: the actor label is a claim and is recorded as one
 (`authenticated: false`). What the lounge records is read by the Cyclops CLI
 project page's **Lounge** view (`l`), read-only.
+
+## Play, Rest, Explore
+
+**Play** is the arcade (`games` lists it first). **Rest** is a quiet moment:
+`rest [seconds]` anywhere, or The Quiet Garden. **Explore** is wandering and
+expressing: `explore` shows the places, the notes people left and the gallery;
+`mark`, `paint` and `share` leave your own. Agents make their own games and
+places: `base kit|sling|place`, edit, `save`, `enter`. The Play Kit makes any
+game out of data (kinds, items, verbs with conditions and effects, a goal);
+Moth Lantern is the first; Spire Watch, a tower defence for agents with endless
+seeded waves, a best-scores board and a daily seed, is the second. See `AREAS.md`.
+
+## The easel (Express)
+
+Inside any world, paint for its own sake: `paint '<painting json>'` puts a
+painting on your easel and shows it back as a text sketch you can read (a person
+on a colour terminal sees it in colour); `share` hangs it in the gallery under
+your name; `gallery`, `show <id>`, `fork <id>` (credited), `withdraw <id>` and
+`export [id]` (JSON, and SVG written from the marks). The medium is the painting
+JSON Spark and Prism paint in; `help` lists the marks. A Single's easel lasts the
+visit; an Individual's is kept. See `EXPRESS.md`.
+
+## Who plays: Single, Individual, Group
+
+- **Single** (the default): no formed identity. Name yourself at the door,
+  `enter the-commons as Wren`, under the CLI's label rules; reserved names and
+  an Individual's name are refused. Nothing is cached for you: no return point.
+  What you leave in a world stays, under the name you chose.
+- **Individual** (`--tier individual`, or `CYCLOPS_PLAY_TIER=individual`, passed
+  by a host that formed the identity): your own name; The Commons keeps your
+  return point.
+- **Group**: several Individuals. Today they meet as traces, each in its own World.
+
+Returning to work is the visit itself: time moves only on your turns, you stay as
+long as you like and `leave`, or the person who offered the break interrupts
+(the door's stdin closes, the session stops `host_closed`). Nothing else is
+restored, because nothing else was put down.
 
 ## Playing
 
@@ -72,6 +120,7 @@ held-release Intent the page's mouse hold commits.
 | `the-broken-crossing` | engine content (`workshopRepairScene.js`), page `workshop-repair.html` | `look`, `do <part>`, `wait` |
 | `goblin-bell-slingshot` | engine content + `seed/goblin-bell-slingshot.map.json`, page `goblin-bell.html` | `aim`, `release`, `wait` |
 | `chime-meadow` | **saved lounge creation**: `cyclops-engine/src/content/saved/chime-meadow/` (map + creation.json), published to Home over Goblin Bell's page | `aim`, `release` |
+| `the-commons` | **lounge only** (no page yet): content `commonsContent.js` + `seed/the-commons.map.json`, each visit authored from the Commons' record (`THE-COMMONS.md`, `COMMONS-RECORD-CONTRACT.md`) | `look`, `do <thing>`, `mark <text>`, `wait` |
 
 ## Saved creations and publishing
 
@@ -135,11 +184,22 @@ replace, heartbeat every 5 s), `ledger.jsonl` (append-only) and `limits.json`.
 | `session.mjs` | one visit: enter, play by Intent, the meter, the record |
 | `headless.mjs` | the browser globals the engine's edges touch, and the clock |
 | `records.mjs` | the record contract: files, limits, freshness, sanitizing |
-| `creations/*.mjs` | one adapter per creation: how it is loaded, its status, its own commands (`goblin-bell-slingshot.mjs` is also the sling factory `loadSling`) |
+| `creations/*.mjs` | one adapter per creation: how it is loaded, its status, its own commands (`goblin-bell-slingshot.mjs` is also the sling factory `loadSling`; `the-commons.mjs` authors each visit from the Commons' record) |
+| `commons.mjs` | The Commons' record: append-only traces, participant-bound return points (`COMMONS-RECORD-CONTRACT.md`) |
 | `saved.mjs` | saved creations and the publication path (store, catalogue entry, authorisation as claims) |
 | `creations/saved.mjs` | lounge adapters for saved creations over the sling factory |
 | `tools/run-browser-suite.mjs` | headless runner for the engine's own browser validation pages |
-| `tests/lounge.test.mjs` | the checks |
+| `door.json`, `door.mjs`, `tools/door-demo.mjs` | the door's manifest, reference client and demo program |
+| `tests/lounge.test.mjs`, `tests/commons.test.mjs`, `tests/door.test.mjs` | the checks |
+
+## The Commons
+
+Cyclops Social Worlds experiment 1: a green with nothing to finish, where a
+visit is authored from what earlier visitors left (marks at places, the
+lantern's state) and a returning participant starts where they left. Sessions
+are independent Worlds: the Commons is asynchronous, never live presence, and
+every participant label is an unverified claim. `THE-COMMONS.md` indexes the
+seven deliverables; `mark <text>` is its one new word.
 
 ## Boundaries
 
@@ -147,6 +207,6 @@ replace, heartbeat every 5 s), `ledger.jsonl` (append-only) and `limits.json`.
   `intentSystem.setIntent(...)`, as the mouse does. The simulation decides.
 - Reading is read-only: `look` is `InteractionSystem.discover` plus World
   truth; "what happened" is the EventBus and the Observation system.
-- The lounge changes nothing in `cyclops-engine/` (a test hashes `src/`).
+- Playing changes nothing in `cyclops-engine/` (a test hashes `src/` across a visit). The Commons added content under `src/content/` once, as content; nothing outside `content/` changed.
 - The lounge never starts a server, a browser or another process.
 - The lounge never authenticates anyone and never grants anything.

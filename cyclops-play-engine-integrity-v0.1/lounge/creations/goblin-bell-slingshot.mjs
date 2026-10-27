@@ -17,6 +17,7 @@ const LOUNGE_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 export const id = 'goblin-bell-slingshot';
 export const title = 'Goblin Bell Slingshot';
+export const area = 'play';
 /** Words a sling creation uses for its targets and its all-rung marker. */
 export const WORDS = Object.freeze({ target: 'bell', targets: 'bells', fallen: 'The goblin banner falls!' });
 const MAP_PATH = 'src/content/seed/goblin-bell-slingshot.map.json';

@@ -179,6 +179,7 @@ export function normalizeRecord(raw) {
             updatedAt: raw.updatedAt,
             heartbeatSeconds: Number.isFinite(raw.heartbeatSeconds) && raw.heartbeatSeconds > 0 ? raw.heartbeatSeconds : 5,
             actor: {
+                tier: ['single', 'individual'].includes(actor.tier) ? actor.tier : null,
                 label: sanitizeText(actor.label ?? 'unknown', 40) || 'unknown',
                 host: sanitizeText(actor.host ?? '', 24) || null,
                 participantId: isId(actor.participantId) ? actor.participantId : null,

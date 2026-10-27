@@ -104,6 +104,10 @@ import './workshopRepairContent.js';
 // Goblin Bell Slingshot: ordinary sling, pouch, bells, lids, drum, banner and
 // the runtime stone. Its authored map owns every resolution consequence.
 import './goblinBellContent.js';
+// The Commons (Cyclops Social Worlds experiment 1): a green, a board, benches,
+// a bell, a lantern, a stone, trees and the marks visitors leave. Definitions
+// only; the lounge authors each visit's map from its record.
+import './commonsContent.js';
 // Side-effect import: registers Cyclops Audio's authored definitions. Map
 // needs the same registry data as runtime so an Audio Source Inspector
 // dropdown is discovered from real content, never a hand-written UI list.

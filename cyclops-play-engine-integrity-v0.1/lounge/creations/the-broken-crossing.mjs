@@ -5,6 +5,7 @@
 // makes each result World truth. This adapter only reads.
 export const id = 'the-broken-crossing';
 export const title = 'The Broken Crossing';
+export const area = 'play';
 
 export async function load({ engineImport }) {
     await engineImport('src/content/entities.js');

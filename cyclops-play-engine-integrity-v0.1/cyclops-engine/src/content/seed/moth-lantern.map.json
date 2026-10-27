@@ -1,0 +1,591 @@
+{
+ "formatVersion": 1,
+ "size": {
+  "width": 20,
+  "height": 14
+ },
+ "tiles": [
+  [
+   "wall",
+   "wall",
+   "wall",
+   "wall",
+   "wall",
+   "wall",
+   "wall",
+   "wall",
+   "wall",
+   "wall",
+   "wall",
+   "wall",
+   "wall",
+   "wall",
+   "wall",
+   "wall",
+   "wall",
+   "wall",
+   "wall",
+   "wall"
+  ],
+  [
+   "wall",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "wall"
+  ],
+  [
+   "wall",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "wall"
+  ],
+  [
+   "wall",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "wall"
+  ],
+  [
+   "wall",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "wall"
+  ],
+  [
+   "wall",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "wall"
+  ],
+  [
+   "wall",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "wall"
+  ],
+  [
+   "wall",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "wall"
+  ],
+  [
+   "wall",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "wall"
+  ],
+  [
+   "wall",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "wall"
+  ],
+  [
+   "wall",
+   "grass",
+   "grass",
+   "stone",
+   "stone",
+   "stone",
+   "stone",
+   "stone",
+   "stone",
+   "stone",
+   "stone",
+   "stone",
+   "stone",
+   "stone",
+   "stone",
+   "stone",
+   "stone",
+   "grass",
+   "grass",
+   "wall"
+  ],
+  [
+   "wall",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "wall"
+  ],
+  [
+   "wall",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "grass",
+   "wall"
+  ],
+  [
+   "wall",
+   "wall",
+   "wall",
+   "wall",
+   "wall",
+   "wall",
+   "wall",
+   "wall",
+   "wall",
+   "wall",
+   "wall",
+   "wall",
+   "wall",
+   "wall",
+   "wall",
+   "wall",
+   "wall",
+   "wall",
+   "wall",
+   "wall"
+  ]
+ ],
+ "playerSpawn": {
+  "x": 320,
+  "y": 352
+ },
+ "entities": [
+  {
+   "definition": "kit:lamp",
+   "id": "lamp-1",
+   "position": {
+    "x": 320,
+    "y": 160
+   },
+   "initialState": "UNLIT"
+  },
+  {
+   "definition": "kit:jar-stand",
+   "id": "stand-1",
+   "position": {
+    "x": 224,
+    "y": 336
+   },
+   "initialState": "FULL"
+  },
+  {
+   "definition": "kit:hedge",
+   "id": "hedge-1",
+   "position": {
+    "x": 96,
+    "y": 96
+   }
+  },
+  {
+   "definition": "kit:hedge",
+   "id": "hedge-2",
+   "position": {
+    "x": 544,
+    "y": 96
+   }
+  },
+  {
+   "definition": "kit:hedge",
+   "id": "hedge-3",
+   "position": {
+    "x": 96,
+    "y": 288
+   }
+  },
+  {
+   "definition": "kit:hedge",
+   "id": "hedge-4",
+   "position": {
+    "x": 544,
+    "y": 288
+   }
+  }
+ ],
+ "sceneId": null,
+ "sceneDefinition": null,
+ "particleDefinitions": [],
+ "manaicDefinition": null,
+ "eyePerformanceDefinition": null,
+ "worldMomentDefinitions": [
+  {
+   "id": "moth-settles",
+   "check": {
+    "kind": "stateIn",
+    "states": [
+     "FLUTTERING"
+    ]
+   },
+   "met": [
+    {
+     "type": "changeEntityState",
+     "targetId": "@subject",
+     "state": "RESTING"
+    }
+   ],
+   "unmet": []
+  }
+ ],
+ "compounds": [],
+ "kit": {
+  "title": "Moth Lantern",
+  "kinds": {
+   "lamp": {
+    "label": "Lamp post",
+    "shape": "rect",
+    "size": 8,
+    "color": "#3b3424",
+    "states": {
+     "UNLIT": "#3b3424",
+     "LIT": "#ffd27a"
+    },
+    "initial": "UNLIT",
+    "tags": [
+     "lamp"
+    ]
+   },
+   "jar-stand": {
+    "label": "Jar stand",
+    "shape": "rect",
+    "size": 9,
+    "color": "#7a5a3a",
+    "states": {
+     "FULL": "#a8d8ea",
+     "EMPTY": "#7a5a3a"
+    },
+    "initial": "FULL",
+    "tags": [
+     "stand"
+    ]
+   },
+   "hedge": {
+    "label": "Hedge",
+    "shape": "rect",
+    "size": 14,
+    "color": "#22472c",
+    "solid": false,
+    "tags": [
+     "hedge"
+    ]
+   },
+   "moth": {
+    "label": "Moth",
+    "shape": "circle",
+    "size": 5,
+    "color": "#efe6d2",
+    "states": {
+     "FLUTTERING": "#efe6d2",
+     "RESTING": "#bfb39a"
+    },
+    "initial": "FLUTTERING",
+    "tags": [
+     "catchable"
+    ],
+    "speed": 36
+   }
+  },
+  "items": {
+   "jar": "a glass jar",
+   "moth": "a moth, in the jar"
+  },
+  "verbs": [
+   {
+    "id": "take-jar",
+    "label": "Take the jar",
+    "on": "stand",
+    "if": [
+     {
+      "targetState": "FULL"
+     },
+     {
+      "lacks": "jar"
+     }
+    ],
+    "do": [
+     {
+      "give": "jar"
+     },
+     {
+      "set": "@target",
+      "state": "EMPTY"
+     },
+     {
+      "say": "You take the glass jar from the stand."
+     }
+    ],
+    "range": 32,
+    "seconds": 0.3
+   },
+   {
+    "id": "light",
+    "label": "Light the lamp",
+    "on": "lamp",
+    "if": [
+     {
+      "targetState": "UNLIT"
+     }
+    ],
+    "range": 32,
+    "seconds": 0.5,
+    "do": [
+     {
+      "set": "@target",
+      "state": "LIT"
+     },
+     {
+      "say": "The lamp glows. Something stirs in the hedges."
+     },
+     {
+      "spawn": "moth",
+      "at": "hedge-1",
+      "towards": "@target",
+      "onArrive": "moth-settles"
+     },
+     {
+      "spawn": "moth",
+      "at": "hedge-2",
+      "towards": "@target",
+      "onArrive": "moth-settles"
+     },
+     {
+      "after": 3,
+      "do": [
+       {
+        "spawn": "moth",
+        "at": "hedge-3",
+        "towards": "lamp-1",
+        "onArrive": "moth-settles"
+       },
+       {
+        "say": "Another moth leaves the hedge."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "catch",
+    "label": "Catch",
+    "on": "catchable",
+    "if": [
+     {
+      "has": "jar"
+     }
+    ],
+    "do": [
+     {
+      "remove": "@target"
+     },
+     {
+      "give": "moth"
+     },
+     {
+      "say": "Caught, gently."
+     }
+    ],
+    "range": 30,
+    "seconds": 0.4
+   },
+   {
+    "id": "let-go",
+    "label": "Let a moth go",
+    "on": "stand",
+    "if": [
+     {
+      "has": "moth"
+     }
+    ],
+    "do": [
+     {
+      "take": "moth"
+     },
+     {
+      "score": 1
+     },
+     {
+      "say": "A moth flies off into the dusk."
+     }
+    ],
+    "range": 32,
+    "seconds": 0.3
+   }
+  ],
+  "start": [
+   {
+    "say": "Dusk. A lamp post, a jar on its stand, hedges all round."
+   }
+  ],
+  "goal": {
+   "text": "Light the lamp, catch the moths that come, and let three go by the jar stand.",
+   "score": 3
+  }
+ }
+}

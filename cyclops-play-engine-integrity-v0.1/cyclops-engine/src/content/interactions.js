@@ -13,6 +13,7 @@
 // whenever it's possible, and inspect is the sensible fallback otherwise.
 
 import { registerGoblinBellInteractions } from './goblinBellContent.js';
+import { registerCommonsInteractions } from './commonsContent.js';
 
 export function registerContentInteractions(interactionSystem) {
     interactionSystem.register({
@@ -142,4 +143,8 @@ export function registerContentInteractions(interactionSystem) {
     // Goblin Bell Slingshot's release: inert for every entity without the
     // `goblin-sling` tag. Its definition lives with the creation's content.
     registerGoblinBellInteractions(interactionSystem);
+
+    // The Commons' verbs (sit, rise, ring, light, snuff, leave-mark): inert for
+    // every entity without the Commons' own tags.
+    registerCommonsInteractions(interactionSystem);
 }

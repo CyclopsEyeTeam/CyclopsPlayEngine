@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "what": "Spark's painting, raster and SVG hook modules, vendored byte for byte for the lounge's easel (Express).",
+  "from": "/home/fluffy/Documents/CyclopsStudio/presences/spark/mod/plugins/cyclops-spark/hooks",
+  "plugin": "cyclops-spark",
+  "version": "1.7.20+studio",
+  "license": "MIT (LICENSE, Cyclops Eye Team)",
+  "vendored": "2026-10-27",
+  "rule": "Do not edit these files here. Update by copying a newer release in and refreshing this list.",
+  "files": {
+    "LICENSE": {
+      "sha256": "4a2d8651094e47584bc5ec1f7274587420fbad0c6e147a6e1fedf54d8cffe708",
+      "bytes": 1073
+    },
+    "colour-engine.js": {
+      "sha256": "f12995962555aa7ac495fda1fc234290797498637dc92fb2a555c2a318bd9222",
+      "bytes": 8790
+    },
+    "convert.js": {
+      "sha256": "242f3888364f45182058e801a49e65c87d0ffea3fb230f0d72c0f5b95d37c909",
+      "bytes": 26451
+    },
+    "core.js": {
+      "sha256": "c07bcbcbe82e5f0e7db9982f5a0cecc19324f22d069e0c79f0fd3181cdbe6076",
+      "bytes": 83871
+    },
+    "eye.js": {
+      "sha256": "ba21d55bbe21d5114c789061fdc0eeb17ea01464b3a75249cceb781fb00db8d1",
+      "bytes": 4756
+    },
+    "font.js": {
+      "sha256": "8862a84eed7cbe2c83e297f9754ed578a7635377caeb148b1b4b5120568724a2",
+      "bytes": 4505
+    },
+    "painter.js": {
+      "sha256": "c08ba498a0c75714eea7c47ab9538c4af6f6040e4fb6177cdf1e03edbdb7458e",
+      "bytes": 24272
+    },
+    "render-raster.js": {
+      "sha256": "1b326e9c7ab56e6b074d11e625bc339b4fca73b73ae67d270b0a04e85f4cdc21",
+      "bytes": 33315
+    },
+    "steps.js": {
+      "sha256": "9bb9b462bbd262f5f677006821e21dd688624b7b11b570a65980e94063807c6f",
+      "bytes": 841
+    }
+  }
+}

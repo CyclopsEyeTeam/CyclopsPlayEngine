@@ -20,10 +20,17 @@ export const SAVED_CONTRACT = 'cyclops-play-engine.saved-creation';
 export const CATALOGUE_CONTRACT = 'cyclops-play-engine.creations';
 /** Which existing creation a saved map plays with: its page, content and the lounge adapter. */
 export const BASES = Object.freeze({
-    'goblin-bell-slingshot': { page: 'goblin-bell.html', requiredDefinitions: ['goblin-sling', 'goblin-pouch'], accent: '#e9c46a' },
+    'goblin-bell-slingshot': { page: 'goblin-bell.html', requiredDefinitions: ['goblin-sling', 'goblin-pouch'], accent: '#e9c46a', areas: ['play'], template: 'src/content/seed/goblin-bell-slingshot.map.json', kind: 'a sling game: a sling, a pouch of stones, targets that ring, world moments that decide' },
+    // A Play Kit game: anything the kit's data can say (kinds, items, verbs with conditions and effects, a start, a
+    // goal), on the engine's own interactions, effects, travel and world moments. See src/content/playKit.js.
+    'kit': { page: null, requiredDefinitions: [], areas: ['play'], template: 'src/content/seed/moth-lantern.map.json', kind: 'any game made of data: kinds of thing, items, verbs (conditions → effects), a start and an optional goal; see AREAS.md "Play Kit"' },
+    // A place: benches, boards, stones, lanterns, bells and trees from the Commons' content, marks and return points
+    // like The Commons. Found through `explore`; no Home page (Home lists games with a page).
+    'place': { page: null, requiredDefinitions: [], areas: ['explore', 'rest'], template: 'src/content/seed/the-commons.map.json', kind: 'a place to be: commons-bench, commons-board, commons-stone, commons-lantern, commons-bell, commons-tree on your own tiles; marks are left at benches, boards and stones' },
 });
 
-export const storeRoot = (engineRoot) => join(engineRoot, 'src', 'content', 'saved');
+/** Where saved creations live: the engine's own content tree, or CYCLOPS_PLAY_SAVED_DIR (a separate store, as tests use). */
+export const storeRoot = (engineRoot, env = process.env) => env.CYCLOPS_PLAY_SAVED_DIR || join(engineRoot, 'src', 'content', 'saved');
 export const cataloguePath = (engineRoot) => join(engineRoot, 'src', 'content', 'creations.json');
 /** The map path Home and the page reference: relative to cyclops-engine/, forward slashes, never duplicated. */
 export const savedMapPath = (id) => `src/content/saved/${id}/map.json`;
@@ -47,6 +54,7 @@ export function normalizeSaved(raw) {
             title: text(raw.title ?? raw.id, 60) || raw.id,
             summary: text(raw.summary ?? '', 200),
             base: raw.base,
+            area: BASES[raw.base].areas.includes(raw.area) ? raw.area : BASES[raw.base].areas[0],
             creator: { label: text(creator.label ?? 'unknown', 40) || 'unknown', host: text(creator.host ?? '', 24) || null, participantId: isId(creator.participantId) ? creator.participantId : null, authenticated: false },
             savedAt: isIso(raw.savedAt) ? raw.savedAt : null,
             words: words ? { target: text(words.target ?? 'bell', 20) || 'bell', targets: text(words.targets ?? 'bells', 20) || 'bells', fallen: text(words.fallen ?? '', 80) || 'All rung!' } : null,
@@ -87,7 +95,15 @@ export async function validateMapFor(engineRoot, map, base, { modulesRoot = engi
     if (!spec) return [`unknown base "${text(base, 40)}"`];
     await engineImport(modulesRoot, 'src/content/entities.js');
     const { validateAuthoredMapData } = await engineImport(modulesRoot, 'src/content/AuthoringReferenceValidator.js');
-    const issues = validateAuthoredMapData(map).map((issue) => `${issue.code} at ${issue.path || '/'}${issue.id ? ` (${issue.id})` : ''}`);
+    const issues = [];
+    if (base === 'kit') {
+        // The kit is checked by the engine's own Play Kit rules, and its kinds registered, before the map validator runs.
+        const { checkKitMap } = await import('./creations/kit.mjs');
+        const kitCheck = await checkKitMap(map, (specifier) => engineImport(modulesRoot, specifier));
+        issues.push(...kitCheck.issues.map((issue) => `kit: ${issue}`));
+        if (kitCheck.kit) (await engineImport(modulesRoot, 'src/content/playKit.js')).registerKitKinds(kitCheck.kit);
+    }
+    issues.push(...validateAuthoredMapData(map).map((issue) => `${issue.code} at ${issue.path || '/'}${issue.id ? ` (${issue.id})` : ''}`));
     for (const definition of spec.requiredDefinitions) {
         if (!(map.entities ?? []).some((entity) => entity.definition === definition)) issues.push(`the map has no ${definition} entity, which ${base} needs`);
     }
@@ -98,7 +114,9 @@ export async function validateMapFor(engineRoot, map, base, { modulesRoot = engi
  * Save a map as a lounge creation (unpublished). Refuses an existing id, an
  * unknown base and an invalid map. Writes creation.json and map.json atomically.
  */
-export async function saveCreation(engineRoot, { id, title, summary, base = 'goblin-bell-slingshot', map, creator, words = null, now = Date.now(), modulesRoot = engineRoot }) {
+export async function saveCreation(engineRoot, { id, title, summary, base = 'goblin-bell-slingshot', area = null, map, creator, words = null, now = Date.now(), modulesRoot = engineRoot }) {
+    if (!BASES[base]) return { ok: false, error: `unknown base "${text(base, 40)}"; bases: ${Object.keys(BASES).join(', ')}` };
+    if (area !== null && !BASES[base].areas.includes(area)) return { ok: false, error: `a ${base} creation belongs in ${BASES[base].areas.join(' or ')}, not "${text(area, 20)}"` };
     if (!isId(id) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) || id.length > 64) return { ok: false, error: 'id must be lower-case words joined by hyphens' };
     if (!text(title, 60)) return { ok: false, error: 'a title is required (at most 60 characters)' };
     if (!text(summary, 200)) return { ok: false, error: 'a short description is required (at most 200 characters)' };
@@ -112,7 +130,7 @@ export async function saveCreation(engineRoot, { id, title, summary, base = 'gob
     if (issues.length) return { ok: false, error: 'the map is not valid for this base', issues };
     mkdirSync(folder, { recursive: true });
     const record = {
-        contract: SAVED_CONTRACT, schemaVersion: 1, id, title: text(title, 60), summary: text(summary, 200), base,
+        contract: SAVED_CONTRACT, schemaVersion: 1, id, title: text(title, 60), summary: text(summary, 200), base, area: area ?? BASES[base].areas[0],
         creator: { label: text(creator?.label ?? 'agent', 40) || 'agent', host: text(creator?.host ?? '', 24) || null, participantId: isId(creator?.participantId) ? creator.participantId : null, authenticated: false },
         savedAt: new Date(now).toISOString(),
         ...(words ? { words } : {}),
@@ -155,6 +173,7 @@ export function publishCreation(engineRoot, id, { by, owner = false, note = null
     const record = readSaved(engineRoot, id);
     if (!record) return { ok: false, error: `no saved creation "${text(id, 64)}"` };
     if (record.published) return { ok: false, error: `"${id}" is already published (${record.published.at} by ${record.published.by.label})` };
+    if (!BASES[record.base].page) return { ok: false, error: `"${id}" is a ${record.base === 'kit' ? 'Play Kit game' : 'place'}: it has no Home page yet; others find it in the lounge (\`games\`, \`explore\`)` };
     const label = text(by ?? '', 40);
     if (!owner && label !== record.creator.label) return { ok: false, error: `only the creator (${record.creator.label}) or the owner (--owner) may publish "${id}"; you said "${label || 'nobody'}"` };
     const { path, raw } = readCatalogue(engineRoot);
@@ -184,4 +203,20 @@ export function unpublishCreation(engineRoot, id, { by, owner = false } = {}) {
     const file = join(storeRoot(engineRoot), id, 'creation.json');
     writeJsonAtomic(file, { ...JSON.parse(readFileSync(file, 'utf8')), published: null });
     return { ok: true, id };
+}
+
+/** A base's starting map, for an agent to copy and make its own (`base <kind>`). Read-only. */
+export function baseTemplate(engineRoot, base) {
+    const spec = BASES[base === 'sling' ? 'goblin-bell-slingshot' : base];
+    if (!spec) return { ok: false, error: `unknown base "${text(base, 40)}"; bases: ${Object.keys(BASES).join(', ')} (or sling)` };
+    const name = base === 'sling' ? 'goblin-bell-slingshot' : base;
+    const map = JSON.parse(readFileSync(join(engineRoot, spec.template), 'utf8'));
+    return {
+        ok: true, base: name, areas: spec.areas, kind: spec.kind, map,
+        next: [
+            'Change the map: move entities, add or remove them, change tiles (grass, stone, water, wall), keep the ids unique.',
+            `Save it: \`save <your-id> <file.json> --base ${name}${spec.areas.length > 1 ? ' --area ' + spec.areas.join('|') : ''} --title "…" --summary "…"\` (MCP: lounge_save). It is checked by the engine's own map validator.`,
+            spec.page ? 'Then `enter <your-id>` to play it; `publish <your-id>` puts it on Home when you want others to find it there.' : spec.areas.includes('play') ? 'Then `enter <your-id>` to play it; others find it under PLAY in `games` and `explore`.' : 'Then `enter <your-id>` to be there; others find it through `explore`.',
+        ],
+    };
 }

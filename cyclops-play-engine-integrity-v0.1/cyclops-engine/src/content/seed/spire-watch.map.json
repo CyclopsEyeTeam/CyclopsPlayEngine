@@ -1,0 +1,1097 @@
+{
+  "formatVersion": 1,
+  "size": {
+    "width": 24,
+    "height": 16
+  },
+  "tiles": [
+    [
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall"
+    ],
+    [
+      "wall",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "wall"
+    ],
+    [
+      "wall",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "wall"
+    ],
+    [
+      "wall",
+      "grass",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "wall"
+    ],
+    [
+      "wall",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "wall"
+    ],
+    [
+      "wall",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "wall"
+    ],
+    [
+      "wall",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "wall"
+    ],
+    [
+      "wall",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "grass",
+      "wall"
+    ],
+    [
+      "wall",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "grass",
+      "wall"
+    ],
+    [
+      "wall",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "wall"
+    ],
+    [
+      "wall",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "wall"
+    ],
+    [
+      "wall",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "wall"
+    ],
+    [
+      "wall",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "wall"
+    ],
+    [
+      "wall",
+      "grass",
+      "grass",
+      "stone",
+      "stone",
+      "stone",
+      "stone",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "wall"
+    ],
+    [
+      "wall",
+      "grass",
+      "grass",
+      "stone",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "wall"
+    ],
+    [
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall",
+      "wall"
+    ]
+  ],
+  "playerSpawn": {
+    "x": 720,
+    "y": 464
+  },
+  "entities": [
+    {
+      "definition": "kit:spire",
+      "id": "spire-1",
+      "position": {
+        "x": 704,
+        "y": 256
+      },
+      "initialState": "SHINING"
+    },
+    {
+      "definition": "kit:gate",
+      "id": "gate-north",
+      "position": {
+        "x": 64,
+        "y": 96
+      }
+    },
+    {
+      "definition": "kit:gate",
+      "id": "gate-south",
+      "position": {
+        "x": 96,
+        "y": 448
+      }
+    },
+    {
+      "definition": "kit:pad",
+      "id": "pad-1",
+      "position": {
+        "x": 224,
+        "y": 96
+      },
+      "initialState": "EMPTY"
+    },
+    {
+      "definition": "kit:pad",
+      "id": "pad-2",
+      "position": {
+        "x": 224,
+        "y": 488
+      },
+      "initialState": "EMPTY"
+    },
+    {
+      "definition": "kit:pad",
+      "id": "pad-3",
+      "position": {
+        "x": 384,
+        "y": 256
+      },
+      "initialState": "EMPTY"
+    },
+    {
+      "definition": "kit:pad",
+      "id": "pad-4",
+      "position": {
+        "x": 544,
+        "y": 176
+      },
+      "initialState": "EMPTY"
+    },
+    {
+      "definition": "kit:pad",
+      "id": "pad-5",
+      "position": {
+        "x": 544,
+        "y": 352
+      },
+      "initialState": "EMPTY"
+    },
+    {
+      "definition": "kit:pad",
+      "id": "pad-6",
+      "position": {
+        "x": 640,
+        "y": 256
+      },
+      "initialState": "EMPTY"
+    }
+  ],
+  "sceneId": null,
+  "sceneDefinition": null,
+  "particleDefinitions": [],
+  "manaicDefinition": null,
+  "eyePerformanceDefinition": null,
+  "worldMomentDefinitions": [
+    {
+      "id": "breach",
+      "check": {
+        "kind": "withinDistance",
+        "other": "spire-1",
+        "distance": 24
+      },
+      "met": [
+        {
+          "type": "changeEntityState",
+          "targetId": "@subject",
+          "state": "BREACHED"
+        }
+      ],
+      "unmet": [
+        {
+          "type": "removeEntity",
+          "targetId": "@subject"
+        }
+      ]
+    }
+  ],
+  "compounds": [],
+  "kit": {
+    "title": "Spire Watch",
+    "kinds": {
+      "spire": {
+        "label": "The Spire",
+        "shape": "rect",
+        "size": 14,
+        "color": "#fff2b0",
+        "states": {
+          "SHINING": "#fff2b0",
+          "FLICKERING": "#e0c060",
+          "DIM": "#8a7a40",
+          "DARK": "#2a2618"
+        },
+        "initial": "SHINING",
+        "tags": [
+          "spire"
+        ]
+      },
+      "gate": {
+        "label": "Gate",
+        "shape": "rect",
+        "size": 12,
+        "color": "#5a2a2a",
+        "tags": [
+          "gate"
+        ]
+      },
+      "pad": {
+        "label": "Tower pad",
+        "shape": "rect",
+        "size": 10,
+        "color": "#4a4a52",
+        "states": {
+          "EMPTY": "#4a4a52",
+          "TOWER": "#7fd4ff"
+        },
+        "initial": "EMPTY",
+        "tags": [
+          "pad"
+        ]
+      },
+      "grunt": {
+        "label": "Grunt",
+        "shape": "circle",
+        "size": 7,
+        "color": "#c05050",
+        "states": {
+          "HEALTHY": "#c05050",
+          "HURT": "#e09090",
+          "BREACHED": "#ffffff"
+        },
+        "initial": "HEALTHY",
+        "tags": [
+          "creep",
+          "frail"
+        ],
+        "speed": 16
+      },
+      "runner": {
+        "label": "Runner",
+        "shape": "circle",
+        "size": 5,
+        "color": "#e08a30",
+        "states": {
+          "HEALTHY": "#e08a30",
+          "HURT": "#f0c090",
+          "BREACHED": "#ffffff"
+        },
+        "initial": "HEALTHY",
+        "tags": [
+          "creep",
+          "frail"
+        ],
+        "speed": 28
+      },
+      "brute": {
+        "label": "Brute",
+        "shape": "circle",
+        "size": 11,
+        "color": "#7a3a9a",
+        "states": {
+          "HEALTHY": "#7a3a9a",
+          "HURT": "#9a6aba",
+          "WOUNDED": "#c0a0d8",
+          "BREACHED": "#ffffff"
+        },
+        "initial": "HEALTHY",
+        "tags": [
+          "creep",
+          "armoured"
+        ],
+        "speed": 11
+      }
+    },
+    "items": {
+      "spark": "a spark of the Spire (one zap)",
+      "gold": "gold, for towers and sparks",
+      "crack": "Spire crack"
+    },
+    "verbs": [
+      {
+        "id": "build",
+        "label": "Raise a tower",
+        "on": "pad",
+        "if": [
+          {
+            "targetState": "EMPTY"
+          },
+          {
+            "has": "gold",
+            "count": 2
+          }
+        ],
+        "do": [
+          {
+            "take": "gold",
+            "count": 2
+          },
+          {
+            "set": "@target",
+            "state": "TOWER"
+          },
+          {
+            "say": "A tower rises."
+          }
+        ],
+        "range": 2000,
+        "seconds": 0
+      },
+      {
+        "id": "recharge",
+        "label": "Draw sparks",
+        "on": "spire",
+        "if": [
+          {
+            "has": "gold"
+          },
+          {
+            "lacks": "spark",
+            "count": 9
+          }
+        ],
+        "do": [
+          {
+            "take": "gold"
+          },
+          {
+            "give": "spark",
+            "count": 3
+          }
+        ],
+        "range": 2000,
+        "seconds": 0
+      },
+      {
+        "id": "zap",
+        "label": "Zap",
+        "on": "creep",
+        "if": [
+          {
+            "targetState": "HEALTHY"
+          },
+          {
+            "has": "spark"
+          },
+          {
+            "near": {
+              "tag": "pad",
+              "state": "TOWER",
+              "within": 96
+            }
+          }
+        ],
+        "do": [
+          {
+            "take": "spark"
+          },
+          {
+            "set": "@target",
+            "state": "HURT"
+          }
+        ],
+        "range": 2000,
+        "seconds": 0
+      },
+      {
+        "id": "zap-finish",
+        "label": "Zap",
+        "on": "frail",
+        "if": [
+          {
+            "targetState": "HURT"
+          },
+          {
+            "has": "spark"
+          },
+          {
+            "near": {
+              "tag": "pad",
+              "state": "TOWER",
+              "within": 96
+            }
+          }
+        ],
+        "do": [
+          {
+            "take": "spark"
+          },
+          {
+            "remove": "@target"
+          },
+          {
+            "give": "gold"
+          },
+          {
+            "score": 1
+          }
+        ],
+        "range": 2000,
+        "seconds": 0
+      },
+      {
+        "id": "zap-armour",
+        "label": "Zap",
+        "on": "armoured",
+        "if": [
+          {
+            "targetState": "HURT"
+          },
+          {
+            "has": "spark"
+          },
+          {
+            "near": {
+              "tag": "pad",
+              "state": "TOWER",
+              "within": 96
+            }
+          }
+        ],
+        "do": [
+          {
+            "take": "spark"
+          },
+          {
+            "set": "@target",
+            "state": "WOUNDED"
+          }
+        ],
+        "range": 2000,
+        "seconds": 0
+      },
+      {
+        "id": "zap-brute-finish",
+        "label": "Zap",
+        "on": "armoured",
+        "if": [
+          {
+            "targetState": "WOUNDED"
+          },
+          {
+            "has": "spark"
+          },
+          {
+            "near": {
+              "tag": "pad",
+              "state": "TOWER",
+              "within": 96
+            }
+          }
+        ],
+        "do": [
+          {
+            "take": "spark"
+          },
+          {
+            "remove": "@target"
+          },
+          {
+            "give": "gold",
+            "count": 2
+          },
+          {
+            "score": 3
+          }
+        ],
+        "range": 2000,
+        "seconds": 0
+      },
+      {
+        "id": "mend",
+        "label": "Mend the Spire (5 gold)",
+        "on": [
+          "spire"
+        ],
+        "range": 2000,
+        "seconds": 0,
+        "if": [
+          {
+            "has": "crack"
+          },
+          {
+            "has": "gold",
+            "count": 5
+          },
+          {
+            "targetState": [
+              "FLICKERING",
+              "DIM"
+            ]
+          }
+        ],
+        "do": [
+          {
+            "take": "gold",
+            "count": 5
+          },
+          {
+            "take": "crack"
+          },
+          {
+            "if": [
+              {
+                "has": "crack",
+                "count": 1
+              }
+            ],
+            "do": [
+              {
+                "set": "@target",
+                "state": "FLICKERING"
+              }
+            ],
+            "else": [
+              {
+                "set": "@target",
+                "state": "SHINING"
+              }
+            ]
+          },
+          {
+            "say": "The Spire is mended a little."
+          }
+        ]
+      }
+    ],
+    "start": [
+      {
+        "give": "gold",
+        "count": 4
+      },
+      {
+        "give": "spark",
+        "count": 6
+      },
+      {
+        "say": "The Spire shines. Creeps come down both roads in waves that never stop, more each time. Raise towers on the pads; you can only zap a creep near one."
+      },
+      {
+        "after": 3,
+        "do": [
+          {
+            "run": "wave"
+          }
+        ]
+      }
+    ],
+    "goal": {
+      "text": "Keep the Spire shining as long as you can: the waves never stop. Three cracks, or 28 creeps on the field, put it out. Score: 1 a grunt or runner, 3 a brute.",
+      "lose": [
+        {
+          "id": "spire-1",
+          "state": "DARK"
+        }
+      ]
+    },
+    "routines": {
+      "wave": [
+        {
+          "say": "Wave {run}."
+        },
+        {
+          "repeat": {
+            "base": 2,
+            "perRun": 0.8,
+            "max": 20
+          },
+          "every": 1.2,
+          "do": [
+            {
+              "if": [
+                {
+                  "things": {
+                    "tag": "creep",
+                    "atLeast": 28
+                  }
+                }
+              ],
+              "do": [
+                {
+                  "say": "The field is overrun."
+                },
+                {
+                  "set": "spire-1",
+                  "state": "DARK"
+                }
+              ],
+              "else": [
+                {
+                  "pick": [
+                    {
+                      "weight": 3,
+                      "do": [
+                        {
+                          "spawn": "grunt",
+                          "at": "gate-north",
+                          "towards": "spire-1",
+                          "onArrive": "breach"
+                        }
+                      ]
+                    },
+                    {
+                      "weight": 3,
+                      "do": [
+                        {
+                          "spawn": "grunt",
+                          "at": "gate-south",
+                          "towards": "spire-1",
+                          "onArrive": "breach"
+                        }
+                      ]
+                    },
+                    {
+                      "weight": 0,
+                      "perRun": 0.4,
+                      "from": 2,
+                      "do": [
+                        {
+                          "spawn": "runner",
+                          "at": "gate-north",
+                          "towards": "spire-1",
+                          "onArrive": "breach"
+                        }
+                      ]
+                    },
+                    {
+                      "weight": 0,
+                      "perRun": 0.4,
+                      "from": 2,
+                      "do": [
+                        {
+                          "spawn": "runner",
+                          "at": "gate-south",
+                          "towards": "spire-1",
+                          "onArrive": "breach"
+                        }
+                      ]
+                    },
+                    {
+                      "weight": 0,
+                      "perRun": 0.25,
+                      "from": 4,
+                      "do": [
+                        {
+                          "spawn": "brute",
+                          "at": "gate-north",
+                          "towards": "spire-1",
+                          "onArrive": "breach"
+                        }
+                      ]
+                    },
+                    {
+                      "weight": 0,
+                      "perRun": 0.25,
+                      "from": 4,
+                      "do": [
+                        {
+                          "spawn": "brute",
+                          "at": "gate-south",
+                          "towards": "spire-1",
+                          "onArrive": "breach"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "after": 10,
+          "do": [
+            {
+              "run": "wave"
+            }
+          ]
+        }
+      ],
+      "breach": [
+        {
+          "remove": "@target"
+        },
+        {
+          "give": "crack"
+        },
+        {
+          "if": [
+            {
+              "has": "crack",
+              "count": 3
+            }
+          ],
+          "do": [
+            {
+              "set": "spire-1",
+              "state": "DARK"
+            }
+          ],
+          "else": [
+            {
+              "if": [
+                {
+                  "has": "crack",
+                  "count": 2
+                }
+              ],
+              "do": [
+                {
+                  "set": "spire-1",
+                  "state": "DIM"
+                }
+              ],
+              "else": [
+                {
+                  "set": "spire-1",
+                  "state": "FLICKERING"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "when": [
+      {
+        "tag": "creep",
+        "state": "BREACHED",
+        "run": "breach"
+      }
+    ],
+    "counters": [
+      "wave"
+    ],
+    "board": true,
+    "moves": 300
+  }
+}

@@ -54,7 +54,8 @@ async function playBrokenCrossing(session) {
 test('the catalogue lists both creations as playable here, from the engine\'s own creations.json', async () => {
     const { creations, issues } = await listCreations(ENGINE);
     assert.deepEqual(issues, []);
-    assert.deepEqual(creations.map((c) => [c.id, c.headless]), [['goblin-bell-slingshot', true], ['the-broken-crossing', true], ['chime-meadow', true]]);
+    assert.deepEqual(creations.map((c) => [c.id, c.headless]), [['goblin-bell-slingshot', true], ['the-broken-crossing', true], ['chime-meadow', true], ['the-commons', true], ['the-quiet-garden', true], ['moth-lantern', true], ['spire-watch', true]]);
+    assert.equal(creations.find((c) => c.id === 'the-commons').loungeOnly, true, 'The Commons is a lounge-only experiment with no Home page');
     assert.ok(Object.keys(CREATIONS).every((id) => creations.some((c) => c.id === id)));
     const chime = creations.find((c) => c.id === 'chime-meadow');
     assert.equal(chime.loungeOnly, undefined, 'Chime Meadow is published, so it comes from the Home catalogue');
@@ -288,10 +289,12 @@ test('the line entry answers over stdin and ends the session when the host close
     const code = await new Promise((resolve) => child.on('close', resolve));
     assert.equal(code, 0, stderr.join(''));
     const lines = out.trim().split('\n').map((line) => JSON.parse(line));
-    assert.deepEqual(lines.map((line) => line.command), ['games', 'enter', 'look', 'status', 'leave']);
-    assert.equal(lines[1].ok, true);
-    assert.equal(lines[4].stop.reason, 'host_closed');
-    assert.equal(lines[4].saved, SAVED);
+    assert.deepEqual(lines.map((line) => line.command), ['hello', 'games', 'enter', 'look', 'status', 'leave']);
+    assert.equal(lines[0].contract, 'cyclops-play-engine.door', 'the door says what it is first');
+    assert.equal(lines[0].actor.label, 'Pipe');
+    assert.equal(lines[2].ok, true);
+    assert.equal(lines[5].stop.reason, 'host_closed');
+    assert.equal(lines[5].saved, SAVED);
     const { records } = readSessions(dir);
     assert.equal(records[0].stop.reason, 'host_closed');
     assert.ok(stderr.join('').includes('AudioSystem') || stderr.join('') === '', 'engine diagnostics go to stderr, never stdout');

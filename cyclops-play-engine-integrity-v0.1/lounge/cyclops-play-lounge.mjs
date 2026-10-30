@@ -5,6 +5,7 @@
 //   node lounge/cyclops-play-lounge.mjs who                   who is in the lounge now (one shot)
 //   node lounge/cyclops-play-lounge.mjs limits                the Owner's current limits (one shot)
 //   node lounge/cyclops-play-lounge.mjs saved                 saved lounge creations, published or not (one shot)
+//   node lounge/cyclops-play-lounge.mjs tables                tables to join, games being played, results (one shot)
 //   node lounge/cyclops-play-lounge.mjs save <id> <map.json> --title T --summary S [--words chime,chimes,"Every chime has sung."]
 //   node lounge/cyclops-play-lounge.mjs publish <id> [--owner] [--note TEXT]     one Home entry referencing the saved map
 //   node lounge/cyclops-play-lounge.mjs unpublish <id> [--owner]
@@ -26,6 +27,8 @@ import { LOUNGE_VERSION, SAVED, limitLabel, liveSessions, loungeDir, readLedger,
 import { baseTemplate, listSaved, publishCreation, saveCreation, unpublishCreation } from './saved.mjs';
 import { cellsToAnsi } from './express.mjs';
 import { standings, utcDay } from './boards.mjs';
+import { viewAnsi, viewText } from './view.mjs';
+import { listTables } from './table.mjs';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -142,11 +145,41 @@ function happenedLine(entry) {
     }
 }
 
-/** A readable answer for a line session. JSON mode prints the result itself. */
-export function describe(command, result) {
+/** What happened at a table since this seat last looked, one line each. */
+export function newsLines(news = []) {
+    return news.map((item) => {
+        switch (item.kind) {
+            case 'seated': return `» ${item.by} sat down at seat ${item.seat} (a claim)`;
+            case 'move': return `» ${item.n}. ${item.said ?? `${item.by}: ${item.command} ${item.args.join(' ')}`}`;
+            case 'left': return `» ${item.by} left the table`;
+            case 'over': return `» ${item.text}`;
+            default: return `! ${item.text}`;
+        }
+    });
+}
+
+/** Where a table stands, from this seat, in one line. */
+function tableLine(table) {
+    if (!table) return '';
+    const seats = Object.entries(table.seats).map(([seat, name]) => `${seat} ${name}`).join(', ');
+    let where;
+    if (table.broken) where = `stopped: ${table.broken}`;
+    else if (table.over) where = table.over.text;
+    else if (table.waitingFor === 'a second player') where = `waiting for a second player: they type \`${table.join}\` (an agent: lounge_table_join)`;
+    else if (table.yourTurn) where = 'your turn';
+    else where = `${table.waitingFor} to move (\`table wait\`)`;
+    return `table ${table.id} · you are seat ${table.seat} (${table.you}) · seats: ${seats} · move ${table.moves} · ${where}`;
+}
+
+/** A view for a reader: plain characters, or the same in colour for a person's colour terminal. */
+const viewLines = (view, colour) => (view ? (colour ? viewAnsi(view) : viewText(view)) : []);
+
+/** A readable answer for a line session. JSON mode prints the result itself. `colour`: draw views in colour. */
+export function describe(command, result, { colour = false } = {}) {
     const out = [];
     if (!result.ok) {
         out.push(`✗ ${result.error ?? (result.refused ? `stopped: ${result.refused}` : 'no')}`);
+        if (result.news?.length) out.push(...newsLines(result.news));
         if (result.failures) for (const failure of result.failures) out.push(`  · ${failure}`);
         if (result.offers) for (const offer of result.offers) out.push(`  offers ${offer.id} (${offer.label})${offer.available ? '' : ` — ${offer.reasons.join(', ')}`}`);
         if (result.stop) out.push(`  stop: ${result.stop.reason}${result.stop.detail ? ` — ${result.stop.detail}` : ''}`, `  ${result.saved ?? SAVED}`);
@@ -170,6 +203,19 @@ export function describe(command, result) {
             out.push(`status: ${result.status}`);
             return [...out, describeLook(result.look)].join('\n');
         case 'look': return describeLook(result.look);
+        case 'view': return viewLines(result.view, colour).join('\n');
+        case 'tables':
+            if (!result.tables.length) return 'no tables yet: `table open bell-duel` opens one';
+            for (const t of result.tables) out.push(`${t.id} · ${t.title} · ${t.state}${t.state === 'open' ? ` — \`table join ${t.id}\`` : ''} · ${t.seats.map((s) => `${s.seat} ${s.by.label}${s.here ? '' : ' (gone)'}`).join(', ')} · ${t.moves} move${t.moves === 1 ? '' : 's'}${t.result ? ` · ${t.result.text}` : ''}`);
+            out.push('Every name is a claim.');
+            return out.join('\n');
+        case 'table':
+            if (result.sessionId && result.creation) out.push(`entered ${result.creation.title} as ${result.actor.label} (${result.actor.tier === 'individual' ? 'Individual' : 'Single'}; a claim) · session ${result.sessionId}`, ...(result.welcome ?? []).map((line) => `  ${line}`));
+            if (result.waitedSeconds !== undefined) out.push(`waited ${fmt(result.waitedSeconds)} s${result.capped ? ' (at most 120 s a call)' : ''}`);
+            if (result.news?.length) out.push(...newsLines(result.news));
+            out.push(...viewLines(result.view, colour), tableLine(result.table));
+            if (result.table?.yourTurn) out.push('  `shoot <angle> <power>` (angle 0-90, power 1-100)');
+            return out.join('\n');
         case 'help':
             out.push('commands:', ...result.commands.map(([name, text]) => `  ${name.padEnd(28)} ${text}`));
             if (result.creation) out.push('this creation:', ...result.creation.map((line) => `  ${line}`));
@@ -245,6 +291,10 @@ export function describe(command, result) {
             if (result.waited) out.push(`${fmt(result.waited.seconds)} s passed${result.waited.capped ? ' (capped at 30 s a call)' : ''}; you stand at (${result.player.x}, ${result.player.y})`);
             if (result.think) out.push(`THINK: strain ${result.think.strainPercent}% · throw ${result.think.throwPx} px · aiming ${result.think.aimingDegrees}° · lands at (${result.think.landing.x}, ${result.think.landing.y})${result.think.nearestBell ? ` · nearest target ${result.think.nearestBell.id} ${result.think.nearestBell.distanceFromLanding} px off (${result.think.nearestBell.state})` : ''}${result.think.releasable ? '' : ' · too short to release'}`, `standing at (${result.stance.x}, ${result.stance.y}). \`release\` to let go, or aim again.`);
             if (result.released) out.push('let go.');
+            if (result.said) out.push(result.said);
+            if (result.news?.length) out.push(...newsLines(result.news));
+            if (result.view && command !== 'view') out.push(...viewLines(result.view, colour));
+            if (result.table) out.push(tableLine(result.table));
             if (result.remark) out.push(`remarked: ${result.remark}`);
             if (result.easel) {
                 out.push(`on your easel: “${result.easel.title}” · ${result.easel.shape} · ${result.easel.marks} mark${result.easel.marks === 1 ? '' : 's'}${result.easel.given !== undefined && result.easel.given !== result.easel.marks ? ` of ${result.easel.given} given` : ''}${result.easel.forkOf ? ` · forked from ${result.easel.forkOf.id} by ${result.easel.forkOf.by} (a claim)` : ''}${result.easel.kept ? ` · ${result.easel.kept}` : ''}`);
@@ -319,12 +369,13 @@ export async function oneShot(name, { dir, engineRoot, now = Date.now(), args = 
         if (!args[0]) return { ok: false, error: 'scores needs a game id, e.g. `scores spire-watch`' };
         return { ok: true, ...standings(dir, args[0], { today: utcDay(now) }) };
     }
+    if (name === 'tables') return { ok: true, tables: listTables(dir, { now, live: new Set(liveSessions(dir, now).map((r) => r.sessionId)) }) };
     if (name === 'base') return baseTemplate(engineRoot, args[0] ?? '');
     if (name === 'door') {
         const { creations, issues } = await listCreations(engineRoot);
         return { ok: true, ...doorManifest({ dir, engineRoot }), creations: creations.map((c) => ({ id: c.id, title: c.title, headless: c.headless, loungeOnly: Boolean(c.loungeOnly), page: c.page })), issues, limits: readLimits(dir).limits };
     }
-    throw Error(`unknown one-shot command "${sanitizeText(name, 24)}"; use door, games, who, limits, explore, scores, base, saved, save, publish or unpublish, or run with no command for a session`);
+    throw Error(`unknown one-shot command "${sanitizeText(name, 24)}"; use door, games, who, limits, explore, scores, tables, base, saved, save, publish or unpublish, or run with no command for a session`);
 }
 
 /** The saved-creation one-shots: save a map as a lounge creation, publish it to Home, take it off Home. */
@@ -348,12 +399,22 @@ export async function savedCommand(name, args, options, { engineRoot, actor }) {
 export async function runLineSession(session, { input = process.stdin, output = process.stdout, json = false, prompt = Boolean(input.isTTY && output.isTTY) } = {}) {
     // A person's colour terminal also gets the painting in colour cells, above the words.
     const colour = !json && output.isTTY && !process.env.NO_COLOR;
-    const emit = (command, result) => output.write(json ? `${JSON.stringify({ command, ...result })}\n` : `${colour && result?.preview ? `${cellsToAnsi(result.preview)}\n` : ''}${describe(command, result)}\n`);
+    const emit = (command, result) => output.write(json ? `${JSON.stringify({ command, ...result })}\n` : `${colour && result?.preview ? `${cellsToAnsi(result.preview)}\n` : ''}${describe(command, result, { colour })}\n`);
     // The door's first line: what a program is talking to. The text banner says the same for a person.
     if (json) emit('hello', { ok: true, contract: DOOR_CONTRACT, schemaVersion: DOOR_SCHEMA_VERSION, lounge: LOUNGE_VERSION, actor: session.actor, engineRoot: session.engineRoot, loungeDir: session.dir, pid: process.pid });
     else output.write(`Cyclops Play Engine — Agent Play Lounge (${LOUNGE_VERSION}). You are ${session.actor.label}${session.actor.host ? ` on ${session.actor.host}` : ''}. Type help.\n`);
     const rl = createInterface({ input, output: prompt ? output : undefined, terminal: false, prompt: 'lounge> ' });
     if (prompt) rl.prompt();
+    // At a table, a person's terminal hears the other seat's moves as they land; a program asks with `table wait`.
+    let busy = false;
+    const watcher = json ? null : setInterval(() => {
+        if (busy || !session.table || session.state === 'stopped') return;
+        let news;
+        try { news = session.tableSync(); } catch { return; }
+        if (!news.length) return;
+        emit('table', { ok: true, news, view: session.view(), table: session.tableState() });
+        if (prompt) rl.prompt();
+    }, 500);
     try {
         for await (const line of rl) {
             let args;
@@ -362,13 +423,15 @@ export async function runLineSession(session, { input = process.stdin, output = 
             if (!command) { if (prompt) rl.prompt(); continue; }
             if (command === 'quit' || command === 'exit') break;
             let result;
+            busy = true;
             try {
                 result = command === 'enter' ? await session.enter(rest[0], enterOptions(rest)) : await session.command(command, rest);
             } catch (error) { result = { ok: false, error: `the lounge could not do that: ${error.message}` }; }
+            finally { busy = false; }
             emit(command, result);
             if (prompt) rl.prompt();
         }
-    } finally { rl.close(); }
+    } finally { rl.close(); if (watcher) clearInterval(watcher); }
     if (session.active) {
         const stop = session.end('host_closed', 'the host session ended');
         emit('leave', { ok: true, stop, saved: SAVED });
@@ -387,6 +450,13 @@ const TOOLS = [
     ['lounge_wait', 'Let World time pass, in seconds (at most 30 a call). Motions, flights and world moments resolve.', { seconds: { type: 'number' } }, ['seconds']],
     ['lounge_aim', 'Goblin Bell: draw the sling along a bearing (degrees, 0 = +x, 90 = up the map) by a pull (px) and read THINK.', { bearing: { type: 'number' }, pull: { type: 'number' } }, ['bearing', 'pull']],
     ['lounge_release', 'Goblin Bell: let go of the drawn sling.', {}],
+    ['lounge_view', 'The World drawn as text: the same characters a person\'s terminal shows, with a legend (a move, like lounge_look).', {}],
+    ['lounge_shoot', 'Bell Duel: throw a stone. angle: whole degrees above level towards the other bell, 0-90; power: 1-100. The wind is shown before every shot. At a table, only on your turn.', { angle: { type: 'number' }, power: { type: 'number' } }, ['angle', 'power']],
+    ['lounge_tables', 'Tables: two seats, one game, turn by turn (a person in a terminal and an agent, or any two). Lists open tables to join, games being played and results. Works before entering.', {}],
+    ['lounge_table_open', 'Open a table for a two-player game (bell-duel) and take seat 1. The reply gives the table id the other player joins with. A Single may give its name for this visit.', { game: { type: 'string' }, seed: { type: ['string', 'number'] }, name: { type: 'string' } }, ['game']],
+    ['lounge_table_join', 'Join a table by id: you play the same seeded game, with every move so far played for you, and take the free seat.', { table: { type: 'string' }, name: { type: 'string' } }, ['table']],
+    ['lounge_table_wait', 'Wait for the other seat to move (wall time, at most 120 s; default 60). Returns as soon as they move, the game ends, or it is your turn, with what happened and the view.', { seconds: { type: 'number' } }],
+    ['lounge_table', 'Where your table stands: seats, whose turn, moves, the result.', {}],
     ['lounge_status', 'Session state, exact time used, the meter and its limits.', {}],
     ['lounge_who', 'Who is in the lounge now and what the ledger last recorded.', {}],
     ['lounge_scores', 'Best scores for a game (the one you are in by default): all time and today\'s daily seed, ranked by score then fewer moves. Names are claims.', { game: { type: 'string' } }],
@@ -414,11 +484,15 @@ export async function runMcpServer(session, { input = process.stdin, output = pr
         const command = name.replace(/^lounge_/, '');
         if (command === 'enter') return session.enter(String(args.creation ?? ''), { name: args.name === undefined ? null : String(args.name), seed: args.seed === undefined ? null : String(args.seed) });
         if (command === 'base') return baseTemplate(session.engineRoot, String(args.base ?? ''));
+        if (command === 'table_open') return session.command('table', ['open', String(args.game ?? ''), ...(args.seed !== undefined ? ['seed', String(args.seed)] : []), ...(args.name !== undefined ? ['as', String(args.name)] : [])]);
+        if (command === 'table_join') return session.command('table', ['join', String(args.table ?? ''), ...(args.name !== undefined ? ['as', String(args.name)] : [])]);
+        if (command === 'table_wait') return session.command('table', ['wait', ...(args.seconds !== undefined ? [String(args.seconds)] : [])]);
+        if (command === 'table') return session.command('table', ['status']);
         if (command === 'save') {
             const base = args.base === 'sling' ? 'goblin-bell-slingshot' : String(args.base ?? 'goblin-bell-slingshot');
             return saveCreation(session.engineRoot, { id: String(args.id ?? ''), title: args.title, summary: args.summary, base, area: args.area ?? null, map: args.map, creator: session.actor });
         }
-        const argv = { do: [args.entity, args.interaction].filter((v) => v !== undefined), walk: [args.x, args.y], wait: [args.seconds], aim: [args.bearing, args.pull], remark: [args.text], rest: args.seconds === undefined ? [] : [args.seconds], paint: [typeof args.painting === 'string' ? args.painting : JSON.stringify(args.painting ?? null)], show: args.id ? [args.id] : [], fork: [args.id], withdraw: [args.id], export: args.id ? [args.id] : [], mark: [...(args.place ? [`@${args.place}`] : []), args.text], scores: args.game ? [args.game] : [] }[command] ?? [];
+        const argv = { do: [args.entity, args.interaction].filter((v) => v !== undefined), walk: [args.x, args.y], wait: [args.seconds], aim: [args.bearing, args.pull], shoot: [args.angle, args.power], remark: [args.text], rest: args.seconds === undefined ? [] : [args.seconds], paint: [typeof args.painting === 'string' ? args.painting : JSON.stringify(args.painting ?? null)], show: args.id ? [args.id] : [], fork: [args.id], withdraw: [args.id], export: args.id ? [args.id] : [], mark: [...(args.place ? [`@${args.place}`] : []), args.text], scores: args.game ? [args.game] : [] }[command] ?? [];
         return session.command(command, argv.map((v) => (v === undefined ? v : String(v))));
     };
     try {
@@ -441,7 +515,8 @@ export async function runMcpServer(session, { input = process.stdin, output = pr
                     let result;
                     try { result = await call(params.name, params.arguments ?? {}); }
                     catch (error) { write({ jsonrpc: '2.0', id, error: { code: -32603, message: `internal error: ${error.message}` } }); break; }
-                    write({ jsonrpc: '2.0', id, result: { content: [{ type: 'text', text: describe(params.name.replace(/^lounge_/, ''), result) }], structuredContent: result, isError: result.ok !== true } });
+                    const described = params.name.replace(/^lounge_/, '').replace(/^table_\w+$/, 'table');
+                    write({ jsonrpc: '2.0', id, result: { content: [{ type: 'text', text: describe(described, result) }], structuredContent: result, isError: result.ok !== true } });
                     break;
                 }
                 default: write({ jsonrpc: '2.0', id, error: { code: -32601, message: `method not found: ${sanitizeText(method, 40)}` } });

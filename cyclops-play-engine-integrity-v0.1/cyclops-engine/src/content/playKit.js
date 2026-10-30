@@ -26,6 +26,10 @@
 // announced to R3 world moments). No physics, no pathfinding, no new engine
 // state: a kit game can be anything those seams can express, and says so when
 // it asks for more.
+//
+// A kind may also carry a `glyph`: the character a text view draws it with (one
+// character, or one per state). It is how the thing looks in a terminal, never a
+// rule of the game.
 import { createEntity } from '../world/Entity.js';
 import { registerEntityDefinition } from './ContentRegistry.js';
 
@@ -38,6 +42,8 @@ const HEX = /^#[0-9a-fA-F]{6}$/;
 const STATE = /^[A-Z][A-Z0-9_-]{0,23}$/;
 const SHAPES = ['circle', 'rect'];
 const TOKENS = ['@target', '@actor'];
+// One printable character that a terminal draws one cell wide: no space, control or combining mark, nothing past U+2FFF.
+const isGlyph = (g) => typeof g === 'string' && /^[^\s\p{C}\p{M}]$/u.test(g) && g.codePointAt(0) <= 0x2fff;
 
 const text = (value, max = LIMITS.text) => String(value ?? '').replace(/[\x00-\x1f\x7f-\x9f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
 const num = (value, lo, hi) => (Number.isFinite(value) && value >= lo && value <= hi ? value : null);
@@ -48,9 +54,10 @@ const point = (value) => (value && Number.isFinite(value.x) && Number.isFinite(v
 /**
  * Check a kit against the map it belongs to. Returns { kit, issues }: `kit` is the normalized, safe form;
  * `issues` names everything refused (a game with issues is not saved or played). `mapEntityIds` are the ids
- * the map places; `momentIds` the world-moment definitions it authors.
+ * the map places; `momentIds` the world-moment definitions it authors. `verbsRequired: false` is for a game whose
+ * play comes from its own commands (a duel's shots), so a kit with no verbs is not refused for having none.
  */
-export function checkKit(raw, { mapEntityIds = [], momentIds = [] } = {}) {
+export function checkKit(raw, { mapEntityIds = [], momentIds = [], verbsRequired = true } = {}) {
     const issues = [];
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { kit: null, issues: ['the map has no "kit" section (an object)'] };
     const kit = { title: text(raw.title, 60), kinds: {}, items: {}, verbs: [], start: [], goal: null, routines: {}, when: [], counters: [], board: false, moves: null, random: false };
@@ -79,6 +86,13 @@ export function checkKit(raw, { mapEntityIds = [], momentIds = [] } = {}) {
         for (const t of tags) if (!ID.test(t)) issues.push(`${where}.tags: "${text(t, 32)}" is not a tag (lower-case, digits, -)`);
         const speed = k.speed === undefined ? 0 : num(k.speed, 0, 400);
         if (speed === null) issues.push(`${where}.speed: 0 to 400 px/s`);
+        let glyph;
+        if (typeof k.glyph === 'string') { if (isGlyph(k.glyph)) glyph = k.glyph; else issues.push(`${where}.glyph: one printable character`); }
+        else if (k.glyph && typeof k.glyph === 'object' && !Array.isArray(k.glyph)) {
+            const byState = Object.entries(k.glyph);
+            if (!byState.length || byState.length > 16 || byState.some(([state, g]) => (state !== '*' && !STATE.test(state)) || !isGlyph(g))) issues.push(`${where}.glyph: one printable character, or {STATE: character, "*": character}`);
+            else glyph = Object.fromEntries(byState);
+        } else if (k.glyph !== undefined) issues.push(`${where}.glyph: one printable character, or {STATE: character, "*": character}`);
         kit.kinds[name] = {
             label: text(k.label ?? name, 40) || name,
             shape, size: size ?? 10, color: colour, states,
@@ -86,6 +100,7 @@ export function checkKit(raw, { mapEntityIds = [], momentIds = [] } = {}) {
             tags: [...new Set([name, ...tags.filter((t) => ID.test(t))])],
             solid: k.solid === true,
             speed: speed ?? 0,
+            ...(glyph ? { glyph } : {}),
         };
     }
     const kindNames = new Set(Object.keys(kit.kinds));
@@ -129,7 +144,7 @@ export function checkKit(raw, { mapEntityIds = [], momentIds = [] } = {}) {
         if (!effects.length) issues.push(`${where}.do: at least one effect`);
         kit.verbs.push({ id: v.id, label: text(v.label ?? v.id, 40) || v.id, on, range: range ?? 32, seconds: seconds ?? 0.3, if: conditions, do: effects });
     });
-    if (!kit.verbs.length) issues.push('kit.verbs: at least one verb, or there is nothing to play');
+    if (!kit.verbs.length && verbsRequired) issues.push('kit.verbs: at least one verb, or there is nothing to play');
 
     kit.start = checkEffects(raw.start ?? [], 'kit.start', known, issues, 0, { start: true });
 

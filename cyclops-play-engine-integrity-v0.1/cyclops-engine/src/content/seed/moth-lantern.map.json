@@ -410,7 +410,11 @@
     "initial": "UNLIT",
     "tags": [
      "lamp"
-    ]
+    ],
+    "glyph": {
+     "UNLIT": "i",
+     "LIT": "*"
+    }
    },
    "jar-stand": {
     "label": "Jar stand",
@@ -424,7 +428,11 @@
     "initial": "FULL",
     "tags": [
      "stand"
-    ]
+    ],
+    "glyph": {
+     "FULL": "u",
+     "EMPTY": "v"
+    }
    },
    "hedge": {
     "label": "Hedge",
@@ -434,7 +442,8 @@
     "solid": false,
     "tags": [
      "hedge"
-    ]
+    ],
+    "glyph": "%"
    },
    "moth": {
     "label": "Moth",
@@ -449,7 +458,8 @@
     "tags": [
      "catchable"
     ],
-    "speed": 36
+    "speed": 36,
+    "glyph": "m"
    }
   },
   "items": {

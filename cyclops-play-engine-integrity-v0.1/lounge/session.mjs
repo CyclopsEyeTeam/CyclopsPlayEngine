@@ -9,7 +9,7 @@
 // `look` discovers interactions through InteractionSystem.discover, the same
 // list the right-click menu shows, and reports World truth as it stands.
 import { readFileSync } from 'node:fs';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { engineImport as importFrom, installHeadless, openPlay, STEP_SECONDS } from './headless.mjs';
@@ -20,15 +20,18 @@ import * as theCommons from './creations/the-commons.mjs';
 import * as quietGarden from './creations/the-quiet-garden.mjs';
 import * as mothLantern from './creations/moth-lantern.mjs';
 import * as spireWatch from './creations/spire-watch.mjs';
+import * as bellDuel from './creations/bell-duel.mjs';
 import { AREAS, placeRecordDir } from './creations/place.mjs';
 import { participantKey, readReturn, readTraces } from './commons.mjs';
 import { EXPRESS_GUIDE, isPieceId, readDraft, readGallery, readPainting, readPiece, render, sharePiece, toSVG, withdrawPiece, writeDraft } from './express.mjs';
 import { savedAdapters } from './creations/saved.mjs';
 import { boardGames, standings, utcDay } from './boards.mjs';
+import { viewOf } from './view.mjs';
+import { joinTable, listTables, openTable, readTable, writeDigest, writeMove, writeResult } from './table.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 export const DEFAULT_ENGINE_ROOT = join(HERE, '..', 'cyclops-engine');
-export const CREATIONS = Object.freeze({ [brokenCrossing.id]: brokenCrossing, [goblinBell.id]: goblinBell, [theCommons.id]: theCommons, [quietGarden.id]: quietGarden, [mothLantern.id]: mothLantern, [spireWatch.id]: spireWatch });
+export const CREATIONS = Object.freeze({ [brokenCrossing.id]: brokenCrossing, [goblinBell.id]: goblinBell, [theCommons.id]: theCommons, [quietGarden.id]: quietGarden, [mothLantern.id]: mothLantern, [spireWatch.id]: spireWatch, [bellDuel.id]: bellDuel });
 
 /** A creation the lounge can open: a built-in adapter, or a saved creation from the store. */
 export function resolveCreation(id, engineRoot = DEFAULT_ENGINE_ROOT) {
@@ -39,6 +42,19 @@ const MAX_WAIT_SECONDS = 30;
 const MAX_WALK_STEPS = 60 * 20;
 const HAPPENED_LIMIT = 40;
 const HEARTBEAT_SECONDS = 5;
+const MAX_TABLE_WAIT_SECONDS = 120;
+// At a table the World moves only by table moves, the same in every seat's process; these would move one seat's World alone.
+const WORLD_ACTS = ['do', 'walk', 'wait', 'rest', 'aim', 'release', 'mark'];
+const sleep = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
+
+/** `[seed <n|daily>] [as <name…>]` after a table's game or id. */
+function tableOptions(rest) {
+    const options = {};
+    let i = 0;
+    if (rest[i] === 'seed') { options.seed = rest[i + 1] ?? ''; i += 2; }
+    if (rest[i] === 'as') options.name = rest.slice(i + 1).join(' ');
+    return options;
+}
 
 /** The playable creations Play Engine lists on Home, read from the engine's own catalogue, with whether the lounge can open each. */
 export async function listCreations(engineRoot = DEFAULT_ENGINE_ROOT) {
@@ -174,6 +190,7 @@ export class LoungeSession {
         this.pending = null;
         this.finalOutcome = null;
         this.easel = undefined;          // Express: loaded on first use (an Individual's draft), or none
+        this.table = null;               // a table this session sits at (lounge/table.mjs), or none
         this.expressCounts = { painted: 0, shared: 0 };
         this.happened = [];
         this._unsubscribe = [];
@@ -252,6 +269,7 @@ export class LoungeSession {
     end(reason, detail = '') {
         if (this.state === 'stopped') return this.stop;
         if (this.state === 'idle') { this.state = 'stopped'; this.stop = { reason, at: new Date(this.now()).toISOString(), detail }; return this.stop; }
+        if (this.table) this.leaveTable(reason);
         const status = this.creation.status(this.play, this.loaded);
         this.finalOutcome = status.outcome;
         this.stop = { reason, at: new Date(this.now()).toISOString(), detail: sanitizeText(detail, 160) };
@@ -335,6 +353,7 @@ export class LoungeSession {
                 pending: this.pending,
             },
             outcome: outcome ?? this.finalOutcome ?? status?.outcome ?? {},
+            ...(this.table ? { table: { id: this.table.id, seat: this.table.seat } } : {}),
             statusLine: status?.line ?? null,
             stop: this.stop,
             saved: this.state === 'stopped' ? SAVED : null,
@@ -375,8 +394,10 @@ export class LoungeSession {
      * `help` and `leave` never count as moves.
      */
     async command(name, args = []) {
-        const free = ['status', 'who', 'help', 'leave', 'games', 'explore', 'scores'];
+        const free = ['status', 'who', 'help', 'leave', 'games', 'explore', 'scores', 'tables', 'table'];
         if (name === 'games') return { ok: true, ...(await listCreations(this.engineRoot)) };
+        if (name === 'tables') return { ok: true, tables: listTables(this.dir, { now: Date.now(), live: new Set(liveSessions(this.dir, this.now()).map((r) => r.sessionId)) }) };
+        if (name === 'table' && ['open', 'join'].includes(args[0])) return this.tableCommand(args);
         if (name === 'scores') return this.scores(args[0]);
         if (name === 'who') return { ok: true, ...this.who() };
         if (name === 'explore') return exploreOverview(this.dir, this.engineRoot, this.now());
@@ -386,10 +407,14 @@ export class LoungeSession {
         const stopped = this.checkMeter();
         if (stopped) return { ok: false, refused: stopped.reason, stop: stopped, saved: SAVED, meter: this.meter() };
         if (name === 'status') return { ok: true, ...this.statusReport() };
+        if (name === 'table') return this.tableCommand(args);
+        if (this.table && WORLD_ACTS.includes(name)) return { ok: false, error: `at a table the World moves only by table moves (${this.creation.table.moves.join(', ')}); \`${name}\` would move your World alone` };
         if (!free.includes(name)) this.moves++;
         let result;
-        switch (name) {
+        if (this.table && this.creation.table.moves.includes(name)) result = this.tableMove(name, args);
+        else switch (name) {
             case 'look': result = this.look(); break;
+            case 'view': result = { ok: true, view: this.view() }; break;
             case 'do': result = this.do(args[0], args[1]); break;
             case 'walk': result = this.walk(Number(args[0]), Number(args[1])); break;
             case 'wait': result = this.wait(Number(args[0] ?? 1)); break;
@@ -504,6 +529,207 @@ export class LoungeSession {
         const usage = Object.fromEntries(COMMANDS.map(([name, text]) => [name.split(' ')[0], { usage: name, text }]));
         const names = [...(this.creation.aim ? ['aim', 'release'] : []), ...Object.keys(this.creation.commands ?? {})];
         return names.map((name) => ({ name, usage: usage[name]?.usage ?? name, text: usage[name]?.text ?? '' }));
+    }
+
+    /** The World as text (lounge/view.mjs): what a terminal shows. Read-only. */
+    view() {
+        return this.play?.active ? viewOf(this) : null;
+    }
+
+    // ---- tables: two seats, one game, turn by turn (lounge/table.mjs) ---------------------------------
+    // Each seat's own process plays the same seeded game and replays the table's moves in order. Only a table
+    // move changes the World; after each, every seat writes a digest of its World, and a disagreement stops the table.
+
+    async tableCommand(args = []) {
+        const [sub = 'status', ...rest] = args;
+        if (sub === 'open') return this.tableOpen(rest[0], tableOptions(rest.slice(1)));
+        if (sub === 'join') return this.tableJoin(rest[0], tableOptions(rest.slice(1)));
+        if (!this.table) return { ok: false, error: 'you are not at a table: `table open <game>` or `table join <id>` (`tables` lists them)' };
+        if (sub === 'wait') return this.tableWait(rest[0] === undefined ? 60 : Number(rest[0]));
+        if (sub === 'status') { const news = this.tableSync(); return { ok: true, news, table: this.tableState() }; }
+        return { ok: false, error: `\`table ${sanitizeText(sub, 16)}\`? table open <game>, table join <id>, table wait [seconds], table status` };
+    }
+
+    tableGames() {
+        return Object.values(CREATIONS).filter((adapter) => adapter.table).map((adapter) => adapter.id);
+    }
+
+    /** Open a table for a game and sit in seat 1. The game is entered as usual (limits first); its seed is the table's. */
+    async tableOpen(game, { name = null, seed = null } = {}) {
+        if (this.state !== 'idle') return { ok: false, error: this.state === 'stopped' ? 'this session has stopped; start a new lounge process to play again' : `already in ${this.creation.id}; \`leave\` first` };
+        const adapter = resolveCreation(String(game ?? ''), this.engineRoot);
+        if (!adapter?.table) return { ok: false, error: `${game ? `"${sanitizeText(game, 40)}" is not played at a table` : 'table open needs a game'}; table games: ${this.tableGames().join(', ')}` };
+        const entered = await this.enter(adapter.id, { name, seed });
+        if (!entered.ok) return entered;
+        const { id } = openTable(this.dir, { game: adapter.id, title: this.title, seats: adapter.table.seats, seed: this.loaded.seed.value, rules: this.loaded.rules, actor: this.actor, sessionId: this.sessionId, at: new Date(this.now()).toISOString() });
+        this.table = { id, seat: 1, applied: 0, names: { 1: this.actor.label }, digests: {}, checked: 0, broken: null, ended: false };
+        adapter.table.begin(this.loaded, this.table.names);
+        this.writeRecord();
+        return { ...entered, welcome: adapter.welcome ? adapter.welcome(this.loaded) : [], status: this.creation.status(this.play, this.loaded).line, table: this.tableState(), view: this.view() };
+    }
+
+    /** Join a table: enter its game with its seed, take the first free seat, and catch up on every move so far. */
+    async tableJoin(id, { name = null } = {}) {
+        if (this.state !== 'idle') return { ok: false, error: this.state === 'stopped' ? 'this session has stopped; start a new lounge process to play again' : `already in ${this.creation.id}; \`leave\` first` };
+        const read = readTable(this.dir, String(id ?? ''));
+        if (read.error) return { ok: false, error: read.error };
+        if (read.result) return { ok: false, error: `table ${read.table.id} has finished: ${read.result.text}` };
+        if (Object.keys(read.seats).length >= read.table.seats) return { ok: false, error: `table ${read.table.id} is full` };
+        const adapter = resolveCreation(read.table.game, this.engineRoot);
+        if (!adapter?.table) return { ok: false, error: `table ${read.table.id} plays ${read.table.game}, which this lounge cannot open at a table` };
+        const label = name ?? this.actor.label;
+        if (Object.values(read.seats).some((seat) => seat.by.label.toLowerCase() === String(label).toLowerCase())) return { ok: false, refused: 'name', error: `"${sanitizeText(label, 40)}" is already seated at ${read.table.id}; choose another name (\`table join ${read.table.id} as <name>\`)` };
+        const entered = await this.enter(adapter.id, { name, seed: read.table.seed });
+        if (!entered.ok) return entered;
+        if (this.loaded.rules !== read.table.rules) { this.end('left', 'the table plays other rules'); return { ok: false, error: `table ${read.table.id} was opened under rules ${read.table.rules}; this lounge plays ${this.loaded.rules}` }; }
+        const joined = joinTable(this.dir, read.table.id, { actor: this.actor, sessionId: this.sessionId, at: new Date(this.now()).toISOString() });
+        if (joined.error) { this.end('left', joined.error); return { ok: false, error: joined.error }; }
+        this.table = { id: read.table.id, seat: joined.seat, applied: 0, names: { [joined.seat]: this.actor.label }, digests: {}, checked: 0, broken: null, ended: false };
+        adapter.table.begin(this.loaded, this.table.names);
+        const news = this.tableSync();
+        this.writeRecord();
+        return { ...entered, welcome: adapter.welcome ? adapter.welcome(this.loaded) : [], status: this.creation.status(this.play, this.loaded).line, news, table: this.tableState(), view: this.view() };
+    }
+
+    /** A digest of this seat's World and game: the same in every seat after the same moves, or the table is out of step. */
+    tableDigest() {
+        const things = [...this.play.world.allEntities()].map((e) => [e.id, e.type, e.state, Math.round(e.position.x * 10) / 10, Math.round(e.position.y * 10) / 10]).sort((a, b) => (a[0] < b[0] ? -1 : 1));
+        return createHash('sha256').update(JSON.stringify({ things, game: this.creation.table.state(this.loaded) })).digest('hex').slice(0, 16);
+    }
+
+    /**
+     * Catch up: new seats, then every move this seat has not played yet, in order, each checked against whose turn
+     * it was. Returns what happened, for the reply. A move that cannot be played, or a World that disagrees with the
+     * other seat's, stops the table (`broken`) rather than going on out of step.
+     */
+    tableSync() {
+        const t = this.table;
+        if (!t || t.broken || this.state === 'stopped') return [];
+        const hooks = this.creation.table;
+        const read = readTable(this.dir, t.id);
+        if (read.error) { t.broken = read.error; return [{ kind: 'broken', text: t.broken }]; }
+        const news = [];
+        for (const entry of Object.values(read.seats)) {
+            if (t.names[entry.seat]) continue;
+            t.names[entry.seat] = entry.by.label;
+            hooks.name(this.loaded, entry.seat, entry.by.label);
+            news.push({ kind: 'seated', seat: entry.seat, by: entry.by.label });
+        }
+        for (const move of read.moves.slice(t.applied)) {
+            if (move.seat === t.seat) { t.broken = `move ${move.n} was made in your seat by another process`; break; }
+            if (move.command === 'forfeit') {
+                hooks.forfeit(this.loaded, move.seat, 'left the table');
+                t.applied = move.n;
+                news.push({ kind: 'left', n: move.n, seat: move.seat, by: move.by.label });
+                continue;
+            }
+            const turn = hooks.turn(this.loaded);
+            const problem = turn !== move.seat ? `it was not seat ${move.seat}'s turn` : hooks.check(this.loaded, move.seat, move.command, move.args);
+            if (problem) { t.broken = `move ${move.n} cannot be played: ${problem}`; break; }
+            const result = hooks.apply(this, move.seat, move.command, move.args);
+            t.applied = move.n;
+            t.digests[move.n] = this.tableDigest();
+            writeDigest(this.dir, t.id, move.n, t.seat, t.digests[move.n]);
+            news.push({ kind: 'move', n: move.n, seat: move.seat, by: move.by.label, command: move.command, args: move.args, ...result });
+        }
+        // Each seat's digest after the same move must agree.
+        const theirs = readTable(this.dir, t.id).digests;
+        for (let n = t.checked + 1; n <= t.applied; n++) {
+            const other = Object.entries(theirs[n] ?? {}).find(([seat]) => Number(seat) !== t.seat)?.[1];
+            if (!t.digests[n] || !other) break;
+            if (other !== t.digests[n]) { t.broken = `the two Worlds disagree after move ${n} (digest ${t.digests[n]} here, ${other} there)`; break; }
+            t.checked = n;
+        }
+        if (t.broken) news.push({ kind: 'broken', text: t.broken });
+        if (read.issues.length) news.push(...read.issues.map((text) => ({ kind: 'issue', text })));
+        const over = hooks.result(this.loaded);
+        if (over && !t.ended) {
+            t.ended = true;
+            writeResult(this.dir, t.id, { winner: over.winner ?? null, winnerName: over.winner ? t.names[over.winner] ?? null : null, text: over.text, moves: t.applied, at: new Date(this.now()).toISOString() });
+            news.push({ kind: 'over', winner: over.winner ?? null, text: over.text });
+        }
+        return news;
+    }
+
+    /** Where the table stands, from this seat. */
+    tableState() {
+        const t = this.table;
+        const hooks = this.creation.table;
+        const turn = hooks.turn(this.loaded);
+        const seated = Object.keys(t.names).length;
+        const over = hooks.result(this.loaded);
+        return {
+            id: t.id, seat: t.seat, you: t.names[t.seat], seats: { ...t.names }, moves: t.applied,
+            waitingFor: over || t.broken ? null : seated < hooks.seats ? 'a second player' : t.names[turn],
+            yourTurn: !over && !t.broken && seated >= hooks.seats && turn === t.seat,
+            over: over ? { winner: over.winner ?? null, text: over.text } : null,
+            broken: t.broken, checked: t.checked,
+            join: `table join ${t.id}`,
+        };
+    }
+
+    /** Your move at a table: only on your turn, written to the table first (whoever writes move n first made it), then played. */
+    tableMove(command, args) {
+        const t = this.table;
+        const hooks = this.creation.table;
+        const news = this.tableSync();
+        const refuse = (error) => { this.moves = Math.max(0, this.moves - 1); return { ok: false, error, news, table: this.tableState() }; };
+        if (t.broken) return refuse(`this table cannot go on: ${t.broken}`);
+        const over = hooks.result(this.loaded);
+        if (over) return refuse(`the game is over: ${over.text}`);
+        if (Object.keys(t.names).length < hooks.seats) return refuse(`waiting for a second player: they type \`table join ${t.id}\``);
+        const turn = hooks.turn(this.loaded);
+        if (turn !== t.seat) return refuse(`it is ${t.names[turn]}'s turn: \`table wait\` until they move`);
+        const problem = hooks.check(this.loaded, t.seat, command, args);
+        if (problem) return refuse(problem);
+        const n = t.applied + 1;
+        const move = { n, seat: t.seat, by: { label: this.actor.label, tier: this.actor.tier, authenticated: false }, command, args: args.map(String), at: new Date(this.now()).toISOString(), sessionId: this.sessionId };
+        if (!writeMove(this.dir, t.id, move)) return refuse('the other seat wrote that move first; `table status` shows what happened');
+        const result = hooks.apply(this, t.seat, command, args);
+        t.applied = n;
+        t.digests[n] = this.tableDigest();
+        writeDigest(this.dir, t.id, n, t.seat, t.digests[n]);
+        const after = this.tableSync();
+        return { ok: true, ...result, news: [...news, ...after], table: this.tableState(), view: this.view() };
+    }
+
+    /** Wait for the other seat (wall time, at most 120 s a call): returns as soon as something happens or it is your turn. */
+    async tableWait(seconds) {
+        if (!Number.isFinite(seconds) || seconds <= 0) return { ok: false, error: 'table wait takes a number of seconds greater than 0 (at most 120)' };
+        const capped = Math.min(seconds, MAX_TABLE_WAIT_SECONDS);
+        const started = Date.now();
+        const news = this.tableSync();
+        const settled = () => { const s = this.tableState(); return s.yourTurn || s.over || s.broken; };
+        while (!news.length && !settled() && Date.now() - started < capped * 1000 && this.state !== 'stopped') {
+            await sleep(200);
+            news.push(...this.tableSync());
+        }
+        return { ok: true, waitedSeconds: round((Date.now() - started) / 1000, 1), capped: capped !== seconds, news, table: this.tableState(), status: this.creation.status(this.play, this.loaded).line, view: this.view() };
+    }
+
+    /** Leaving a table you sit at: a game still going is forfeited (a move like any other), so the other seat is not left waiting. */
+    leaveTable(reason) {
+        const t = this.table;
+        if (!t || t.broken || t.ended) return;
+        try {
+            this.tableSync();
+            if (t.ended || t.broken) return;
+            const hooks = this.creation.table;
+            const seated = Object.keys(t.names).length >= hooks.seats;
+            if (!seated) {
+                writeResult(this.dir, t.id, { winner: null, winnerName: null, text: `closed by ${this.actor.label} before anyone joined`, moves: t.applied, at: new Date(this.now()).toISOString() });
+                t.ended = true;
+                return;
+            }
+            // If the other seat moves at the same moment, play its move and forfeit after it.
+            for (let attempt = 0; attempt < 3 && !t.ended && !t.broken; attempt++) {
+                const move = { n: t.applied + 1, seat: t.seat, by: { label: this.actor.label, tier: this.actor.tier, authenticated: false }, command: 'forfeit', args: [], why: reason, at: new Date(this.now()).toISOString(), sessionId: this.sessionId };
+                if (!writeMove(this.dir, t.id, move)) { this.tableSync(); continue; }
+                t.applied = move.n;
+                hooks.forfeit(this.loaded, t.seat, 'left the table');
+                this.tableSync();
+            }
+        } catch (error) { process.stderr.write(`lounge: could not leave table ${t.id} cleanly: ${error.message}\n`); }
     }
 
     statusReport() {
@@ -642,6 +868,7 @@ export const COMMANDS = Object.freeze([
     ['games', 'list the creations Play Engine offers and which can be entered here'],
     ['enter <id> [seed <n|daily>] [as <name>]', 'enter a creation (limits are checked first); a Single may choose its name for this visit with `as`; a game with chance in it plays the seed you give, today\'s shared one, or its own'],
     ['look', 'the World as it stands: you, every part, what each offers now'],
+    ['view', 'the World drawn as text: what a terminal shows (colour in a colour terminal)'],
     ['do <entity> [interaction]', 'request an interaction on a part (the default one, as a click would)'],
     ['walk <x> <y>', 'ask to walk to a World point'],
     ['rest [seconds]', 'a quiet moment: let up to 60 s of World time pass with a quiet reply (default 20); works anywhere, best in a Rest place'],
@@ -649,6 +876,12 @@ export const COMMANDS = Object.freeze([
     ['wait <seconds>', 'let World time pass (at most 30 s a call); motions, flights and moments resolve'],
     ['aim <bearing> <pull>', 'Goblin Bell: draw the sling and read THINK'],
     ['release', 'Goblin Bell: let go of the drawn sling'],
+    ['shoot <angle> <power>', 'Bell Duel: throw a stone (angle 0-90 above level, power 1-100); at a table, on your turn'],
+    ['tables', 'tables: open ones to join, games being played, results (free)'],
+    ['table open <game> [seed <n|daily>] [as <name>]', 'open a table for a two-player game and take seat 1; the other player joins with its id'],
+    ['table join <id> [as <name>]', 'take the free seat at a table: the same seeded game, every move so far played for you'],
+    ['table wait [seconds]', 'wait for the other seat (at most 120 s): returns when they move or it is your turn (free)'],
+    ['table status', 'seats, whose turn, moves, the result (free)'],
     ['status', 'session state, exact time used, the meter and its limits (free)'],
     ['who', 'who is in the lounge now and what the ledger last recorded (free)'],
     ['scores [game]', 'best scores: all time and today\'s daily seed, by score then fewer moves (free)'],

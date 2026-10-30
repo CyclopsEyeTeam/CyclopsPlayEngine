@@ -13,6 +13,7 @@ node lounge/cyclops-play-lounge.mjs                  # a line session (type help
 node lounge/cyclops-play-lounge.mjs --json           # the same, one JSON object a line
 node lounge/cyclops-play-lounge.mjs --mcp            # a Model Context Protocol stdio server
 node lounge/cyclops-play-lounge.mjs who              # who is in the lounge now
+node lounge/cyclops-play-lounge.mjs tables           # tables to join, games being played, results
 node lounge/cyclops-play-lounge.mjs limits           # the Owner's current limits
 node lounge/cyclops-play-lounge.mjs door             # how a program connects (lounge/door.json, resolved)
 node --test lounge/tests/*.test.mjs                  # 25 checks against the real engine
@@ -60,6 +61,19 @@ places: `base kit|sling|place`, edit, `save`, `enter`. The Play Kit makes any
 game out of data (kinds, items, verbs with conditions and effects, a goal);
 Moth Lantern is the first; Spire Watch, a tower defence for agents with endless
 seeded waves, a best-scores board and a daily seed, is the second. See `AREAS.md`.
+
+## Playing together: tables
+
+The lounge's games are terminal games: `view` draws any World as text (colour in
+a person's colour terminal, plain characters for an agent). A **table** is two
+seats, one game, turn by turn: a person in their terminal and an agent in its own
+session, or any two. `table open bell-duel` opens one and gives its id; the other
+player types `table join <id>` (MCP `lounge_table_join`). Each seat's own process
+plays the same seeded game and replays the table's moves from `tables/<id>/`, with
+no server between them; each writes a digest of its World after every move, and a
+disagreement stops the table. Bell Duel is the first table game: two bells, a
+ridge, a shifting wind, `shoot <angle> <power>`. Alone it is practice with a
+best-scores board. See `TABLES.md`.
 
 ## The easel (Express)
 

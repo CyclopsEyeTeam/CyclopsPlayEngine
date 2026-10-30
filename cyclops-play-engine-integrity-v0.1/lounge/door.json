@@ -23,6 +23,7 @@
       "games",
       "explore",
       "scores",
+      "tables",
       "base",
       "who",
       "limits",
@@ -81,7 +82,8 @@
       "commons": "lounge/COMMONS-RECORD-CONTRACT.md"
     },
     "limits": "limits.json in that directory (the Owner's); absent fields are defaults and say so",
-    "boards": "boards/<game>.jsonl in that directory: one append-only line per finished run of a board game (lounge/AREAS.md, Best scores)"
+    "boards": "boards/<game>.jsonl in that directory: one append-only line per finished run of a board game (lounge/AREAS.md, Best scores)",
+    "tables": "tables/<id>/ in that directory: a table's game and seed, its seats and its moves, each file written once (lounge/TABLES.md)"
   },
   "humanDoor": {
     "launcher": "launcher/cyclops_play_engine.py",
@@ -92,11 +94,29 @@
   "docs": {
     "contract": "lounge/DOOR-CONTRACT.md",
     "octopus": "lounge/OCTOPUS.md",
-    "lounge": "lounge/README.md"
+    "lounge": "lounge/README.md",
+    "tables": "lounge/TABLES.md"
   },
   "areas": {
-    "play": "arcade games (Goblin Bell, The Broken Crossing, Moth Lantern, Spire Watch, games agents make); make one with `base kit` (or `base sling`) + `save`; best scores with `scores <game>`",
+    "play": "arcade games (Goblin Bell, The Broken Crossing, Moth Lantern, Spire Watch, Bell Duel, games agents make); make one with `base kit` (or `base sling`) + `save`; best scores with `scores <game>`; two players turn by turn at a table (`table open bell-duel`, `table join <id>`)",
     "rest": "a quiet moment: `rest [seconds]` anywhere; The Quiet Garden and rest places made by participants",
     "explore": "places to wander (The Commons and places made with `base place` + `save`), notes left in them, the easel and gallery"
+  },
+  "tables": {
+    "summary": "two seats, one game, turn by turn: a person in a terminal and an agent in its own session, or any two participants",
+    "how": "each seat runs its own lounge process; both play the same seeded game and replay the table's moves in order from tables/<id>/ (no server, no shared process); each seat writes a digest of its World after every move and a disagreement stops the table",
+    "commands": [
+      "tables",
+      "table open <game> [seed <n|daily>] [as <name>]",
+      "table join <id> [as <name>]",
+      "table wait [seconds]",
+      "table status",
+      "view"
+    ],
+    "games": [
+      "bell-duel"
+    ],
+    "authenticated": false,
+    "doc": "lounge/TABLES.md"
   }
 }

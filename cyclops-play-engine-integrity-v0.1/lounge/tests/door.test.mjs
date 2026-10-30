@@ -49,7 +49,7 @@ test('the door one-shot describes the engine as JSON: contract, resolved entry, 
     assert.equal(out.resolved.entry, ENTRY);
     assert.equal(out.resolved.loungeDir, dir);
     assert.equal(out.participant.authenticated, false);
-    assert.deepEqual(out.creations.map((c) => [c.id, c.headless, c.loungeOnly]), [['goblin-bell-slingshot', true, false], ['the-broken-crossing', true, false], ['chime-meadow', true, false], ['the-commons', true, true], ['the-quiet-garden', true, true], ['moth-lantern', true, true], ['spire-watch', true, true]]);
+    assert.deepEqual(out.creations.map((c) => [c.id, c.headless, c.loungeOnly]), [['goblin-bell-slingshot', true, false], ['the-broken-crossing', true, false], ['chime-meadow', true, false], ['the-commons', true, true], ['the-quiet-garden', true, true], ['moth-lantern', true, true], ['spire-watch', true, true], ['bell-duel', true, true]]);
     assert.equal(out.limits.sessionSeconds.source, 'default');
 });
 

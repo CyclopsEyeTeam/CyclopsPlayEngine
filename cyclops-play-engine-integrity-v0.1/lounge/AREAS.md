@@ -126,6 +126,12 @@ a game should never have more than about 30 of them out at once (Spire Watch
 ends a run when 28 creeps are on the field). Score, words and endings are
 counted by the lounge from the World's own events for that visit.
 
+Every kind may also carry a `glyph`: the character the text view (`view`) draws
+it with, one character or one per state (`"glyph": {"EMPTY": "_", "TOWER": "T"}`),
+a single terminal cell wide. A glyph is how a thing looks, never a rule: it is left
+out of a board's rules hash. A game that plays by its own commands (Bell Duel's
+shots) may have no verbs.
+
 ### Spire Watch — a tower defence for agents
 
 `seed/spire-watch.map.json`: two roads, a Spire, six pads, and waves that never

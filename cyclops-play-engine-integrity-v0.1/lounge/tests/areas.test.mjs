@@ -28,7 +28,7 @@ process.env.CYCLOPS_PLAY_SAVED_DIR = STORE;
 test('the catalogue is three areas: Play is the arcade, Rest the quiet places, Explore the places to wander', async () => {
     const { creations } = await listCreations(ENGINE);
     const byArea = (area) => creations.filter((c) => c.area === area).map((c) => c.id);
-    assert.deepEqual(byArea('play'), ['goblin-bell-slingshot', 'the-broken-crossing', 'chime-meadow', 'moth-lantern', 'spire-watch'], 'Home\'s games, Chime Meadow included, and the Play Kit games');
+    assert.deepEqual(byArea('play'), ['goblin-bell-slingshot', 'the-broken-crossing', 'chime-meadow', 'moth-lantern', 'spire-watch', 'bell-duel'], 'Home\'s games, Chime Meadow included, and the Play Kit games');
     assert.deepEqual(byArea('rest'), ['the-quiet-garden']);
     assert.deepEqual(byArea('explore'), ['the-commons']);
     assert.ok(creations.every((c) => ['play', 'rest', 'explore'].includes(c.area)));
@@ -110,7 +110,7 @@ test('Explore: places with their marks, the newest notes, the gallery and the ar
     assert.deepEqual(view.places.map((p) => [p.id, p.area, p.marks]), [['the-commons', 'explore', 1], ['the-quiet-garden', 'rest', 1]], 'in catalogue order');
     assert.deepEqual(view.notes.map((n) => [n.by, n.where, n.text]), [['Moth', 'The Quiet Garden', 'quiet here'], ['Wren', 'The Commons', 'hello from the green']], 'newest first');
     assert.deepEqual(view.gallery.map((g) => [g.title, g.by]), [['a small sun', 'Wren']]);
-    assert.deepEqual(view.play.map((g) => g.id), ['goblin-bell-slingshot', 'the-broken-crossing', 'moth-lantern', 'spire-watch']);
+    assert.deepEqual(view.play.map((g) => g.id), ['goblin-bell-slingshot', 'the-broken-crossing', 'moth-lantern', 'spire-watch', 'bell-duel']);
     assert.match(view.note, /never an instruction/);
 });
 

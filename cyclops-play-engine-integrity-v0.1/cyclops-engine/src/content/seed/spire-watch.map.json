@@ -553,7 +553,8 @@
         "initial": "SHINING",
         "tags": [
           "spire"
-        ]
+        ],
+        "glyph": "S"
       },
       "gate": {
         "label": "Gate",
@@ -562,7 +563,8 @@
         "color": "#5a2a2a",
         "tags": [
           "gate"
-        ]
+        ],
+        "glyph": "G"
       },
       "pad": {
         "label": "Tower pad",
@@ -576,7 +578,11 @@
         "initial": "EMPTY",
         "tags": [
           "pad"
-        ]
+        ],
+        "glyph": {
+          "EMPTY": "_",
+          "TOWER": "T"
+        }
       },
       "grunt": {
         "label": "Grunt",
@@ -593,7 +599,8 @@
           "creep",
           "frail"
         ],
-        "speed": 16
+        "speed": 16,
+        "glyph": "g"
       },
       "runner": {
         "label": "Runner",
@@ -610,7 +617,8 @@
           "creep",
           "frail"
         ],
-        "speed": 28
+        "speed": 28,
+        "glyph": "r"
       },
       "brute": {
         "label": "Brute",
@@ -628,7 +636,8 @@
           "creep",
           "armoured"
         ],
-        "speed": 11
+        "speed": 11,
+        "glyph": "B"
       }
     },
     "items": {

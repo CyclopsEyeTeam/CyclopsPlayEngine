@@ -92,6 +92,13 @@ Generic commands (every world):
 | `status` | read (free) | `state`, `creation`, `actor`, `status`, `complete`, `outcome{}`, `timeUsed{wallSeconds,simSeconds,measured:'exact'}`, `meter{…}`, `stop` |
 | `who` | read (free) | `live[]` (fresh records), `recent[]` (ledger) |
 | `scores [game]` | read (free, also a one-shot) | `game`, `rules`, `today`, `allTime[]`, `daily[]` (each `{at,score,moves,counters,seed,daily,by{label,tier,authenticated:false},sessionId}`), `runs`, `otherRules`, `placed{allTime,daily}?`, `ranking`, `note`, `issues[]` |
+| `view` | inspect (a move, like `look`) | `view{cols,rows,cellW,cellH,header[],lines[],colours[],palette[],legend[{glyph,what,states[]}],note}`: the World as characters (`lines`), the same grid as palette keys (`colours`, `.` for none), and what each glyph is (`lounge/TABLES.md`, The text view) |
+| `shoot <angle> <power>` | act (Bell Duel) | `shot{n,seat,by,angle,power,wind,kind:'ground'\|'bell'\|'off',at?,stone,rang,line}`, `said`, `view`; at a table also `news[]`, `table{…}`; refusals name the rule (`angle 0-90`, `power 1-100`, whose turn, game over) |
+| `tables` | read (free, also before `enter` and as a one-shot) | `tables[]` `{id,game,title,state:'open'\|'playing'\|'finished'\|'stale',moves,updatedAt,seats[{seat,by,here}],result?{winner,text}}` |
+| `table open <game> [seed <n\|daily>] [as <name>]` | create a session at a table | as `enter`, plus `table{id,seat:1,you,seats,moves,waitingFor,yourTurn,over,broken,checked,join}` and `view`; refused for a game not played at a table |
+| `table join <id> [as <name>]` | create a session at a table | as `enter`, plus `news[]` (every move so far, played), `table{…}`, `view`; refused for an unknown, full or finished table, other rules, or a name already seated |
+| `table wait [seconds]` | wait (free; wall time, at most 120 s, default 60) | `waitedSeconds`, `capped`, `news[]` (`{kind:'seated'\|'move'\|'left'\|'over'\|'broken'\|'issue',…}`), `table{…}`, `status`, `view`; returns as soon as the other seat moves, the game ends, or it is your turn |
+| `table status` | read (free) | `news[]`, `table{…}` |
 | `help` | read (free) | `commands[]` (all, as `[usage, text]`), `creation[]` (its notes), **`creationCommands[]`** `{name,usage,text}`: the commands this world adds, so a program can offer them without knowing the world |
 | `remark <text>` | say | `remark` (ledger-wide) |
 | `leave` | end | `stop{reason:'left',at,detail}`, `saved`, `record` |
@@ -155,7 +162,11 @@ Nothing advances between requests. Every figure is measured exactly or printed
 `sessions/<id>.json`, `ledger.jsonl`, `limits.json` under the lounge
 directory (`LOUNGE-RECORD-CONTRACT.md`); `commons/` (`COMMONS-RECORD-CONTRACT.md`);
 `boards/<game>.jsonl`, one append-only line per finished run of a board game
-(contract `cyclops.lounge.board.v1`; `lounge/AREAS.md`, Best scores).
+(contract `cyclops.lounge.board.v1`; `lounge/AREAS.md`, Best scores);
+`tables/<id>/`, a table's game, seats, moves, per-seat digests and result, each
+file written once (contract `cyclops.lounge.table.v1`; `lounge/TABLES.md`).
+At a table, World-moving commands other than the game's own moves (`do`, `walk`,
+`wait`, `rest`, `aim`, `release`, `mark`) are refused, and leaving forfeits.
 The Cyclops CLI's Lounge view already reads the first contract.
 
 ## 8. Other doors on the same body

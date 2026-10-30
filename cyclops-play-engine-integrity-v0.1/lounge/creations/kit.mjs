@@ -32,6 +32,9 @@ export async function checkKitMap(map, engineImport) {
     return { kit: issues.length || placed.length ? null : kit, issues: [...issues, ...placed] };
 }
 
+/** The rules a board keeps runs under: a hash of the checked kit. A glyph is how a thing looks in a text view, not a rule. */
+export const rulesOf = (kit) => createHash('sha256').update(JSON.stringify(kit, (key, value) => (key === 'glyph' ? undefined : value))).digest('hex').slice(0, 12);
+
 /** A Play Kit game adapter. `spec`: { id, title, summary, mapFile | mapPath, saved? }. */
 export function makeKitGame(spec) {
     const { id, title, summary } = spec;
@@ -56,7 +59,7 @@ export function makeKitGame(spec) {
             : seed === 'daily' ? { value: playKit.dailySeed(day), daily: day, how: `the daily seed for ${day} (UTC): everyone today faces the same run` }
             : seed !== null ? { value: seed, daily: null, how: 'the seed you gave' }
             : { value: randomInt(0, 2 ** 31), daily: null, how: 'chosen at random' };
-        const rules = createHash('sha256').update(JSON.stringify(kit)).digest('hex').slice(0, 12);
+        const rules = rulesOf(kit);
         return { authoredMap, authoredWorld, authoredBytes: () => JSON.stringify(serializeWorld(authoredWorld)), mapFile, kit, playKit, score: 0, said: [], ended: null, seed: chosen, rules, runtime: null, session: null, board: null };
     }
 

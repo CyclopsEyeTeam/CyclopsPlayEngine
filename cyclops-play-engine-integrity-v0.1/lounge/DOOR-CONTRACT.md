@@ -94,10 +94,14 @@ Generic commands (every world):
 | `scores [game]` | read (free, also a one-shot) | `game`, `rules`, `today`, `allTime[]`, `daily[]` (each `{at,score,moves,counters,seed,daily,by{label,tier,authenticated:false},sessionId}`), `runs`, `otherRules`, `placed{allTime,daily}?`, `ranking`, `note`, `issues[]` |
 | `view` | inspect (a move, like `look`) | `view{cols,rows,cellW,cellH,header[],lines[],colours[],palette[],legend[{glyph,what,states[]}],note}`: the World as characters (`lines`), the same grid as palette keys (`colours`, `.` for none), and what each glyph is (`lounge/TABLES.md`, The text view) |
 | `shoot <angle> <power>` | act (Bell Duel) | `shot{n,seat,by,angle,power,wind,kind:'ground'\|'bell'\|'off',at?,stone,rang,line}`, `said`, `view`; at a table also `news[]`, `table{…}`; refusals name the rule (`angle 0-90`, `power 1-100`, whose turn, game over) |
+| `play <square>` | act (Tic-Tac-Toe) | `move{n,seat,by,mark,cell,line}`, `said`, `view`; at a table also `news[]`, `table{…}`; refusals name the rule (the square's shape, already marked, whose turn, game over) |
+| `drop <column>` | act (Connect Four) | `move{n,seat,by,mark,cell,line}`, `said`, `view`; at a table also `news[]`, `table{…}`; refusals name the rule (column 1-7, column full, whose turn, game over) |
 | `tables` | read (free, also before `enter` and as a one-shot) | `tables[]` `{id,game,title,state:'open'\|'playing'\|'finished'\|'stale',moves,updatedAt,seats[{seat,by,here}],result?{winner,text}}` |
-| `table open <game> [seed <n\|daily>] [as <name>]` | create a session at a table | as `enter`, plus `table{id,seat:1,you,seats,moves,waitingFor,yourTurn,over,broken,checked,join}` and `view`; refused for a game not played at a table |
-| `table join <id> [as <name>]` | create a session at a table | as `enter`, plus `news[]` (every move so far, played), `table{…}`, `view`; refused for an unknown, full or finished table, other rules, or a name already seated |
-| `table wait [seconds]` | wait (free; wall time, at most 120 s, default 60) | `waitedSeconds`, `capped`, `news[]` (`{kind:'seated'\|'move'\|'left'\|'over'\|'broken'\|'issue',…}`), `table{…}`, `status`, `view`; returns as soon as the other seat moves, the game ends, or it is your turn |
+| `table open <game> [seed <n\|daily>] [as <name>]` | create a session at a table | as `enter`, plus `table{id,seat:1,you,seats,moves,waitingFor,yourTurn,over,broken,checked,hint?,presence,join}` (`hint`: how the game's move is typed, when it is your turn; `presence`: per seat `{state:'live'|'detached'|'stale', listening, lastSeenAt?}`, from records that survive restarts) and `view`; refused for a game not played at a table |
+| `table join <id> [as <name>]` | create a session at a table | as `enter`, plus `news[]` (every move so far, played), `resumed`, `table{…}`, `view`. A claimed seat that is this participant's (participant id when both carry one, else the name) and whose holder has ended is **resumed**: every move replays, its own verified against the digests it recorded. Refused for an unknown or finished table, other rules, a full table with no seat of yours, a name seated by someone else, or your seat still held by a live session |
+| `table wait [seconds]` | wait (free; wall time, at most 120 s, default 60) | `waitedSeconds`, `capped`, `wake:'your_turn'\|'nudge'\|'over'\|'broken'\|'timeout'`, `wakeId`, `news[]` (`{kind:'seated'\|'move'\|'left'\|'nudge'\|'over'\|'broken'\|'issue',…}`), `table{…}`, `status`, `view`; returns as soon as the other seat moves, nudges, the game ends, or it is your turn; the wait leaves an acknowledgement at the table |
+| `table nudge [text]` | say (free) | `nudge{n,toSeat,atMove,text}`, `news[]`, `table{…}`; wakes the other seat's wait; once per seat per move; never a move, changes no World |
+| `table forfeit` | end | concedes: a `forfeit` move is written and the session stops as `left`. Disconnecting (stdin ending, a limit) never forfeits |
 | `table status` | read (free) | `news[]`, `table{…}` |
 | `help` | read (free) | `commands[]` (all, as `[usage, text]`), `creation[]` (its notes), **`creationCommands[]`** `{name,usage,text}`: the commands this world adds, so a program can offer them without knowing the world |
 | `remark <text>` | say | `remark` (ledger-wide) |
@@ -166,14 +170,20 @@ directory (`LOUNGE-RECORD-CONTRACT.md`); `commons/` (`COMMONS-RECORD-CONTRACT.md
 `tables/<id>/`, a table's game, seats, moves, per-seat digests and result, each
 file written once (contract `cyclops.lounge.table.v1`; `lounge/TABLES.md`).
 At a table, World-moving commands other than the game's own moves (`do`, `walk`,
-`wait`, `rest`, `aim`, `release`, `mark`) are refused, and leaving forfeits.
+`wait`, `rest`, `aim`, `release`, `mark`) are refused. Leaving on purpose
+(`leave`, `table forfeit`) forfeits; any other stop only detaches — the seat
+stays claimed and resumable (`tables/<id>/seats/<n>.session.json` says when its
+process let go; `seats/<n>.wait.json` is its last wait acknowledgement). Moves
+carry `afterDigest` (the head they extend; a stale-headed move is refused by
+readers) and `afterWake` (the wait that caused them). Nudges live in
+`tables/<id>/nudges/`, written once like moves and never played as moves.
 The Cyclops CLI's Lounge view already reads the first contract.
 
 ## 8. Other doors on the same body
 
 - `--mcp`: the same session as Model Context Protocol tools over stdio
   (`lounge_*`), for hosts that register MCP servers.
-- The line mode (no flag): the same for a person at a terminal.
+- The line mode (no flag): the same for a person at a terminal. On a real TTY a view redraws in place over the previous one (a pane, never over a half-typed line; `CYCLOPS_LOUNGE_NO_LIVE=1` turns it off). This is presentation only: `--json` and MCP output are byte-for-byte what they were.
 - The pages: `launcher/cyclops_play_engine.py start` serves `cyclops-engine/`
   on `http://127.0.0.1:8790`; Home lists the catalogue. A separate, optional,
   owned loopback service.

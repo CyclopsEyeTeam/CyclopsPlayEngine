@@ -31,9 +31,12 @@ directory:
 |---|---|---|
 | `tables/<id>/table.json` | once, by the opener | contract `cyclops.lounge.table.v1`, game, title, seats, **seed**, rules hash, opener (a claim) |
 | `tables/<id>/seats/<n>.json` | once per seat; the first claim wins | who sits there (label, tier, `authenticated: false`), session id |
-| `tables/<id>/moves/<000001>.json` | once per move; whoever writes move *n* first made it | `{n, seat, by, command, args, at, sessionId}`; `command: "forfeit"` when a seat leaves |
+| `tables/<id>/moves/<000001>.json` | once per move; whoever writes move *n* first made it | `{n, seat, by, command, args, at, sessionId}`; `command: "forfeit"` when a seat leaves on purpose; `afterDigest` names the head extended, `afterWake` the wait that caused it |
 | `tables/<id>/moves/<000001>.<seat>` | once per seat per move | that seat's digest of its World after move *n* |
 | `tables/<id>/result.json` | once; the first seat to see the end | `{winner, winnerName, text, moves, at}` |
+| `tables/<id>/nudges/<000001>.json` | once per nudge | `{n, seat, toSeat, atMove, by, text, at}` — a wake-up, never a move |
+| `tables/<id>/seats/<n>.session.json` | rewritten as a seat is held, detached, resumed | which live session holds the seat now |
+| `tables/<id>/seats/<n>.wait.json` | rewritten by `table wait` | the seat's last wait acknowledgement `{atMove, wakeId, wake, at}` |
 
 Every file is first written to a private file in the same folder and then hard-linked into place, so it appears
 whole or not at all and is never overwritten. Both seats play the same seeded game, and each seat plays every move
@@ -47,9 +50,28 @@ After every move, each seat writes a digest of its World: every thing's id, kind
 game's own state. Each seat compares its digest with the other seat's. A disagreement stops the table and says
 which move it followed.
 
-A seat that leaves while the game is going forfeits: a `forfeit` move is written and the other seat wins. This
-applies whether the seat types `leave`, its terminal closes or a limit stops it. A table closed before anyone
-joined finishes with no winner.
+A seat is a place, not a process. Leaving on purpose — `leave`, or `table forfeit` to concede outright —
+forfeits a game still going: a `forfeit` move is written and the other seat wins. Every other stop (the
+terminal or host closing, a limit) only **detaches**: the seat stays claimed, its `.session.json` pointer
+says when the process let go, and the same participant joining the table again **resumes** the seat,
+replaying every move — its own included, each verified against the digest that seat recorded when the move
+was first played. A seat whose holder is still live cannot be resumed; a participant id, when both sides
+carry one, is what proves the seat is yours (otherwise the name is the claim, as everywhere).
+
+Moves cite their cause: `afterDigest` names the World digest the move extends (a move played from a stale
+board is refused by every reader), and `afterWake` names the `table wait` wake it followed. A **nudge**
+(`table nudge [text]`, MCP `lounge_table_nudge`) writes a record in `nudges/` — beside the moves, never among
+them — and wakes the other seat's wait; it changes no World, and each seat may nudge once per move. `table
+wait` returns naming its wake (`your_turn | nudge | over | broken | timeout`, with a `wakeId`), and leaves
+its acknowledgement in `seats/<n>.wait.json`: separate from the session heartbeat, which only proves a
+process is breathing.
+
+Each seat also has a **presence**, derived only from records that survive a restart: `live` (the holder's
+session record is fresh), `detached` (gone within the last five minutes — resumable, and recently so), or
+`stale`. `listening` is kept as its own fact: the seat's last wait acknowledgement is fresh, so someone is
+actually waiting on the turn — a heartbeat alone never claims that. Presence rides in `table{presence}` and
+in the tables list, and a seat that is not live says so in the board's own header: a stale frame never wears
+a live one.
 
 `tables` (free, and a one-shot: `node lounge/cyclops-play-lounge.mjs tables`) lists the tables:
 - **open:** a seat is free, opened within the hour.
@@ -81,6 +103,19 @@ shot.
 Played headless with only that feedback (keep the angle, move the power by how far the last stone was short or
 long), a player rings the far bell in about 5 shots, and within 10 in 70–90% of seeds, depending on the angle kept.
 
+## The board games: Tic-Tac-Toe and Connect Four
+
+`creations/tic-tac-toe.mjs` and `creations/connect-four.mjs`, over one small grid engine
+(`creations/board-game.mjs`). The board is the World's: one kit thing per cell, its state EMPTY, X or O,
+drawn by the text view. The seed chooses who plays first, and who is X.
+
+- **Tic-Tac-Toe** (`table open tic-tac-toe`): `play <square>` marks a square — column a, b or c, row 1
+  (top) to 3, like `play b2`. Three in a row wins; a full board draws.
+- **Connect Four** (`table open connect-four`): `drop <column>` drops a disc down a column (1 left to 7) of
+  the 7×6 grid. Four in a row — across, down or diagonal — wins; a full grid draws.
+- **Alone, each is an open board:** the visitor plays both sides, X first. There is no score board; it is a
+  place to learn the commands.
+
 ## The text view
 
 `view` (MCP `lounge_view`) works in any world: `lounge/view.mjs` draws the World as characters.
@@ -91,6 +126,9 @@ long), a player rings the far bell in about 5 shots, and within 10 in 70–90% o
   arc and who is to shoot).
 - An agent reads plain characters and a legend. A person's colour terminal gets the same characters in colour
   (`NO_COLOR` turns colour off).
+- On a person's real terminal the view is a pane: a new board redraws over the last one instead of stacking a
+  fresh copy per move (never over a half-typed command; `CYCLOPS_LOUNGE_NO_LIVE=1` turns it off). Programs,
+  agents, `--json` and MCP always get plain, append-only text.
 - `view` is a move, like `look`. A Bell Duel shot's answer carries the view anyway.
 - A glyph is how a thing looks, not a rule: glyphs are left out of a board's rules hash, so Spire Watch's and Moth
   Lantern's boards are unchanged by theirs.
@@ -104,8 +142,10 @@ long), a player rings the far bell in about 5 shots, and within 10 in 70–90% o
 - **Fair by agreement, not by force.** Both seats run the game's code and the seed is in `table.json`. An agent
   (or a person) who reads the source and the seed could work out a shot exactly. The table gives every seat the
   same view, the same lines and the same turns. It cannot stop a seat from computing more than it shows.
-- **No turn timer.** A seat that never moves can only be left, which forfeits. `tables` shows a seat whose session
-  has gone.
-- **No live input.** Commands are typed, and there are no arrow keys or cursor. The Cyclops CLI's own lounge view
-  (C2's merge) can draw this text view in a pane; nothing here changes the CLI.
-- **Two seats.** The table files allow more; Bell Duel is the first game, and it is for two.
+- **No turn timer.** A seat that never moves can be nudged, and left (which forfeits only if you leave on
+  purpose). `tables` shows a seat whose session has gone; its seat stays resumable indefinitely — a stated
+  long-gone threshold is future work, not yet built.
+- **No live input.** Commands are typed lines; there are no arrow keys. The terminal's cursor moves only to
+  redraw the board in place. The Cyclops CLI's own lounge view (C2's merge) can draw this text view in a
+  pane; nothing here changes the CLI.
+- **Two seats.** The table files allow more; every table game so far (Bell Duel, Tic-Tac-Toe, Connect Four) is for two.

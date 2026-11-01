@@ -1,0 +1,153 @@
+{
+ "formatVersion": 1,
+ "size": {
+  "width": 4,
+  "height": 4
+ },
+ "tiles": [
+  [
+   "grass",
+   "grass",
+   "grass",
+   "grass"
+  ],
+  [
+   "grass",
+   "grass",
+   "grass",
+   "grass"
+  ],
+  [
+   "grass",
+   "grass",
+   "grass",
+   "grass"
+  ],
+  [
+   "grass",
+   "grass",
+   "grass",
+   "grass"
+  ]
+ ],
+ "playerSpawn": {
+  "x": 16,
+  "y": 16
+ },
+ "entities": [
+  {
+   "definition": "kit:square",
+   "id": "cell-a1",
+   "position": {
+    "x": 48,
+    "y": 48
+   },
+   "initialState": "EMPTY"
+  },
+  {
+   "definition": "kit:square",
+   "id": "cell-b1",
+   "position": {
+    "x": 80,
+    "y": 48
+   },
+   "initialState": "EMPTY"
+  },
+  {
+   "definition": "kit:square",
+   "id": "cell-c1",
+   "position": {
+    "x": 112,
+    "y": 48
+   },
+   "initialState": "EMPTY"
+  },
+  {
+   "definition": "kit:square",
+   "id": "cell-a2",
+   "position": {
+    "x": 48,
+    "y": 80
+   },
+   "initialState": "EMPTY"
+  },
+  {
+   "definition": "kit:square",
+   "id": "cell-b2",
+   "position": {
+    "x": 80,
+    "y": 80
+   },
+   "initialState": "EMPTY"
+  },
+  {
+   "definition": "kit:square",
+   "id": "cell-c2",
+   "position": {
+    "x": 112,
+    "y": 80
+   },
+   "initialState": "EMPTY"
+  },
+  {
+   "definition": "kit:square",
+   "id": "cell-a3",
+   "position": {
+    "x": 48,
+    "y": 112
+   },
+   "initialState": "EMPTY"
+  },
+  {
+   "definition": "kit:square",
+   "id": "cell-b3",
+   "position": {
+    "x": 80,
+    "y": 112
+   },
+   "initialState": "EMPTY"
+  },
+  {
+   "definition": "kit:square",
+   "id": "cell-c3",
+   "position": {
+    "x": 112,
+    "y": 112
+   },
+   "initialState": "EMPTY"
+  }
+ ],
+ "sceneId": null,
+ "sceneDefinition": null,
+ "particleDefinitions": [],
+ "manaicDefinition": null,
+ "eyePerformanceDefinition": null,
+ "worldMomentDefinitions": [],
+ "compounds": [],
+ "kit": {
+  "title": "Tic-Tac-Toe",
+  "kinds": {
+   "square": {
+    "label": "Square",
+    "shape": "circle",
+    "size": 13,
+    "color": "#8a8f98",
+    "states": {
+     "EMPTY": "#8a8f98",
+     "X": "#7fd4ff",
+     "O": "#ffa07a"
+    },
+    "initial": "EMPTY",
+    "tags": [
+     "square"
+    ],
+    "glyph": {
+     "EMPTY": ".",
+     "X": "X",
+     "O": "O"
+    }
+   }
+  },
+  "verbs": []
+ }
+}

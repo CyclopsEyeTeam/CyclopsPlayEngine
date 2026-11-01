@@ -80,9 +80,13 @@ export function viewOf(session) {
         if (index < 0 && palette.length < PALETTE_KEYS.length) { palette.push(colour); index = palette.length - 1; }
         return index < 0 ? '.' : PALETTE_KEYS[index];
     }).join(''));
+    // A seat that is not live says so on the board itself: a stale frame must never wear a live header.
+    const presence = session.table && typeof session.tablePresence === 'function' ? session.tablePresence() : {};
+    const gone = Object.entries(presence).filter(([seat, p]) => Number(seat) !== session.table?.seat && p.state !== 'live')
+        .map(([seat, p]) => `seat ${seat}${session.table?.names?.[seat] ? ` (${session.table.names[seat]})` : ''} is ${p.state}${p.state === 'detached' ? ' — the seat is theirs to resume' : ' — no sign of life for a while'}`);
     return {
         cols, rows, cellW, cellH,
-        header: creation.viewHeader ? creation.viewHeader(loaded, session) : [],
+        header: [...(creation.viewHeader ? creation.viewHeader(loaded, session) : []), ...gone],
         lines: glyphs.map((row) => row.join('')),
         colours, palette,
         legend: [...legend.values()].map((entry) => ({ glyph: entry.glyph, what: entry.what, states: [...entry.states] })),

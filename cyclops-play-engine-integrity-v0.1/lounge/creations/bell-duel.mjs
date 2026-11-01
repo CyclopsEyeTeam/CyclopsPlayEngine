@@ -268,6 +268,7 @@ export const commands = {
 export const table = {
     seats: 2,
     moves: ['shoot'],
+    hint: '`shoot <angle> <power>` (angle 0-90, power 1-100)',
     begin(loaded, names) { loaded.mode = 'table'; loaded.seated = new Set(Object.keys(names).map(Number)); loaded.names = { 1: names[1] ?? 'seat 1', 2: names[2] ?? 'seat 2' }; },
     name(loaded, seat, label) { loaded.names[seat] = label; loaded.seated.add(seat); },
     turn: turnOf,

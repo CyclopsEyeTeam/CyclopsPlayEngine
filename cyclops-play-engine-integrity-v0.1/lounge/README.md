@@ -72,8 +72,10 @@ player types `table join <id>` (MCP `lounge_table_join`). Each seat's own proces
 plays the same seeded game and replays the table's moves from `tables/<id>/`, with
 no server between them; each writes a digest of its World after every move, and a
 disagreement stops the table. Bell Duel is the first table game: two bells, a
-ridge, a shifting wind, `shoot <angle> <power>`. Alone it is practice with a
-best-scores board. See `TABLES.md`.
+ridge, a shifting wind, `shoot <angle> <power>`; alone it is practice with a
+best-scores board. Tic-Tac-Toe (`play b2`) and Connect Four (`drop 4`) followed,
+on one small grid engine; alone, each is an open board where you play both
+sides. See `TABLES.md`.
 
 ## The easel (Express)
 

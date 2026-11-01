@@ -54,7 +54,7 @@ async function playBrokenCrossing(session) {
 test('the catalogue lists both creations as playable here, from the engine\'s own creations.json', async () => {
     const { creations, issues } = await listCreations(ENGINE);
     assert.deepEqual(issues, []);
-    assert.deepEqual(creations.map((c) => [c.id, c.headless]), [['goblin-bell-slingshot', true], ['the-broken-crossing', true], ['chime-meadow', true], ['the-commons', true], ['the-quiet-garden', true], ['moth-lantern', true], ['spire-watch', true], ['bell-duel', true]]);
+    assert.deepEqual(creations.map((c) => [c.id, c.headless]), [['goblin-bell-slingshot', true], ['the-broken-crossing', true], ['chime-meadow', true], ['the-commons', true], ['the-quiet-garden', true], ['moth-lantern', true], ['spire-watch', true], ['bell-duel', true], ['tic-tac-toe', true], ['connect-four', true], ['canvas', true], ['fold', true], ['mosaic', true], ['trail', true]]);
     assert.equal(creations.find((c) => c.id === 'the-commons').loungeOnly, true, 'The Commons is a lounge-only experiment with no Home page');
     assert.ok(Object.keys(CREATIONS).every((id) => creations.some((c) => c.id === id)));
     const chime = creations.find((c) => c.id === 'chime-meadow');

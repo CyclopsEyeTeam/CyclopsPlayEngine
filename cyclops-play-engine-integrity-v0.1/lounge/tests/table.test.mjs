@@ -115,7 +115,7 @@ test('a table: two seats, turn by turn, the same World in both; refusals say why
     const seed = [...Array(50).keys()].find((n) => firstSeat(n, makeRng) === 2);
     const tom = open(dir, 'Tom');
     const claude = open(dir, 'Claude');
-    assert.match((await tom.command('table', ['open', 'moth-lantern'])).error, /not played at a table; table games: bell-duel/);
+    assert.match((await tom.command('table', ['open', 'moth-lantern'])).error, /not played at a table; table games: bell-duel, tic-tac-toe, connect-four, canvas, fold, mosaic, trail/);
     const opened = await tom.command('table', ['open', 'bell-duel', 'seed', String(seed)]);
     assert.equal(opened.ok, true, opened.error);
     const id = opened.table.id;
@@ -126,7 +126,7 @@ test('a table: two seats, turn by turn, the same World in both; refusals say why
     assert.match((await tom.command('shoot', ['45', '50'])).error, /waiting for a second player/);
     assert.deepEqual(listTables(dir).map((t) => [t.id, t.state, t.seats.length]), [[id, 'open', 1]]);
 
-    assert.match((await open(dir, 'Tom').command('table', ['join', id])).error, /"Tom" is already seated/);
+    assert.match((await open(dir, 'Tom').command('table', ['join', id])).error, /held by a live session/, 'a second Tom cannot take a seat a live Tom still sits in (it is resumable only once that session ends)');
     const joined = await claude.command('table', ['join', id]);
     assert.equal(joined.ok, true, joined.error);
     assert.deepEqual([joined.table.seat, joined.table.seats, joined.table.yourTurn], [2, { 1: 'Tom', 2: 'Claude' }, true]);

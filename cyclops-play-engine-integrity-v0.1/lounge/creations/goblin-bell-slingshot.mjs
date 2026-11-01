@@ -181,3 +181,38 @@ export function release(play, loaded, session) {
     play.engine.intentSystem.setIntent(play.player.id, { type: 'interact', targetId: sling.id, interactionId: loaded.content.HELD_RELEASE_INTERACTION, pouch, hand });
     return { ok: true };
 }
+
+export const view = { cellW: 16, cellH: 48, showPlayer: true };
+
+export function glyphFor(entity) {
+    switch (entity.type) {
+        case 'goblin-sling': return 'Y';
+        case 'goblin-pouch': return entity.state === 'STONES-0' ? '.' : 'o';
+        case 'goblin-bell': return entity.state === 'RUNG' ? '~' : 'Ω';
+        case 'goblin-lid': return entity.state === 'SHUT' ? '=' : entity.state === 'BROKEN' ? '.' : '_';
+        case 'goblin-drum': return 'D';
+        case 'goblin-banner': return entity.state === 'FALLEN' ? '_' : 'F';
+        case 'goblin-stone': return '*';
+        default: return null;
+    }
+}
+
+export function labelFor(entity) {
+    return String(entity.type).replace(/^goblin-/, '');
+}
+
+export function viewHeader(loaded, session) {
+    const world = session?.play?.world;
+    if (!world) return [];
+    const sling = slingIn(world);
+    if (!sling) return [];
+    const words = loaded.words ?? WORDS;
+    const bells = [...world.allEntities()].filter((e) => e.type === 'goblin-bell').map((bell) => {
+        const b = bearingFrom(sling, bell.position);
+        return `${bell.id} ${b.bearing}° ${b.distance}px (${bell.state.toLowerCase()})`;
+    });
+    return [
+        `${words.targets} from sling: ${bells.join(' · ')}`,
+        '`aim <bearing°> <pull px>` draws the sling · `release` lets fly',
+    ];
+}

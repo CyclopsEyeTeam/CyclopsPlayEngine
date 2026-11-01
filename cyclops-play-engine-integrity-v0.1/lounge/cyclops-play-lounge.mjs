@@ -294,7 +294,7 @@ export function describe(command, result, { colour = false } = {}) {
             if (result.released) out.push('let go.');
             if (result.said) out.push(result.said);
             if (result.news?.length) out.push(...newsLines(result.news));
-            if (result.view && command !== 'view') out.push(...viewLines(result.view, colour));
+            if (result.view && !['view', 'do', 'walk', 'wait', 'rest', 'aim', 'release', 'mark'].includes(command)) out.push(...viewLines(result.view, colour));
             if (result.table) out.push(tableLine(result.table));
             if (result.remark) out.push(`remarked: ${result.remark}`);
             if (result.easel) {
@@ -420,14 +420,15 @@ export async function runLineSession(session, { input = process.stdin, output = 
     const emit = (command, result, { atPrompt = false } = {}) => {
         if (json) { output.write(`${JSON.stringify({ command, ...result })}\n`); return; }
         const text = `${colour && result?.preview ? `${cellsToAnsi(result.preview)}\n` : ''}${describe(command, result, { colour })}`;
-        const prefix = live && result?.view ? paneRedrawPrefix(paneLines, { atPrompt, rows: output.rows ?? 24, typing: rlRef?.line ?? '' }) : '';
+        const hasView = Boolean(result?.view && !['enter', 'do', 'walk', 'wait', 'rest', 'aim', 'release', 'mark'].includes(command));
+        const prefix = live && hasView ? paneRedrawPrefix(paneLines, { atPrompt, rows: output.rows ?? 24, typing: rlRef?.line ?? '' }) : '';
         // What the redraw is about to cover stays in scrollback as one compact line per move.
         if (prefix) {
             const delta = [...(result.news ?? []).filter((n) => n.kind === 'move').map((n) => `» #${n.n} ${n.said ?? n.command}`), ...(result.said ? [`» ${result.said}`] : [])].slice(0, 3);
             if (delta.length) output.write(`${delta.join('\n')}\n`);
         }
         output.write(`${prefix}${text}\n`);
-        paneLines = result?.view ? text.split('\n').length + 1 : 0;   // +1: the prompt line written next
+        paneLines = hasView ? text.split('\n').length + 1 : 0;   // +1: the prompt line written next
     };
     // The door's first line: what a program is talking to. The text banner says the same for a person.
     if (json) emit('hello', { ok: true, contract: DOOR_CONTRACT, schemaVersion: DOOR_SCHEMA_VERSION, lounge: LOUNGE_VERSION, actor: session.actor, engineRoot: session.engineRoot, loungeDir: session.dir, pid: process.pid });

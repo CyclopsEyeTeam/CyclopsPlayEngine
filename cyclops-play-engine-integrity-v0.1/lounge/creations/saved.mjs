@@ -2,7 +2,7 @@
 // plays with its base creation's content; today the one base is the Goblin Bell
 // sling. Published or not, it is playable here; Home lists it only once it is
 // published, and then by reference to the same saved map.
-import { aim, bearingFrom, loadSling, release, status, WORDS } from './goblin-bell-slingshot.mjs';
+import { aim, bearingFrom, glyphFor, labelFor, loadSling, release, status, view, viewHeader, WORDS } from './goblin-bell-slingshot.mjs';
 import { join } from 'node:path';
 import { listSaved, storeRoot } from '../saved.mjs';
 import { makePlace } from './place.mjs';
@@ -36,6 +36,10 @@ export function savedAdapter(record, engineRoot) {
         aim,
         release,
         bearingFrom,
+        view,
+        glyphFor,
+        labelFor,
+        viewHeader,
     };
 }
 

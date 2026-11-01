@@ -253,5 +253,41 @@ export function makePlace(spec) {
         };
     }
 
-    return { id, title, summary, area, quiet, place: true, loungeOnly: true, ...(spec.saved ? { saved: spec.saved } : {}), help, load, afterStart, welcome, annotate, about, reportsEvent, commands, onStop, status };
+    const view = { cellW: 16, cellH: 32, showPlayer: true };
+    function drawView(grid, _loaded, session) {
+        const world = session?.play?.world;
+        if (!world) return;
+        for (let row = 0; row < grid.rows; row++) {
+            for (let col = 0; col < grid.cols; col++) {
+                const tx = Math.floor(((col + 0.5) * grid.cellW) / 32);
+                const ty = Math.floor(((row + 0.5) * grid.cellH) / 32);
+                const tile = world.tileKinds?.[ty]?.[tx];
+                if (tile === 'wall') grid.put(col, row, '#', '#4a4a52');
+                else if (tile === 'water') grid.put(col, row, '~', '#3a6ea5');
+            }
+        }
+    }
+    function glyphFor(entity) {
+        switch (entity.type) {
+            case 'commons-board': return 'B';
+            case 'commons-bench': return '=';
+            case 'commons-bell': return 'Ω';
+            case 'commons-lantern': return entity.state === 'LIT' ? '*' : 'i';
+            case 'commons-stone': return 'O';
+            case 'commons-tree': return 'T';
+            case 'commons-mark': return '.';
+            default: return null;
+        }
+    }
+    function labelFor(entity) {
+        return String(entity.type).replace(/^commons-/, '');
+    }
+    function viewHeader(_loaded, session) {
+        const play = session?.play;
+        if (!play) return [];
+        const parts = [...play.world.allEntities()].filter((e) => e.id !== play.player.id && !e.type.endsWith('-tree')).map((e) => e.id);
+        return [quiet ? `here: ${parts.slice(0, 6).join(', ')} · \`rest\`, \`do <thing>\`, \`mark <text>\`` : `here: ${parts.slice(0, 6).join(', ')} · \`do <thing>\`, \`mark <text>\`, \`rest\``];
+    }
+
+    return { id, title, summary, area, quiet, place: true, loungeOnly: true, ...(spec.saved ? { saved: spec.saved } : {}), help, load, afterStart, welcome, annotate, about, reportsEvent, commands, onStop, status, view, drawView, glyphFor, labelFor, viewHeader };
 }

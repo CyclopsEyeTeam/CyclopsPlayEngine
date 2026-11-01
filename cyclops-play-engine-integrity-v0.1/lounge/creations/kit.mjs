@@ -151,12 +151,24 @@ export function makeKitGame(spec) {
             ...(loaded.board ? { board: loaded.board } : {}) } };
     }
 
+    function viewHeader(_loaded, session) {
+        const play = session?.play;
+        if (!play) return [];
+        const offers = [];
+        for (const entity of play.world.allEntities()) {
+            if (entity.id === play.player.id) continue;
+            const ready = play.engine.interactionSystem.discover(play.player, entity, play.world).filter((a) => a.available && a.id !== 'inspect');
+            if (ready.length) offers.push(`${entity.id} (${ready.map((a) => a.label).join('/')})`);
+        }
+        return offers.length ? [`do <thing> [verb]: ${offers.slice(0, 6).join(' · ')}${offers.length > 6 ? ` · +${offers.length - 6} more (\`look\`)` : ''}`] : [];
+    }
+
     return {
         id, title, summary, area: 'play', kit: true, loungeOnly: true, board: spec.board === true, ...(spec.saved ? { saved: spec.saved } : {}),
         help: [
             summary,
             'A Play Kit game: everything here was made from data. `look` lists each thing and the verbs it offers now (with the reason when not); `do <thing> [verb]` uses one; `wait` lets World time pass.',
         ],
-        load, afterStart, welcome, status,
+        load, afterStart, welcome, status, viewHeader,
     };
 }

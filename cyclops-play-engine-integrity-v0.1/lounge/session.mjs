@@ -73,24 +73,28 @@ export async function listCreations(engineRoot = DEFAULT_ENGINE_ROOT) {
     // Saved lounge creations that are not published: playable here, deliberately absent from Home.
     const loungeOnly = [
         ...Object.values(CREATIONS).filter((adapter) => adapter.loungeOnly && !creations.some((creation) => creation.id === adapter.id))
-            .map((adapter) => ({ id: adapter.id, title: adapter.title, summary: adapter.summary ?? '', area: adapter.area ?? 'play', status: 'preview', statusNote: adapter.place ? 'A place in the lounge (no Home page).' : adapter.kit ? 'A Play Kit game in the lounge (no Home page yet).' : 'Lounge only — an experiment with no Home page yet.', page: null, headless: true, loungeOnly: true })),
+            .map((adapter) => ({ id: adapter.id, title: adapter.title, summary: adapter.summary ?? '', area: adapter.area ?? 'play', status: 'preview', statusNote: adapter.place ? 'A place in the lounge (no Home page).' : adapter.kit ? 'A Play Kit game in the lounge (no Home page yet).' : 'Lounge only — an experiment with no Home page yet.', page: null, headless: true, loungeOnly: true, ...(adapter.table ? { table: true } : {}) })),
         ...saved.adapters.filter((adapter) => !creations.some((creation) => creation.id === adapter.id))
-            .map((adapter) => ({ id: adapter.id, title: adapter.title, summary: adapter.summary ?? '', area: adapter.area ?? 'play', status: 'preview', statusNote: adapter.place ? `A place made by ${adapter.saved.creator.label} (a claim).` : `Lounge only — saved by ${adapter.saved.creator.label}, not published to Home.`, page: null, creator: adapter.saved.creator.label, headless: true, loungeOnly: true })),
+            .map((adapter) => ({ id: adapter.id, title: adapter.title, summary: adapter.summary ?? '', area: adapter.area ?? 'play', status: 'preview', statusNote: adapter.place ? `A place made by ${adapter.saved.creator.label} (a claim).` : `Lounge only — saved by ${adapter.saved.creator.label}, not published to Home.`, page: null, creator: adapter.saved.creator.label, headless: true, loungeOnly: true, ...(adapter.table ? { table: true } : {}) })),
     ];
     return {
         issues: [...issues, ...saved.issues.map((issue) => `saved: ${issue}`)],
-        creations: [...creations.map((creation) => ({
-            id: creation.id,
-            title: creation.title,
-            summary: creation.summary,
-            status: creation.status,
-            ...(creation.statusNote ? { statusNote: creation.statusNote } : {}),
-            ...(creation.creator ? { creator: creation.creator } : {}),
-            page: creation.entry,
-            ...(creation.map ? { map: creation.map } : {}),
-            area: resolveCreation(creation.id, engineRoot)?.area ?? 'play',
-            headless: Boolean(resolveCreation(creation.id, engineRoot)),
-        })), ...loungeOnly],
+        creations: [...creations.map((creation) => {
+            const adapter = resolveCreation(creation.id, engineRoot);
+            return {
+                id: creation.id,
+                title: creation.title,
+                summary: creation.summary,
+                status: creation.status,
+                ...(creation.statusNote ? { statusNote: creation.statusNote } : {}),
+                ...(creation.creator ? { creator: creation.creator } : {}),
+                page: creation.entry,
+                ...(creation.map ? { map: creation.map } : {}),
+                area: adapter?.area ?? 'play',
+                headless: Boolean(adapter),
+                ...(adapter?.table ? { table: true } : {}),
+            };
+        }), ...loungeOnly],
     };
 }
 
@@ -264,7 +268,7 @@ export class LoungeSession {
             this._timer = setInterval(() => { try { if (this.active) this.writeRecord(); } catch {} }, this.heartbeatSeconds * 1000);
             this._timer.unref?.();
         }
-        return { ok: true, sessionId: this.sessionId, actor: this.actor, creation: { id: adapter.id, title: this.title }, help: adapter.help, ...(adapter.welcome ? { welcome: adapter.welcome(this.loaded) } : {}), status: this.creation.status(this.play, this.loaded).line, look: this.look().look };
+        return { ok: true, sessionId: this.sessionId, actor: this.actor, creation: { id: adapter.id, title: this.title }, help: adapter.help, ...(adapter.welcome ? { welcome: adapter.welcome(this.loaded) } : {}), status: this.creation.status(this.play, this.loaded).line, look: this.look().look, view: this.view() };
     }
 
     get title() {
@@ -443,7 +447,7 @@ export class LoungeSession {
         }
         const status = this.creation.status(this.play, this.loaded);
         this.writeRecord();
-        return { ...result, status: status.line, complete: status.complete, outcome: status.outcome, happened: this._takeHappened(), meter: { session: this.meter().session, moves: this.meter().moves } };
+        return { ...result, ...(result.ok !== false && result.view === undefined && WORLD_ACTS.includes(name) ? { view: this.view() } : {}), status: status.line, complete: status.complete, outcome: status.outcome, happened: this._takeHappened(), meter: { session: this.meter().session, moves: this.meter().moves } };
     }
 
     /** Best scores for a game (this one by default): all time and today's daily seed, under the game's current rules. Free. */

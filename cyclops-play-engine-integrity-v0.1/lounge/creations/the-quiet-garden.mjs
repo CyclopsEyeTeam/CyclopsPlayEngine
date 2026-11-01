@@ -18,6 +18,6 @@ const place = makePlace({
     ],
 });
 
-export const { id, title, summary, area, quiet, help, load, afterStart, welcome, annotate, about, reportsEvent, commands, onStop, status } = place;
+export const { id, title, summary, area, quiet, help, load, afterStart, welcome, annotate, about, reportsEvent, commands, onStop, status, view, drawView, glyphFor, labelFor, viewHeader } = place;
 export const loungeOnly = true;
 export const placeKind = true;

@@ -54,3 +54,46 @@ export function status(play, loaded) {
         },
     };
 }
+
+export const view = { cellW: 16, cellH: 32, showPlayer: true };
+
+export function drawView(grid, _loaded, session) {
+    const world = session?.play?.world;
+    if (!world) return;
+    for (let row = 0; row < grid.rows; row++) {
+        for (let col = 0; col < grid.cols; col++) {
+            const tx = Math.floor(((col + 0.5) * grid.cellW) / 32);
+            const ty = Math.floor(((row + 0.5) * grid.cellH) / 32);
+            const tile = world.tileKinds?.[ty]?.[tx];
+            if (tile === 'water') grid.put(col, row, '~', '#3a6ea5');
+            else if (tile === 'stone') grid.put(col, row, '.', '#5a5e66');
+        }
+    }
+}
+
+export function glyphFor(entity) {
+    switch (entity.type) {
+        case 'workshop-repair-beam': return Math.abs(entity.orientation ?? 0) > 0.4 ? '|' : '=';
+        case 'workshop-repair-deck': return '#';
+        case 'workshop-repair-near-pier': return '[';
+        case 'workshop-repair-far-pier': return ']';
+        case 'workshop-repair-beacon': return '*';
+        default: return null;
+    }
+}
+
+export function labelFor(entity) {
+    return String(entity.type).replace(/^workshop-repair-/, '').replace(/-/g, ' ');
+}
+
+export function viewHeader(_loaded, session) {
+    const play = session?.play;
+    if (!play) return [];
+    const offers = [];
+    for (const entity of play.world.allEntities()) {
+        if (entity.id === play.player.id) continue;
+        const ready = play.engine.interactionSystem.discover(play.player, entity, play.world).filter((a) => a.available && a.id !== 'inspect');
+        for (const act of ready) offers.push(`\`do ${entity.id}\` (${act.label})`);
+    }
+    return [offers.length ? `ready now: ${offers.join(' · ')}` : 'motion settling — `wait 2` to let the step finish'];
+}

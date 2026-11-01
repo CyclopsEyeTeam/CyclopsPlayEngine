@@ -13,10 +13,19 @@ const WALL = { glyph: '#', colour: '#4a4a52' };
 
 const kindName = (type) => String(type).replace(/^kit:/, '');
 
+const hexColour = (raw) => {
+    if (!raw) return null;
+    const text = String(raw).trim();
+    if (/^#[0-9a-fA-F]{6}$/.test(text)) return text.toLowerCase();
+    const m = /^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/.exec(text);
+    if (!m) return null;
+    return `#${[m[1], m[2], m[3]].map((n) => Math.max(0, Math.min(255, Number(n))).toString(16).padStart(2, '0')).join('')}`;
+};
+
 /** The glyph and colour a thing is drawn with now. */
 export function lookOf(entity, { kit = null, glyphFor = null } = {}) {
     const renderable = entity.components?.renderable ?? {};
-    const colour = renderable.colorByState?.[entity.state] ?? renderable.color ?? null;
+    const colour = hexColour(renderable.colorByState?.[entity.state] ?? renderable.color ?? null);
     const own = glyphFor?.(entity);
     if (own) return { glyph: own, colour };
     const glyph = kit?.kinds?.[kindName(entity.type)]?.glyph;
@@ -67,7 +76,7 @@ export function viewOf(session) {
         const look = entity.id === play.player.id ? { glyph: '@', colour: '#ffffff' } : lookOf(entity, { kit: loaded.kit, glyphFor: creation.glyphFor });
         const [col, row] = at(entity.position.x, entity.position.y);
         put(col, row, look.glyph, look.colour);
-        const what = entity.id === play.player.id ? 'you' : loaded.kit?.kinds?.[kindName(entity.type)]?.label ?? kindName(entity.type);
+        const what = entity.id === play.player.id ? 'you' : loaded.kit?.kinds?.[kindName(entity.type)]?.label ?? creation.labelFor?.(entity) ?? kindName(entity.type);
         const key = `${look.glyph} ${what}`;
         if (!legend.has(key)) legend.set(key, { glyph: look.glyph, what, states: new Set() });
         if (entity.state) legend.get(key).states.add(entity.state.toLowerCase());

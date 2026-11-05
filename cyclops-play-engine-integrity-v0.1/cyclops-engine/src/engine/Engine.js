@@ -15,6 +15,7 @@ import { MovementSystem } from '../movement/MovementSystem.js?v=space-seam-2';
 import { EffectSystem } from '../effects/EffectSystem.js';
 import { ActionSystem } from '../action/ActionSystem.js?v=direct-interaction-v2-1';
 import { registerContentInteractions } from '../content/interactions.js?v=manaic-v0-1';
+import { makeRng } from '../content/playKit.js';
 import { WorldMomentResolver } from '../world-moment/WorldMomentResolver.js';
 
 export class Engine {
@@ -43,6 +44,26 @@ export class Engine {
         this.worldMoments = new WorldMomentResolver({ world, effectSystem: this.effectSystem });
 
         this.lastSimTimestamp = 0;
+
+        // G1 game systems: toolkit games add systems that run each step after
+        // world.update and before world moments. Empty by default (no change).
+        this._systems = [];
+        this._started = false;
+        this._time = 0;
+        this._gameExtra = {};
+    }
+
+    /** Add a game system `{ id, update(dt, ctx) }`; only before the first update. */
+    addSystem(system) {
+        if (this._started) throw new Error('addSystem after the first update');
+        if (!system || typeof system.update !== 'function') throw new Error('addSystem needs an update(dt, ctx) function');
+        if (this._systems.some((s) => s.id === system.id)) throw new Error(`duplicate system id: ${system.id}`);
+        this._systems.push(system);
+    }
+
+    /** Merge fields (e.g. rng, time) into the ctx handed to systems. */
+    setGameContext(extra) {
+        Object.assign(this._gameExtra, extra);
     }
 
     /** Advance the simulation by one fixed step (seconds). */
@@ -50,6 +71,19 @@ export class Engine {
         this.actionSystem.update(dt);
         this.movementSystem.update(dt, this.world);
         this.world.update(dt);
+        this._started = true;
+        this._time += dt;
+        if (this._systems.length) {
+            const ctx = {
+                world: this.world,
+                eventBus: this.eventBus,
+                effectSystem: this.effectSystem,
+                rng: (stream) => makeRng(0, stream),
+                time: this._time,
+                ...this._gameExtra,
+            };
+            for (const system of this._systems) system.update(dt, ctx);
+        }
         // Final phase: moments announced this step — by World timers or by
         // opted-in movement outcomes — read the World exactly as Action,
         // Movement and World timers left it.

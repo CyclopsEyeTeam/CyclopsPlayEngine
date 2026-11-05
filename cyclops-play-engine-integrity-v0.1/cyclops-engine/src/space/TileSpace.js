@@ -12,6 +12,10 @@
 //
 // Only when ownsMovement is true (MovementSystem.space is then set, and every
 // MovementSystem call delegates here):
+// The space then owns position for entities it attached: each update(dt) writes
+// their position from the space. Play Engine code should not write those
+// positions; a write between steps is treated as a placement request (the
+// space re-places the body there by its own legal-placement rule and stops it).
 //   attach(entity)                   World.spawnEntity calls this (optional member).
 //   detach(entityId)                 World.removeEntity calls this (optional member).
 //   moveTo(entity, {x, y}, {arrivalRadius}) -> boolean   accepted?

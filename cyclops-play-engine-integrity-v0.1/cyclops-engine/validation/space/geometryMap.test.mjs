@@ -57,3 +57,12 @@ test('validator: unknown space kind, negative footprint, seeds pass', () => {
     bad.space.room.space.footprint = [[-1, 0], [5, 0], [5, 5], [-1, 5]];
     assert.ok(validateAuthoredMapData(bad).some((i) => i.code === 'space-outside-tiles' && i.path === 'space.room.space.footprint'));
 });
+
+test('validator: a geometry space without a room footprint of 3+ points is space-room-missing', () => {
+    const at = (space) => validateAuthoredMapData({ space }).filter((i) => i.code === 'space-room-missing');
+    for (const space of [{ kind: 'geometry' }, { kind: 'geometry', room: {} }, { kind: 'geometry', room: { space: { footprint: [[0, 0], [1, 0]] } } }, { kind: 'geometry', room: { space: { footprint: 'square' } } }]) {
+        assert.deepEqual(at(space).map((i) => i.path), ['space.room.space.footprint'], JSON.stringify(space));
+    }
+    assert.deepEqual(at({ kind: 'voxels' }), [], 'tiles/other kinds are not asked for a room');
+    assert.deepEqual(at(seed('proof-room-3d.map.json').space), []);
+});

@@ -1,0 +1,33 @@
+// The lounge plays tile maps only (ruling R15): any map with a `space` key is
+// refused at validation, with the same issues-string reply shape as any other.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { validateMapFor } from '../saved.mjs';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const ENGINE = join(HERE, '..', '..', 'cyclops-engine');
+const seed = (n) => JSON.parse(readFileSync(join(ENGINE, 'src/content/seed', n), 'utf8'));
+const REFUSAL = '3D rooms are not playable in the lounge yet';
+
+test('validateMapFor refuses proof-room-3d on every base', async () => {
+    for (const base of ['place', 'goblin-bell-slingshot']) {
+        const issues = await validateMapFor(ENGINE, seed('proof-room-3d.map.json'), base);
+        assert.ok(Array.isArray(issues) && issues.every((i) => typeof i === 'string'));
+        assert.ok(issues.includes(REFUSAL), `${base}: ${JSON.stringify(issues)}`);
+    }
+});
+
+test('validateMapFor refuses a room-less geometry map, naming the missing room too', async () => {
+    const bare = { ...seed('proof-room-3d.map.json'), space: { kind: 'geometry' } };
+    const issues = await validateMapFor(ENGINE, bare, 'place');
+    assert.ok(issues.includes(REFUSAL));
+    assert.ok(issues.some((i) => i.startsWith('space-room-missing at space.room.space.footprint')), JSON.stringify(issues));
+});
+
+test('a tile map is not refused for being 3D', async () => {
+    const issues = await validateMapFor(ENGINE, seed('the-commons.map.json'), 'place');
+    assert.ok(!issues.includes(REFUSAL));
+});

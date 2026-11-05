@@ -175,6 +175,9 @@ export class WorldMomentResolver {
             // Outcome arming is scheduled only; a movement moment is armed by
             // the authoritative cause that starts the autonomous attempt.
             if (resolving) return reject('outcome-movement-trigger');
+            // A space that owns movement (geometry) announces no ARRIVED/BLOCKED
+            // outcomes yet: a moment armed on one would never resolve.
+            if (this.world.space?.ownsMovement) return reject('movement-outcomes-unavailable');
             const movement = subject.components?.movement;
             if (subject.components?.actor || movement?.announcesOutcome !== true) return reject('movement-subject-not-autonomous');
             if (!movement.target) return reject('movement-attempt-inactive');

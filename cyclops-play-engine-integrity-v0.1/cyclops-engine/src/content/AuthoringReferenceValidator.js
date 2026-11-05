@@ -23,7 +23,9 @@ export function validateAuthoredMapData(mapData, { knownMotionClipIds } = {}) {
             report('unknown-space-kind', 'space.kind');
         } else {
             const footprint = mapData.space.room?.space?.footprint;
-            if (Array.isArray(footprint) && footprint.some((p) => !(p?.[0] >= 0) || !(p?.[1] >= 0))) {
+            if (!Array.isArray(footprint) || footprint.length < 3) {
+                report('space-room-missing', 'space.room.space.footprint');
+            } else if (Array.isArray(footprint) && footprint.some((p) => !(p?.[0] >= 0) || !(p?.[1] >= 0))) {
                 report('space-outside-tiles', 'space.room.space.footprint');
             }
         }

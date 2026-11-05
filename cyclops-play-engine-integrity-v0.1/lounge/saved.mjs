@@ -96,6 +96,8 @@ export async function validateMapFor(engineRoot, map, base, { modulesRoot = engi
     await engineImport(modulesRoot, 'src/content/entities.js');
     const { validateAuthoredMapData } = await engineImport(modulesRoot, 'src/content/AuthoringReferenceValidator.js');
     const issues = [];
+    // Ruling R15: the lounge plays tile maps only.
+    if (map && typeof map === 'object' && Object.prototype.hasOwnProperty.call(map, 'space')) issues.push('3D rooms are not playable in the lounge yet');
     if (base === 'kit') {
         // The kit is checked by the engine's own Play Kit rules, and its kinds registered, before the map validator runs.
         const { checkKitMap } = await import('./creations/kit.mjs');

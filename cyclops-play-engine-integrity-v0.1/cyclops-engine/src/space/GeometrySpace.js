@@ -71,7 +71,9 @@ export class GeometrySpace {
         this.kind = 'geometry';
         this.ownsMovement = true;
         this.world = world;
-        this.room = room;
+        // Our own copy: the editor and PLAY never share one room object.
+        this.room = JSON.parse(JSON.stringify(room));
+        room = this.room;
         const entities = new ContentRegistry();
         registerGameContent(entities);
         const built = buildWorldFromMapData(room, { entities, surfaces: makeSurfaceRegistry() }, createPlayer);
@@ -106,6 +108,14 @@ export class GeometrySpace {
         const s = { entity, body, mover, awaiting: false, stopped: false, goal: null, armed: false, arrivalM: MIN_ARRIVAL_M, lastPx: null };
         this._bodies.set(entity.id, s);
         this._sync(s);
+        // Ruling R14: a body spawned with a destination (kit things, goblin-bell
+        // stones) walks there through the space; the tile-side target is cleared.
+        const movement = entity.components.movement;
+        if (movement.target) {
+            const target = { x: movement.target.x, y: movement.target.y };
+            movement.target = null;
+            this.moveTo(entity, target, { arrivalRadius: movement.arrivalRadius ?? 2 });
+        }
     }
 
     // The body-centre pose for a default body at (x, z), or the nearest one on
@@ -176,7 +186,7 @@ export class GeometrySpace {
             s.armed = true;
             s.goal = { ...mover.lastResolvedDestination };
             s.arrivalM = arrivalM;
-        } else if (s.stopped || !s.body.components.movement?.target) {
+        } else if (!s.awaiting && (s.stopped || !s.body.components.movement?.target)) {
             // Nothing live: the refusal leaves the body at rest.
             s.goal = null;
             s.armed = false;

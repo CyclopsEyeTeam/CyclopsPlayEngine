@@ -335,3 +335,64 @@ test('an entity removed during a step (event handler, world timer): no throw, bo
     assert.equal(body(space, 'other'), undefined);
     assert.equal(space.mover('other'), undefined);
 });
+
+test('a thing spawned with a preset movement.target walks there (R14)', () => {
+    const { world, space, engine, step, clips } = setup();
+    const goal = ground(2, -4);
+    const stone = createEntity({ id: 'stone', type: 'stone', position: ground(-2, -4), components: { movement: { speed: 100, target: { ...goal }, arrivalRadius: 2, announcesOutcome: true } } });
+    world.spawnEntity(stone);
+    assert.equal(stone.components.movement.target, null, 'the tile-side target is handed to the space');
+    assert.equal(engine.movementSystem.isMoving(stone), true);
+    step(300);
+    assert.ok(distPx(stone.position, goal) <= NEAR, `ended ${distPx(stone.position, goal).toFixed(2)} px from the target`);
+    assert.equal(space.isMoving(stone), false);
+    assert.equal(clips(), 0);
+});
+
+test('an arrived/blocked world moment is refused in a geometry world; a tile world still arms it', async () => {
+    const warn = console.warn; console.warn = () => {};
+    try {
+        const arm = (engine, on) => engine.effectSystem.apply([{ type: 'armWorldMoment', momentId: 'landed', subjectId: 'stone', on }]);
+        const thing = (target) => createEntity({ id: 'stone', type: 'stone', position: ground(-2, -4), components: { movement: { speed: 100, target, arrivalRadius: 2, announcesOutcome: true } } });
+        const [w, h] = footprintTiles(ROOM);
+        const geo = new World(w, h);
+        geo.space = new GeometrySpace(ROOM, geo);
+        geo.worldMomentDefinitions = [{ id: 'landed' }];
+        geo.spawnEntity(thing(ground(2, -4)));
+        const ge = new Engine(geo);
+        for (const on of ['ARRIVED', 'BLOCKED']) arm(ge, on);
+        const reasons = ge.worldMoments.getDiagnostics().filter((d) => d.type === 'rejected-arm').map((d) => d.reason);
+        assert.deepEqual(reasons, ['movement-outcomes-unavailable', 'movement-outcomes-unavailable']);
+
+        const tiles = new World(20, 20);
+        tiles.worldMomentDefinitions = [{ id: 'landed' }];
+        tiles.spawnEntity(thing({ x: 300, y: 64 }));
+        const te = new Engine(tiles);
+        arm(te, 'ARRIVED');
+        assert.deepEqual(te.worldMoments.getDiagnostics().filter((d) => d.type === 'rejected-arm'), [], 'tile path arms as before');
+    } finally { console.warn = warn; }
+});
+
+test('a refused move in the same tick as an accepted one keeps the accepted goal', () => {
+    const { space, player, step, clips } = setup(ROOM, { at: { x: -3, z: -7.45 } });
+    const dest = ground(3, -7.45);
+    assert.equal(space.moveTo(player, dest, { arrivalRadius: 48 }), true);
+    // Same tick: the internal engine has not taken the command up yet.
+    assert.equal(space.moveTo(player, ground(-3, -9), { arrivalRadius: 48 }), false);
+    assert.equal(space.isMoving(player), true);
+    step(600);
+    assert.ok(distPx(player.position, dest) <= 48 + 1e-6);
+    assert.equal(space.reached(player), true);
+    assert.equal(clips(), 0);
+});
+
+test('the space keeps its own copy of the room', () => {
+    const room = JSON.parse(JSON.stringify(ROOM));
+    const [w, h] = footprintTiles(room);
+    const world = new World(w, h);
+    const space = new GeometrySpace(room, world);
+    assert.notEqual(space.room, room);
+    assert.deepEqual(space.room, room);
+    room.space.height = 99;
+    assert.equal(space.room.space.height, ROOM.space.height);
+});

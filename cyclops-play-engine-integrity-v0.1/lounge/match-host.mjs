@@ -143,6 +143,18 @@ const send = (res, status, body) => {
 };
 const fail = (res, status, error, extra = {}) => send(res, status, { ok: false, error, ...extra });
 
+// CORS for match3d.html (served by a static server on another loopback port, never by this host):
+// the request's Origin is echoed only when it is http://127.0.0.1[:port] or http://localhost[:port].
+const LOOPBACK_ORIGIN = /^http:\/\/(127\.0\.0\.1|localhost)(:\d{1,5})?$/;
+/** Set the CORS headers for an allowed origin; true when the origin is allowed. */
+function allowOrigin(req, res) {
+    res.setHeader('vary', 'Origin');
+    const origin = req.headers.origin;
+    if (typeof origin !== 'string' || !LOOPBACK_ORIGIN.test(origin)) return false;
+    res.setHeader('access-control-allow-origin', origin);
+    return true;
+}
+
 function readBody(req) {
     return new Promise((resolveBody, reject) => {
         let size = 0;
@@ -239,6 +251,17 @@ export async function startHost(options) {
         bumpIdle();
         const url = new URL(req.url, 'http://127.0.0.1');
         const route = url.pathname;
+        const corsOk = allowOrigin(req, res);
+        if (req.method === 'OPTIONS') {
+            // Preflight: POST with a JSON body, GET with Authorization: Bearer. A foreign origin gets no CORS headers.
+            if (corsOk) {
+                res.setHeader('access-control-allow-methods', 'GET, POST, OPTIONS');
+                res.setHeader('access-control-allow-headers', 'Content-Type, Authorization');
+                res.setHeader('access-control-max-age', '600');
+            }
+            res.writeHead(204, { 'content-length': 0 });
+            return res.end();
+        }
         if (req.method === 'GET') {
             if (['/join', '/look', '/act', '/leave'].includes(route)) return fail(res, 405, `${route} is a POST route`);
             if (route !== '/watch' && route !== '/log') return fail(res, 404, `no route ${route}`);
@@ -253,7 +276,7 @@ export async function startHost(options) {
                 hud: match.hudValues(), result: match.result(), ended: match.ended, now: match.now,
             });
         }
-        if (req.method !== 'POST') return fail(res, 405, 'use POST (or GET /watch, GET /log)');
+        if (req.method !== 'POST') return fail(res, 405, 'use POST (or GET /watch, GET /log, OPTIONS)');
         if (!['/join', '/look', '/act', '/leave'].includes(route)) return fail(res, 404, `no route ${route}`);
         let body;
         try { body = await readBody(req); } catch (error) {

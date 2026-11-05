@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Engine — match</title>
+<!--
+  Watch or play a match from the loopback match host (lounge/match-host.mjs).
+    match3d.html?host=<address>&watch=<watch token>              watch (3D room, every body, HUD)
+    match3d.html?host=<address>&seat=<seat token>                play a seat (its /look pixel view)
+    match3d.html?host=<address>&seat=<seat token>&watch=<watch>  play, with the 3D room drawn under it
+  Optional for a seat: &unit=<roster kind>&name=<your name> (used when this page joins the seat).
+  The host must be http://127.0.0.1:<port> or http://localhost:<port>. See src/match/match3dPage.js.
+-->
+<style>
+body {
+  margin: 0;
+  background: #0b0d12;
+  color: #d7dbe2;
+  font: 14px/1.45 system-ui, sans-serif;
+}
+#app {
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+#stage {
+  position: relative;
+  width: 960px;
+  max-width: 100%;
+  aspect-ratio: 960 / 600;
+}
+#match-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 1px solid #2a2f3a;
+  box-sizing: border-box;
+  background: #05060a;
+  cursor: crosshair;
+}
+#overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.tag {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  white-space: nowrap;
+}
+.tag-text {
+  font-size: 11px;
+  padding: 0 4px;
+  background: rgba(5, 6, 10, 0.7);
+  border-radius: 3px;
+}
+.tag.seat .tag-text, .tag.own .tag-text { color: #7dd3ff; }
+.tag.can .tag-text { color: #ffcf7d; }
+.tag.marker { transform: translate(-50%, -50%); }
+.dot {
+  border: 2px solid #8b93a3;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  box-sizing: border-box;
+  order: 1;
+}
+.tag.marker .tag-text { order: 2; }
+.tag.marker .bar { order: 0; }
+.tag.own .dot { border-color: #7dd3ff; }
+.tag.can .dot { border-color: #ffcf7d; }
+.bar {
+  width: 40px;
+  height: 5px;
+  background: #222733;
+  border: 1px solid #000;
+}
+.bar.wide { width: 100%; height: 8px; }
+.bar .fill { height: 100%; }
+#panel {
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#panel-title {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+#panel-status, #panel-click {
+  padding: 6px 8px;
+  background: #141822;
+  border: 1px solid #2a2f3a;
+  overflow-wrap: anywhere;
+}
+#panel-status.error {
+  background: #2b1d1d;
+  border-color: #6b3f3f;
+}
+#panel-click { color: #ffcf7d; min-height: 1.45em; }
+#panel-hud { display: flex; flex-direction: column; gap: 6px; }
+.hud-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 8px;
+  padding: 4px 8px;
+  border-left: 3px solid #3aa3ff;
+  background: #10141d;
+}
+.hud-row .bar { grid-column: 1 / -1; }
+#panel-result {
+  padding: 8px;
+  font-weight: 700;
+  background: #2b1d1d;
+  border: 1px solid #6b3f3f;
+}
+#panel-result.won {
+  background: #1d2b1d;
+  border-color: #3f6b3f;
+}
+#panel-help {
+  color: #8b93a3;
+  font-size: 12px;
+}
+.hidden { display: none; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="stage">
+    <canvas id="match-canvas" width="960" height="600"></canvas>
+    <div id="overlay"></div>
+  </div>
+  <div id="panel">
+    <div id="panel-title">MATCH</div>
+    <div id="panel-status">connecting…</div>
+    <div id="panel-result" class="hidden"></div>
+    <div id="panel-hud"></div>
+    <div id="panel-click"></div>
+    <div id="panel-help"></div>
+  </div>
+</div>
+<script type="module" src="src/match/match3dPage.js"></script>
+</body>
+</html>

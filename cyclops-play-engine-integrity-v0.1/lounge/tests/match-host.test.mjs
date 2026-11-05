@@ -241,3 +241,47 @@ test('SIGTERM writes the log before exiting', async (t) => {
     assert.equal(await host.exited, 0);
     assert.ok(existsSync(host.start.log));
 });
+
+test('CORS: a loopback page origin is echoed, a foreign origin gets no header; preflight for POST JSON', async (t) => {
+    const host = await spawnHost(t, ['--game', gameCopy(t), '--seats', '1']);
+    assert.ok(host.start, host.stderr());
+    const { address, watch, seats: [seat] } = host.start;
+    for (const origin of ['http://127.0.0.1:8793', 'http://localhost:8793', 'http://localhost:1']) {
+        const res = await fetch(`${address}/watch?token=${watch}`, { headers: { origin } });
+        assert.equal(res.status, 200);
+        assert.equal(res.headers.get('access-control-allow-origin'), origin, `${origin} is echoed`);
+        assert.match(res.headers.get('vary') ?? '', /origin/i);
+        await res.arrayBuffer();
+    }
+    for (const origin of ['http://example.com', 'http://127.0.0.1.evil.test:8793', 'https://127.0.0.1:8793', 'http://10.0.0.2:8793', 'null']) {
+        const res = await fetch(`${address}/watch?token=${watch}`, { headers: { origin } });
+        assert.equal(res.headers.get('access-control-allow-origin'), null, `${origin} gets no CORS header`);
+        await res.arrayBuffer();
+    }
+    // error replies carry it too, so the page can read the reason
+    const bad = await fetch(`${address}/watch?token=nope`, { headers: { origin: 'http://127.0.0.1:8793' } });
+    assert.equal(bad.status, 403);
+    assert.equal(bad.headers.get('access-control-allow-origin'), 'http://127.0.0.1:8793');
+    await bad.arrayBuffer();
+
+    const preflight = await fetch(`${address}/act`, {
+        method: 'OPTIONS',
+        headers: { origin: 'http://localhost:8793', 'access-control-request-method': 'POST', 'access-control-request-headers': 'content-type, authorization' },
+    });
+    assert.equal(preflight.status, 204);
+    assert.equal(preflight.headers.get('access-control-allow-origin'), 'http://localhost:8793');
+    assert.match(preflight.headers.get('access-control-allow-methods') ?? '', /POST/);
+    assert.match(preflight.headers.get('access-control-allow-headers') ?? '', /content-type/i);
+    assert.match(preflight.headers.get('access-control-allow-headers') ?? '', /authorization/i);
+    const foreign = await fetch(`${address}/act`, { method: 'OPTIONS', headers: { origin: 'http://example.com', 'access-control-request-method': 'POST' } });
+    assert.equal(foreign.headers.get('access-control-allow-origin'), null);
+    assert.equal(foreign.headers.get('access-control-allow-methods'), null);
+    await foreign.arrayBuffer();
+
+    // a cross-origin POST from the page works end to end
+    const joined = await fetch(`${address}/join`, { method: 'POST', headers: { origin: 'http://127.0.0.1:8793', 'content-type': 'application/json' }, body: JSON.stringify({ token: seat, name: 'Page' }) });
+    assert.equal(joined.status, 200);
+    assert.equal(joined.headers.get('access-control-allow-origin'), 'http://127.0.0.1:8793');
+    assert.equal((await joined.json()).ok, true);
+    host.child.kill();
+});

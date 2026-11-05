@@ -140,7 +140,11 @@ slot; when every seat has left, or every unit is out, the match ends. Use `--clo
 `/watch` is a spectator view with world coordinates. It needs the host's watch token, and players must not use it
 (play through `look` only). The browser page is `match3d.html`, served from the engine folder, for example
 `python3 -m http.server 8793 --directory engine`. Open `http://localhost:8793/match3d.html?host=<address>&watch=<watch token>`
-to watch, or `?host=<address>&seat=<seat token>` to play a seat yourself.
+to watch, or `?host=<address>&seat=<seat token>` to play a seat yourself (optionally `&unit=<roster kind>&name=<you>`;
+the page joins the seat unless it has joined already). A seat sees only its `/look` pixels, drawn as markers with
+names, verbs and health bars; add `&watch=<watch token>` as well to draw the 3D room under them. Left click acts
+or walks, right-drag turns the seat camera, the wheel zooms, Esc or H stops. `host` must be `http://127.0.0.1:<port>`
+or `http://localhost:<port>`; the page refuses any other. Use `--clock real` when a person plays in the browser.
 
 ## Determinism (systems and HUD)
 The same seed, kit, team files and actions must give the same match byte for byte. The log records all of them, and a replay

@@ -144,3 +144,42 @@ zero-dead-click result.
 - The cylinder solid's representation and routing envelope.
 - The coordinate and unit mapping, and how the spatial interface is shaped.
 - Whether Ethereal's renderer or a small new one serves as the Step 1 debug view.
+
+## Addendum 2026-11-05: one Play Engine, and what 1b now carries
+
+**Decided by the Owner (2026-11-05):**
+- Everything lives under one Play Engine and its "expanded territories". Play Engine, EtheralEngine and Cyclops3D
+  stop being three engines. EtheralEngine's World moves in now (Phase 1b). Cyclops3D's free controller follows in
+  Step 4, and its old review hold no longer applies.
+- Creator pieces are built in the Play Engine, never in Ethereal first.
+
+**What Phase 1a delivered beyond this design**, which moves in with the World: units mode on EtheralEngine master
+`b50c7de`:
+- several units selected by click, box drag, Ctrl+A and groups;
+- group click-to-move into formation slots;
+- the player-standard agent controls (`window.game.agent`, plus a headless agent seat). These see only what the
+  camera shows, act only through screen input, and keep to a human pace.
+
+**Calls made by the designer (the Owner may overrule any):**
+- **Units:** 1 metre = 1 tile = 32 px, the one conversion, in one module (`src/space/spaceScale.js`).
+  - Play Engine `position.x` / `position.y` stay the ground plane in px. Height is `position.z` in px, measured to
+    the feet.
+  - Ethereal's metres and its x / z ground with y up stay inside the geometry space. Its moved code is not rewritten
+    into px; the conversion happens only at the space boundary.
+- **The seam:** `world.space`. Tile worlds get a tile space that wraps today's World methods, and their movement
+  path stays exactly as it is, so the R3 movement golden file still holds. Geometry worlds get a `GeometrySpace`.
+  It owns movement for every body in it: the ported click-freely mover, so "walk to a point" and "walk into range"
+  shuffle round obstacles in 3D. Range stays ground distance in px.
+- **MapData:** a geometry world is an ordinary Play Engine map with one new key, `space: { kind: 'geometry', room }`.
+  `room` is an Ethereal V2 room, consumed as-is, never converted to tiles. A map without `space` is a tile map,
+  exactly as today.
+- **Creator formats extend the Play Kit, they do not replace it.** The Play Kit (`src/content/playKit.js`) is
+  already the data game definition: kinds, items, verbs with if/do, start, goal, routines, `when` reactions,
+  counters, seeded chance, and a validator that refuses unknown fields. The next plan, 1b part 2, adds to it:
+  - **kinds:** a body in metres for geometry worlds, and an `asset` reference to a drawn or animated asset;
+  - **triggers:** more `when` triggers (a unit enters an area, a timer, an interaction completed, a state changed);
+  - **effects:** a few more (move a unit, win or lose, a variable);
+  - **unit types:** for units mode.
+  
+  A map maker for geometry rooms comes after that, in its own plan. It grows from the existing Map editor
+  (CommandHistory, the commands, the Inspector).

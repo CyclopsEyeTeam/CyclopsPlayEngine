@@ -367,3 +367,24 @@ A reviewer read this design against the code. These are my answers. The Owner ma
 - **Left click on a thing does its default verb,** the same as the 2D games. Right drag stays orbit.
 - **The demo is neutral ("beacon", "walker"),** so the team's goblin design is theirs.
 - **Six seats at most,** since round 1's team was six.
+
+## Addendum 2026-11-05 (evening): building, team resources, towers and feedback
+
+The Owner asked how building, resources, requirement stats and towers look, and how an agent gets a "return feel"
+from them. Building already works as data (a verb on a build spot: conditions, take, spawn, remove). Three general
+pieces are added, approved by the Owner ("lets do it"):
+
+1. **News and events in `look()`.** `news`: the last 6 kit `say` lines (a banner every player sees). `events`: the
+   last 8 happenings this seat could know, as names and numbers only: hits its own unit dealt or took, things
+   destroyed or spawned that are in its view, its unit going down and coming back, stock changes. Never
+   coordinates, never other seats' private state. Events never feed the simulation.
+2. **Team stock.** A kit `stock` section of shared team resources (`{ gold: { start, max, label } }`), effects
+   `gain` / `spend` (spend never goes below 0), a condition `{ stock: <name>, atLeast | below: n }`, automatic HUD
+   lines, and a goal form `{ stock: { <name>: n } }` that matches accept. Works anywhere (start, routines, `when`,
+   verbs) because it belongs to the team, not a unit.
+3. **Built-in guards.** A kind field `guards: { at: <tag>, range, every, damage }` (range in metres on geometry
+   kits): every `every` seconds of game time a living guard thing damages the nearest living thing with that tag
+   in range (ties by id). Towers, goblin archers and auras are data. Hits appear as events.
+
+The arena-3d starter shows all three: walkers drop gold when destroyed, build spots offer `build tower` for 5 gold,
+towers guard against walkers, and the README explains them.

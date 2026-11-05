@@ -31,3 +31,15 @@ test('a tile map is not refused for being 3D', async () => {
     const issues = await validateMapFor(ENGINE, seed('the-commons.map.json'), 'place');
     assert.ok(!issues.includes(REFUSAL));
 });
+
+test('the lounge catalogue leaves out 3D rooms (entry world3d.html) that Home lists', async () => {
+    const { listCreations } = await import('../session.mjs');
+    const home = JSON.parse(readFileSync(join(ENGINE, 'src/content/creations.json'), 'utf8')).creations;
+    const threeD = home.filter((c) => c.entry === 'world3d.html').map((c) => c.id);
+    assert.ok(threeD.includes('proof-room-3d') && threeD.includes('units-room-3d'), 'Home lists the 3D rooms');
+    const { creations } = await listCreations(ENGINE);
+    const ids = creations.map((c) => c.id);
+    for (const id of threeD) assert.ok(!ids.includes(id), `${id} is not in the lounge listing`);
+    assert.ok(creations.every((c) => c.page !== 'world3d.html'));
+    assert.ok(ids.includes('goblin-bell-slingshot'), 'tile creations are still listed');
+});

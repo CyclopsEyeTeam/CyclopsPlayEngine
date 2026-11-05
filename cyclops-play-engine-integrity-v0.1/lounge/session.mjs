@@ -62,13 +62,19 @@ function tableOptions(rest) {
     return options;
 }
 
+/** Home's page for 3D rooms; the lounge cannot play them yet. */
+export const LOUNGE_UNPLAYABLE_ENTRY = 'world3d.html';
+
 /** The playable creations Play Engine lists on Home, read from the engine's own catalogue, with whether the lounge can open each. */
 export async function listCreations(engineRoot = DEFAULT_ENGINE_ROOT) {
     const { normalizeCatalogue } = await importFrom(engineRoot, 'src/home/catalogue.js');
     let raw;
     try { raw = JSON.parse(readFileSync(join(engineRoot, 'src/content/creations.json'), 'utf8')); }
     catch (error) { return { creations: [], issues: [`creations.json unreadable: ${error.message}`] }; }
-    const { creations, issues } = normalizeCatalogue(raw);
+    const catalogue = normalizeCatalogue(raw);
+    const { issues } = catalogue;
+    // Ruling R16: 3D rooms (entry world3d.html) are not playable in the lounge yet (R15), so its listings leave them out.
+    const creations = catalogue.creations.filter((creation) => creation.entry !== LOUNGE_UNPLAYABLE_ENTRY);
     const saved = savedAdapters(engineRoot);
     // Saved lounge creations that are not published: playable here, deliberately absent from Home.
     const loungeOnly = [

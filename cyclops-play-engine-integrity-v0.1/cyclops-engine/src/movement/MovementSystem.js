@@ -159,7 +159,10 @@ export class MovementSystem {
             this._spacePending.delete(id);
             const { entity, target, arrivalRadius, semanticCommit, startPosition } = pending;
             const dist = Math.hypot(entity.position.x - target.x, entity.position.y - target.y);
-            if (dist > arrivalRadius) continue;
+            // "Reached" is the space's call when it answers (geometry may end
+            // beside the named point, or within its own arrival radius).
+            const ok = this.space.reached?.(entity) ?? (dist <= arrivalRadius);
+            if (!ok) continue;
             this._pendingSemanticCommits.set(id, {
                 event: semanticCommit.event,
                 movementId: semanticCommit.movementId ?? 'direct-move',

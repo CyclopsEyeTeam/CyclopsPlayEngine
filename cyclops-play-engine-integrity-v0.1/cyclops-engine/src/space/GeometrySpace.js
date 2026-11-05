@@ -11,13 +11,18 @@
 // Each body walks under its own headless click-freely mover (createUnitMover,
 // Contextual Projection 'local'): a Play Engine moveTo is exactly one click,
 // a straight-down ray onto the target ground point, so every law the 3D world
-// proves (detours, near-face resolution, refusals) holds here unchanged. Two
-// differences, both because a Play Engine move names a ground point rather than
-// a surface a person sees: a point under a top the body cannot climb is refused
-// (no walk-beside retarget), and the arrival radius (ruling R3:
-// max(0.1 m, pxToM(arrivalRadius))) applies to the final destination only:
-// every leg keeps the mover's canonical 0.1 m and the space stops the body once
-// it is within the wider radius of the destination.
+// proves (detours, near-face resolution, walking beside an unclimbable top,
+// refusals) holds here unchanged. moveTo is accepted whenever the mover issued
+// a command, a beside retarget included.
+//
+// Arrival radius (ruling R3: max(0.1 m, pxToM(arrivalRadius))) applies to the
+// FINAL destination only. Every leg keeps the mover's canonical 0.1 m (a wide
+// radius on a detour waypoint "arrives" at once and strands the route); the
+// space stops the body once it is within the wider radius of the destination.
+//
+// reached(entity): the body's last command ended at its final resolved
+// destination (the mover's lastResolvedDestination) within that radius.
+// MovementSystem asks it before emitting a delegated semantic commit.
 //
 // Sync is one way: after each step every entity's position is written from
 // its body (feet point, through spaceScale). Nothing writes bodies directly
@@ -60,7 +65,7 @@ export class GeometrySpace {
         registerGameInteractions(this._engine.interactionSystem);
         // A default body, never spawned: the pose isWalkable tests.
         this._probe = createPlayer({ position: { x: 0, y: 0, z: 0 }, yaw: 0, scale: 1 });
-        /** @type {Map<string, {entity, body, mover, awaiting, stopped, goal, arrivalM}>} */
+        /** @type {Map<string, {entity, body, mover, awaiting, stopped, goal, armed, arrivalM}>} */
         this._bodies = new Map();
     }
 
@@ -80,7 +85,7 @@ export class GeometrySpace {
         body.transform.position = { x: m.x, y: (support ? support.topY : m.y) + halfH, z: m.z };
         this._world.spawnEntity(body);
         const mover = createUnitMover({ world: this._world, engine: this._engine, unitId: entity.id });
-        this._bodies.set(entity.id, { entity, body, mover, awaiting: false, stopped: false, goal: null, arrivalM: MIN_ARRIVAL_M });
+        this._bodies.set(entity.id, { entity, body, mover, awaiting: false, stopped: false, goal: null, armed: false, arrivalM: MIN_ARRIVAL_M });
         this._sync(this._bodies.get(entity.id));
     }
 
@@ -105,19 +110,15 @@ export class GeometrySpace {
         mover._resolveClick(
             { origin: { x: g.x, y: this.room.space.height + 1, z: g.z }, direction: { x: 0, y: -1, z: 0 } },
             0, 0, { left: 0, top: 0, width: 0, height: 0 });
-        let accepted = mover.lastResolvedDestination !== null;
-        // A Play Engine move names a ground point. One covered by a top the body
-        // cannot climb is not a destination: the click law's walk-beside
-        // retarget (for a person clicking a visible top) is refused here.
-        if (accepted && mover.lastBesideRaisedTop) {
-            this.stop(entity);
-            accepted = false;
-        }
+        const accepted = mover.lastResolvedDestination !== null;
         if (accepted) {
             s.awaiting = true;
             s.stopped = false;
+            s.armed = true;
             s.goal = { ...mover.lastResolvedDestination };
             s.arrivalM = arrivalM;
+        } else {
+            s.goal = null;
         }
         return accepted;
     }
@@ -126,7 +127,7 @@ export class GeometrySpace {
         const s = this._bodies.get(entity.id);
         if (!s) return;
         s.mover._route = null;
-        s.goal = null;
+        s.armed = false;
         s.awaiting = false;
         s.stopped = true;
         this._engine.intentSystem.setIntent(entity.id, { type: 'cancel' });
@@ -156,11 +157,18 @@ export class GeometrySpace {
             s.awaiting = false;
             s.stopped = false;
             this._sync(s);
-            if (s.goal && s.arrivalM > MIN_ARRIVAL_M) {
+            if (s.armed && s.arrivalM > MIN_ARRIVAL_M) {
                 const p = s.body.transform.position;
                 if (Math.hypot(p.x - s.goal.x, p.z - s.goal.z) <= s.arrivalM) this.stop(s.entity);
             }
         }
+    }
+
+    reached(entity) {
+        const s = this._bodies.get(entity?.id);
+        if (!s?.goal) return false;
+        const p = s.body.transform.position;
+        return Math.hypot(p.x - s.goal.x, p.z - s.goal.z) <= s.arrivalM + 1e-9;
     }
 
     reset() {

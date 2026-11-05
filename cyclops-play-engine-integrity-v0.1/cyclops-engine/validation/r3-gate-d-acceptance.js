@@ -16,14 +16,14 @@ import { createEntity } from '../src/world/Entity.js';
 import { World } from '../src/world/World.js';
 import { createPlayer } from '../src/content/entities.js';
 import { buildWorldFromMapData, serializeWorld } from '../src/content/MapSerializer.js?v=r3-gate-a-1';
-import { Engine } from '../src/engine/Engine.js?v=space-seam-1';
+import { Engine } from '../src/engine/Engine.js?v=space-seam-2';
 import { ObservationSystem } from '../src/observation/ObservationSystem.js';
 import {
     normalizeWorldMomentDefinitions, WORLD_MOMENT_CHECK_KINDS, WORLD_MOMENT_OUTCOME_EFFECTS, WORLD_MOMENT_SUBJECT,
 } from '../src/world-moment/WorldMomentDefinition.js';
 import { MAX_PENDING_WORLD_MOMENTS, WORLD_MOMENT_TRIGGERS, WorldMomentResolver } from '../src/world-moment/WorldMomentResolver.js';
 import { validateAuthoredMapData } from '../src/content/AuthoringReferenceValidator.js';
-import { PlayMode } from '../src/map/PlayMode.js?v=space-seam-1';
+import { PlayMode } from '../src/map/PlayMode.js?v=space-seam-2';
 import { CanvasRenderer } from '../src/rendering/CanvasRenderer.js';
 import { runMovementReferenceScenarios } from './r3-movement-reference.js';
 

@@ -11,7 +11,7 @@
 import { EventBus } from '../events/EventBus.js';
 import { InteractionSystem } from '../interaction/InteractionSystem.js?v=direct-interaction-v2-2';
 import { IntentSystem } from '../intent/IntentSystem.js';
-import { MovementSystem } from '../movement/MovementSystem.js?v=space-seam-1';
+import { MovementSystem } from '../movement/MovementSystem.js?v=space-seam-2';
 import { EffectSystem } from '../effects/EffectSystem.js';
 import { ActionSystem } from '../action/ActionSystem.js?v=direct-interaction-v2-1';
 import { registerContentInteractions } from '../content/interactions.js?v=manaic-v0-1';

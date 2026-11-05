@@ -136,14 +136,70 @@ test('walk into range: interact with a target beyond the pillar completes withou
     assert.equal(clips(), 0);
 });
 
-test('refused move: into the pillar interior returns false and the actor stays put', () => {
-    const { space, engine, player, step } = setup(ROOM, { at: { x: 5, z: 1.2 } });
+const insideFootprint = (room, pos) => {
+    const m = toMetres(pos), xs = room.space.footprint.map((q) => q[0]), zs = room.space.footprint.map((q) => q[1]);
+    return m.x >= Math.min(...xs) && m.x <= Math.max(...xs) && m.z >= Math.min(...zs) && m.z <= Math.max(...zs);
+};
+
+test('a move 5 m outside the room beyond a wall: the mover\'s verdict, never a clip, never outside', () => {
+    const { space, engine, player, step, clips } = setup(ROOM, { at: { x: 0, z: -6 } });
     const before = { ...player.position };
-    assert.equal(space.moveTo(player, ground(5, 3), { arrivalRadius: 2 }), false);
-    assert.equal(space.isMoving(player), false);
-    assert.equal(engine.movementSystem.moveTo(player, ground(5, 3)), false);
+    const accepted = engine.movementSystem.moveTo(player, ground(0, -13));
+    const verdict = space.mover('player').lastResolvedDestination;
+    assert.equal(accepted, verdict !== null);
+    step(600);
+    assert.equal(clips(), 0);
+    assert.ok(insideFootprint(ROOM, player.position), `ended at ${JSON.stringify(toMetres(player.position))}`);
+    if (!accepted) assert.ok(distPx(player.position, before) < 1e-9);
+    else assert.ok(distPx(player.position, ground(verdict.x, verdict.z)) <= NEAR, 'walked to the wall-side point the mover chose');
+});
+
+test('refused move: the mover refuses, moveTo returns false and the actor stays put', () => {
+    // Standing against the south wall, a point beyond it collapses onto the actor's own footing.
+    const { space, engine, player, step, clips } = setup(ROOM, { at: { x: 0, z: -7.45 } });
+    const before = { ...player.position };
+    assert.equal(engine.movementSystem.moveTo(player, ground(0, -9)), false);
+    assert.equal(space.mover('player').lastInvalidClickReason, 'collapsed');
+    assert.equal(engine.movementSystem.isMoving(player), false);
     step(120);
     assert.ok(distPx(player.position, before) < 1e-9, `moved to ${JSON.stringify(player.position)}`);
+    assert.equal(clips(), 0);
+});
+
+test('a move onto the pillar top walks beside the pillar, on the actor\'s side', () => {
+    const { space, engine, player, step, clips } = setup(ROOM, { at: { x: 5, z: 1.2 } });
+    const pillar = ROOM.solids.find((x) => x.id === 'pillar');
+    const c = pillar.transform.position, r = pillar.size.x / 2;
+    assert.equal(engine.movementSystem.moveTo(player, ground(c.x, c.z)), true);
+    assert.ok(space.mover('player').lastBesideRaisedTop, 'beside retarget');
+    step(600);
+    const m = toMetres(player.position);
+    const fromEdge = Math.hypot(m.x - c.x, m.z - c.z) - r;
+    assert.ok(fromEdge >= 0 && fromEdge <= 1, `ended ${fromEdge.toFixed(3)} m from the pillar edge`);
+    assert.ok(m.z < c.z, 'on the actor\'s side');
+    assert.equal(space.reached(player), true);
+    assert.equal(clips(), 0);
+});
+
+test('semantic commits: five moves to clear spots commit once each; a refused move commits none', () => {
+    const { space, engine, player, step } = setup(ROOM, { at: { x: 0, z: -6 } });
+    let commits = 0;
+    engine.eventBus.on('movement:committed', () => commits++);
+    const spots = [[0, -3], [-3, -5], [2.5, -2], [6, 6], [-8, 5]];
+    for (const [x, z] of spots) {
+        assert.ok(isClearTarget(space.internalWorld, body(space, 'player'), x, z), `(${x}, ${z}) is clear`);
+        const before = commits;
+        engine.intentSystem.setIntent(player.id, { type: 'move', position: ground(x, z) });
+        step(900);
+        assert.equal(commits - before, 1, `one commit for (${x}, ${z})`);
+    }
+    const refused = setup(ROOM, { at: { x: 0, z: -7.45 } });
+    let none = 0;
+    refused.engine.eventBus.on('movement:committed', () => none++);
+    refused.engine.intentSystem.setIntent('player', { type: 'move', position: ground(0, -9) });
+    refused.step(300);
+    assert.equal(refused.space.mover('player').lastResolvedDestination, null);
+    assert.equal(none, 0);
 });
 
 test('refused move: an interact on a target sealed inside a solid fails within 8 s', () => {

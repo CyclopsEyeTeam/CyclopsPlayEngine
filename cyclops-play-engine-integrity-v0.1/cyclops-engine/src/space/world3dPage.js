@@ -36,13 +36,7 @@ import { registerGameContent, makeSurfaceRegistry, surfaceAppearance } from './g
 const ORBIT_SENSITIVITY = 0.005;
 const WHEEL_STEP = 1.1;
 
-const canvas = document.getElementById('game-canvas');
-const dragBoxEl = document.getElementById('drag-box');
-const hud = {
-    status: document.getElementById('hud-status'),
-    log: document.getElementById('hud-log'),
-    toast: document.getElementById('hud-toast'),
-};
+let canvas, dragBoxEl, hud;
 
 function toast(message, isError = false) {
     hud.toast.textContent = message;
@@ -61,7 +55,11 @@ function groundPoint(ray) {
     return { x: ray.origin.x + ray.direction.x * t, y: 0, z: ray.origin.z + ray.direction.z * t };
 }
 
-function start(mapData) {
+/**
+ * DOM-free wiring: map -> world, one Play Engine Engine, camera, pulses and
+ * the single-actor / units decision. `getRect` is the canvas rect source.
+ */
+export function buildSession(mapData, { getRect = () => ({ left: 0, top: 0, width: 960, height: 600 }) } = {}) {
     const { world, player } = buildWorldFromMapData(mapData);
     const space = world.space;
     if (space?.kind !== 'geometry') throw new Error('not a geometry map (space.kind must be "geometry")');
@@ -72,10 +70,7 @@ function start(mapData) {
     registerGameContent(registry);
     const presentation = new Presentation(registry, surfaceAppearance);
     const camera = new Camera({ smoothing: 0, offset: UNITS_CAMERA_OFFSET });
-    camera.setViewport(canvas.width, canvas.height);
-    const renderer = new WebGLRenderer(canvas);
     const pulses = new ClickPulseList();
-    const getRect = () => canvas.getBoundingClientRect();
 
     const multi = space.bodies().length > 1;
     let controls = null;
@@ -85,12 +80,17 @@ function start(mapData) {
     if (multi) {
         const wireMover = (id) => {
             const m = space.mover(id);
+            // GeometrySpace.update is the only thing that advances the movers
+            // (once per step): the controls get a view whose update is a no-op.
             m.onWorldHit = (hit) => { lastPulse = pulses.add(hit); };
             m.onClickRefused = (hit) => {
                 if (lastPulse && lastPulse.hit === hit) lastPulse.refused = true;
                 else pulses.add(hit, { refused: true });
             };
-            return m;
+            return new Proxy(m, {
+                get: (t, k) => (k === 'update' ? () => {} : (typeof t[k] === 'function' ? t[k].bind(t) : t[k])),
+                set: (t, k, v) => { t[k] = v; return true; },
+            });
         };
         controls = new UnitControls({ world: internal, engine: space.internalEngine, camera, getRect, makeMover: wireMover });
         focus = controls.focus;
@@ -114,13 +114,15 @@ function start(mapData) {
         lastClick = 'moved';
     };
 
-    engine.observationSystem.subscribe('*', (record) => {
-        if (record.category !== 'interaction' && record.category !== 'action') return;
-        const line = document.createElement('div');
-        line.textContent = `${unitName(record.actorId ?? '?')}: ${record.type}${record.label ? ` — ${record.label}` : ''}`;
-        hud.log.prepend(line);
-        while (hud.log.children.length > 6) hud.log.lastChild.remove();
-    });
+    return { world, player, engine, space, internal, camera, presentation, pulses, controls, focus, multi, clickMove, lastClick: () => (controls ? controls.lastClick : lastClick) };
+}
+
+function start(mapData) {
+    const getRect = () => canvas.getBoundingClientRect();
+    const session = buildSession(mapData, { getRect });
+    const { world, player, engine, space, internal, camera, presentation, pulses, controls, focus, clickMove } = session;
+    camera.setViewport(canvas.width, canvas.height);
+    const renderer = new WebGLRenderer(canvas);
 
     // ---- DOM adapter: the ONE path for mouse, keyboard and agent ----
     let orbit = null;
@@ -201,7 +203,7 @@ function start(mapData) {
     loop.start();
     return {
         world, engine, space, camera, controls, render, pulses, focus,
-        lastClick: () => (controls ? controls.lastClick : lastClick),
+        lastClick: session.lastClick,
         describe: (rect) => describeView({
             world: internal, camera, target: focus, rect, selection: selection(), nameOf: unitName,
         }),
@@ -209,6 +211,13 @@ function start(mapData) {
 }
 
 async function boot() {
+    canvas = document.getElementById('game-canvas');
+    dragBoxEl = document.getElementById('drag-box');
+    hud = {
+        status: document.getElementById('hud-status'),
+        log: document.getElementById('hud-log'),
+        toast: document.getElementById('hud-toast'),
+    };
     const params = new URLSearchParams(window.location.search);
     const mapId = /^[a-z0-9-]+$/.test(params.get('map') ?? '') ? params.get('map') : 'proof-room-3d';
     let session;
@@ -230,4 +239,4 @@ async function boot() {
     toast(`World 3D — ${mapId}: ${session.space.bodies().length} actor(s).`);
 }
 
-boot();
+if (typeof window !== 'undefined' && window.location && document.getElementById('game-canvas')) boot();

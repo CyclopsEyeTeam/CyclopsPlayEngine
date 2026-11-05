@@ -157,6 +157,8 @@ test('a seat cannot command another seat\'s unit', () => {
     const match = createMatch({ map: quiet(), makeToken });
     const a = match.join({ name: 'Ada' });
     const b = match.join({ name: 'Bo', unit: 'guard' });
+    // Stepped clock (Task 7): seat 1 hands in a long wait, so each of seat 2's acts runs its 0.15 s.
+    assert.equal(match.act(a.token, { do: 'wait', ms: 10000 }).ok, true);
     const other = thing(match.look(b.token), a.unit.id);
     assert.ok(other, 'seat 2 sees seat 1\'s unit');
     assert.equal(other.verb, null);

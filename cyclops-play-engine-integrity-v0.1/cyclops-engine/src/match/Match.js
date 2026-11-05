@@ -34,10 +34,27 @@
 // which become intents on its own unit only. Units carry `actor` so the
 // ActionSystem carries those intents out. The map's own player is removed.
 //
+// Clocks (G7, ruling 1; clock.js). `stepped` (default): an act is accepted only
+// when the seat's busyUntil <= now (else 'still busy: your last action ends in
+// <s> s'), applies at once, makes the seat busy for its duration in game time,
+// and then advance() steps the sim while every live, not-out seat is busy (to
+// the earliest busyUntil). `real`: run({ now }) steps at 60 Hz from wall time;
+// an act needs 150 ms of wall time since the seat's last one, is queued, and
+// applies at the next step. In both, acts on one tick apply as if in seat-number
+// order: a seat action only sets its own unit's intent and its own camera, the
+// World changes only inside steps, and the log lists them in seat order (the
+// real clock's queue applies in seat order too).
+//
+// The log (log.js): match.log() → { contract, schemaVersion, seed, clock,
+// kitHash, filesHash, seats, actions: [{ seat, t, action }], result }, with
+// joins and leaves as actions. replayMatch(log, { map, systems, hud,
+// filesHash }) plays it again → { result, same, why? }.
+//
 // The match ends when the kit's `end` event fires (a lose condition already
 // reached stands over a later win), when its goal is met or lost, when every
 // seat has left, or after MATCH_TIME_LIMIT_S of game time. `stepOnce()` is the
-// one way time passes (one fixed 1/60 s step); Task 7's clocks build on it.
+// one way time passes (one fixed 1/60 s step); the clocks build on it. Calling
+// it by hand in a logged match makes a log that does not replay.
 //
 // No node: imports and no DOM: the same module runs in the match host and in
 // the browser.
@@ -52,12 +69,13 @@ import {
 import { mToPx } from '../space/spaceScale.js';
 import { createHud } from './hud.js';
 import { createSeatView, seatDuration, SEAT_RECT, SEAT_KEYS, SEAT_ZOOM_MAX_STEPS, SEAT_WAIT_MAX_MS } from './seatView.js';
+import { steppedClock, realClock, STEPS_PER_S } from './clock.js';
+import { createLog, checkLog, rulesOf } from './log.js';
 
 export const MATCH_TIME_LIMIT_S = 1800;
 export const MATCH_STEP_S = 1 / 60;
 export const MAX_SEATS = 6;
 export const CLOCKS = Object.freeze(['stepped', 'real']);
-const STEPS_PER_S = 60;
 const SEAT_RING_M = 2;
 const MAX_SAID = 6;
 const TOKEN = /^[0-9a-f]{16}$/;
@@ -80,7 +98,10 @@ function creditTo(effects, by) {
     return effects;
 }
 
-export function createMatch({ map, seed = 0, clock = 'stepped', systems = [], hud = [], maxSeats = MAX_SEATS, makeToken = randomToken } = {}) {
+/** Internal hook replayMatch uses to apply logged entries at the current step, without pacing. */
+const REPLAY = Symbol('replay');
+
+export function createMatch({ map, seed = 0, clock = 'stepped', systems = [], hud = [], maxSeats = MAX_SEATS, makeToken = randomToken, filesHash = null } = {}) {
     if (!map || typeof map !== 'object' || !Array.isArray(map.entities)) throw new Error('createMatch: map is parsed MapData with an "entities" list');
     if (map.space?.kind !== 'geometry') throw new Error('createMatch: a match plays on a geometry map (space.kind "geometry")');
     if (!Number.isInteger(seed)) throw new Error('createMatch: seed is a whole number');
@@ -88,6 +109,7 @@ export function createMatch({ map, seed = 0, clock = 'stepped', systems = [], hu
     if (!Number.isInteger(maxSeats) || maxSeats < 1 || maxSeats > MAX_SEATS) throw new Error(`createMatch: maxSeats is 1 to ${MAX_SEATS}`);
     if (!Array.isArray(systems)) throw new Error('createMatch: systems is a list of { id, update(dt, ctx) }');
     if (typeof makeToken !== 'function') throw new Error('createMatch: makeToken is a function');
+    if (filesHash !== null && typeof filesHash !== 'string') throw new Error('createMatch: filesHash is hashTeamFiles(...) or null');
 
     // ---- the kit, the World, the Engine ----
     const { kit, issues } = checkKit(map.kit, {
@@ -122,6 +144,9 @@ export function createMatch({ map, seed = 0, clock = 'stepped', systems = [], hu
     const seats = [];
     const seatOfUnit = new Map();   // every unit id a seat has had → its seat record
     const pending = [];             // respawns: { seat, due (step) }
+    const queue = [];               // real clock: accepted acts waiting for the next step { seat, action }
+    const now = () => state.step / STEPS_PER_S;
+    const record = createLog({ seed, clock, kitHash: rulesOf(kit), filesHash });
 
     const progress = () => goalProgress(kit, { world, actor: nobody, score: state.score });
     const isOver = () => Boolean(state.ended) || Boolean(progress()?.lost);
@@ -229,7 +254,92 @@ export function createMatch({ map, seed = 0, clock = 'stepped', systems = [], hu
         return id;
     };
     const live = (token) => (typeof token === 'string' ? seats.find((s) => s.token === token && !s.left) ?? null : null);
-    const view = (s) => ({ seat: s.seat, name: s.name, kind: s.kind, unit: s.unit, out: s.out, actions: s.actions, damageDealt: s.damageDealt, unitsLost: s.unitsLost });
+    const view = (s) => ({ seat: s.seat, name: s.name, kind: s.kind, unit: s.unit, out: s.out, actions: s.actions, damageDealt: s.damageDealt, unitsLost: s.unitsLost, busyUntil: s.busyUntil ?? null });
+
+    // ---- one seat action: check it, then apply it ----
+    const ACTIONS = 'an action is { do: click | orbit | zoom | press | wait, ... }';
+    const OUT = 'your unit is out; you may still look, orbit, zoom and wait';
+    const finite = (...v) => v.every(Number.isFinite);
+    const inView = (x, y) => x >= 0 && y >= 0 && x < SEAT_RECT.width && y < SEAT_RECT.height;
+    /** Why this seat cannot take this action now, or null. Changes nothing. */
+    const check = (seat, action) => {
+        if (state.ended) return 'the match has ended';
+        if (!action || typeof action !== 'object') return ACTIONS;
+        switch (action.do) {
+            case 'click':
+                if (!finite(action.x, action.y)) return 'click needs x and y, screen pixels';
+                if (!inView(action.x, action.y)) return 'outside the view';
+                return seat.out ? OUT : null;
+            case 'orbit': {
+                const dx = action.dx ?? 0, dy = action.dy ?? 0;
+                if (!finite(dx, dy)) return 'orbit needs dx and dy, screen pixels';
+                return inView(SEAT_RECT.width / 2 + dx, SEAT_RECT.height / 2 + dy) ? null : 'outside the view';
+            }
+            case 'zoom': return Number.isFinite(action.steps) ? null : 'zoom needs steps (wheel notches; positive zooms out)';
+            case 'press':
+                if (!SEAT_KEYS.includes(action.code)) return `only ${SEAT_KEYS.join(' and ')} (stop) are keys here`;
+                return seat.out ? OUT : null;
+            case 'wait': return Number.isFinite(action.ms) && action.ms >= 0 ? null : `wait needs ms, 0 to ${SEAT_WAIT_MAX_MS}`;
+            default: return ACTIONS;
+        }
+    };
+    /** Apply a checked action now: it counts for the seat and is logged at the current step. */
+    const apply = (seat, action, duration) => {
+        let out = { ok: true, duration };
+        switch (action.do) {
+            case 'click': {
+                const r = seat.view.click(action.x, action.y);
+                out = { ok: true, ...(r.reason ? { reason: r.reason } : {}), lastClick: r.lastClick, duration };
+                break;
+            }
+            case 'orbit': seat.view.orbit(action.dx ?? 0, action.dy ?? 0); break;
+            case 'zoom': seat.view.zoom(Math.sign(action.steps) * Math.min(SEAT_ZOOM_MAX_STEPS, Math.abs(Math.round(action.steps)))); break;
+            case 'press': seat.view.stop(); break;
+            default: break; // a wait changes nothing
+        }
+        seat.actions++;
+        record.add(seat.seat, now(), action);
+        return out;
+    };
+    // Real clock: queued acts apply just before the next step, in seat-number order (call order within a seat).
+    const flush = () => {
+        if (!queue.length) return;
+        const due = queue.splice(0).map((q, i) => [q, i]).sort((p, q) => p[0].seat.seat - q[0].seat.seat || p[1] - q[1]).map(([q]) => q);
+        for (const { seat, action } of due) if (!seat.left && !check(seat, action)) apply(seat, action, seatDuration(action));
+    };
+    const pace = clock === 'stepped'
+        ? steppedClock({ now, blocking: () => seats.filter((s) => !s.left && !s.out), step: () => match.stepOnce() })
+        : realClock({ step: () => match.stepOnce(), flush });
+
+    const joinSeat = ({ name, unit } = {}) => {
+        if (state.ended) return { refused: 'the match has ended' };
+        // Ruling T5b: at most maxSeats live seats; a seat that left frees its number for a later join.
+        const here = seats.filter((s) => !s.left);
+        if (here.length >= maxSeats) return { refused: `the match is full (${maxSeats} seats)` };
+        const entry = unit === undefined ? kit.roster[0] : kit.roster.find((r) => r.kind === unit);
+        if (!entry) return { refused: `"${text(unit, 32)}" is not a unit here; the roster is ${kit.roster.map((r) => r.kind).join(', ')}` };
+        const token = makeToken();
+        if (typeof token !== 'string' || !TOKEN.test(token)) throw new Error('makeToken must give 16 hex characters');
+        if (seats.some((s) => s.token === token)) throw new Error('makeToken gave a token already in use');
+        let n = 1;
+        while (here.some((s) => s.seat === n)) n++;
+        const seat = { seat: n, token, name: text(name, 40) || `seat ${n}`, kind: entry.kind, unit: null, start: seatStart(n), life: 1, out: false, left: false, actions: 0, damageDealt: 0, unitsLost: 0, busyUntil: null, lastWall: null };
+        seat.view = createSeatView({ world, engine, kit, unit: () => seat.unit, seatOf: (id) => { const s = seatOfUnit.get(id); return s && !s.left ? s : null; } });
+        seats.push(seat);
+        pace.joined(seat); // stepped: it owes its first action at once
+        record.add(n, now(), { do: 'join', name: seat.name, unit: seat.kind });
+        spawnUnit(seat);
+        return { seat: n, token, unit: { id: seat.unit, kind: seat.kind } };
+    };
+    const leaveSeat = (seat) => {
+        seat.left = true;
+        record.add(seat.seat, now(), { do: 'leave' });
+        for (let i = pending.length - 1; i >= 0; i--) if (pending[i].seat === seat) pending.splice(i, 1);
+        for (let i = queue.length - 1; i >= 0; i--) if (queue[i].seat === seat) queue.splice(i, 1);
+        if (world.getEntity(seat.unit)) effects.apply([{ type: 'removeEntity', targetId: seat.unit }]);
+        if (seats.every((s) => s.left)) finish({ won: false, text: 'Everyone left.' });
+        else allOut();
+    };
 
     const match = {
         clock, seed, kit, world, engine, runtime,
@@ -240,38 +350,20 @@ export function createMatch({ map, seed = 0, clock = 'stepped', systems = [], hu
         /** The last few `say` lines, oldest first. */
         get said() { return [...state.said]; },
         get maxSeats() { return maxSeats; },
+        /** Game time in seconds as the clocks count it: whole steps / 60. */
+        get now() { return now(); },
 
-        /** Take a seat: { seat, token, unit: { id, kind } }, or { refused: reason }. */
-        join({ name, unit } = {}) {
-            if (state.ended) return { refused: 'the match has ended' };
-            // Ruling T5b: at most maxSeats live seats; a seat that left frees its number for a later join.
-            const here = seats.filter((s) => !s.left);
-            if (here.length >= maxSeats) return { refused: `the match is full (${maxSeats} seats)` };
-            const entry = unit === undefined ? kit.roster[0] : kit.roster.find((r) => r.kind === unit);
-            if (!entry) return { refused: `"${text(unit, 32)}" is not a unit here; the roster is ${kit.roster.map((r) => r.kind).join(', ')}` };
-            const token = makeToken();
-            if (typeof token !== 'string' || !TOKEN.test(token)) throw new Error('makeToken must give 16 hex characters');
-            if (seats.some((s) => s.token === token)) throw new Error('makeToken gave a token already in use');
-            let n = 1;
-            while (here.some((s) => s.seat === n)) n++;
-            const seat = { seat: n, token, name: text(name, 40) || `seat ${n}`, kind: entry.kind, unit: null, start: seatStart(n), life: 1, out: false, left: false, actions: 0, damageDealt: 0, unitsLost: 0 };
-            seat.view = createSeatView({ world, engine, kit, unit: () => seat.unit, seatOf: (id) => { const s = seatOfUnit.get(id); return s && !s.left ? s : null; } });
-            seats.push(seat);
-            spawnUnit(seat);
-            return { seat: n, token, unit: { id: seat.unit, kind: seat.kind } };
-        },
+        /** Take a seat: { seat, token, unit: { id, kind } }, or { refused: reason }. A stepped seat owes its first action at once. */
+        join(options) { return joinSeat(options); },
         /** Leave: the seat's unit leaves the World with it. When every seat has left, the match ends. */
         leave(token) {
             const seat = live(token);
             if (!seat) return false;
-            seat.left = true;
-            for (let i = pending.length - 1; i >= 0; i--) if (pending[i].seat === seat) pending.splice(i, 1);
-            if (world.getEntity(seat.unit)) effects.apply([{ type: 'removeEntity', targetId: seat.unit }]);
-            if (seats.every((s) => s.left)) finish({ won: false, text: 'Everyone left.' });
-            else allOut();
+            leaveSeat(seat);
+            pace.advance();
             return true;
         },
-        /** A live seat's record (a copy), or null for an unknown or departed token. */
+        /** A live seat's record (a copy, with busyUntil: game seconds, null on the real clock), or null for an unknown or departed token. */
         seat(token) {
             const seat = live(token);
             return seat ? view(seat) : null;
@@ -293,53 +385,44 @@ export function createMatch({ map, seed = 0, clock = 'stepped', systems = [], hu
          * One seat action: { do: 'click', x, y } | { do: 'orbit', dx, dy } | { do: 'zoom', steps } |
          * { do: 'press', code } (Escape or KeyH: stop) | { do: 'wait', ms }.
          * → { ok, reason?, lastClick? (clicks), duration (ms) }. Accepted actions count for the seat.
+         * Stepped: refused while the seat is busy; applies now, then the sim advances.
+         * Real: refused inside 150 ms of wall time since the seat's last act; queued ({ ok, queued: true,
+         * duration }) and applied at the next step (its lastClick shows in look()).
          */
         act(token, action) {
             const duration = seatDuration(action);
             const no = (reason) => ({ ok: false, reason, duration });
             const seat = live(token);
             if (!seat) return no('not a seat in this match (unknown or departed token)');
-            if (state.ended) return no('the match has ended');
-            if (!action || typeof action !== 'object') return no('an action is { do: click | orbit | zoom | press | wait, ... }');
-            const finite = (...v) => v.every(Number.isFinite);
-            const inView = (x, y) => x >= 0 && y >= 0 && x < SEAT_RECT.width && y < SEAT_RECT.height;
-            let out = { ok: true, duration };
-            switch (action.do) {
-                case 'click': {
-                    if (!finite(action.x, action.y)) return no('click needs x and y, screen pixels');
-                    if (!inView(action.x, action.y)) return no('outside the view');
-                    if (seat.out) return no('your unit is out; you may still look, orbit, zoom and wait');
-                    const r = seat.view.click(action.x, action.y);
-                    out = { ok: true, ...(r.reason ? { reason: r.reason } : {}), lastClick: r.lastClick, duration };
-                    break;
-                }
-                case 'orbit': {
-                    const dx = action.dx ?? 0, dy = action.dy ?? 0;
-                    if (!finite(dx, dy)) return no('orbit needs dx and dy, screen pixels');
-                    if (!inView(SEAT_RECT.width / 2 + dx, SEAT_RECT.height / 2 + dy)) return no('outside the view');
-                    seat.view.orbit(dx, dy);
-                    break;
-                }
-                case 'zoom': {
-                    if (!Number.isFinite(action.steps)) return no('zoom needs steps (wheel notches; positive zooms out)');
-                    const n = Math.sign(action.steps) * Math.min(SEAT_ZOOM_MAX_STEPS, Math.abs(Math.round(action.steps)));
-                    seat.view.zoom(n);
-                    break;
-                }
-                case 'press':
-                    if (!SEAT_KEYS.includes(action.code)) return no(`only ${SEAT_KEYS.join(' and ')} (stop) are keys here`);
-                    if (seat.out) return no('your unit is out; you may still look, orbit, zoom and wait');
-                    seat.view.stop();
-                    break;
-                case 'wait':
-                    if (!Number.isFinite(action.ms) || action.ms < 0) return no(`wait needs ms, 0 to ${SEAT_WAIT_MAX_MS}`);
-                    break;
-                default:
-                    return no('an action is { do: click | orbit | zoom | press | wait, ... }');
+            const wrong = check(seat, action);
+            if (wrong) return no(wrong);
+            const busy = pace.refuse(seat);
+            if (busy) return no(busy);
+            pace.begin(seat, duration);
+            if (clock === 'real') {
+                queue.push({ seat, action: { ...action } });
+                return { ok: true, queued: true, duration };
             }
-            seat.actions++;
+            const out = apply(seat, action, duration);
+            pace.advance();
             return out;
         },
+        /**
+         * Stepped: step while every live, not-out seat is busy (to the earliest busyUntil); the number
+         * of steps run. act and leave call it; call it after anything else that frees a seat. Real: 0.
+         */
+        advance() { return pace.advance(); },
+        /**
+         * Real clock only: step at 60 Hz from wall time. now() is wall ms (injectable); every(fn, ms)
+         * schedules the ticks and returns a cancel function (default setInterval; null: call tick()).
+         * → { tick() (steps run), stop(), running }. The clock stops when the match ends.
+         */
+        run(options) {
+            if (clock !== 'real') throw new Error('match.run is for the real clock; a stepped match advances as seats act');
+            return pace.run(options);
+        },
+        /** The match log so far (log.js): seed, clock, hashes, seats, actions with their game time, result. */
+        log() { return record.toJSON(match.result()); },
         /** Count one action for a seat (act counts its own; for other hosts' actions). */
         noteAction(token) {
             const seat = live(token);
@@ -384,12 +467,71 @@ export function createMatch({ map, seed = 0, clock = 'stepped', systems = [], hu
                 p.seat.life++;
                 spawnUnit(p.seat);
             }
-            const now = progress();
-            if (now?.lost) finish({ won: false, text: lostText(now.lost) });
-            else if (now?.met) finish({ won: true, text: kit.goal.text || 'Goal reached.' });
+            const goal = progress();
+            if (goal?.lost) finish({ won: false, text: lostText(goal.lost) });
+            else if (goal?.met) finish({ won: true, text: kit.goal.text || 'Goal reached.' });
             if (state.step >= MATCH_TIME_LIMIT_S * STEPS_PER_S) finish({ won: false, text: `Time is up (${MATCH_TIME_LIMIT_S} s of game time).` });
             return true;
         },
     };
+    // replayMatch only: apply one logged entry at the current step, with no pacing and no advance.
+    Object.defineProperty(match, REPLAY, {
+        value: {
+            get step() { return state.step; },
+            apply(entry, tokens) {
+                const { seat: n, action } = entry;
+                if (action.do === 'join') {
+                    const joined = joinSeat({ name: action.name, unit: action.unit });
+                    if (joined.refused) return `seat ${n}'s join was refused: ${joined.refused}`;
+                    if (joined.seat !== n) return `a join took seat ${joined.seat}, not seat ${n}`;
+                    tokens.set(n, joined.token);
+                    return null;
+                }
+                const seat = live(tokens.get(n));
+                if (!seat) return `seat ${n} is not in the match at ${entry.t} s`;
+                if (action.do === 'leave') { leaveSeat(seat); tokens.delete(n); return null; }
+                const wrong = check(seat, action);
+                if (wrong) return `seat ${n}'s ${String(action.do).slice(0, 12)} at ${entry.t} s was refused: ${wrong}`;
+                const duration = seatDuration(action);
+                if (clock === 'stepped') pace.begin(seat, duration);
+                apply(seat, action, duration);
+                return null;
+            },
+        },
+    });
     return match;
+}
+
+/**
+ * Play a match log again (G7, ruling 6): a fresh match from the log's seed and clock on `map`,
+ * with these team `systems` and `hud`, each logged entry applied at its step (t * 60). A stepped
+ * match then advances as it did after its last action; a real one that had ended runs to its end.
+ * → { result, same, why? }. `same` compares the results byte for byte (JSON). `why` is
+ * 'team files changed' when filesHash differs from the log's, 'the kit changed' when the kit hash
+ * does, or what went differently when the results differ.
+ */
+export function replayMatch(log, { map, systems = [], hud = [], filesHash = null } = {}) {
+    checkLog(log);
+    let n = 0;
+    const match = createMatch({ map, seed: log.seed, clock: log.clock, systems, hud, filesHash, makeToken: () => (++n).toString(16).padStart(16, '0') });
+    const hook = match[REPLAY];
+    const tokens = new Map();
+    let diverged = null;
+    for (const entry of log.actions) {
+        const target = Math.round(entry.t * STEPS_PER_S);
+        while (hook.step < target && match.stepOnce());
+        if (hook.step !== target) { diverged = `the match ended at ${match.now} s, before seat ${entry.seat}'s action at ${entry.t} s`; break; }
+        diverged = hook.apply(entry, tokens);
+        if (diverged) break;
+    }
+    if (!diverged) {
+        if (log.clock === 'stepped') match.advance();
+        else if (log.result !== null) while (match.stepOnce());
+    }
+    const result = match.result();
+    const same = JSON.stringify(result) === JSON.stringify(log.result);
+    const why = (log.filesHash ?? null) !== filesHash ? 'team files changed'
+        : rulesOf(match.kit) !== log.kitHash ? 'the kit changed'
+        : !same ? `the result differs${diverged ? `: ${diverged}` : ''}` : null;
+    return { result, same, ...(why ? { why } : {}) };
 }

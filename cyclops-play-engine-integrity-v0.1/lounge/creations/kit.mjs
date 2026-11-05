@@ -85,7 +85,7 @@ export function makeKitGame(spec) {
     function afterStart(play, loaded, session) {
         const { kit, playKit } = loaded;
         loaded.session = session;
-        const isOver = () => Boolean(loaded.ended) || Boolean(playKit.goalProgress(kit, { world: play.world, actor: play.player, score: loaded.score })?.lost);
+        const isOver = () => Boolean(loaded.ended) || Boolean(playKit.goalProgress(kit, { world: play.world, actor: play.player, score: loaded.score, stock: loaded.runtime?.stock })?.lost);
         const runtime = playKit.makeKitRuntime(kit, { world: play.world, actor: play.player, seed: loaded.seed.value, score: () => loaded.score, isOver, now: () => session.simSeconds });
         loaded.runtime = runtime;
         playKit.registerKitEffects(play.engine.effectSystem);
@@ -100,10 +100,11 @@ export function makeKitGame(spec) {
                 if (effects.length) play.engine.effectSystem.apply(effects);
             });
         }
+        bus.on(playKit.KIT_EVENTS.stock, ({ name, value, delta }) => note({ event: 'kit:stock', name, value, delta }));
         bus.on(playKit.KIT_EVENTS.say, ({ text }) => { loaded.said.push(text); if (loaded.said.length > MAX_SAID) loaded.said.shift(); note({ event: 'kit:say', text }); });
         bus.on(playKit.KIT_EVENTS.end, ({ won, text }) => {
             // A lose condition already reached stands, even if a timed `win` fires afterwards.
-            const lost = playKit.goalProgress(kit, { world: play.world, actor: play.player, score: loaded.score })?.lost;
+            const lost = playKit.goalProgress(kit, { world: play.world, actor: play.player, score: loaded.score, stock: loaded.runtime?.stock })?.lost;
             finish(loaded, lost ? { won: false, text: lostText(kit, lost) } : { won, text });
             note({ event: 'kit:end', won: loaded.ended.won, text: loaded.ended.text });
         });
@@ -123,12 +124,13 @@ export function makeKitGame(spec) {
     }
 
     function status(play, loaded) {
-        const progress = loaded.playKit.goalProgress(loaded.kit, { world: play.world, actor: play.player, score: loaded.score });
+        const progress = loaded.playKit.goalProgress(loaded.kit, { world: play.world, actor: play.player, score: loaded.score, stock: loaded.runtime?.stock });
         // A lose condition reached first stands: a later `win` does not undo it.
         if (progress?.lost && !loaded.ended) finish(loaded, { won: false, text: lostText(loaded.kit, progress.lost) });
         const used = loaded.session?.moves ?? 0;
         if (loaded.kit.moves && used >= loaded.kit.moves && !loaded.ended) finish(loaded, { won: false, text: `Out of moves (${loaded.kit.moves}).` });
         const counters = loaded.kit.counters.map((name) => [name, loaded.runtime?.runs[name] ?? 0]);
+        const stocks = Object.entries(loaded.kit.stock ?? {}).map(([name, d]) => [d.label ?? name, loaded.runtime?.stock[name] ?? d.start]);
         const won = loaded.ended ? loaded.ended.won : progress?.met === true;
         const complete = Boolean(loaded.ended) || progress?.met === true;
         const carrying = play.player.components.inventory?.entries() ?? [];
@@ -136,6 +138,7 @@ export function makeKitGame(spec) {
             title,
             ...(loaded.kit.goal?.score === undefined ? [`score ${loaded.score}`] : []),
             ...counters.map(([name, n]) => `${name} ${n}`),
+            ...stocks.map(([label, v]) => `${label} ${v}`),
             ...(loaded.kit.moves ? [`moves ${Math.min(used, loaded.kit.moves)} / ${loaded.kit.moves}`] : []),
             ...(progress?.parts.length ? [`goal: ${progress.parts.map((p) => `${p.what}${p.met ? ' ✓' : ''}`).join(', ')}`] : []),
             ...(carrying.length ? [`carrying ${carrying.map(([item, n]) => `${item}×${n}`).join(', ')}`] : []),
@@ -146,6 +149,7 @@ export function makeKitGame(spec) {
         ].join(' · ');
         return { line, complete, outcome: { complete, won: complete ? won : null, score: loaded.score, goal: progress ? progress.parts : null, carrying,
             ...(counters.length ? { counters: Object.fromEntries(counters) } : {}),
+            ...(stocks.length ? { stock: Object.fromEntries(stocks) } : {}),
             ...(loaded.kit.random ? { seed: loaded.seed.value, daily: loaded.seed.daily } : {}),
             ...(loaded.kit.moves ? { moves: { used: Math.min(used, loaded.kit.moves), allowance: loaded.kit.moves } } : {}),
             ...(loaded.board ? { board: loaded.board } : {}) } };

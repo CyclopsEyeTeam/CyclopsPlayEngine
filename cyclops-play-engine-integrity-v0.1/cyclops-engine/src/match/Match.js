@@ -148,7 +148,7 @@ export function createMatch({ map, seed = 0, clock = 'stepped', systems = [], hu
     const now = () => state.step / STEPS_PER_S;
     const record = createLog({ seed, clock, kitHash: rulesOf(kit), filesHash });
 
-    const progress = () => goalProgress(kit, { world, actor: nobody, score: state.score });
+    const progress = () => goalProgress(kit, { world, actor: nobody, score: state.score, stock: runtime.stock });
     const isOver = () => Boolean(state.ended) || Boolean(progress()?.lost);
     const runtime = makeKitRuntime(kit, { world, actor: nobody, seed, score: () => state.score, isOver, now: () => engine.time });
 
@@ -442,12 +442,13 @@ export function createMatch({ map, seed = 0, clock = 'stepped', systems = [], hu
         /** A thing of a kit kind, not yet in the World (spawn it through a spawnEntity effect). */
         makeThing,
 
-        /** HUD items, then each kit counter (runs), then score unless the goal is a score goal. */
+        /** HUD items, then each team stock, then each kit counter (runs), then score unless the goal is a score goal. */
         hudValues() {
             const counters = Object.fromEntries(kit.counters.map((n) => [n, runtime.runs[n] ?? 0]));
             const ctx = { world, time: engine.time, score: state.score, counters };
             return [
                 ...hudList.values(ctx),
+                ...Object.entries(kit.stock ?? {}).map(([name, d]) => ({ label: d.label ?? name, value: runtime.stock[name], ...(d.max !== undefined ? { max: d.max } : {}) })),
                 ...kit.counters.map((n) => ({ label: n, value: counters[n] })),
                 ...(kit.goal?.score === undefined ? [{ label: 'score', value: state.score }] : []),
             ];

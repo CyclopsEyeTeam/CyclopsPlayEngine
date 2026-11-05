@@ -170,6 +170,7 @@ function happenedLine(entry) {
         case 'kit:say': return `“${entry.text}”`;
         case 'kit:score': return `${entry.points > 0 ? '+' : ''}${entry.points} (score ${entry.score})`;
         case 'kit:end': return `${entry.won ? 'won' : 'over'}: ${entry.text}`;
+        case 'kit:stock': return `${entry.name} ${entry.delta > 0 ? '+' : ''}${entry.delta} (now ${entry.value})`;
         default: return entry.event;
     }
 }

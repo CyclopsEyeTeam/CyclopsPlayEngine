@@ -54,18 +54,25 @@
 // target and a damage/heal target: the nearest thing with that tag that is not DESTROYED, chosen when the
 // effect compiles (ties by id). A spawn measures from its spawn point (none found: a kit:say, no spawn);
 // damage/heal from the routine's @target when it has one, else the acting unit, never that subject itself.
+// Team stock (addendum B): `stock: { <name>: { start?, max?, label? } }` (at most LIMITS.stock names) are shared
+// counters the whole team draws on. Effects `{ gain: name, amount }` and `{ spend: name, amount }` change one,
+// clamped to 0..max, and announce `kit:stock` { name, value, delta } (delta is the change actually made; no
+// change, no event). Conditions `{ stock: name, atLeast: n }` / `{ stock: name, below: n }`, and `goal.stock`
+// ({ name: n }, met at value >= n; allowed in a match), read them. Values live in the kit runtime
+// (`runtime.stock`), start from `start`, and so are per match or per lounge session.
 // Ruling T10b: geometry kits refuse unknown fields on kinds, verbs and roster entries; tile kits do not.
 import { createEntity } from '../world/Entity.js';
 import { registerEntityDefinition } from './ContentRegistry.js';
 import { mToPx } from '../space/spaceScale.js';
 
 export const KIT_PREFIX = 'kit:';
-export const KIT_EVENTS = Object.freeze({ say: 'kit:say', score: 'kit:score', end: 'kit:end', destroyed: 'kit:destroyed' });
+export const KIT_EVENTS = Object.freeze({ say: 'kit:say', score: 'kit:score', end: 'kit:end', destroyed: 'kit:destroyed', stock: 'kit:stock' });
 export const KIT_HEALTH = 'kitHealth';
 /** The state a thing comes to when its health reaches 0. */
 export const DESTROYED = 'DESTROYED';
 export const KIT_DECIDE = 'kitDecide';
-export const LIMITS = Object.freeze({ kinds: 40, items: 40, verbs: 60, effects: 16, depth: 4, text: 120, conditions: 8, routines: 16, when: 16, repeat: 50, pick: 8, runs: 5000, roster: 6, health: 10000 });
+export const KIT_STOCK = 'kitStock';
+export const LIMITS = Object.freeze({ kinds: 40, items: 40, verbs: 60, effects: 16, depth: 4, text: 120, conditions: 8, routines: 16, when: 16, repeat: 50, pick: 8, runs: 5000, roster: 6, health: 10000, stock: 8, stockMax: 100000, stockLabel: 24 });
 const ID = /^[a-z][a-z0-9-]{0,31}$/;
 const HEX = /^#[0-9a-fA-F]{6}$/;
 const STATE = /^[A-Z][A-Z0-9_-]{0,23}$/;
@@ -78,6 +85,7 @@ const TOKENS = ['@target', '@actor'];
 const KIND_FIELDS = new Set(['label', 'shape', 'size', 'color', 'states', 'initial', 'tags', 'solid', 'speed', 'health', 'glyph']);
 const VERB_FIELDS = new Set(['id', 'label', 'on', 'range', 'seconds', 'cooldown', 'if', 'do', 'by']);
 const ROSTER_FIELDS = new Set(['kind', 'label', 'benefit', 'respawn']);
+const STOCK_FIELDS = new Set(['start', 'max', 'label']);
 const NEAREST_FIELDS = new Set(['nearest', 'within']);
 const unknownFields = (obj, allowed, where, issues) => { for (const key of Object.keys(obj)) if (!allowed.has(key)) issues.push(`${where}: unknown field "${text(key, 32)}"`); };
 // One printable character that a terminal draws one cell wide: no space, control or combining mark, nothing past U+2FFF.
@@ -187,6 +195,30 @@ export function checkKit(raw, { mapEntityIds = [], momentIds = [], verbsRequired
         }
     }
 
+    // stock (addendum B): shared team counters
+    if (raw.stock !== undefined) {
+        kit.stock = {};
+        const entries = raw.stock && typeof raw.stock === 'object' && !Array.isArray(raw.stock) ? Object.entries(raw.stock) : null;
+        if (!entries) issues.push('kit.stock: an object of { name: { start?, max?, label? } }');
+        else {
+            if (entries.length > LIMITS.stock) issues.push(`kit.stock: at most ${LIMITS.stock} names`);
+            const whole = (v, lo) => Number.isInteger(v) && v >= lo && v <= LIMITS.stockMax;
+            for (const [name, s] of entries.slice(0, LIMITS.stock)) {
+                const where = `kit.stock.${text(name, 32)}`;
+                if (!ID.test(name)) { issues.push(`${where}: a stock's name is lower-case letters, digits and -`); continue; }
+                if (!s || typeof s !== 'object' || Array.isArray(s)) { issues.push(`${where}: an object { start?, max?, label? }`); continue; }
+                const before = issues.length;
+                if (geo) unknownFields(s, STOCK_FIELDS, where, issues);
+                if (s.start !== undefined && !whole(s.start, 0)) issues.push(`${where}.start: a whole number, 0 to ${LIMITS.stockMax}`);
+                if (s.max !== undefined && !whole(s.max, 1)) issues.push(`${where}.max: a whole number, 1 to ${LIMITS.stockMax}`);
+                if (s.start !== undefined && s.max !== undefined && whole(s.start, 0) && whole(s.max, 1) && s.start > s.max) issues.push(`${where}.start: more than max`);
+                if (s.label !== undefined && (typeof s.label !== 'string' || !text(s.label, LIMITS.stockLabel + 1) || text(s.label, LIMITS.stockLabel + 1).length > LIMITS.stockLabel)) issues.push(`${where}.label: text up to ${LIMITS.stockLabel} characters`);
+                if (issues.length > before) continue;
+                kit.stock[name] = { start: s.start ?? 0, ...(s.max !== undefined ? { max: s.max } : {}), ...(s.label !== undefined ? { label: text(s.label, LIMITS.stockLabel) } : {}) };
+            }
+        }
+    }
+
     // items
     for (const [name, label] of Object.entries(raw.items && typeof raw.items === 'object' ? raw.items : {}).slice(0, LIMITS.items)) {
         if (!ID.test(name)) issues.push(`kit.items.${text(name, 32)}: an item's name is lower-case letters, digits and -`);
@@ -203,7 +235,7 @@ export function checkKit(raw, { mapEntityIds = [], momentIds = [], verbsRequired
         scanActor(raw.start, 'kit.start', issues);
         for (const [name, list] of rawRoutines.slice(0, LIMITS.routines)) scanActor(list, `kit.routines.${text(name, 32)}`, issues);
     }
-    const known = { geo, match: matchKit, kinds: kindNames, items: new Set(Object.keys(kit.items)), entities: new Set(mapEntityIds), moments: new Set(momentIds), spawned: new Set(), kindTags: Object.fromEntries(Object.entries(kit.kinds).map(([name, k]) => [name, k.tags])),
+    const known = { geo, match: matchKit, kinds: kindNames, items: new Set(Object.keys(kit.items)), entities: new Set(mapEntityIds), moments: new Set(momentIds), stock: new Set(Object.keys(kit.stock ?? {})), spawned: new Set(), kindTags: Object.fromEntries(Object.entries(kit.kinds).map(([name, k]) => [name, k.tags])),
         routines: new Set(rawRoutines.slice(0, LIMITS.routines).map(([name]) => name).filter((name) => ID.test(name))), random: false };
 
     // verbs
@@ -304,13 +336,22 @@ export function checkKit(raw, { mapEntityIds = [], momentIds = [], verbsRequired
                 }).filter(Boolean);
             }
         } else issues.push('kit.goal: an object');
+        if (g && typeof g === 'object' && g.stock !== undefined) {
+            if (!g.stock || typeof g.stock !== 'object' || Array.isArray(g.stock)) issues.push('kit.goal.stock: an object of { stock name: amount }');
+            else goal.stock = Object.entries(g.stock).map(([name, count]) => {
+                const where = `kit.goal.stock.${text(name, 32)}`;
+                if (!known.stock.has(name) || !Number.isInteger(count) || count < 1 || count > LIMITS.stockMax) { issues.push(`${where}: a known stock and a whole number, 1 to ${LIMITS.stockMax}`); return null; }
+                if (kit.stock[name].max !== undefined && count > kit.stock[name].max) { issues.push(`${where}: more than its max (${kit.stock[name].max}), so the goal could never be met`); return null; }
+                return { stock: name, count };
+            }).filter(Boolean);
+        }
         if (g && typeof g === 'object' && g.lose !== undefined) {
             goal.lose = (Array.isArray(g.lose) ? g.lose : []).map((s, i) => {
                 if (!s || !(known.entities.has(s.id) || known.spawned.has(s.id)) || !STATE.test(s.state ?? '')) { issues.push(`kit.goal.lose[${i}]: {id of a thing in the map, state}`); return null; }
                 return { id: s.id, state: s.state };
             }).filter(Boolean);
         }
-        if (goal.score === undefined && !goal.states?.length && !goal.items?.length && !goal.lose?.length) issues.push('kit.goal: needs score, states, items or lose (or leave the goal out for an endless game; a `win` effect can also end it)');
+        if (goal.score === undefined && !goal.states?.length && !goal.items?.length && !goal.stock?.length && !goal.lose?.length) issues.push('kit.goal: needs score, states, items or lose (or stock: {name: n}; or leave the goal out for an endless game; a `win` effect can also end it)');
         kit.goal = goal;
     }
     return { kit: issues.length ? null : kit, issues };
@@ -369,11 +410,17 @@ function checkConditions(list, where, known, issues) {
             if (!TARGET(c.health, known)) issues.push(`${at}.health: "@target", "@actor" or an id`);
             else if ((c.below === undefined) === (c.atLeast === undefined) || num(bound, 0, LIMITS.health) === null) issues.push(`${at}: {health: target, below: n} or {health: target, atLeast: n}`);
             else out.push({ health: c.health, ...(c.below !== undefined ? { below: c.below } : { atLeast: c.atLeast }) });
+        } else if (c.stock !== undefined) {
+            const bound = c.below !== undefined ? c.below : c.atLeast;
+            if (!known.stock.has(c.stock)) issues.push(`${at}.stock: "${text(c.stock, 32)}" is not one of kit.stock`);
+            else if ((c.below === undefined) === (c.atLeast === undefined)) issues.push(`${at}: {stock: name, atLeast: n} or {stock: name, below: n} (exactly one of atLeast or below)`);
+            else if (!Number.isInteger(bound) || bound < 0 || bound > LIMITS.stockMax) issues.push(`${at}.${c.below !== undefined ? 'below' : 'atLeast'}: a whole number, 0 to ${LIMITS.stockMax}`);
+            else out.push({ stock: c.stock, ...(c.below !== undefined ? { below: c.below } : { atLeast: c.atLeast }) });
         } else if (c.score !== undefined) {
             const n = num(c.score?.atLeast, 0, 100000);
             if (n === null) issues.push(`${at}.score: {atLeast: n}`);
             else out.push({ score: { atLeast: n } });
-        } else issues.push(`${at}: a condition is targetState, has, lacks, state, near, things or score (or health: {health: target, below|atLeast: n})`);
+        } else issues.push(`${at}: a condition is targetState, has, lacks, state, near, things or score (or health: {health: target, below|atLeast: n}, or stock: {stock: name, atLeast|below: n})`);
     });
     return out;
 }
@@ -421,6 +468,11 @@ function checkEffects(list, where, known, issues, depth, { start = false, routin
             if (who && typeof who === 'object' && !Array.isArray(who)) { who = checkNearest(who, `${at}.${key}`, known, issues); if (!who) return; }
             if ((typeof who === 'string' && !targetOk(who)) || !Number.isInteger(e.amount) || e.amount < 1 || e.amount > LIMITS.health) issues.push(`${at}: {${key}: "@target" | "@actor" | an id | {nearest: tag, within?}, amount: a whole number 1 to ${LIMITS.health}}`);
             else out.push({ [key]: who, amount: e.amount });
+        } else if (e.gain !== undefined || e.spend !== undefined) {
+            const key = e.gain !== undefined ? 'gain' : 'spend';
+            if (!known.stock.has(e[key])) issues.push(`${at}.${key}: "${text(e[key], 32)}" is not one of kit.stock`);
+            else if (!Number.isInteger(e.amount) || e.amount < 1 || e.amount > LIMITS.stockMax) issues.push(`${at}.amount: a whole number 1 to ${LIMITS.stockMax}`);
+            else out.push({ [key]: e[key], amount: e.amount });
         } else if (e.give !== undefined || e.take !== undefined) {
             const item = e.give ?? e.take;
             if (known.match && (start || routine)) issues.push(`${at}: in a match, ${e.give !== undefined ? 'give' : 'take'} works only inside a verb (the start and routines have no acting unit)`);
@@ -508,7 +560,7 @@ function checkEffects(list, where, known, issues, depth, { start = false, routin
             const conditions = checkConditions(e.if, `${at}.if`, known, issues);
             if (!conditions.length) issues.push(`${at}.if: at least one condition`);
             out.push({ if: conditions, do: inner(e.do, `${at}.do`), else: inner(e.else, `${at}.else`) });
-        } else issues.push(`${at}: an effect is set, give, take, remove, solid, spawn, after, moment, score, say, win, lose, run, repeat, pick, if, damage or heal`);
+        } else issues.push(`${at}: an effect is set, give, take, gain, spend, remove, solid, spawn, after, moment, score, say, win, lose, run, repeat, pick, if, damage or heal`);
     });
     return out;
 }
@@ -614,6 +666,7 @@ export function compileEffects(list, ctx) {
             const targetId = resolveTarget(e.damage ?? e.heal, ctx);
             if (targetId) out.push({ type: KIT_HEALTH, targetId, delta: e.damage ? -e.amount : e.amount });
         }
+        else if (e.gain || e.spend) out.push({ type: KIT_STOCK, runtime: ctx.runtime, name: e.gain ?? e.spend, delta: e.gain ? e.amount : -e.amount });
         else if (e.give) out.push({ type: 'giveItem', actorId: ctx.actor.id, itemId: e.give, amount: e.count });
         else if (e.take) out.push({ type: 'removeItem', actorId: ctx.actor.id, itemId: e.take, amount: e.count });
         else if (e.remove) out.push({ type: 'removeEntity', targetId: resolveId(e.remove, ctx) });
@@ -662,7 +715,7 @@ export function compileEffects(list, ctx) {
             }
         } else if (e.if) {
             // Once the game is over, a choice still waiting decides nothing.
-            out.push({ type: KIT_DECIDE, decide: () => (ctx.runtime?.isOver() ? [] : compileEffects(conditionFailures(e.if, ctx, ctx.runtime?.score ?? (() => 0)).length ? e.else : e.do, ctx)) });
+            out.push({ type: KIT_DECIDE, decide: () => (ctx.runtime?.isOver() ? [] : compileEffects(conditionFailures(e.if, { ...ctx, stock: ctx.runtime?.stock }, ctx.runtime?.score ?? (() => 0)).length ? e.else : e.do, ctx)) });
         }
     }
     return out;
@@ -694,6 +747,11 @@ export function makeRng(seed, stream = '') {
 /** Register the one session-level effect a kit needs (`kitDecide`: make the effects when applied, apply them). */
 export function registerKitEffects(effectSystem) {
     effectSystem.register(KIT_DECIDE, (effect) => effectSystem.apply(effect.decide()));
+    // Team stock: one change to a runtime's stock, clamped to 0..max; kit:stock says what actually changed.
+    effectSystem.register(KIT_STOCK, (effect) => {
+        const change = effect.runtime?.changeStock(effect.name, effect.delta);
+        if (change && change.delta !== 0) effectSystem.eventBus?.emit(KIT_EVENTS.stock, { name: effect.name, value: change.value, delta: change.delta });
+    });
     // Health: one whole-number change, kept between 0 and max. A thing with no health, or already destroyed, is left alone.
     effectSystem.register(KIT_HEALTH, (effect) => {
         const target = effectSystem.world.getEntity(effect.targetId);
@@ -717,6 +775,17 @@ export function makeKitRuntime(kit, { world, actor, seed = 0, score = () => 0, i
         actor,
         /** When each actor last used each cooldown verb, in game seconds ("actor|verb"). */
         lastUsed: new Map(), runs: {}, total: 0, refused: 0,
+        /** The team's stock, by name (addendum B): starts from each `start`, changed only through changeStock. */
+        stock: Object.fromEntries(Object.entries(kit.stock ?? {}).map(([name, s]) => [name, s.start])),
+        /** Change one stock, clamped to 0..max: { value, delta } as actually made, or null for an unknown name. */
+        changeStock(name, delta) {
+            const def = kit.stock?.[name];
+            if (!def) return null;
+            const value = Math.min(def.max ?? LIMITS.stockMax, Math.max(0, runtime.stock[name] + delta));
+            const made = value - runtime.stock[name];
+            runtime.stock[name] = value;
+            return { value, delta: made };
+        },
         verbRng: makeRng(seed, 'verbs'),
         run(name, target = null) {
             if (isOver() || !kit.routines[name]) return [];
@@ -738,7 +807,7 @@ export function makeKitRuntime(kit, { world, actor, seed = 0, score = () => 0, i
 }
 
 /** Why the verb cannot be used right now ([] when it can). `score()` reads the session's current score. */
-export function conditionFailures(conditions, { actor, target, world }, score = () => 0) {
+export function conditionFailures(conditions, { actor, target, world, stock, kit }, score = () => 0) {
     const failures = [];
     const inventory = actor.components.inventory;
     for (const c of conditions) {
@@ -765,6 +834,12 @@ export function conditionFailures(conditions, { actor, target, world }, score = 
             if (hp === undefined) failures.push(`${c.health === '@target' ? 'it' : c.health === '@actor' ? 'you' : c.health} has no health`);
             else if (c.below !== undefined && hp >= c.below) failures.push(`health ${hp}, not below ${c.below}`);
             else if (c.atLeast !== undefined && hp < c.atLeast) failures.push(`health ${hp}, needs ${c.atLeast}`);
+        }
+        else if (c.stock) {
+            const v = stock?.[c.stock] ?? 0;
+            const label = kit?.stock?.[c.stock]?.label ?? c.stock;
+            if (c.atLeast !== undefined && v < c.atLeast) failures.push(`needs ${c.atLeast} ${label} (team has ${v})`);
+            else if (c.below !== undefined && v >= c.below) failures.push(`team has ${v} ${label}, not below ${c.below}`);
         }
         else if (c.score && score() < c.score.atLeast) failures.push(`it needs a score of ${c.score.atLeast}`);
     }
@@ -801,7 +876,7 @@ export function registerKitVerbs(interactionSystem, kit, { score = () => 0, runt
                     const kind = type.startsWith(KIT_PREFIX) ? type.slice(KIT_PREFIX.length) : null;
                     if (!verb.by.includes(kind)) return { ok: false, wrongUnit: true, failures: [`only ${verb.by.map((k) => kit.kinds[k]?.label ?? k).join(' or ')} can`] };
                 }
-                const failures = hurts && ctx.target?.state === DESTROYED ? ['it is destroyed'] : conditionFailures(verb.if, ctx, score);
+                const failures = hurts && ctx.target?.state === DESTROYED ? ['it is destroyed'] : conditionFailures(verb.if, { ...ctx, kit, stock: runtime?.stock }, score);
                 if (verb.cooldown && !failures.length) {
                     const last = runtime?.lastUsed.get(`${ctx.actor.id}|${verb.id}`);
                     if (last !== undefined && runtime.now() - last < verb.cooldown) failures.push('cooling down');
@@ -823,12 +898,13 @@ export function registerKitVerbs(interactionSystem, kit, { score = () => 0, runt
 }
 
 /** Where the goal stands: { met, parts: [...] } (null for an endless game). */
-export function goalProgress(kit, { world, actor, score }) {
+export function goalProgress(kit, { world, actor, score, stock = {} }) {
     if (!kit.goal) return null;
     const parts = [];
     if (kit.goal.score !== undefined) parts.push({ what: `score ${score} / ${kit.goal.score}`, met: score >= kit.goal.score });
     for (const s of kit.goal.states ?? []) { const e = world.getEntity(s.id); parts.push({ what: `${s.id} ${s.state.toLowerCase()}`, met: e?.state === s.state }); }
     for (const it of kit.goal.items ?? []) { const n = actor.components.inventory?.count(it.item) ?? 0; parts.push({ what: `${it.item} ${n} / ${it.count}`, met: n >= it.count }); }
+    for (const g of kit.goal.stock ?? []) { const v = stock[g.stock] ?? 0; parts.push({ what: `${kit.stock[g.stock].label ?? g.stock} ${v} / ${g.count}`, met: v >= g.count }); }
     // A lose condition is met when any of its things reaches its state.
     const lost = (kit.goal.lose ?? []).find((s) => world.getEntity(s.id)?.state === s.state) ?? null;
     return { met: parts.length > 0 && parts.every((p) => p.met), parts, lost: lost ? `${lost.id} ${lost.state.toLowerCase()}` : null };

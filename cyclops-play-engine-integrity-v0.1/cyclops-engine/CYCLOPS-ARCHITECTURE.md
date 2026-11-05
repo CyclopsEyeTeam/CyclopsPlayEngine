@@ -309,6 +309,53 @@ Voice for it (Expression — a `GainNode`/`AudioBufferSourceNode` pair that
 exists only while the loop plays, tracked in `AudioSystem._voices`, never
 serialized).
 
+## Spaces: tile and geometry
+
+`world.space` answers where an entity may stand and, for spaces that own it, how
+it moves. Two implementations share one contract (the header of
+`src/space/TileSpace.js` is its source of truth):
+
+- **TileSpace** (`kind: 'tiles'`, `ownsMovement: false`): `isWalkable` is exactly
+  `world.isWalkable`, `heightOf` is always 0. Tile movement is untouched:
+  `MovementSystem` keeps its own tile path.
+- **GeometrySpace** (`kind: 'geometry'`, `ownsMovement: true`,
+  `src/space/GeometrySpace.js`): one internal Ethereal World + Engine built from an
+  Ethereal V2 room. One body per Play Engine entity that has `components.movement`,
+  under the same id, each walking under a headless click-freely mover. When
+  `ownsMovement` is true `MovementSystem.space` is set and every MovementSystem
+  call delegates to the space.
+
+The contract: `kind`, `ownsMovement`, `isWalkable(x, y, ignoreEntityId)`,
+`heightOf(entity)`; and for owning spaces `attach`, `detach`, `moveTo(entity,
+{x, y}, {arrivalRadius})`, `stop`, `isMoving`, `update(dt)`, `takeOutcomes()`
+(ARRIVED / BLOCKED for bodies with `movement.announcesOutcome`), plus optional
+`reset()` and `reached(entity)`. A space owns position for entities it attached:
+Play Engine code does not write it, and a write between steps is a placement
+request the space resolves by its own legal-placement rule. **Semantic commits
+stay MovementSystem's**: it remembers the commit per entity and emits it through
+the tile path's own code once the space reports the entity stopped and `reached`.
+
+**Units.** `src/space/spaceScale.js` is the only px-to-metre conversion:
+`PX_PER_METRE = 32`. Entity `position.x/y` is ground px; `position.z` is feet
+height in px. The arrival radius is `max(0.1 m, pxToM(arrivalRadius))`, applied to
+the final destination only.
+
+**In MapData.** A geometry map is ordinary MapData with `space: { kind:
+'geometry', room }`, where `room` is an Ethereal V2 room consumed as-is (never
+converted), authored in the positive quadrant. The World's tile grid is the ceiling
+of the room footprint's maximum. `MapSerializer` has a geometry branch; the
+validator codes are `unknown-space-kind` and `space-outside-tiles`. Content kind
+`unit3d` places units. Seeds: `src/content/seed/proof-room-3d.map.json`,
+`units-room-3d.map.json`.
+
+**Where the ported code lives.** `src/space/geometry/` (Ethereal engine, content,
+rooms, units page, vendor/cyclopsmotion; read-only copy, see `PROVENANCE.md`
+there; EtheralEngine is frozen as the archive). Its gate is
+`validation/geometry/run.mjs` (882 checks); the space tests are
+`validation/space/*.test.mjs`. Pages: `world3d.html?map=proof-room-3d|units-room-3d`
+(Play Engine `Engine` + GeometrySpace; `window.game.agent`) and `units3d.html` (the
+ported Ethereal units page).
+
 ## The AUTHOR → SAVE → RELOAD → PLAY → STOP round-trip contract
 
 `src/content/MapSerializer.js` is the ONE place a live `World` and a plain

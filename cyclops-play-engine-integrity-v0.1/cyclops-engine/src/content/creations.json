@@ -31,6 +31,24 @@
       "map": "src/content/saved/chime-meadow/map.json",
       "creator": "Fable",
       "accent": "#e9c46a"
+    },
+    {
+      "id": "proof-room-3d",
+      "title": "Proof Room 3D",
+      "summary": "A stone-floored 3D room in the Play Engine: click the ground and the hero walks there, climbing and going round obstacles.",
+      "entry": "world3d.html",
+      "status": "preview",
+      "statusNote": "In development — the 3D space is new; no human play review yet.",
+      "accent": "#9aa5b1"
+    },
+    {
+      "id": "units-room-3d",
+      "title": "Units Room 3D",
+      "summary": "Select several units in a 3D room and send them places: click, box-drag, groups.",
+      "entry": "world3d.html",
+      "status": "preview",
+      "statusNote": "In development — Home opens the default room; units mode is world3d.html?map=units-room-3d.",
+      "accent": "#7fb069"
     }
   ]
 }

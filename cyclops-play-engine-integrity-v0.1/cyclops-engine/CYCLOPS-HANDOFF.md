@@ -833,9 +833,14 @@ principles" section, as a scannable checklist:
   stale "how it used to look."
 - Every meaningful expression has a structured Observation — one per real
   occurrence, never per frame, never per internal step.
-- World state stays 2D and free of colors/particles/sounds/screen
+- ~~World state stays 2D~~ — RETIRED (spec 2026-11-04): a World may carry
+  a geometry space (`world.space`, see "Spaces: tile and geometry" in
+  `CYCLOPS-ARCHITECTURE.md`). World state still stays free of
+  colors/particles/sounds/screen
   effects; Depth/Light/Particles/Surface/Audio are presentation-only
   illusions over that truth.
+- Tile movement path unchanged; geometry bodies move only through
+  GeometrySpace (nothing else writes a geometry body's position).
 - An authored Definition/Asset is consumed as-is at runtime — never
   converted into a second internal format.
 - A base colour identity is never overwritten, only influenced;

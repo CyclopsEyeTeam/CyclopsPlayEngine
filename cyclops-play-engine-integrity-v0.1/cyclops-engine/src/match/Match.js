@@ -506,7 +506,7 @@ export function createMatch({ map, seed = 0, clock = 'stepped', systems = [], hu
  * Play a match log again (G7, ruling 6): a fresh match from the log's seed and clock on `map`,
  * with these team `systems` and `hud`, each logged entry applied at its step (t * 60). A stepped
  * match then advances as it did after its last action; a real one that had ended runs to its end.
- * → { result, same, why? }. `same` compares the results byte for byte (JSON). `why` is
+ * → { result, same, why? }. A log whose result is null gives same: false, why 'match not finished'. `same` compares the results byte for byte (JSON). `why` is
  * 'team files changed' when filesHash differs from the log's, 'the kit changed' when the kit hash
  * does, or what went differently when the results differ.
  */
@@ -529,6 +529,8 @@ export function replayMatch(log, { map, systems = [], hud = [], filesHash = null
         else if (log.result !== null) while (match.stepOnce());
     }
     const result = match.result();
+    // A log of a match that had not ended proves nothing (null against null).
+    if (log.result === null) return { result, same: false, why: 'match not finished' };
     const same = JSON.stringify(result) === JSON.stringify(log.result);
     const why = (log.filesHash ?? null) !== filesHash ? 'team files changed'
         : rulesOf(match.kit) !== log.kitHash ? 'the kit changed'

@@ -7,8 +7,9 @@
 // busyUntil > now, so time runs to the earliest busyUntil and stops there, with
 // the seat whose action ended owing its next one. Seats that are out or have
 // left never block; with no such seats the sim does not advance. A 10 s wait
-// and 150 ms clicks interleave as in real time. A busyUntil that is not on a
-// step is reached at the first step at or after it.
+// and 150 ms clicks interleave as in real time. busyUntil is snapped up to a
+// whole 1/60 s step, so the sim stops exactly there and never runs past a seat
+// that owes an action.
 //
 // real (browser matches) steps at 60 Hz from wall time: run({ now }) takes the
 // wall clock in ms (injectable, so tests drive it by hand) and each tick() runs
@@ -39,7 +40,7 @@ export function steppedClock({ now, blocking, step }) {
             return left > EPS ? `still busy: your last action ends in ${seconds(left)} s` : null;
         },
         /** The seat's accepted action starts now and lasts durationMs of game time. */
-        begin(seat, durationMs) { seat.busyUntil = now() + durationMs / 1000; },
+        begin(seat, durationMs) { seat.busyUntil = Math.ceil((now() + durationMs / 1000) * STEPS_PER_S - EPS) / STEPS_PER_S; },
         /** A seat that joins owes its first action at once. */
         joined(seat) { seat.busyUntil = now(); },
         /** Step while every blocking seat is busy; the number of steps run. */
@@ -87,6 +88,7 @@ export function realClock({ step, flush }) {
         kind: 'real',
         refuse(seat) {
             if (!wall) return 'the real clock is not running yet (the host calls match.run)';
+            if (!running) return 'the real clock has stopped, so no act can apply';
             if (seat.lastWall === null || seat.lastWall === undefined) return null;
             const since = wall() - seat.lastWall;
             return since + EPS >= AGENT_MIN_GAP_MS ? null

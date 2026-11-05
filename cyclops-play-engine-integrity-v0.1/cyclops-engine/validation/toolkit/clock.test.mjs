@@ -132,6 +132,30 @@ test("stepped: a 10 s wait and 150 ms clicks interleave; sim never passes a seat
     assert.deepEqual(log.actions.slice(0, 4).map((e) => [e.seat, e.t, e.action.do]), [[1, 0, 'join'], [2, 0, 'join'], [1, 0, 'wait'], [2, 0, 'click']]);
 });
 
+test('stepped: misaligned waits (157 ms vs 160 ms) never let the sim pass a seat that owes', () => {
+    const match = createMatch({ map: quiet(), makeToken });
+    const a = match.join({ name: 'Ada' });
+    const b = match.join({ name: 'Bo', unit: 'guard' });
+    const ms = { [a.token]: [157, 1234, 157], [b.token]: [160, 160, 1001] };
+    for (let i = 0; i < 300; i++) {
+        for (const s of [a, b]) {
+            if (!owes(match, s.token)) continue;
+            const list = ms[s.token];
+            assert.equal(match.act(s.token, { do: 'wait', ms: list[i % list.length] }).ok, true);
+            const busy = [a, b].map((x) => match.seat(x.token).busyUntil);
+            for (const u of busy) assert.ok(Math.abs(u * 60 - Math.round(u * 60)) < 1e-6, `busyUntil ${u} is on a step`);
+            assert.ok(match.now <= Math.min(...busy) + EPS, `the sim (${match.now} s) never passes a busyUntil (${busy})`);
+        }
+        assert.ok([a, b].some((s) => owes(match, s.token)), 'after an advance some seat owes, exactly at now');
+    }
+    // 157 ms is 9.42 steps: snapped up to 10 steps (1/6 s).
+    const fresh = createMatch({ map: quiet(), makeToken });
+    const c = fresh.join({});
+    fresh.join({});
+    fresh.act(c.token, { do: 'wait', ms: 157 });
+    assert.equal(fresh.seat(c.token).busyUntil, 10 / 60);
+});
+
 test('same-tick actions in either call order give the same result', () => {
     // Two seats strike one walker on the same tick, called in either order.
     const strike = (order) => {
@@ -203,6 +227,15 @@ test('replay of a full 2-seat match log gives the same result', () => {
     const edited = JSON.parse(JSON.stringify(log));
     for (const e of edited.actions) if (e.action.do === 'click') e.action = { do: 'wait', ms: 150 };
     assert.equal(replayMatch(edited, { map: arena(), hud: fixtureHud }).same, false);
+
+    // A log of an unfinished match (result null) proves nothing: not the same, 'match not finished'.
+    const running = createMatch({ map: arena(), seed: 11, makeToken });
+    const r1 = running.join({ name: 'Ada' });
+    running.join({ name: 'Bo' });
+    running.act(r1.token, { do: 'wait', ms: 500 });
+    const open = JSON.parse(JSON.stringify(running.log()));
+    assert.equal(open.result, null);
+    assert.deepEqual(replayMatch(open, { map: arena() }), { result: null, same: false, why: 'match not finished' });
     assert.throws(() => replayMatch({ ...log, contract: 'x' }, { map: arena() }), /cyclops-play\.match-log/);
 });
 
@@ -282,4 +315,13 @@ test('real: a second act inside 150 ms wall is refused', () => {
     assert.ok(lc.tick() <= 60, 'at most 60 steps in one tick');
     lc.stop();
     assert.equal(lc.running, false);
+    // After stop() on a match that has not ended, an act is refused, not queued forever.
+    assert.equal(late.ended, false);
+    const seat = late.seats()[0];
+    t += 1000;
+    const tokenOf = late.join({}).token;
+    const refused = late.act(tokenOf, { do: 'wait', ms: 150 });
+    assert.deepEqual([refused.ok, refused.reason], [false, 'the real clock has stopped, so no act can apply']);
+    assert.equal(lc.tick(), 0);
+    assert.equal(late.seats().find((s) => s.seat === seat.seat + 1).actions, 0);
 });

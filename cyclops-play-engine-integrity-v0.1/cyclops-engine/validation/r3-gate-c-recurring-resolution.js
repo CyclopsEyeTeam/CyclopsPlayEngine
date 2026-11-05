@@ -17,7 +17,7 @@ import { buildWorldFromMapData, serializeWorld } from '../src/content/MapSeriali
 import { Engine } from '../src/engine/Engine.js?v=space-seam-1';
 import { ObservationSystem } from '../src/observation/ObservationSystem.js';
 import { WORLD_MOMENT_TRIGGERS } from '../src/world-moment/WorldMomentResolver.js';
-import { PlayMode } from '../src/map/PlayMode.js?v=r3-gate-b-1';
+import { PlayMode } from '../src/map/PlayMode.js?v=space-seam-1';
 import { CanvasRenderer } from '../src/rendering/CanvasRenderer.js';
 import { runMovementReferenceScenarios } from './r3-movement-reference.js';
 

@@ -31,10 +31,26 @@ export class MovementSystem {
         // A world space that owns movement (geometry) takes over every call below;
         // null keeps the tile path exactly as it was.
         this.space = null;
+        this._spacePending = new Map();
     }
 
     moveTo(entity, targetPosition, { arrivalRadius = 2, semanticCommit = null } = {}) {
-        if (this.space) return this.space.moveTo(entity, targetPosition, { arrivalRadius });
+        if (this.space) {
+            const options = { arrivalRadius, semanticCommit };
+            const accepted = this.space.moveTo(entity, targetPosition, options);
+            if (accepted && semanticCommit?.event) {
+                this._spacePending.set(entity.id, {
+                    entity,
+                    target: { x: targetPosition.x, y: targetPosition.y },
+                    arrivalRadius,
+                    semanticCommit,
+                    startPosition: { ...entity.position },
+                });
+            } else {
+                this._spacePending.delete(entity.id);
+            }
+            return accepted;
+        }
         const movement = entity.components.movement;
         if (!movement) return false;
         movement.target = { x: targetPosition.x, y: targetPosition.y };
@@ -52,7 +68,10 @@ export class MovementSystem {
     }
 
     stop(entity) {
-        if (this.space) return this.space.stop(entity);
+        if (this.space) {
+            this._spacePending.delete(entity.id);
+            return this.space.stop(entity);
+        }
         const movement = entity.components.movement;
         if (!movement) return;
         movement.target = null;
@@ -65,7 +84,11 @@ export class MovementSystem {
     }
 
     update(dt, world) {
-        if (this.space) return this.space.update(dt);
+        if (this.space) {
+            this.space.update(dt);
+            this._resolveSpacePending();
+            return;
+        }
         for (const entity of world.entitiesWithComponent('movement')) {
             const movement = entity.components.movement;
             if (!movement.target) continue;
@@ -124,6 +147,28 @@ export class MovementSystem {
         }
     }
 
+    /**
+     * Delegated (space-owned) movement: a pending semantic commit fires once the
+     * space no longer moves its entity AND the entity ended within arrivalRadius
+     * of the target (ground px); otherwise it is dropped silently. Emission is the
+     * same _publishSemanticCommit the tile path uses.
+     */
+    _resolveSpacePending() {
+        for (const [id, pending] of [...this._spacePending]) {
+            if (this.space.isMoving(pending.entity)) continue;
+            this._spacePending.delete(id);
+            const { entity, target, arrivalRadius, semanticCommit, startPosition } = pending;
+            const dist = Math.hypot(entity.position.x - target.x, entity.position.y - target.y);
+            if (dist > arrivalRadius) continue;
+            this._pendingSemanticCommits.set(id, {
+                event: semanticCommit.event,
+                movementId: semanticCommit.movementId ?? 'direct-move',
+                startPosition,
+            });
+            this._publishSemanticCommit(entity);
+        }
+    }
+
     /** Movement truth only: which opted-in attempts ended, and how. */
     _recordOutcome(entity, fact) {
         this._outcomes.push({ entity, entityId: entity.id, fact });
@@ -178,6 +223,8 @@ export class MovementSystem {
             for (const entity of world.entitiesWithComponent('movement')) entity.components.movement.target = null;
         }
         this._pendingSemanticCommits.clear();
+        this._spacePending.clear();
+        this.space?.reset?.();
         this._recentCommits = [];
         this._outcomes = [];
     }

@@ -111,7 +111,7 @@ export function engineImport(engineRoot, specifier) {
  * PLAY loop does (simulation, then the systems the pages tick each frame),
  * without drawing.
  */
-export async function openPlay({ engineRoot, authoredWorld, playSpecifier = 'src/map/PlayMode.js?v=r3-gate-b-1' }) {
+export async function openPlay({ engineRoot, authoredWorld, playSpecifier = 'src/map/PlayMode.js?v=space-seam-1' }) {
     const { clock, element } = installHeadless();
     const [{ PlayMode }, { CanvasRenderer }, { ObservationSystem }] = await Promise.all([
         engineImport(engineRoot, playSpecifier),

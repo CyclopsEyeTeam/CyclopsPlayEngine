@@ -18,7 +18,17 @@
 //   stop(entity)
 //   isMoving(entity) -> boolean
 //   update(dt)
-//   takeOutcomes() -> []             ARRIVED/BLOCKED facts, as MovementSystem.takeOutcomes.
+//   takeOutcomes() -> []             Elements are { entity, entityId, fact: 'ARRIVED'|'BLOCKED' },
+//                                    only for bodies with movement.announcesOutcome === true.
+//   reset()                          Optional. MovementSystem.reset() calls it when present.
+//
+// Semantic commits stay MovementSystem's. moveTo receives ALL options
+// ({ arrivalRadius, semanticCommit }) and may ignore semanticCommit. When one is
+// given and the space accepts the move, MovementSystem remembers it per entity
+// (a new moveTo replaces it; stop clears it). After each space.update(dt), for every
+// remembered entity with !space.isMoving(entity): if its ground distance
+// (position.x/y) to the target is <= arrivalRadius MovementSystem emits the commit
+// through the same code the tile path uses; otherwise it drops it silently.
 //
 // TileSpace owns nothing but the walkability question; it has no attach/detach/
 // moveTo/etc., so the existing tile movement runs untouched.

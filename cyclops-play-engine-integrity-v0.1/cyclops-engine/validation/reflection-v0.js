@@ -1,4 +1,4 @@
-import { ZiloCyclopsDisplay, ZILO_LOGICAL_DISPLAY } from '../src/zilo/ZiloCyclopsDisplay.js?v=influence-validation-4';
+import { ZiloCyclopsDisplay, ZILO_LOGICAL_DISPLAY } from '../src/zilo/ZiloCyclopsDisplay.js?v=space-seam-1';
 
 const resultEl = document.getElementById('result');
 const lines = [];

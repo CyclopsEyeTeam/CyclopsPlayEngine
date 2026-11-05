@@ -6,7 +6,7 @@ import { considerRelease, createGoblinBellThink } from './goblinBellThink.js';
 import { buildWorldFromMapData } from './MapSerializer.js?v=r3-gate-a-1';
 import { CanvasRenderer } from '../rendering/CanvasRenderer.js';
 import { ObservationSystem } from '../observation/ObservationSystem.js';
-import { PlayMode } from '../map/PlayMode.js?v=r3-gate-b-1';
+import { PlayMode } from '../map/PlayMode.js?v=space-seam-1';
 
 import { loadCatalogue } from '../home/catalogue.js?v=home-1';
 

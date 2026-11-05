@@ -20,7 +20,7 @@ import { MovementSystem } from '../src/movement/MovementSystem.js?v=space-seam-1
 import { ObservationSystem } from '../src/observation/ObservationSystem.js';
 import { validateAuthoredMapData } from '../src/content/AuthoringReferenceValidator.js';
 import { getEntityDefinition } from '../src/content/ContentRegistry.js';
-import { PlayMode } from '../src/map/PlayMode.js?v=r3-gate-b-1';
+import { PlayMode } from '../src/map/PlayMode.js?v=space-seam-1';
 import { CanvasRenderer } from '../src/rendering/CanvasRenderer.js';
 
 const DT = 1 / 60;

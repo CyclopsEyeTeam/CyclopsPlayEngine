@@ -3,7 +3,7 @@
 // DrawPlayer source owns the visible centre display while the proven Cyclops
 // adapter continues to own Zilo's authored mode semantics during migration.
 
-import { ZiloCyclopsDisplay, ZILO_LOGICAL_DISPLAY } from './ZiloCyclopsDisplay.js?v=workshop-hoist-v1-1';
+import { ZiloCyclopsDisplay, ZILO_LOGICAL_DISPLAY } from './ZiloCyclopsDisplay.js?v=space-seam-1';
 import { ZiloAmbientSurroundReceptor } from './ZiloAmbientSurroundReceptor.js?v=ambient-surround-v1';
 import { DrawPlayerSourceDisplay } from './drawplayer-source/DrawPlayerDisplay.js?v=drawplayer-migration-pass-6-1';
 import { ZiloShuffle } from './ZiloShuffle.js?v=session-flow-v1';

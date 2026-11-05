@@ -18,7 +18,7 @@ import { normalizeWorldMomentDefinitions } from '../src/world-moment/WorldMoment
 import { MAX_PENDING_WORLD_MOMENTS, WORLD_MOMENT_TRIGGERS } from '../src/world-moment/WorldMomentResolver.js';
 import { validateAuthoredMapData } from '../src/content/AuthoringReferenceValidator.js';
 import { evaluateRequirement } from '../src/interaction/RequirementEvaluator.js';
-import { PlayMode } from '../src/map/PlayMode.js?v=r3-gate-a-1';
+import { PlayMode } from '../src/map/PlayMode.js?v=space-seam-1';
 import { CanvasRenderer } from '../src/rendering/CanvasRenderer.js';
 
 const DT = 1 / 60;

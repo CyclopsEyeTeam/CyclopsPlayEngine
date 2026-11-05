@@ -3,7 +3,7 @@
 
 import { serializeWorld } from '../src/content/MapSerializer.js?v=reactive-compound-validation-1';
 import { getSurfaceDefinition } from '../src/surface/SurfaceRegistry.js?v=reflection-v0-6';
-import { ZiloCyclopsDisplay, ZILO_LOGICAL_DISPLAY } from '../src/zilo/ZiloCyclopsDisplay.js?v=reactive-compound-validation-1';
+import { ZiloCyclopsDisplay, ZILO_LOGICAL_DISPLAY } from '../src/zilo/ZiloCyclopsDisplay.js?v=space-seam-1';
 
 const resultEl = document.getElementById('result');
 const lines = [];

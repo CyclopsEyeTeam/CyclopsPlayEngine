@@ -23,7 +23,7 @@ import {
 } from '../src/world-moment/WorldMomentDefinition.js';
 import { MAX_PENDING_WORLD_MOMENTS, WORLD_MOMENT_TRIGGERS, WorldMomentResolver } from '../src/world-moment/WorldMomentResolver.js';
 import { validateAuthoredMapData } from '../src/content/AuthoringReferenceValidator.js';
-import { PlayMode } from '../src/map/PlayMode.js?v=r3-gate-b-1';
+import { PlayMode } from '../src/map/PlayMode.js?v=space-seam-1';
 import { CanvasRenderer } from '../src/rendering/CanvasRenderer.js';
 import { runMovementReferenceScenarios } from './r3-movement-reference.js';
 

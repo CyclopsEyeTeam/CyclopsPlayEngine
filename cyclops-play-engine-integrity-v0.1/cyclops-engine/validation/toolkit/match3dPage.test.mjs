@@ -150,3 +150,19 @@ test('the room world holds one box per body, updated and removed each poll', () 
     assert.equal(world.getEntity('beacon').transform.position.x, 6);
     assert.deepEqual(world.getEntity('beacon').components.matchAppearance.color, [0x33 / 255, 0x33 / 255, 0x33 / 255]);
 });
+
+test('item 8: a real-clock act reply shows "queued", and the next look supplies its lastClick', () => {
+    const { actReplyText, queuedClickText } = page;
+    const click = { do: 'click', x: 10, y: 20 };
+    // Stepped: the reply carries lastClick.
+    assert.deepEqual(actReplyText(click, { ok: true, lastClick: 'moved', duration: 200 }), { text: 'click (10, 20) → moved', queued: false });
+    assert.deepEqual(actReplyText(click, { ok: true, lastClick: 'refused', reason: 'cooling down' }), { text: 'click (10, 20) → refused: cooling down', queued: false });
+    // Real: the reply has no lastClick, only queued.
+    const real = actReplyText(click, { ok: true, queued: true, duration: 200 });
+    assert.deepEqual(real, { text: 'click (10, 20) → queued', queued: true });
+    assert.ok(!real.text.includes('undefined'));
+    assert.deepEqual(actReplyText({ do: 'wait', ms: 150 }, { ok: true, queued: true }), { text: 'wait ok', queued: false });
+    // The next look fills in what the queued click did.
+    assert.equal(queuedClickText(click, { lastClick: 'acted' }), 'click (10, 20) → acted');
+    assert.equal(queuedClickText(click, { lastClick: null }), null, 'no lastClick yet: keep waiting');
+});

@@ -330,3 +330,24 @@ test('a non-base 3D map is still refused with the base hint', async (t) => {
     }
     assert.ok(!existsSync(join(store, 'saved', 'my-room')));
 });
+
+test('item 7: a match one-shot with a bad option prints one JSON line {ok:false, error} and exits 2', async () => {
+    const cases = [
+        [['match', 'look', 'http://127.0.0.1:9', '0123456789abcdef', '--bogus'], /unknown option --bogus/],
+        [['match', 'join', 'http://127.0.0.1:9', '0123456789abcdef', '--name'], /--name needs a value/],
+        [['--json', 'match', 'start', 'somewhere', '--seats'], /--seats needs a value/],
+        [['match', 'start', 'somewhere', '--tier', 'nope'], /--tier is single or individual/],
+    ];
+    for (const [args, error] of cases) {
+        const run = await door(args, { timeout: 10000 });
+        assert.equal(run.code, 2, `${args.join(' ')}: exit ${run.code} ${run.out} ${run.err}`);
+        assert.equal(run.lines.length, 1, `${args.join(' ')}: one line: ${run.out}`);
+        assert.equal(run.json?.ok, false);
+        assert.match(run.json.error, error);
+        assert.equal(run.err, '', 'nothing on stderr');
+    }
+    // Other one-shots keep their old behaviour (stderr line, exit 2).
+    const other = await door(['games', '--bogus'], { timeout: 10000 });
+    assert.equal(other.code, 2);
+    assert.match(other.err, /unknown option --bogus/);
+});

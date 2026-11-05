@@ -3,6 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
+import { request } from 'node:http';
 import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -284,4 +285,42 @@ test('CORS: a loopback page origin is echoed, a foreign origin gets no header; p
     assert.equal(joined.headers.get('access-control-allow-origin'), 'http://127.0.0.1:8793');
     assert.equal((await joined.json()).ok, true);
     host.child.kill();
+});
+
+/** A raw request with its own Host header (fetch may not set one). */
+const withHost = (host, path, hostHeader, { method = 'GET', body = null } = {}) => new Promise((resolve, reject) => {
+    const url = new URL(host.start.address + path);
+    const req = request({ host: '127.0.0.1', port: url.port, path, method, headers: { host: hostHeader, ...(body ? { 'content-type': 'application/json' } : {}) } }, (res) => {
+        let text = '';
+        res.on('data', (d) => { text += d; });
+        res.on('end', () => resolve({ status: res.statusCode, body: JSON.parse(text) }));
+    });
+    req.on('error', reject);
+    req.end(body ? JSON.stringify(body) : undefined);
+});
+
+test('item 10: a request whose Host is not 127.0.0.1:<port> or localhost:<port> gets 403 and does not keep the host alive', async (t) => {
+    const host = await spawnHost(t, ['--game', gameCopy(t), '--seats', '1', '--idle-ms', '600']);
+    const port = new URL(host.start.address).port;
+    const [a] = host.start.seats;
+    for (const name of [`127.0.0.1:${port}`, `localhost:${port}`]) {
+        const ok = await withHost(host, '/join', name, { method: 'POST', body: { token: a } });
+        assert.notEqual(ok.status, 403, `${name}: ${JSON.stringify(ok.body)}`);
+    }
+    for (const name of ['evil.test', `evil.test:${port}`, `127.0.0.1:${Number(port) + 1}`, `localhost`, `127.0.0.1.evil.test:${port}`]) {
+        const no = await withHost(host, `/watch?token=${host.start.watch}`, name);
+        assert.equal(no.status, 403, name);
+        assert.equal(no.body.ok, false);
+        assert.match(no.body.error, /host/i);
+    }
+    // Foreign-Host requests every 100 ms do not bump the idle timer: the host still exits on time.
+    const t0 = Date.now();
+    let code = null;
+    host.exited.then((c) => { code = c; });
+    while (code === null && Date.now() - t0 < 3000) {
+        await withHost(host, `/watch?token=${host.start.watch}`, 'evil.test').catch(() => {});
+        await new Promise((r) => setTimeout(r, 100));
+    }
+    assert.equal(await host.exited, 0, 'the idle host exited although foreign requests kept coming');
+    assert.ok(Date.now() - t0 < 2500, `exited after ${Date.now() - t0} ms`);
 });

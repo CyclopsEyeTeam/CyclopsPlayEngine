@@ -158,6 +158,22 @@ export function hudRows(hud) {
 }
 
 /**
+ * The status line for an accepted /act reply: { text, queued }. A stepped reply carries the click's
+ * lastClick; a real-clock reply is only queued (it applies at the next step), so it reads "queued" and
+ * `queued` is true: the next /look's lastClick says what the click did (queuedClickText).
+ */
+export function actReplyText(action, body) {
+    if (action.do !== 'click') return { text: `${action.do} ok`, queued: false };
+    const where = `click (${action.x}, ${action.y})`;
+    if (body.queued && body.lastClick === undefined) return { text: `${where} → queued`, queued: true };
+    return { text: `${where} → ${body.lastClick}${body.reason ? `: ${body.reason}` : ''}`, queued: false };
+}
+/** What a queued click did, from the next /look (null while the look has no lastClick yet). */
+export function queuedClickText(action, view) {
+    return view?.lastClick ? `click (${action.x}, ${action.y}) → ${view.lastClick}` : null;
+}
+
+/**
  * The /look view as pixel markers (seat frame pixels). Authored solids
  * (scenery with no label) are not marked.
  */
@@ -419,6 +435,7 @@ async function boot() {
     const queue = [];
     let sending = false, lastSent = 0;
     let orbitAcc = null, zoomAcc = 0;
+    let queuedClick = null;   // real clock: a click whose lastClick the next /look gives
     const pump = async () => {
         if (sending) return;
         const wait = lastSent + ACT_GAP_MS - performance.now();
@@ -435,7 +452,9 @@ async function boot() {
                 // Mirror the seat camera (only accepted turns; the host's camera moved exactly so).
                 if (scene && action.do === 'orbit') scene.camera.orbit(-action.dx * ORBIT_SENSITIVITY, action.dy * ORBIT_SENSITIVITY);
                 if (scene && action.do === 'zoom') scene.camera.zoom(WHEEL_STEP ** Math.max(-10, Math.min(10, Math.round(action.steps))));
-                ui.click.textContent = action.do === 'click' ? `click (${action.x}, ${action.y}) → ${body.lastClick}${body.reason ? `: ${body.reason}` : ''}` : `${action.do} ok`;
+                const shown = actReplyText(action, body);
+                ui.click.textContent = shown.text;
+                queuedClick = shown.queued ? action : null;
             } else {
                 ui.click.textContent = `${action.do} refused: ${body.error ?? body.reason}`;
             }
@@ -489,7 +508,8 @@ async function boot() {
         showHud(view.hud);
         showResult(view.result, view.ended);
         say(`${you} · unit ${view.you}${view.out ? ' · OUT (you can still watch)' : ''}${watchFailed && params.watch ? ` · ${watchFailed}` : ''}`, Boolean(watchFailed && params.watch));
-        if (view.lastClick && !ui.click.textContent) ui.click.textContent = `last click: ${view.lastClick}`;
+        if (queuedClick) { const text = queuedClickText(queuedClick, view); if (text) { ui.click.textContent = text; queuedClick = null; } }
+        else if (view.lastClick && !ui.click.textContent) ui.click.textContent = `last click: ${view.lastClick}`;
         if (view.ended) return;
         setTimeout(loop, POLL_MS);
     };

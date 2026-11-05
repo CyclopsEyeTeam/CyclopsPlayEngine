@@ -82,7 +82,7 @@ metres, where `y` is the second ground axis (not height). Map `entities[].positi
 - **Systems** (`systems/name.js`): `export default { id, update(dt, ctx) }` (or a list of them), run in file-name
   order every 1/60 s step. `ctx` is `{ world, eventBus, effectSystem, rng(stream), time }`.
   Positions in `ctx.world` are engine px, not kit metres: 32 px per metre (`metres = px / 32`, `px = metres * 32`),
-  with `x` and `y` the ground plane and `z` the feet height. A kit point `{"x": 15, "y": 15}` m is `{ x: 480, y: 480 }`
+  with `x` and `y` the ground plane and `z` the feet height (also px). A kit point `{"x": 15, "y": 15}` m is `{ x: 480, y: 480 }`
   px on an entity's `position`.
   `ctx.effectSystem.apply([{ type: 'emitEvent', eventName: 'kit:say', payload: { text: 'hello' } }])`
 

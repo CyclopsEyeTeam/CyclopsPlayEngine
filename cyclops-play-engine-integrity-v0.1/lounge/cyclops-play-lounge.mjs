@@ -56,42 +56,52 @@ export function doorManifest({ dir, engineRoot }) {
 // ---- arguments -----------------------------------------------------------------------
 
 export function parseArgs(argv) {
+    const { options, error } = readArgs(argv);
+    if (error) throw error;
+    return options;
+}
+
+/** parseArgs without throwing: every word is read, and the first bad option is { error } (so `match` can answer in JSON). */
+function readArgs(argv) {
+    let error = null;
     const options = { json: false, mcp: false, actor: {}, loungeDir: null, engineRoot: null, command: null, title: null, summary: null, words: null, note: null, owner: false, base: 'goblin-bell-slingshot' };
     const rest = [];
     for (let i = 0; i < argv.length; i++) {
         const arg = argv[i];
         const value = () => { const next = argv[++i]; if (next === undefined) throw Error(`${arg} needs a value`); return next; };
-        if (arg === '--json') options.json = true;
-        else if (arg === '--mcp') options.mcp = true;
-        else if (arg === '--actor') options.actor.label = value();
-        else if (arg === '--host') options.actor.host = value();
-        else if (arg === '--participant') options.actor.participantId = value();
-        else if (arg === '--room') options.actor.roomId = value();
-        else if (arg === '--lease') options.actor.leaseId = value();
-        else if (arg === '--tier') { options.actor.tier = value(); if (!['single', 'individual'].includes(options.actor.tier)) throw Error('--tier is single or individual'); }
-        else if (arg === '--lounge-dir') options.loungeDir = value();
-        else if (arg === '--engine-root') options.engineRoot = value();
-        else if (arg === '--title') options.title = value();
-        else if (arg === '--summary') options.summary = value();
-        else if (arg === '--words') options.words = value();
-        else if (arg === '--note') options.note = value();
-        else if (arg === '--base') options.base = value();
-        else if (arg === '--area') options.area = value();
-        else if (arg === '--owner') options.owner = true;
-        // Folder games and matches (DOOR-CONTRACT.md, Matches).
-        else if (arg === '--to') options.to = value();
-        else if (arg === '--seats') options.seats = value();
-        else if (arg === '--clock') options.clock = value();
-        else if (arg === '--seed') options.seed = value();
-        else if (arg === '--name') options.name = value();
-        else if (arg === '--unit') options.unit = value();
-        else if (arg.startsWith('--')) throw Error(`unknown option ${arg}`);
-        // A wrapper that passes an empty first word (cyclops-play does) still reaches the command after it.
-        else if (arg === '' && !rest.length) continue;
-        else rest.push(arg);
+        try {
+            if (arg === '--json') options.json = true;
+            else if (arg === '--mcp') options.mcp = true;
+            else if (arg === '--actor') options.actor.label = value();
+            else if (arg === '--host') options.actor.host = value();
+            else if (arg === '--participant') options.actor.participantId = value();
+            else if (arg === '--room') options.actor.roomId = value();
+            else if (arg === '--lease') options.actor.leaseId = value();
+            else if (arg === '--tier') { options.actor.tier = value(); if (!['single', 'individual'].includes(options.actor.tier)) throw Error('--tier is single or individual'); }
+            else if (arg === '--lounge-dir') options.loungeDir = value();
+            else if (arg === '--engine-root') options.engineRoot = value();
+            else if (arg === '--title') options.title = value();
+            else if (arg === '--summary') options.summary = value();
+            else if (arg === '--words') options.words = value();
+            else if (arg === '--note') options.note = value();
+            else if (arg === '--base') options.base = value();
+            else if (arg === '--area') options.area = value();
+            else if (arg === '--owner') options.owner = true;
+            // Folder games and matches (DOOR-CONTRACT.md, Matches).
+            else if (arg === '--to') options.to = value();
+            else if (arg === '--seats') options.seats = value();
+            else if (arg === '--clock') options.clock = value();
+            else if (arg === '--seed') options.seed = value();
+            else if (arg === '--name') options.name = value();
+            else if (arg === '--unit') options.unit = value();
+            else if (arg.startsWith('--')) throw Error(`unknown option ${arg}`);
+            // A wrapper that passes an empty first word (cyclops-play does) still reaches the command after it.
+            else if (arg === '' && !rest.length) continue;
+            else rest.push(arg);
+        } catch (bad) { error ??= bad; }
     }
     if (rest.length) options.command = rest;
-    return options;
+    return { options, error };
 }
 
 /** `enter <id> [seed <n|daily>] [as <name…>]`: the run's seed, and the name a Single chooses for this visit. */
@@ -765,7 +775,13 @@ export async function runMcpServer(session, { input = process.stdin, output = pr
 // ---- main -----------------------------------------------------------------------------
 
 export async function main(argv = process.argv.slice(2), io = {}) {
-    const options = parseArgs(argv);
+    const { options, error } = readArgs(argv);
+    if (error) {
+        // A match one-shot always answers with one JSON line (DOOR-CONTRACT.md §11), a bad option too.
+        if (options.command?.[0] !== 'match') throw error;
+        (io.output ?? process.stdout).write(`${JSON.stringify({ ok: false, error: error.message })}\n`);
+        return 2;
+    }
     const dir = options.loungeDir ?? loungeDir();
     const engineRoot = options.engineRoot ?? DEFAULT_ENGINE_ROOT;
     const output = io.output ?? process.stdout;

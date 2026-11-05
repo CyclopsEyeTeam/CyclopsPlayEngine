@@ -27,7 +27,8 @@
 //        Players must use /look only; the watch token must not be given to a seat.
 //   GET  /log   the watch token any time; a seat token only after the match has ended -> { ok, log }
 //
-// 403 bad/unknown token; 409 token not joined / already joined / action refused;
+// 403 bad/unknown token, or a Host header that is not 127.0.0.1:<port> or localhost:<port>
+// (checked first; such a request does not count as activity for the idle timer); 409 token not joined / already joined / action refused;
 // 400 bad JSON; 404 unknown route; 405 wrong method; 413 body over 64 KB.
 // The match ends -> the log is written to <folder>/matches/<start-iso>-<seed>.json
 // and the host exits 0 after 60 s (at once with --exit-on-end). With no request
@@ -249,6 +250,13 @@ export async function startHost(options) {
     };
 
     const handle = async (req, res) => {
+        // DNS-rebinding hygiene: only a request addressed to this host by its loopback name is served,
+        // and a foreign one neither counts as activity nor reaches a route.
+        const port = server.address().port;
+        if (req.headers.host !== `127.0.0.1:${port}` && req.headers.host !== `localhost:${port}`) {
+            req.resume();
+            return fail(res, 403, `bad host: the Host header must be 127.0.0.1:${port} or localhost:${port}`);
+        }
         bumpIdle();
         const url = new URL(req.url, 'http://127.0.0.1');
         const route = url.pathname;

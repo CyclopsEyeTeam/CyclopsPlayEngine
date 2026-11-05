@@ -240,7 +240,12 @@ is lifted for folder games only).
   with every reason, exit 2, and no host is left running.
 - **Loopback only.** The host binds `127.0.0.1` and serves one match. The seat
   one-shots refuse any address that is not `http://127.0.0.1|localhost|[::1]:<port>`,
-  so a token is never sent anywhere else.
+  so a token is never sent anywhere else. The host answers only requests whose
+  `Host` header is `127.0.0.1:<port>` or `localhost:<port>`; any other gets 403
+  `{ok:false, error}` and does not count as activity (DNS-rebinding hygiene).
+- **Errors.** Every `match` one-shot prints exactly one JSON line; on any
+  error, a bad or missing option included, it is `{ok:false, error}` and the
+  exit code is 2.
 - **Its lifetime.** The host exits 60 s after its match ends (every seat left,
   every unit out, the kit's win or lose, or the game-time limit), or after 15
   minutes with no request, writing the match log to

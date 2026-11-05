@@ -21,9 +21,9 @@ import {
     DRAWPLAYER_RIGHT_HAND_ID,
     ROTARY_DIVERTER_MOVE_IDS,
 } from '../src/content/seed/rotaryWorkshopDiverterVignette.js?v=rotary-workshop-diverter-v1-1';
-import '../src/content/entities.js?v=service-result-handoff-v1-1';
+import '../src/content/entities.js?v=geometry-maps-1';
 import '../src/content/drawplayerMarkI.js?v=drawplayer-mark-i-1';
-import { serializeWorld } from '../src/content/MapSerializer.js?v=service-result-handoff-v1-1';
+import { serializeWorld } from '../src/content/MapSerializer.js?v=geometry-maps-1';
 
 const resultEl = document.getElementById('result');
 const lines = [];

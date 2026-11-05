@@ -19,9 +19,9 @@ import { createMidTraversalRouteWithdrawalMapData } from '../src/content/seed/mi
 import { DRAWPLAYER_COMPOUND_ID, DRAWPLAYER_CORE_ID } from '../src/content/seed/drawplayerMarkIIIWorldVignette.js?v=persistent-world-transformation-v1-1';
 // The focused page serializes the Map iframe's runtime World directly. Load
 // the same definitions in this realm so extractParams has production parity.
-import '../src/content/entities.js?v=persistent-world-transformation-v1-1';
+import '../src/content/entities.js?v=geometry-maps-1';
 import '../src/content/drawplayerMarkI.js?v=drawplayer-mark-i-1';
-import { serializeWorld } from '../src/content/MapSerializer.js?v=persistent-world-transformation-v1-2';
+import { serializeWorld } from '../src/content/MapSerializer.js?v=geometry-maps-1';
 
 const resultEl = document.getElementById('result');
 const lines = [];

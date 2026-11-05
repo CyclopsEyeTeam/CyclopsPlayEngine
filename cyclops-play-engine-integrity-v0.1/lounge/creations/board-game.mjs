@@ -77,7 +77,7 @@ export function boardGame(def) {
         await engineImport('src/content/entities.js');
         const [playKit, { buildWorldFromMapData, serializeWorld }] = await Promise.all([
             engineImport('src/content/playKit.js'),
-            engineImport('src/content/MapSerializer.js?v=r3-gate-a-1'),
+            engineImport('src/content/MapSerializer.js?v=geometry-maps-1'),
         ]);
         const mapFile = join(engineRoot, def.mapPath);
         const map = JSON.parse(readFileSync(mapFile, 'utf8'));

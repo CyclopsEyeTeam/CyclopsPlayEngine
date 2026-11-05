@@ -18,9 +18,9 @@ import {
     DRAWPLAYER_COMPOUND_ID,
     DRAWPLAYER_CORE_ID,
 } from '../src/content/seed/mechanicalValveVignette.js?v=1';
-import '../src/content/entities.js?v=mechanical-valve-v1-1';
+import '../src/content/entities.js?v=geometry-maps-1';
 import '../src/content/drawplayerMarkI.js?v=drawplayer-mark-i-1';
-import { serializeWorld } from '../src/content/MapSerializer.js?v=true-inclined-service-ramp-v1-1';
+import { serializeWorld } from '../src/content/MapSerializer.js?v=geometry-maps-1';
 
 const resultEl = document.getElementById('result');
 const lines = [];

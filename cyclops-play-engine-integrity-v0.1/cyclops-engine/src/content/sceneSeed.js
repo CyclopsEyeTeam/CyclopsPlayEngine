@@ -49,7 +49,7 @@
 // new MotionClip of its own.
 
 import { World, TILE_SIZE } from '../world/World.js';
-import { createPlayer, createTree, createRock, createDoor, createLight, createEmitter, createWillow } from './entities.js?v=surface-response-v0-1';
+import { createPlayer, createTree, createRock, createDoor, createLight, createEmitter, createWillow } from './entities.js?v=geometry-maps-1';
 import { createSurface } from './surfaceSeed.js?v=reflection-v0-6';
 import { registerEntityDefinition } from './ContentRegistry.js';
 import { registerSceneDefinition } from '../scene/SceneRegistry.js';

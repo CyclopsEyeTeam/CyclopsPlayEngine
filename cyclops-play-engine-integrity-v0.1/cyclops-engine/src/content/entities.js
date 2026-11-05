@@ -131,6 +131,24 @@ export function createPlayer(position) {
     });
 }
 
+// 3D-room unit: a walkable pawn for geometry maps. Same circle shape as the
+// player in a distinct colour; moves under the space (speed 3.2 m/s in px/s),
+// never blocks anything.
+export function createUnit3d(position, id) {
+    return createEntity({
+        id,
+        type: 'unit3d',
+        position,
+        state: 'IDLE',
+        tags: ['inspectable'],
+        components: {
+            renderable: { shape: 'circle', radius: 10, color: '#ffb02e' },
+            collision: { blocksMovement: false },
+            movement: { speed: 3.2 * 32, target: null, arrivalRadius: 2 },
+        },
+    });
+}
+
 export function createTree(position, id) {
     return createEntity({
         id,
@@ -545,6 +563,13 @@ registerEntityDefinition({
     label: 'Player',
     category: 'special',
     create: (position) => createPlayer(position),
+});
+
+registerEntityDefinition({
+    id: 'unit3d',
+    label: 'Unit (3D room)',
+    category: 'entity',
+    create: (position, id) => createUnit3d(position, id),
 });
 
 registerEntityDefinition({

@@ -3,7 +3,7 @@
 // ZiloPlayer. It adds no Perceptable runtime, renderer, response domain, or
 // product-specific engine rule.
 
-import { serializeWorld } from '../src/content/MapSerializer.js?v=reactive-compound-v0-1';
+import { serializeWorld } from '../src/content/MapSerializer.js?v=geometry-maps-1';
 import { getSurfaceDefinition } from '../src/surface/SurfaceRegistry.js?v=reflection-v0-6';
 import { ZiloCyclopsDisplay, ZILO_LOGICAL_DISPLAY } from '../src/zilo/ZiloCyclopsDisplay.js?v=space-seam-2';
 

@@ -12,7 +12,7 @@
 // Cyclops Engine's existing modules.
 
 import { TILE_SIZE } from '../world/World.js';
-import '../content/entities.js?v=service-result-handoff-v1-1';
+import '../content/entities.js?v=geometry-maps-1';
 // Mark I contributes ordinary placeable content definitions only. The
 // finished character, Motion clips and Scene stay in authored MapData.
 import '../content/drawplayerMarkI.js?v=drawplayer-mark-i-1';
@@ -27,7 +27,7 @@ import '../content/surfaceSeed.js?v=surface-response-v0-1';
 // default/loaded map until a saved map actually names `sceneId:
 // "living-scene-01"` (see World.js/MapSerializer.js).
 import '../content/sceneSeed.js?v=surface-response-v0-1';
-import { serializeWorld, buildWorldFromMapData } from '../content/MapSerializer.js?v=r3-gate-a-1';
+import { serializeWorld, buildWorldFromMapData } from '../content/MapSerializer.js?v=geometry-maps-1';
 import { getDefaultMapData } from './defaultMap.js';
 import { saveToLocalStorage, loadFromLocalStorage, downloadJson, readUploadedJson } from './MapStorage.js';
 import { CommandHistory } from './CommandHistory.js';

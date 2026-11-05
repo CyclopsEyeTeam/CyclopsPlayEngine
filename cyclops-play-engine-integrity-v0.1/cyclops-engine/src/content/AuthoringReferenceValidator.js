@@ -15,6 +15,20 @@ export function validateAuthoredMapData(mapData, { knownMotionClipIds } = {}) {
         return issues;
     }
 
+    // `space` selects how the map is walked. Only tiles (absent) and geometry
+    // exist. A geometry room is authored in the positive quadrant so the tile
+    // grid covers it and px and metres share one origin.
+    if (mapData.space != null) {
+        if (mapData.space.kind !== 'geometry') {
+            report('unknown-space-kind', 'space.kind');
+        } else {
+            const footprint = mapData.space.room?.space?.footprint;
+            if (Array.isArray(footprint) && footprint.some((p) => !(p?.[0] >= 0) || !(p?.[1] >= 0))) {
+                report('space-outside-tiles', 'space.room.space.footprint');
+            }
+        }
+    }
+
     // The Player is reconstructed from playerSpawn rather than listed among
     // authored entities. Every other named World entity must be explicit.
     const entityIds = new Set(['player', ...entries(mapData.entities).map((entity) => entity?.id)]);

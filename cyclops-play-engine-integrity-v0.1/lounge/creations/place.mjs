@@ -69,7 +69,7 @@ export function makePlace(spec) {
         await engineImport('src/content/entities.js');
         const [{ COMMONS, markSlot }, { buildWorldFromMapData, serializeWorld }] = await Promise.all([
             engineImport('src/content/commonsContent.js'),
-            engineImport('src/content/MapSerializer.js?v=r3-gate-a-1'),
+            engineImport('src/content/MapSerializer.js?v=geometry-maps-1'),
         ]);
         const mapFile = spec.mapFile ?? join(engineRoot, spec.mapPath);
         const baseMap = JSON.parse(readFileSync(mapFile, 'utf8'));

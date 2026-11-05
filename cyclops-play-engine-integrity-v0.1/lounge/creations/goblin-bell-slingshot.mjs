@@ -34,7 +34,7 @@ export async function loadSling({ engineImport, engineRoot }, { mapPath = MAP_PA
         engineImport('src/content/goblinBellSling.js'),
         engineImport('src/content/goblinBellThink.js'),
         engineImport('src/content/goblinBellHold.js'),
-        engineImport('src/content/MapSerializer.js?v=r3-gate-a-1'),
+        engineImport('src/content/MapSerializer.js?v=geometry-maps-1'),
     ]);
     const file = isAbsolute(mapPath) ? mapPath : join(loungeMap ? LOUNGE_ROOT : engineRoot, mapPath);
     const authoredMap = JSON.parse(readFileSync(file, 'utf8'));

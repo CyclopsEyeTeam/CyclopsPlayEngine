@@ -2,7 +2,7 @@
 // CompoundInstances and public Scene/System APIs; it never knows child counts
 // and contains no drawing, light, reflection, colour, or motion calculations.
 
-import '../content/entities.js?v=production-authoring-1';
+import '../content/entities.js?v=geometry-maps-1';
 import { World } from '../world/World.js';
 import { createCompoundInstance } from '../content/CompoundRegistry.js?v=production-authoring-1';
 import { getEntityDefinition } from '../content/ContentRegistry.js';
@@ -23,7 +23,7 @@ import { createDefaultEyePerformanceDefinition } from '../eye/EyePerformanceDefi
 import { GameLoop } from '../engine/GameLoop.js';
 import { startAmbientMotion } from '../presentation/ambientMotion.js';
 import { hexToOklch, resolveInfiniteColor } from '../color/InfiniteColor.js';
-import { buildWorldFromMapData, installParticleDefinitions } from '../content/MapSerializer.js?v=production-authoring-2';
+import { buildWorldFromMapData, installParticleDefinitions } from '../content/MapSerializer.js?v=geometry-maps-1';
 import { ZiloAudioExpressionBridge } from './ZiloAudioExpressionBridge.js?v=2';
 import { ZILO_AMBIENT_SURROUND_SCHEMA } from './ZiloAmbientSurroundReceptor.js?v=ambient-surround-v1';
 import {

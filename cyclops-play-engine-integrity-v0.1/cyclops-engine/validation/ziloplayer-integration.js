@@ -13,7 +13,7 @@ import {
     ZILO_PRODUCT_MEMORY_SCHEMA,
     ZILO_PRODUCT_MEMORY_VERSION,
 } from '../src/zilo/ZiloProductMemory.js?v=durable-memory-v1';
-import { buildWorldFromMapData, serializeWorld } from '../src/content/MapSerializer.js?v=eye-semantic-v0-2';
+import { buildWorldFromMapData, serializeWorld } from '../src/content/MapSerializer.js?v=geometry-maps-1';
 import { getEmitterDefinition } from '../src/particles/EmitterRegistry.js?v=particle-authoring-3';
 import { getSurfaceDefinition } from '../src/surface/SurfaceRegistry.js?v=reflection-v0-6';
 import {

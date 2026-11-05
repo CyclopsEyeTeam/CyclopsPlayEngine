@@ -3,7 +3,7 @@ import { registerGoblinBellHeldRelease, stonesIn } from './goblinBellContent.js'
 import { createGoblinBellHold } from './goblinBellHold.js';
 import { GOBLIN_BELL_BUILD } from './goblinBellSling.js';
 import { considerRelease, createGoblinBellThink } from './goblinBellThink.js';
-import { buildWorldFromMapData } from './MapSerializer.js?v=r3-gate-a-1';
+import { buildWorldFromMapData } from './MapSerializer.js?v=geometry-maps-1';
 import { CanvasRenderer } from '../rendering/CanvasRenderer.js';
 import { ObservationSystem } from '../observation/ObservationSystem.js';
 import { PlayMode } from '../map/PlayMode.js?v=space-seam-2';

@@ -1,5 +1,5 @@
 import { normalizeManaicDefinition } from '../src/manaic/ManaicDefinition.js?v=propagation-validation-1';
-import { serializeWorld } from '../src/content/MapSerializer.js?v=propagation-validation-1';
+import { serializeWorld } from '../src/content/MapSerializer.js?v=geometry-maps-1';
 import { ZiloCyclopsDisplay, ZILO_LOGICAL_DISPLAY } from '../src/zilo/ZiloCyclopsDisplay.js?v=space-seam-2';
 
 const resultEl = document.getElementById('result');

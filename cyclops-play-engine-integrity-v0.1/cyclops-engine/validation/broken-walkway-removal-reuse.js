@@ -36,9 +36,9 @@ import {
     DOWNSTREAM_PARTICIPANT_CORE_ID,
 } from '../src/content/seed/installedBeamDownstreamTaskVignette.js?v=broken-walkway-removal-reuse-v1-1';
 import { FIELD_SERVICE_POSITIONS } from '../src/content/seed/twoZoneFieldServiceVignette.js?v=broken-walkway-removal-reuse-v1-1';
-import '../src/content/entities.js?v=broken-walkway-removal-reuse-v1-1';
+import '../src/content/entities.js?v=geometry-maps-1';
 import '../src/content/drawplayerMarkI.js?v=drawplayer-mark-i-1';
-import { serializeWorld } from '../src/content/MapSerializer.js?v=broken-walkway-removal-reuse-v1-1';
+import { serializeWorld } from '../src/content/MapSerializer.js?v=geometry-maps-1';
 
 const resultEl = document.getElementById('result');
 const lines = [];

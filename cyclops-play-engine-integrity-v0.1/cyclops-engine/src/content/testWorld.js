@@ -7,7 +7,7 @@
 // Action/Effect.
 
 import { World, TILE_SIZE } from '../world/World.js';
-import { createPlayer, createTree, createRock, createDoor, createChest, createGroundItem } from './entities.js?v=production-authoring-1';
+import { createPlayer, createTree, createRock, createDoor, createChest, createGroundItem } from './entities.js?v=geometry-maps-1';
 
 const WIDTH_TILES = 20;
 const HEIGHT_TILES = 15;

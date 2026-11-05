@@ -29,7 +29,7 @@
 
 import { World, TILE_SIZE, TILE_KINDS, DEFAULT_TILE_KIND } from '../world/World.js';
 import { getEntityDefinition } from './ContentRegistry.js';
-import { createPlayer } from './entities.js?v=broken-walkway-removal-reuse-v1-1';
+import { createPlayer } from './entities.js?v=geometry-maps-1';
 // Cyclops Integrity (this milestone): registering a map's own authored
 // SceneDefinition override on load (see World.js's `sceneDefinition` field)
 // is the ONE extra step needed for Scene bindings edited through Cyclops
@@ -38,6 +38,7 @@ import { createPlayer } from './entities.js?v=broken-walkway-removal-reuse-v1-1'
 // same "no circular dependency" relationship SceneSystem.js already has
 // with it), never a runtime concern this file otherwise has any business
 // knowing about.
+import { GeometrySpace } from '../space/GeometrySpace.js';
 import { registerSceneDefinition } from '../scene/SceneRegistry.js';
 import { setAuthoredEmitterDefinitions } from '../particles/EmitterRegistry.js?v=particle-authoring-3';
 import { normalizeEmitterDefinition } from '../particles/EmitterDefinition.js?v=particle-authoring-3';
@@ -169,6 +170,10 @@ export function serializeWorld(world) {
             anchor: { x: instance.anchor.x, y: instance.anchor.y },
             childIds: instance.childIds.slice(),
         })),
+        // A geometry map's room is authored data the space never changes:
+        // written back as the same object it was loaded from. Tile maps carry
+        // no `space` key, so their byte shape is untouched.
+        ...(world.spaceDefinition ? { space: world.spaceDefinition } : {}),
     };
 }
 
@@ -189,8 +194,24 @@ export function buildWorldFromMapData(mapData) {
         console.warn(`[MapSerializer] loading map with formatVersion ${mapData.formatVersion}, expected ${MAP_FORMAT_VERSION}`);
     }
 
-    const tileKinds = mapData.tiles.map((row) => row.map((kind) => (kind in TILE_KINDS ? kind : DEFAULT_TILE_KIND)));
-    const world = new World(mapData.size.width, mapData.size.height, null, tileKinds);
+    const isGeometry = mapData.space?.kind === 'geometry';
+    let world;
+    if (isGeometry) {
+        // The tile grid covers the room's footprint (1 tile = 1 m, ceil of the
+        // far corner; geometry maps author the room in the positive quadrant,
+        // so px and metres share one origin). Every tile is stone.
+        const footprint = mapData.space.room.space.footprint;
+        const width = Math.ceil(Math.max(...footprint.map((p) => p[0])));
+        const height = Math.ceil(Math.max(...footprint.map((p) => p[1])));
+        world = new World(width, height, null, Array.from({ length: height }, () => Array(width).fill('stone')));
+        // The space must be in place before any entity (the player too) is
+        // spawned, so that attach() runs for each.
+        world.space = new GeometrySpace(mapData.space.room, world);
+        world.spaceDefinition = mapData.space;
+    } else {
+        const tileKinds = mapData.tiles.map((row) => row.map((kind) => (kind in TILE_KINDS ? kind : DEFAULT_TILE_KIND)));
+        world = new World(mapData.size.width, mapData.size.height, null, tileKinds);
+    }
 
     for (const entry of mapData.entities) {
         const definition = getEntityDefinition(entry.definition);

@@ -9,7 +9,7 @@
 // test map's positions anywhere to drift out of date.
 
 import { createTestWorld } from '../content/testWorld.js?v=surface-response-v0-1';
-import { serializeWorld } from '../content/MapSerializer.js?v=production-authoring-2';
+import { serializeWorld } from '../content/MapSerializer.js?v=geometry-maps-1';
 
 export function getDefaultMapData() {
     const { world } = createTestWorld();

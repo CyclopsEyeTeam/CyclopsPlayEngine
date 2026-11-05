@@ -1,7 +1,7 @@
 // One authored world, one real movement commit, many independent expression
 // owners. This is an integration proof, not a special runtime or a game.
 
-import { serializeWorld } from '../src/content/MapSerializer.js?v=reactive-compound-validation-1';
+import { serializeWorld } from '../src/content/MapSerializer.js?v=geometry-maps-1';
 import { getSurfaceDefinition } from '../src/surface/SurfaceRegistry.js?v=reflection-v0-6';
 import { ZiloCyclopsDisplay, ZILO_LOGICAL_DISPLAY } from '../src/zilo/ZiloCyclopsDisplay.js?v=space-seam-2';
 

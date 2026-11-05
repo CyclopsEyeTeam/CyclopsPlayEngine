@@ -15,7 +15,7 @@ import {
     ZiloProductMemory,
     durableTrackDescriptor,
 } from './ZiloProductMemory.js?v=durable-memory-v1';
-import { serializeWorld } from '../content/MapSerializer.js?v=production-authoring-2';
+import { serializeWorld } from '../content/MapSerializer.js?v=geometry-maps-1';
 
 const SESSION_HISTORY_LIMIT = 30;
 const SESSION_EXPRESSION_INTERVAL_SECONDS = 20;

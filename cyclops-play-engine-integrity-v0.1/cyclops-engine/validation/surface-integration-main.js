@@ -8,7 +8,7 @@
 // exists separately (see its own header).
 import { World, TILE_SIZE } from '../src/world/World.js';
 import { createEntity } from '../src/world/Entity.js';
-import { createPlayer, createTree, createWillow, createLight, createEmitter } from '../src/content/entities.js?v=production-authoring-1';
+import { createPlayer, createTree, createWillow, createLight, createEmitter } from '../src/content/entities.js?v=geometry-maps-1';
 import { createSurface } from '../src/content/surfaceSeed.js';
 import { Engine } from '../src/engine/Engine.js';
 import { GameLoop } from '../src/engine/GameLoop.js';

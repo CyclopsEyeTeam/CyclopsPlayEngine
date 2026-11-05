@@ -39,7 +39,7 @@ import { InputSystem } from '../input/InputSystem.js?v=direct-interaction-v2-1';
 import { ContextMenu } from '../ui/ContextMenu.js?v=direct-interaction-v2-1';
 import { Toast } from '../ui/Toast.js';
 import { InventoryPanel } from '../ui/InventoryPanel.js';
-import { serializeWorld, buildWorldFromMapData } from '../content/MapSerializer.js?v=r3-gate-a-1';
+import { serializeWorld, buildWorldFromMapData } from '../content/MapSerializer.js?v=geometry-maps-1';
 import { MoveNetworkSystem } from '../move-network/MoveNetworkSystem.js?v=true-inclined-service-ramp-v1-1';
 import { MoveInteractionAdapter } from '../move-network/MoveInteractionAdapter.js?v=direct-interaction-v2-1';
 

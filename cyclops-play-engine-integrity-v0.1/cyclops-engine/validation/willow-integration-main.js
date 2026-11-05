@@ -9,7 +9,7 @@
 // itself is registered but intentionally absent from testWorld.js).
 // See willow-integration.html. Neither file is part of the playable game.
 import { World, TILE_SIZE } from '../src/world/World.js';
-import { createPlayer, createWillow } from '../src/content/entities.js?v=production-authoring-1';
+import { createPlayer, createWillow } from '../src/content/entities.js?v=geometry-maps-1';
 import { Engine } from '../src/engine/Engine.js';
 import { GameLoop } from '../src/engine/GameLoop.js';
 import { Camera } from '../src/rendering/Camera.js';

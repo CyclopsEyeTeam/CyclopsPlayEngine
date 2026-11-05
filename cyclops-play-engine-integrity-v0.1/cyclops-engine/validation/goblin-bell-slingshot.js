@@ -14,7 +14,7 @@ import { createGoblinBellHold, grabReach } from '../src/content/goblinBellHold.j
 import { SETTLE_MS, SNAP_MS, considerRelease, createGoblinBellThink, forksOf, snapShare } from '../src/content/goblinBellThink.js';
 import { createEntity } from '../src/world/Entity.js';
 import { World } from '../src/world/World.js';
-import { buildWorldFromMapData, serializeWorld } from '../src/content/MapSerializer.js?v=r3-gate-a-1';
+import { buildWorldFromMapData, serializeWorld } from '../src/content/MapSerializer.js?v=geometry-maps-1';
 import { Engine } from '../src/engine/Engine.js?v=space-seam-2';
 import { MovementSystem } from '../src/movement/MovementSystem.js?v=space-seam-2';
 import { ObservationSystem } from '../src/observation/ObservationSystem.js';

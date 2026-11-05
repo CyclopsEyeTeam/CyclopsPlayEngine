@@ -1,5 +1,5 @@
 import { ZiloCyclopsDisplay, ZILO_LOGICAL_DISPLAY } from '../src/zilo/ZiloCyclopsDisplay.js?v=space-seam-2';
-import { serializeWorld } from '../src/content/MapSerializer.js?v=surface-response-v0-1';
+import { serializeWorld } from '../src/content/MapSerializer.js?v=geometry-maps-1';
 
 const resultEl = document.getElementById('result');
 const lines = [];

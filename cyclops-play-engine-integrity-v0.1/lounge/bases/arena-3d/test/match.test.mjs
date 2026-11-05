@@ -1,7 +1,7 @@
 // A headless 2-seat match on this folder's game, played to an end by two scripted seats.
-// Run it with `node --test test/` from the game folder (it needs the `engine` link).
-// Each seat looks and clicks the nearest walker it can act on, then waits 500 ms so the unit can
-// walk up and strike; when it sees no walker it orbits its camera to look round the arena.
+// Run it with `node --test test/*.test.mjs` from the game folder (it needs the `engine` link).
+// Each seat looks and clicks the nearest foe it can act on, then waits 500 ms so the unit can
+// walk up and strike; when it sees no foe it orbits its camera to look round the arena.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
@@ -25,11 +25,11 @@ async function loadGame() {
     return { map, systems, hud };
 }
 
-/** One decision from a seat's look(): click the nearest walker its verb can act on now, else turn the camera. */
+/** One decision from a seat's look(): click the nearest foe its verb can act on now, else turn the camera. */
 function decide(view) {
     // The seat camera frames its own unit; when the unit is hidden (behind the beacon), measure from mid-screen.
     const me = view.units.find((u) => u.name === view.you) ?? { x: view.view.width / 2, y: view.view.height / 2 };
-    const targets = view.units.filter((u) => u.label === 'Walker' && u.available);
+    const targets = view.units.filter((u) => u.verb && u.available);   // foes: walkers and seekers
     if (!targets.length) return { do: 'orbit', dx: 300, dy: 0 };
     const d = (u) => (u.x - me.x) ** 2 + (u.y - me.y) ** 2;
     const best = targets.reduce((a, b) => (d(b) < d(a) ? b : a));
@@ -69,6 +69,10 @@ test('a 2-seat match (guard, ranger) plays to an end with a result', async () =>
     assert.ok(said.some((l) => l.includes('Wave 2')), 'the waves came');
     assert.ok(said.some((l) => l.includes('walkers alive')), 'the waves-log system spoke');
     assert.deepEqual(result.seats.map((s) => s.unit), ['guard', 'ranger']);
+    // Seekers hunt the guard: it falls at least once and its roster respawn brings it back (its seat is not out).
+    const guard = match.seats().find((s) => s.kind === 'guard');
+    assert.ok(result.seats[0].unitsLost >= 1, `the guard fell at least once (unitsLost ${result.seats[0].unitsLost})`);
+    assert.equal(guard.out, false, 'the guard respawned, so its seat is not out');
 });
 
 test('the same seed and actions give the same match, and its log replays (determinism)', async () => {

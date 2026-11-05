@@ -47,6 +47,12 @@
 // effects compile and reset afterwards (ruling T5a). A kit with a roster (or checked
 // with `match: true`) is a match kit: it refuses `goal.items`, and `give`/`take`
 // outside verbs, since a match has no single player to carry things.
+//
+// Nearest (fix round T10): `{ nearest: tag, within? }` (metres on geometry, px on tiles) is a `towards`
+// target and a damage/heal target: the nearest thing with that tag that is not DESTROYED, chosen when the
+// effect compiles (ties by id). A spawn measures from its spawn point (none found: a kit:say, no spawn);
+// damage/heal from the routine's @target when it has one, else the acting unit, never that subject itself.
+// Ruling T10b: geometry kits refuse unknown fields on kinds, verbs and roster entries; tile kits do not.
 import { createEntity } from '../world/Entity.js';
 import { registerEntityDefinition } from './ContentRegistry.js';
 import { mToPx } from '../space/spaceScale.js';
@@ -66,6 +72,12 @@ const EDGES = ['any', 'north', 'south', 'east', 'west'];
 const EDGE_TRIES = 16;
 const TILE_PX = 32;   // = World's TILE_SIZE (a test pins it)
 const TOKENS = ['@target', '@actor'];
+// Ruling T10b: on geometry kits these are the only fields a kind, verb or roster entry may carry.
+const KIND_FIELDS = new Set(['label', 'shape', 'size', 'color', 'states', 'initial', 'tags', 'solid', 'speed', 'health', 'glyph']);
+const VERB_FIELDS = new Set(['id', 'label', 'on', 'range', 'seconds', 'cooldown', 'if', 'do']);
+const ROSTER_FIELDS = new Set(['kind', 'label', 'benefit', 'respawn']);
+const NEAREST_FIELDS = new Set(['nearest', 'within']);
+const unknownFields = (obj, allowed, where, issues) => { for (const key of Object.keys(obj)) if (!allowed.has(key)) issues.push(`${where}: unknown field "${text(key, 32)}"`); };
 // One printable character that a terminal draws one cell wide: no space, control or combining mark, nothing past U+2FFF.
 const isGlyph = (g) => typeof g === 'string' && /^[^\s\p{C}\p{M}]$/u.test(g) && g.codePointAt(0) <= 0x2fff;
 
@@ -95,6 +107,7 @@ export function checkKit(raw, { mapEntityIds = [], momentIds = [], verbsRequired
         const where = `kit.kinds.${text(name, 32)}`;
         if (!ID.test(name)) { issues.push(`${where}: a kind's name is lower-case letters, digits and -`); continue; }
         if (!k || typeof k !== 'object') { issues.push(`${where}: an object`); continue; }
+        if (geo) unknownFields(k, KIND_FIELDS, where, issues);
         const shape = k.shape ?? 'circle';
         if (!SHAPES.includes(shape)) issues.push(`${where}.shape: circle or rect`);
         // Tile kits: `size` is a number of px. Geometry kits: { w, d, h } in metres, stored as px plus size3d.
@@ -157,6 +170,7 @@ export function checkKit(raw, { mapEntityIds = [], momentIds = [], verbsRequired
             raw.roster.slice(0, LIMITS.roster).forEach((r, i) => {
                 const at = `kit.roster[${i}]`;
                 if (!r || typeof r !== 'object' || Array.isArray(r)) { issues.push(`${at}: {kind, label, benefit, respawn?}`); return; }
+                if (geo) unknownFields(r, ROSTER_FIELDS, at, issues);
                 if (!kindNames.has(r.kind)) { issues.push(`${at}.kind: "${text(r.kind, 32)}" is not one of kit.kinds`); return; }
                 if (!(kit.kinds[r.kind].speed > 0)) { issues.push(`${at}.kind: "${r.kind}" has no speed, and a seat's unit must move (give the kind speed > 0)`); return; }
                 if (typeof r.benefit !== 'string' || r.benefit.length > LIMITS.text) { issues.push(`${at}.benefit: one line, up to ${LIMITS.text} characters`); return; }
@@ -199,6 +213,7 @@ export function checkKit(raw, { mapEntityIds = [], momentIds = [], verbsRequired
     verbs.slice(0, LIMITS.verbs).forEach((v, index) => {
         const where = `kit.verbs[${index}]`;
         if (!v || typeof v !== 'object') { issues.push(`${where}: an object`); return; }
+        if (geo) unknownFields(v, VERB_FIELDS, where, issues);
         if (!ID.test(v.id ?? '')) { issues.push(`${where}.id: lower-case letters, digits and -`); return; }
         if (seen.has(v.id)) { issues.push(`${where}.id: "${v.id}" is used twice`); return; }
         seen.add(v.id);
@@ -349,6 +364,26 @@ function checkConditions(list, where, known, issues) {
 
 const TARGET = (value, known) => TOKENS.includes(value) || known.entities.has(value) || known.spawned.has(value);
 
+/**
+ * `{ nearest: tag, within? }`: the nearest thing with that tag that is not DESTROYED, chosen when the effect
+ * compiles (ties broken by entity id). `within` is metres on geometry kits, px on tile kits. Returns the
+ * normalized selector ({ nearest, within? px }) or null after naming the problem.
+ */
+function checkNearest(sel, where, known, issues) {
+    if (!ID.test(sel.nearest ?? '')) { issues.push(`${where}: {nearest: tag, within?}`); return null; }
+    const before = issues.length;
+    unknownFields(sel, NEAREST_FIELDS, where, issues);
+    const allTags = new Set(Object.values(known.kindTags ?? {}).flat());
+    if (!allTags.has(sel.nearest)) issues.push(`${where}: no kind carries the tag "${sel.nearest}"`);
+    let within;
+    if (sel.within !== undefined) {
+        within = known.geo ? num(sel.within, 0.1, 60) : num(sel.within, 1, 2000);
+        if (within === null) issues.push(`${where}.within: ${known.geo ? '0.1 to 60 metres' : '1 to 2000 px'}`);
+    }
+    if (issues.length > before) return null;
+    return { nearest: sel.nearest, ...(within !== undefined ? { within: known.geo ? mToPx(within) : within } : {}) };
+}
+
 function checkEffects(list, where, known, issues, depth, { start = false, routine = false, delayed = false } = {}) {
     const inner = (sub, at, more = {}) => {
         if (depth + 1 > LIMITS.depth) { issues.push(`${at}: effects nest at most ${LIMITS.depth} deep`); return []; }
@@ -365,9 +400,11 @@ function checkEffects(list, where, known, issues, depth, { start = false, routin
             if (!targetOk(e.set) || !STATE.test(e.state ?? '')) issues.push(`${at}: {set: "@target" | "@actor" | an id, state: "STATE"}`);
             else out.push({ set: e.set, state: e.state });
         } else if (e.damage !== undefined || e.heal !== undefined) {
-            const who = e.damage ?? e.heal;
-            if (!targetOk(who) || !Number.isInteger(e.amount) || e.amount < 1 || e.amount > LIMITS.health) issues.push(`${at}: {${e.damage !== undefined ? 'damage' : 'heal'}: "@target" | "@actor" | an id, amount: a whole number 1 to ${LIMITS.health}}`);
-            else out.push({ [e.damage !== undefined ? 'damage' : 'heal']: who, amount: e.amount });
+            const key = e.damage !== undefined ? 'damage' : 'heal';
+            let who = e[key];
+            if (who && typeof who === 'object' && !Array.isArray(who)) { who = checkNearest(who, `${at}.${key}`, known, issues); if (!who) return; }
+            if ((typeof who === 'string' && !targetOk(who)) || !Number.isInteger(e.amount) || e.amount < 1 || e.amount > LIMITS.health) issues.push(`${at}: {${key}: "@target" | "@actor" | an id | {nearest: tag, within?}, amount: a whole number 1 to ${LIMITS.health}}`);
+            else out.push({ [key]: who, amount: e.amount });
         } else if (e.give !== undefined || e.take !== undefined) {
             const item = e.give ?? e.take;
             if (known.match && (start || routine)) issues.push(`${at}: in a match, ${e.give !== undefined ? 'give' : 'take'} works only inside a verb (the start and routines have no acting unit)`);
@@ -391,8 +428,10 @@ function checkEffects(list, where, known, issues, depth, { start = false, routin
                 at2 = { edge: e.at.edge, inset: known.geo ? mToPx(inset ?? 1) : (inset ?? 1) * TILE_PX };
             } else at2 = px(point(e.at));
             if (!at2 || (start && e.at === '@target')) { issues.push(`${at}.at: "@target", "@actor", an id, {x, y}${unit} or {edge, inset?}`); return; }
-            const towards = e.towards === undefined ? null : (typeof e.towards === 'string' ? (TOKENS.includes(e.towards) || known.entities.has(e.towards) ? e.towards : undefined) : px(point(e.towards)) ?? undefined);
-            if (towards === undefined) { issues.push(`${at}.towards: "@actor", an id, or {x, y}${unit}`); return; }
+            let towards;
+            if (e.towards && typeof e.towards === 'object' && e.towards.nearest !== undefined) { towards = checkNearest(e.towards, `${at}.towards`, known, issues); if (!towards) return; }
+            else towards = e.towards === undefined ? null : (typeof e.towards === 'string' ? (TOKENS.includes(e.towards) || known.entities.has(e.towards) ? e.towards : undefined) : px(point(e.towards)) ?? undefined);
+            if (towards === undefined) { issues.push(`${at}.towards: "@actor", an id, {x, y}${unit} or {nearest: tag, within?}`); return; }
             for (const key of ['onArrive', 'onBlocked']) if (e[key] !== undefined && !known.moments.has(e[key])) issues.push(`${at}.${key}: "${text(e[key], 40)}" is not one of the map's worldMomentDefinitions`);
             if (e.id !== undefined && !ID.test(e.id)) issues.push(`${at}.id: lower-case letters, digits and -`);
             if (e.state !== undefined && !STATE.test(e.state)) issues.push(`${at}.state: UPPER_CASE`);
@@ -522,12 +561,35 @@ export function resolveEdgePoint(spec, { world, rng }) {
 }
 const resolveId = (value, ctx) => (value === '@target' ? ctx.target?.id : value === '@actor' ? ctx.actor.id : value);
 
+/** The nearest live thing with `sel.nearest`'s tag to `from` (px), not `excludeId`, within `sel.within`; ties by id. */
+export function findNearest(sel, from, world, excludeId = null) {
+    if (!from) return null;
+    let best = null, bestD = Infinity;
+    for (const e of world.allEntities()) {
+        if (e.id === excludeId || e.state === DESTROYED || !e.tags?.has(sel.nearest)) continue;
+        const d = Math.hypot(e.position.x - from.x, e.position.y - from.y);
+        if (sel.within !== undefined && d > sel.within) continue;
+        if (d < bestD || (d === bestD && e.id < best.id)) { best = e; bestD = d; }
+    }
+    return best;
+}
+/** A damage/heal target: a token or id, or a nearest selector resolved from the effect's subject (a routine's
+ *  @target when it has one, else the acting unit). */
+const resolveTarget = (value, ctx) => {
+    if (!value || typeof value !== 'object') return resolveId(value, ctx);
+    const subject = ctx.subject ?? ctx.actor;
+    return findNearest(value, subject?.position, ctx.world, subject?.id ?? null)?.id ?? null;
+};
+
 /** The kit's effects as the EffectSystem's own effects, for one act (`ctx`: { actor, target?, world, kit }). */
 export function compileEffects(list, ctx) {
     const out = [];
     for (const e of list) {
         if (e.set) out.push({ type: 'changeEntityState', targetId: resolveId(e.set, ctx), state: e.state });
-        else if (e.damage || e.heal) out.push({ type: KIT_HEALTH, targetId: resolveId(e.damage ?? e.heal, ctx), delta: e.damage ? -e.amount : e.amount });
+        else if (e.damage || e.heal) {
+            const targetId = resolveTarget(e.damage ?? e.heal, ctx);
+            if (targetId) out.push({ type: KIT_HEALTH, targetId, delta: e.damage ? -e.amount : e.amount });
+        }
         else if (e.give) out.push({ type: 'giveItem', actorId: ctx.actor.id, itemId: e.give, amount: e.count });
         else if (e.take) out.push({ type: 'removeItem', actorId: ctx.actor.id, itemId: e.take, amount: e.count });
         else if (e.remove) out.push({ type: 'removeEntity', targetId: resolveId(e.remove, ctx) });
@@ -535,9 +597,14 @@ export function compileEffects(list, ctx) {
         else if (e.spawn) {
             const kind = ctx.kit.kinds[e.spawn];
             const at = resolvePoint(e.at, ctx);
-            const towards = e.towards ? resolvePoint(e.towards, ctx) : null;
             if (!at && e.at?.edge !== undefined) { out.push({ type: 'emitEvent', eventName: KIT_EVENTS.say, payload: { text: `no room to spawn ${e.spawn} at the ${e.at.edge} edge` } }); continue; }
             if (!at) continue;
+            let towards = null;
+            if (e.towards?.nearest) {
+                const goal = findNearest(e.towards, at, ctx.world);
+                if (!goal) { out.push({ type: 'emitEvent', eventName: KIT_EVENTS.say, payload: { text: `no ${e.towards.nearest} within reach for ${e.spawn} to go towards` } }); continue; }
+                towards = { ...goal.position };
+            } else if (e.towards) towards = resolvePoint(e.towards, ctx);
             let id = e.id;
             if (!id || ctx.world.getEntity(id)) { do { spawnSerial++; id = `${e.spawn}-${spawnSerial}`; } while (ctx.world.getEntity(id)); }
             out.push({ type: 'spawnEntity', factory: () => makeThing(kind, e.spawn, at, id, { state: e.state ?? null, towards }) });
@@ -632,7 +699,7 @@ export function makeKitRuntime(kit, { world, actor, seed = 0, score = () => 0, i
             if (runtime.total >= LIMITS.runs) { runtime.refused++; return []; }
             runtime.total++;
             const n = (runtime.runs[name] = (runtime.runs[name] ?? 0) + 1);
-            return compileEffects(kit.routines[name], { actor: runtime.actor, target, world, kit, runtime, run: n, rng: makeRng(seed, `${name}#${n}`) });
+            return compileEffects(kit.routines[name], { actor: runtime.actor, target, subject: target, world, kit, runtime, run: n, rng: makeRng(seed, `${name}#${n}`) });
         },
         /** The start's effects, drawn from the seed's own "start" stream. */
         start() { return compileEffects(kit.start, { actor: runtime.actor, target: null, world, kit, runtime, run: 1, rng: makeRng(seed, 'start') }); },

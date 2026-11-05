@@ -116,6 +116,7 @@
     },
     "states": {
      "LIT": "#ffcc33",
+     "HELD": "#ffffff",
      "DESTROYED": "#333333"
     },
     "initial": "LIT"
@@ -135,7 +136,10 @@
      "READY": "#ffaa33",
      "DESTROYED": "#222222"
     },
-    "initial": "READY"
+    "initial": "READY",
+    "tags": [
+     "unit"
+    ]
    },
    "ranger": {
     "label": "Ranger",
@@ -152,7 +156,10 @@
      "READY": "#33aaff",
      "DESTROYED": "#222222"
     },
-    "initial": "READY"
+    "initial": "READY",
+    "tags": [
+     "unit"
+    ]
    },
    "walker": {
     "label": "Walker",
@@ -171,6 +178,27 @@
     "states": {
      "WALKING": "#33aa33",
      "ARRIVED": "#aa3333",
+     "DESTROYED": "#222222"
+    },
+    "initial": "WALKING"
+   },
+   "seeker": {
+    "label": "Seeker",
+    "size": {
+     "w": 0.6,
+     "d": 0.6,
+     "h": 1.4
+    },
+    "speed": 2.5,
+    "health": {
+     "max": 3
+    },
+    "tags": [
+     "foe"
+    ],
+    "states": {
+     "WALKING": "#8844cc",
+     "ARRIVED": "#cc4488",
      "DESTROYED": "#222222"
     },
     "initial": "WALKING"
@@ -219,6 +247,26 @@
       "amount": 2
      }
     ]
+   },
+   {
+    "id": "mend",
+    "label": "mend",
+    "on": "beacon",
+    "range": 2.5,
+    "seconds": 1,
+    "cooldown": 4,
+    "if": [
+     {
+      "health": "@target",
+      "below": 10
+     }
+    ],
+    "do": [
+     {
+      "heal": "@target",
+      "amount": 2
+     }
+    ]
    }
   ],
   "start": [
@@ -230,6 +278,10 @@
    "wave": [
     {
      "say": "Wave {run}"
+    },
+    {
+     "heal": "beacon",
+     "amount": 2
     },
     {
      "repeat": {
@@ -246,6 +298,27 @@
         "inset": 1
        },
        "towards": "beacon",
+       "onArrive": "arrive"
+      }
+     ]
+    },
+    {
+     "repeat": {
+      "base": 1,
+      "perRun": 1,
+      "max": 5
+     },
+     "every": 3,
+     "do": [
+      {
+       "spawn": "seeker",
+       "at": {
+        "edge": "any",
+        "inset": 1
+       },
+       "towards": {
+        "nearest": "guard"
+       },
        "onArrive": "arrive"
       }
      ]
@@ -271,6 +344,21 @@
        "from": 5,
        "do": [
         {
+         "repeat": 3,
+         "every": 1,
+         "do": [
+          {
+           "spawn": "walker",
+           "at": {
+            "edge": "north",
+            "inset": 1
+           },
+           "towards": "beacon",
+           "onArrive": "arrive"
+          }
+         ]
+        },
+        {
          "after": 20,
          "do": [
           {
@@ -288,12 +376,16 @@
      "if": [
       {
        "things": {
-        "tag": "walker",
+        "tag": "foe",
         "atMost": 0
        }
       }
      ],
      "do": [
+      {
+       "set": "beacon",
+       "state": "HELD"
+      },
       {
        "win": "You held the arena"
       }
@@ -331,6 +423,18 @@
     {
      "lose": "The beacon fell"
     }
+   ],
+   "bite": [
+    {
+     "damage": {
+      "nearest": "unit",
+      "within": 3
+     },
+     "amount": 10
+    },
+    {
+     "remove": "@target"
+    }
    ]
   },
   "when": [
@@ -340,7 +444,12 @@
     "run": "hit"
    },
    {
-    "tag": "walker",
+    "tag": "seeker",
+    "state": "ARRIVED",
+    "run": "bite"
+   },
+   {
+    "tag": "foe",
     "state": "DESTROYED",
     "run": "fallen"
    },
@@ -352,6 +461,15 @@
   ],
   "counters": [
    "wave"
-  ]
+  ],
+  "goal": {
+   "text": "You held the arena",
+   "states": [
+    {
+     "id": "beacon",
+     "state": "HELD"
+    }
+   ]
+  }
  }
 }

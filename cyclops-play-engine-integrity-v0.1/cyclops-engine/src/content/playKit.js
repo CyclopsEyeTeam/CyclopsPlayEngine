@@ -673,11 +673,12 @@ export function resolveEdgePoint(spec, { world, rng }) {
 const resolveId = (value, ctx) => (value === '@target' ? ctx.target?.id : value === '@actor' ? ctx.actor.id : value);
 
 /** The nearest live thing with `sel.nearest`'s tag to `from` (px), not `excludeId`, within `sel.within`; ties by id. */
-export function findNearest(sel, from, world, excludeId = null) {
+export function findNearest(sel, from, world, excludeId = null, accept = null) {
     if (!from) return null;
     let best = null, bestD = Infinity;
     for (const e of world.allEntities()) {
         if (e.id === excludeId || e.state === DESTROYED || !e.tags?.has(sel.nearest)) continue;
+        if (accept && !accept(e)) continue;
         const d = Math.hypot(e.position.x - from.x, e.position.y - from.y);
         if (sel.within !== undefined && d > sel.within) continue;
         if (d < bestD || (d === bestD && e.id < best.id)) { best = e; bestD = d; }
@@ -809,7 +810,7 @@ const GUARD_EPSILON = 1e-6;
  * The G1 game system that makes a kit's guards shoot: `{ id: 'kit-guards', update(dt, ctx) }`. Each step, every
  * living (not DESTROYED) thing whose kind has `guards`, in id order, fires once `every` game seconds have passed
  * since its last shot (or since it appeared: the start of the step it was first seen in) at the nearest living thing
- * carrying `guards.at` within `range` (ground plane, px; ties by id; never itself). A shot is the kit's own damage
+ * with health carrying `guards.at` within `range` (ground plane, px; ties by id; never itself). A shot is the kit's own damage
  * effect through ctx.effectSystem (so health clamps, DESTROYED, kit:destroyed and `when` reactions all follow), and
  * carries `by` = the unit whose verb spawned the guard, when one did, for a match's damage credit. No target: no
  * shot, and the guard stays ready. Nothing fires once runtime.isOver(). Its only state is each guard's last shot.
@@ -831,10 +832,12 @@ export function makeKitGuardSystem(kit, { runtime = null } = {}) {
                 if (guard.state === DESTROYED || !ctx.world.getEntity(guard.id)) continue;   // an earlier shot this step
                 const g = kit.kinds[guard.type.slice(KIT_PREFIX.length)].guards;
                 if (ctx.time - last.get(guard.id) < g.every - GUARD_EPSILON) continue;
-                const target = findNearest({ nearest: g.at, within: g.range }, guard.position, ctx.world, guard.id);
+                // Only a thing with health can be shot (ruling AC1): one without is passed over and costs no cooldown.
+                const target = findNearest({ nearest: g.at, within: g.range }, guard.position, ctx.world, guard.id, (e) => Boolean(e.components?.health));
                 if (!target) continue;
                 const by = guard.components.kitBuiltBy?.id;
-                ctx.effectSystem.apply([{ type: KIT_HEALTH, targetId: target.id, delta: -g.damage, ...(by ? { by } : {}) }]);
+                // `from` names the guard for a match's seat events (addendum A); the health change ignores it.
+                ctx.effectSystem.apply([{ type: KIT_HEALTH, targetId: target.id, delta: -g.damage, from: guard.id, ...(by ? { by } : {}) }]);
                 last.set(guard.id, ctx.time);
             }
         },

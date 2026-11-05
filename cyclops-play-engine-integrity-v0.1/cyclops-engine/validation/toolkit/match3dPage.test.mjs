@@ -166,3 +166,37 @@ test('item 8: a real-clock act reply shows "queued", and the next look supplies 
     assert.equal(queuedClickText(click, { lastClick: 'acted' }), 'click (10, 20) → acted');
     assert.equal(queuedClickText(click, { lastClick: null }), null, 'no lastClick yet: keep waiting');
 });
+
+test('addendum A: the seat panel lists news and the last few events as text', () => {
+    const { feedLines } = page;
+    const view = {
+        news: [{ t: 0, text: 'Wave 1' }, { t: 30, text: 'Wave 2' }],
+        events: [
+            { t: 1.5, what: 'hit', who: 'you', whom: 'walker-1', amount: 1 },
+            { t: 2, what: 'hit', who: 'tower-1', whom: 'walker-2', amount: 2, by: 'you' },
+            { t: 2.1, what: 'hit', whom: 'you', amount: 3 },
+            { t: 2.2, what: 'healed', whom: 'you', amount: 1 },
+            { t: 3, what: 'destroyed', whom: 'walker-1' },
+            { t: 4, what: 'spawned', whom: 'tower-2' },
+            { t: 5, what: 'down' },
+            { t: 10, what: 'back' },
+            { t: 11, what: 'stock', whom: 'Gold', amount: -5 },
+        ],
+    };
+    assert.deepEqual(feedLines(view), {
+        news: ['0.0 s · Wave 1', '30.0 s · Wave 2'],
+        events: [
+            '1.5 s · you hit walker-1 (-1)',
+            '2.0 s · tower-1 (yours) hit walker-2 (-2)',
+            '2.1 s · you were hit (-3)',
+            '2.2 s · you were healed (+1)',
+            '3.0 s · walker-1 destroyed',
+            '4.0 s · tower-2 appeared',
+            '5.0 s · your unit is down',
+            '10.0 s · your unit is back',
+            '11.0 s · Gold -5',
+        ],
+    });
+    assert.deepEqual(feedLines({}), { news: [], events: [] }, 'an older host without news/events');
+    assert.deepEqual(feedLines({ events: [{ t: 1, what: 'hit', whom: 'walker-1', amount: 1 }] }).events, ['1.0 s · walker-1 was hit (-1)']);
+});

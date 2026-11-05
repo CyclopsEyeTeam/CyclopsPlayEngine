@@ -251,3 +251,20 @@ test('a tower a seat built credits that seat\'s damageDealt', () => {
     assert.ok(!match.world.getEntity('walker-x'), 'the walker fell (and the arena\'s fallen routine removed it)');
     assert.equal(match.seat(a.token).damageDealt, 2, 'the builder\'s seat is credited with the damage its tower dealt');
 });
+
+test('AC1: a guard skips a tagged thing with no health; it does not use up the cooldown', () => {
+    const raw = TILE();
+    raw.kinds.post = { color: '#777777', tags: ['foe'] };   // tagged foe, but nothing to damage
+    const t = build(raw, (spawn) => { spawn('tower', 'tower-1', 0, 0); spawn('post', 'post-1', 10, 0); spawn('walker', 'walker-1', 50, 0); });
+    t.run(60);
+    assert.deepEqual(t.hits.map((h) => [h.step, h.targetId]), [[60, 'walker-1']], 'the nearer post is passed over; the walker is shot on time');
+    t.run(60);
+    assert.deepEqual(t.hits.map((h) => [h.step, h.targetId]), [[60, 'walker-1'], [120, 'walker-1']]);
+    // Only a health-less thing in range: no shot, and the guard stays ready for the first real target.
+    const lone = build(raw, (spawn) => { spawn('tower', 'tower-1', 0, 0); spawn('post', 'post-1', 10, 0); });
+    lone.run(90);
+    assert.deepEqual(lone.hits, []);
+    lone.spawn('walker', 'walker-late', 50, 0);
+    lone.run(1);
+    assert.deepEqual(lone.hits.map((h) => [h.step, h.targetId]), [[91, 'walker-late']]);
+});

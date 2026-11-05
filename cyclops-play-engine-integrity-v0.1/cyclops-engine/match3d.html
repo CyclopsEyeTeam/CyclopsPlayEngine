@@ -106,6 +106,9 @@ body {
 }
 #panel-click { color: #ffcf7d; min-height: 1.45em; }
 #panel-hud { display: flex; flex-direction: column; gap: 6px; }
+#panel-feed { display: flex; flex-direction: column; gap: 2px; font-size: 12px; }
+#panel-feed .feed-title { margin-top: 4px; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.04em; }
+#panel-feed .feed-line { color: #c9d3e6; }
 .hud-row {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -144,6 +147,7 @@ body {
     <div id="panel-result" class="hidden"></div>
     <div id="panel-hud"></div>
     <div id="panel-click"></div>
+    <div id="panel-feed"></div>
     <div id="panel-help"></div>
   </div>
 </div>

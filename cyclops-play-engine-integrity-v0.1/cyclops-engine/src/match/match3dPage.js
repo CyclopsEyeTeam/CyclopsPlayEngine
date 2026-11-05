@@ -22,7 +22,8 @@
 // fine) and the page polls POST /look every 100 ms. A seat sees only screen
 // pixels (the player standard), so its view is drawn from /look itself: a
 // marker per listed thing at its pixel in the seat camera's 960 x 600 frame,
-// with label, verb (and why not), health bar, plus the HUD and lastClick. A
+// with label, verb (and why not), health bar, plus the HUD and lastClick, and
+// the look's news and last events as text lines (feedLines). A
 // left click becomes POST /act { do: 'click', x, y } with the canvas pixel
 // mapped into that frame; right-drag sends orbit, the wheel zoom, Escape / H a
 // stop. Actions go one at a time, at least 160 ms apart (the host refuses
@@ -155,6 +156,37 @@ export function hudRows(hud) {
             fraction: hasMax ? clamp01(h.value / h.max) : null,
         };
     });
+}
+
+/** One look event as a line of text (addendum A): names and numbers only. */
+function eventText(e) {
+    const signed = (n) => (n > 0 ? `+${n}` : String(n));
+    const who = e.who === undefined ? null : `${e.who}${e.by === 'you' ? ' (yours)' : ''}`;
+    const whom = e.whom ?? 'something';
+    switch (e.what) {
+        case 'hit':
+            if (who) return `${who} hit ${whom} (-${e.amount})`;
+            return whom === 'you' ? `you were hit (-${e.amount})` : `${whom} was hit (-${e.amount})`;
+        case 'healed':
+            if (who) return `${who} healed ${whom} (+${e.amount})`;
+            return whom === 'you' ? `you were healed (+${e.amount})` : `${whom} was healed (+${e.amount})`;
+        case 'destroyed': return whom === 'you' ? 'you were destroyed' : `${whom} destroyed`;
+        case 'spawned': return `${whom} appeared`;
+        case 'down': return 'your unit is down';
+        case 'back': return 'your unit is back';
+        case 'stock': return `${whom} ${signed(e.amount)}`;
+        default: return String(e.what ?? '');
+    }
+}
+
+/** A /look view's news and events as text lines for the seat panel: { news, events }, oldest first. */
+export function feedLines(view) {
+    const time = (t) => `${Number(t ?? 0).toFixed(1)} s · `;
+    const list = (v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []);
+    return {
+        news: list(view?.news).map((n) => `${time(n.t)}${String(n.text ?? '')}`),
+        events: list(view?.events).map((e) => `${time(e.t)}${eventText(e)}`),
+    };
 }
 
 /**
@@ -290,6 +322,7 @@ async function boot() {
         click: document.getElementById('panel-click'),
         result: document.getElementById('panel-result'),
         help: document.getElementById('panel-help'),
+        feed: document.getElementById('panel-feed'),
     };
     const say = (text, isError = false) => { ui.status.textContent = text; ui.status.classList.toggle('error', isError); };
     const params = parseMatchParams(window.location.search);
@@ -494,6 +527,13 @@ async function boot() {
             return n;
         }));
     };
+    // News (kit say lines) and the last events, as text (addendum A).
+    const showFeed = (view) => {
+        if (!ui.feed) return;
+        const { news, events } = feedLines(view);
+        const block = (title, lines) => (lines.length ? [el('div', 'feed-title', title), ...lines.map((l) => el('div', 'feed-line', l))] : []);
+        ui.feed.replaceChildren(...block('news', news), ...block('events', events));
+    };
     const loop = async () => {
         let look;
         try { look = await postJson('/look', { token: params.seat }); } catch (err) { say(`no match host at ${host} (${err.message})`, true); setTimeout(loop, 1000); return; }
@@ -506,6 +546,7 @@ async function boot() {
         }
         drawSeatTags(view);
         showHud(view.hud);
+        showFeed(view);
         showResult(view.result, view.ended);
         say(`${you} · unit ${view.you}${view.out ? ' · OUT (you can still watch)' : ''}${watchFailed && params.watch ? ` · ${watchFailed}` : ''}`, Boolean(watchFailed && params.watch));
         if (queuedClick) { const text = queuedClickText(queuedClick, view); if (text) { ui.click.textContent = text; queuedClick = null; } }

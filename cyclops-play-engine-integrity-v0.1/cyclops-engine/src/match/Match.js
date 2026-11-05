@@ -32,6 +32,10 @@
 // the seat; without it the seat is `out` (it may still look, as a watcher).
 // When every live seat is out the match is lost: "Every unit is out." (T5c).
 //
+// News and events (addendum A; events.js): look() also gives the last kit say
+// lines and the last happenings this seat may know, as names and numbers only.
+// They are recorded from sim events and never read back into the sim.
+//
 // Seat views (G4, ruling 8; seatView.js): look(token) and act(token, action)
 // give each seat its own camera, screen-pixel view and click/key actions,
 // which become intents on its own unit only. Units carry `actor` so the
@@ -74,6 +78,7 @@ import { createHud } from './hud.js';
 import { createSeatView, seatDuration, SEAT_RECT, SEAT_KEYS, SEAT_ZOOM_MAX_STEPS, SEAT_WAIT_MAX_MS } from './seatView.js';
 import { steppedClock, realClock, STEPS_PER_S } from './clock.js';
 import { createLog, checkLog, rulesOf } from './log.js';
+import { createMatchEvents, createSeatEvents, seatEvents } from './events.js';
 
 export const MATCH_TIME_LIMIT_S = 1800;
 export const MATCH_STEP_S = 1 / 60;
@@ -150,6 +155,8 @@ export function createMatch({ map, seed = 0, clock = 'stepped', systems = [], hu
     const queue = [];               // real clock: accepted acts waiting for the next step { seat, action }
     const now = () => state.step / STEPS_PER_S;
     const record = createLog({ seed, clock, kitHash: rulesOf(kit), filesHash });
+    // Addendum A: what happened, for the seats' look() only; nothing here is read back into the sim.
+    const happened = createMatchEvents({ now });
 
     const progress = () => goalProgress(kit, { world, actor: nobody, score: state.score, stock: runtime.stock });
     const isOver = () => Boolean(state.ended) || Boolean(progress()?.lost);
@@ -176,7 +183,12 @@ export function createMatch({ map, seed = 0, clock = 'stepped', systems = [], hu
     effects.register(KIT_HEALTH, (effect) => {
         const target = world.getEntity(effect.targetId);
         const before = target?.components.health?.current;
+        // Recorded before the change is made, so a hit comes before the destroyed it causes; amount is filled in after.
+        const note = before !== undefined && effect.delta !== 0
+            ? happened.push({ what: effect.delta < 0 ? 'hit' : 'healed', id: effect.targetId, amount: 0, ...(effect.by ? { by: effect.by } : {}), ...(effect.from ? { from: effect.from } : {}) })
+            : null;
         health(effect);
+        if (note) note.amount = Math.abs(target.components.health.current - before);
         const seat = effect.by ? seatOfUnit.get(effect.by) : null;
         if (seat && before !== undefined && effect.delta < 0) seat.damageDealt += before - target.components.health.current;
     });
@@ -187,7 +199,11 @@ export function createMatch({ map, seed = 0, clock = 'stepped', systems = [], hu
 
     const bus = engine.eventBus;
     bus.on(KIT_EVENTS.score, ({ points }) => { if (!state.ended) state.score += points; });
-    bus.on(KIT_EVENTS.say, ({ text: said }) => { state.said.push(said); if (state.said.length > MAX_SAID) state.said.shift(); });
+    bus.on(KIT_EVENTS.say, ({ text: said }) => { state.said.push({ t: Math.round(now() * 10) / 10, text: said }); if (state.said.length > MAX_SAID) state.said.shift(); });
+    bus.on(KIT_EVENTS.stock, ({ name, delta }) => happened.push({ what: 'stock', name: kit.stock?.[name]?.label ?? name, amount: delta }));
+    bus.on('entity:spawned', ({ entityId }) => {
+        if (String(world.getEntity(entityId)?.type ?? '').startsWith(KIT_PREFIX)) happened.push({ what: 'spawned', id: entityId });
+    });
     bus.on(KIT_EVENTS.end, ({ won, text: why }) => {
         const lost = progress()?.lost;
         finish(lost ? { won: false, text: lostText(lost) } : { won: Boolean(won), text: why });
@@ -199,9 +215,11 @@ export function createMatch({ map, seed = 0, clock = 'stepped', systems = [], hu
         });
     }
     bus.on(KIT_EVENTS.destroyed, ({ id }) => {
+        happened.push({ what: 'destroyed', id });
         const seat = seatOfUnit.get(id);
         if (!seat || seat.left || seat.unit !== id) return;
         seat.unitsLost++;
+        happened.push({ what: 'down', seat });
         // A downed unit stops where it fell: its walk and any verb under way end now.
         const fallen = world.getEntity(id);
         if (fallen) { engine.actionSystem._cancelCurrentAction(fallen, 'unit destroyed'); engine.movementSystem.stop(fallen); }
@@ -339,6 +357,7 @@ export function createMatch({ map, seed = 0, clock = 'stepped', systems = [], hu
         let n = 1;
         while (here.some((s) => s.seat === n)) n++;
         const seat = { seat: n, token, name: text(name, 40) || `seat ${n}`, kind: entry.kind, unit: null, start: seatStart(n), life: 1, out: false, left: false, actions: 0, damageDealt: 0, unitsLost: 0, busyUntil: null, lastWall: null };
+        seat.events = createSeatEvents(happened);
         seat.view = createSeatView({ world, engine, kit, unit: () => seat.unit, seatOf: (id) => { const s = seatOfUnit.get(id); return s && !s.left ? s : null; } });
         seats.push(seat);
         pace.joined(seat); // stepped: it owes its first action at once
@@ -363,7 +382,7 @@ export function createMatch({ map, seed = 0, clock = 'stepped', systems = [], hu
         get time() { return engine.time; },
         get score() { return state.score; },
         /** The last few `say` lines, oldest first. */
-        get said() { return [...state.said]; },
+        get said() { return state.said.map((s) => s.text); },
         get maxSeats() { return maxSeats; },
         /** Game time in seconds as the clocks count it: whole steps / 60. */
         get now() { return now(); },
@@ -387,14 +406,21 @@ export function createMatch({ map, seed = 0, clock = 'stepped', systems = [], hu
         seats() { return seats.map((s) => ({ ...view(s), left: s.left })); },
         /**
          * What a seat sees (G4, ruling 8): describeView for its own camera, each visible thing with
-         * { label, health, verb, available, reason }, plus { you, hud, lastClick, out, ended, result }.
-         * Screen pixels only. null for an unknown or departed token.
+         * { label, health, verb, available, reason }, plus { you, hud, lastClick, out, ended, result,
+         * news, events }. news: the last 6 kit say lines [{ t, text }]; events: the last 8 happenings
+         * this seat may know [{ t, what, who?, whom?, amount?, by? }], newest last (events.js).
+         * Screen pixels, names and numbers only. null for an unknown or departed token.
          */
         look(token) {
             const seat = live(token);
             if (!seat) return null;
             const view = seat.view.look();
-            return { ...view, you: seat.unit, hud: match.hudValues(), lastClick: seat.view.lastClick, out: seat.out, ended: Boolean(state.ended), result: match.result() };
+            const inView = new Set([...view.units, ...view.scenery].map((t) => t.name));
+            const events = seatEvents({ shared: happened, mine: seat.events, seat, seatOf: (id) => seatOfUnit.get(id), inView });
+            return {
+                ...view, you: seat.unit, hud: match.hudValues(), lastClick: seat.view.lastClick, out: seat.out, ended: Boolean(state.ended), result: match.result(),
+                news: state.said.map((s) => ({ ...s })), events,
+            };
         },
         /**
          * One seat action: { do: 'click', x, y } | { do: 'orbit', dx, dy } | { do: 'zoom', steps } |
@@ -482,6 +508,7 @@ export function createMatch({ map, seed = 0, clock = 'stepped', systems = [], hu
                 if (world.getEntity(fallen)) effects.apply([{ type: 'removeEntity', targetId: fallen }]);
                 p.seat.life++;
                 spawnUnit(p.seat);
+                happened.push({ what: 'back', seat: p.seat });
             }
             const goal = progress();
             if (goal?.lost) finish({ won: false, text: lostText(goal.lost) });

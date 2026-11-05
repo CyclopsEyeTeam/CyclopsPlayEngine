@@ -11,10 +11,15 @@
 // The lounge authenticates nobody: creator and publisher are recorded as
 // claims (`authenticated: false`). Publishing is allowed to the creator's own
 // label, or to an explicit `--owner` claim, and the record says which.
-import { existsSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, symlinkSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { engineImport } from './headless.mjs';
 import { isId, sanitizeText, writeJsonAtomic } from './records.mjs';
+
+const LOUNGE_HERE = dirname(fileURLToPath(import.meta.url));
+/** Ruling R15, lifted only for folder games: every other 3D map is refused with this hint. */
+export const THREE_D_HINT = '3D games open from the arena-3d base: base arena-3d --to <folder>';
 
 export const SAVED_CONTRACT = 'cyclops-play-engine.saved-creation';
 export const CATALOGUE_CONTRACT = 'cyclops-play-engine.creations';
@@ -27,6 +32,10 @@ export const BASES = Object.freeze({
     // A place: benches, boards, stones, lanterns, bells and trees from the Commons' content, marks and return points
     // like The Commons. Found through `explore`; no Home page (Home lists games with a page).
     'place': { page: null, requiredDefinitions: [], areas: ['explore', 'rest'], template: 'src/content/seed/the-commons.map.json', kind: 'a place to be: commons-bench, commons-board, commons-stone, commons-lantern, commons-bell, commons-tree on your own tiles; marks are left at benches, boards and stones' },
+    // A folder game (G8, G10): a 3D match game in its own folder (game.json, systems/, hud.js, test/), copied from
+    // lounge/bases/arena-3d by `base arena-3d --to <folder>`, played by `match start <folder>` or `enter <folder>`.
+    // It is never a saved creation: `save` refuses it. `folder` is relative to lounge/.
+    'arena-3d': { page: null, requiredDefinitions: [], areas: ['play'], folder: 'bases/arena-3d', template: null, kind: 'a 3D match game in its own folder: a geometry room, a kit with a roster, up to 6 seats; read its README.md' },
 });
 
 /** Where saved creations live: the engine's own content tree, or CYCLOPS_PLAY_SAVED_DIR (a separate store, as tests use). */
@@ -41,7 +50,7 @@ const isIso = (value) => typeof value === 'string' && Number.isFinite(Date.parse
 export function normalizeSaved(raw) {
     if (!raw || typeof raw !== 'object' || raw.contract !== SAVED_CONTRACT || raw.schemaVersion !== 1) return { record: null, issue: 'not a saved creation' };
     if (!isId(raw.id) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(raw.id)) return { record: null, issue: 'no usable id' };
-    if (!BASES[raw.base]) return { record: null, issue: `${raw.id}: unknown base` };
+    if (!BASES[raw.base] || BASES[raw.base].folder) return { record: null, issue: `${raw.id}: unknown base` };
     const creator = raw.creator && typeof raw.creator === 'object' ? raw.creator : {};
     const words = raw.words && typeof raw.words === 'object' ? raw.words : null;
     const published = raw.published && typeof raw.published === 'object' && isIso(raw.published.at)
@@ -97,7 +106,7 @@ export async function validateMapFor(engineRoot, map, base, { modulesRoot = engi
     const { validateAuthoredMapData } = await engineImport(modulesRoot, 'src/content/AuthoringReferenceValidator.js');
     const issues = [];
     // Ruling R15: the lounge plays tile maps only.
-    if (map && typeof map === 'object' && Object.prototype.hasOwnProperty.call(map, 'space')) issues.push('3D rooms are not playable in the lounge yet');
+    if (map && typeof map === 'object' && Object.prototype.hasOwnProperty.call(map, 'space')) issues.push(THREE_D_HINT);
     if (base === 'kit') {
         // The kit is checked by the engine's own Play Kit rules, and its kinds registered, before the map validator runs.
         const { checkKitMap } = await import('./creations/kit.mjs');
@@ -118,6 +127,7 @@ export async function validateMapFor(engineRoot, map, base, { modulesRoot = engi
  */
 export async function saveCreation(engineRoot, { id, title, summary, base = 'goblin-bell-slingshot', area = null, map, creator, words = null, now = Date.now(), modulesRoot = engineRoot }) {
     if (!BASES[base]) return { ok: false, error: `unknown base "${text(base, 40)}"; bases: ${Object.keys(BASES).join(', ')}` };
+    if (BASES[base].folder) return { ok: false, error: `${THREE_D_HINT} (a folder game lives in its own folder and is not saved in the lounge)` };
     if (area !== null && !BASES[base].areas.includes(area)) return { ok: false, error: `a ${base} creation belongs in ${BASES[base].areas.join(' or ')}, not "${text(area, 20)}"` };
     if (!isId(id) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) || id.length > 64) return { ok: false, error: 'id must be lower-case words joined by hyphens' };
     if (!text(title, 60)) return { ok: false, error: 'a title is required (at most 60 characters)' };
@@ -212,6 +222,16 @@ export function baseTemplate(engineRoot, base) {
     const spec = BASES[base === 'sling' ? 'goblin-bell-slingshot' : base];
     if (!spec) return { ok: false, error: `unknown base "${text(base, 40)}"; bases: ${Object.keys(BASES).join(', ')} (or sling)` };
     const name = base === 'sling' ? 'goblin-bell-slingshot' : base;
+    if (spec.folder) {
+        const map = JSON.parse(readFileSync(join(LOUNGE_HERE, spec.folder, 'game.json'), 'utf8'));
+        return {
+            ok: true, base: name, areas: spec.areas, kind: spec.kind, map,
+            next: [
+                `This is the game.json of a folder game. Make the folder: \`base ${name} --to <folder>\` copies the whole starter (README.md, game.json, systems/, hud.js, test/) and links its \`engine\`.`,
+                'Then read <folder>/README.md, run `node --test test/*.test.mjs` from the folder, and `match start <folder>`.',
+            ],
+        };
+    }
     const map = JSON.parse(readFileSync(join(engineRoot, spec.template), 'utf8'));
     return {
         ok: true, base: name, areas: spec.areas, kind: spec.kind, map,
@@ -219,6 +239,54 @@ export function baseTemplate(engineRoot, base) {
             'Change the map: move entities, add or remove them, change tiles (grass, stone, water, wall), keep the ids unique.',
             `Save it: \`save <your-id> <file.json> --base ${name}${spec.areas.length > 1 ? ' --area ' + spec.areas.join('|') : ''} --title "…" --summary "…"\` (MCP: lounge_save). It is checked by the engine's own map validator.`,
             spec.page ? 'Then `enter <your-id>` to play it; `publish <your-id>` puts it on Home when you want others to find it there.' : spec.areas.includes('play') ? 'Then `enter <your-id>` to play it; others find it under PLAY in `games` and `explore`.' : 'Then `enter <your-id>` to be there; others find it through `explore`.',
+        ],
+    };
+}
+
+/**
+ * The engine a folder game links to: an explicit --engine-root, else CYCLOPS_PLAY_ENGINE (the project root
+ * holding cyclops-engine/, or cyclops-engine/ itself), else the engine beside this lounge. Absolute.
+ */
+export function linkEngineRoot({ engineRoot = null, env = process.env } = {}) {
+    if (engineRoot) return { root: resolve(engineRoot) };
+    const fromEnv = env.CYCLOPS_PLAY_ENGINE;
+    if (fromEnv) {
+        if (existsSync(join(fromEnv, 'cyclops-engine', 'src', 'match'))) return { root: resolve(fromEnv, 'cyclops-engine') };
+        if (existsSync(join(fromEnv, 'src', 'match'))) return { root: resolve(fromEnv) };
+        return { error: `CYCLOPS_PLAY_ENGINE (${text(fromEnv, 200)}) holds neither cyclops-engine/src/match nor src/match` };
+    }
+    return { root: resolve(LOUNGE_HERE, '..', 'cyclops-engine') };
+}
+
+/**
+ * `base <folder base> --to <folder>`: copy the starter into <folder> (made if missing; refused when it exists
+ * and is not empty) and make <folder>/engine an absolute symlink to the Play Engine's cyclops-engine/.
+ */
+export function copyBaseFolder(base, to, { engineRoot = null, env = process.env } = {}) {
+    const spec = BASES[base];
+    if (!spec?.folder) return { ok: false, error: `--to is for a folder base (${Object.keys(BASES).filter((b) => BASES[b].folder).join(', ')}); "${text(base, 40)}" is a map: \`base ${text(base, 40)}\` prints it` };
+    if (typeof to !== 'string' || !to.trim()) return { ok: false, error: '--to needs a folder' };
+    const folder = resolve(to);
+    if (existsSync(folder)) {
+        if (!statSync(folder).isDirectory()) return { ok: false, error: `${folder} exists and is not a folder` };
+        if (readdirSync(folder).length) return { ok: false, error: `${folder} is not empty; give a new or empty folder` };
+    }
+    const engine = linkEngineRoot({ engineRoot, env });
+    if (engine.error) return { ok: false, error: engine.error };
+    if (!existsSync(join(engine.root, 'src', 'match', 'Match.js'))) return { ok: false, error: `no Play Engine at ${engine.root} (src/match/Match.js is missing)` };
+    const source = join(LOUNGE_HERE, spec.folder);
+    // The starter's own files only: never an engine link, match logs or installed packages it may have picked up.
+    const skip = new Set(['engine', 'matches', 'node_modules'].map((n) => join(source, n)));
+    mkdirSync(folder, { recursive: true });
+    cpSync(source, folder, { recursive: true, filter: (path) => !skip.has(path) });
+    symlinkSync(engine.root, join(folder, 'engine'), 'dir');
+    return {
+        ok: true, base, folder, engine: engine.root, kind: spec.kind,
+        files: readdirSync(folder).sort(),
+        next: [
+            `Read ${join(folder, 'README.md')} first: what the game is, how to change it, the limits, how to play a match.`,
+            `Run its test: cd ${folder} && node --test test/*.test.mjs`,
+            `Start a match: cyclops-play match start ${folder} --seats 2 (or node ${join(LOUNGE_HERE, 'cyclops-play-lounge.mjs')} match start ${folder} --seats 2); it prints the address and seat tokens.`,
         ],
     };
 }

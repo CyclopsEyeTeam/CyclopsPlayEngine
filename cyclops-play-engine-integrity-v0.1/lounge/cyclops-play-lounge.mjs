@@ -9,6 +9,11 @@
 //   node lounge/cyclops-play-lounge.mjs save <id> <map.json> --title T --summary S [--words chime,chimes,"Every chime has sung."]
 //   node lounge/cyclops-play-lounge.mjs publish <id> [--owner] [--note TEXT]     one Home entry referencing the saved map
 //   node lounge/cyclops-play-lounge.mjs unpublish <id> [--owner]
+//   node lounge/cyclops-play-lounge.mjs base arena-3d --to <folder>              copy the 3D starter, link its engine
+//   node lounge/cyclops-play-lounge.mjs match start <folder> [--seats n] [--clock stepped|real] [--seed s]
+//   node lounge/cyclops-play-lounge.mjs match join <address> <token> [--name n] [--unit k]
+//   node lounge/cyclops-play-lounge.mjs match look|leave <address> <token>
+//   node lounge/cyclops-play-lounge.mjs match act <address> <token> click <x> <y> | orbit <dx> <dy> | zoom <n> | press <code> | wait <ms>
 //   node lounge/cyclops-play-lounge.mjs [--json]              a line session: commands in, answers out
 //   node lounge/cyclops-play-lounge.mjs --mcp                 a Model Context Protocol stdio server over the same session
 //
@@ -19,18 +24,22 @@
 //
 // An agent enters from its own session, with its own binding. The lounge
 // authenticates nothing: the actor label is a claim, recorded as one. Nothing
-// here starts a server, a browser or another process; Play Engine's pages and
-// launcher are untouched and keep working on their own.
+// here starts a server, a browser or another process, with one opt-in
+// exception: `match start` (MCP lounge_match_start) spawns the loopback match
+// host (match-host.mjs), detached, which exits when its match ends
+// (DOOR-CONTRACT.md, Matches). Play Engine's pages and launcher are untouched.
 import { createInterface } from 'node:readline';
+import { spawn } from 'node:child_process';
+import { request as httpRequest } from 'node:http';
 import { COMMANDS, DEFAULT_ENGINE_ROOT, LoungeSession, actorFrom, exploreOverview, listCreations } from './session.mjs';
 import { LOUNGE_VERSION, SAVED, limitLabel, liveSessions, loungeDir, readLedger, readLimits, sanitizeText } from './records.mjs';
-import { baseTemplate, listSaved, publishCreation, saveCreation, unpublishCreation } from './saved.mjs';
+import { baseTemplate, copyBaseFolder, listSaved, publishCreation, saveCreation, unpublishCreation } from './saved.mjs';
 import { cellsToAnsi } from './express.mjs';
 import { standings, utcDay } from './boards.mjs';
 import { viewAnsi, viewText } from './view.mjs';
 import { listTables } from './table.mjs';
-import { readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { closeSync, existsSync, mkdirSync, openSync, readFileSync, readdirSync, rmSync, rmdirSync, statSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const DOOR_CONTRACT = 'cyclops-play-engine.door';
@@ -68,7 +77,16 @@ export function parseArgs(argv) {
         else if (arg === '--base') options.base = value();
         else if (arg === '--area') options.area = value();
         else if (arg === '--owner') options.owner = true;
+        // Folder games and matches (DOOR-CONTRACT.md, Matches).
+        else if (arg === '--to') options.to = value();
+        else if (arg === '--seats') options.seats = value();
+        else if (arg === '--clock') options.clock = value();
+        else if (arg === '--seed') options.seed = value();
+        else if (arg === '--name') options.name = value();
+        else if (arg === '--unit') options.unit = value();
         else if (arg.startsWith('--')) throw Error(`unknown option ${arg}`);
+        // A wrapper that passes an empty first word (cyclops-play does) still reaches the command after it.
+        else if (arg === '' && !rest.length) continue;
         else rest.push(arg);
     }
     if (rest.length) options.command = rest;
@@ -202,8 +220,8 @@ export function describe(command, result, { colour = false } = {}) {
             out.push(`entered ${result.creation.title} as ${result.actor.label} (${result.actor.tier === 'individual' ? 'Individual' : 'Single: no return cache'}; a claim) · session ${result.sessionId}`, ...result.help.map((line) => `  ${line}`));
             if (result.welcome) out.push(...result.welcome.map((line) => `  ${line}`));
             out.push(`status: ${result.status}`);
-            return [...out, describeLook(result.look)].join('\n');
-        case 'look': return describeLook(result.look);
+            return [...out, result.match ? describeMatchLook(result.match) : describeLook(result.look)].join('\n');
+        case 'look': return result.match ? describeMatchLook(result.match) : describeLook(result.look);
         case 'view': return viewLines(result.view, colour).join('\n');
         case 'tables':
             if (!result.tables.length) return 'no tables yet: `table open bell-duel` (or tic-tac-toe, connect-four, canvas, fold, mosaic) opens one';
@@ -265,6 +283,7 @@ export function describe(command, result, { colour = false } = {}) {
             }
             return out.join('\n');
         case 'base':
+            if (result.folder) return [`base ${result.base} copied to ${result.folder} · engine -> ${result.engine}`, ...result.next.map((line) => `  ${line}`)].join('\n');
             out.push(`base ${result.base} (${result.areas.join(' or ')}): ${result.kind}`, ...result.next.map((line) => `  ${line}`), 'map:', JSON.stringify(result.map));
             return out.join('\n');
         case 'saved':
@@ -293,6 +312,7 @@ export function describe(command, result, { colour = false } = {}) {
             if (result.think) out.push(`THINK: strain ${result.think.strainPercent}% · throw ${result.think.throwPx} px · aiming ${result.think.aimingDegrees}° · lands at (${result.think.landing.x}, ${result.think.landing.y})${result.think.nearestBell ? ` · nearest target ${result.think.nearestBell.id} ${result.think.nearestBell.distanceFromLanding} px off (${result.think.nearestBell.state})` : ''}${result.think.releasable ? '' : ' · too short to release'}`, `standing at (${result.stance.x}, ${result.stance.y}). \`release\` to let go, or aim again.`);
             if (result.released) out.push('let go.');
             if (result.said) out.push(result.said);
+            if (result.lastClick) out.push(`lastClick: ${result.lastClick}${result.reason ? ` (${result.reason})` : ''} · ${result.duration} ms`);
             if (result.news?.length) out.push(...newsLines(result.news));
             if (result.view && !['view', 'do', 'walk', 'wait', 'rest', 'aim', 'release', 'mark'].includes(command)) out.push(...viewLines(result.view, colour));
             if (result.table) out.push(tableLine(result.table));
@@ -337,6 +357,11 @@ function describeAbout(about) {
     return parts.join(' · ');
 }
 
+/** A seat's look in a folder game, for a reader: the same JSON a program gets (screen pixels only). */
+function describeMatchLook(look) {
+    return JSON.stringify(look);
+}
+
 function describeLook(look) {
     const out = [`you: (${look.player.x}, ${look.player.y}) ${look.player.state}${look.player.inventory.length ? ` · carrying ${look.player.inventory.map(([item, count]) => `${item}×${count}`).join(', ')}` : ''} · map ${look.map.widthPx}×${look.map.heightPx} px · world time ${fmt(look.simSeconds)} s`];
     for (const entity of look.entities) {
@@ -353,7 +378,7 @@ function describeLook(look) {
 
 // ---- one-shot commands ---------------------------------------------------------------
 
-export async function oneShot(name, { dir, engineRoot, now = Date.now(), args = [] }) {
+export async function oneShot(name, { dir, engineRoot, now = Date.now(), args = [], to = null, linkRoot = null }) {
     if (name === 'games') return { ok: true, ...(await listCreations(engineRoot)) };
     if (name === 'who') {
         const live = liveSessions(dir, now).map((record) => ({ who: record.actor.label, host: record.actor.host, creation: record.creation.title, state: record.state, since: record.startedAt, wallSeconds: record.timeUsed.wallSeconds, you: false }));
@@ -371,12 +396,12 @@ export async function oneShot(name, { dir, engineRoot, now = Date.now(), args = 
         return { ok: true, ...standings(dir, args[0], { today: utcDay(now) }) };
     }
     if (name === 'tables') return { ok: true, tables: listTables(dir, { now, live: new Set(liveSessions(dir, now).map((r) => r.sessionId)) }) };
-    if (name === 'base') return baseTemplate(engineRoot, args[0] ?? '');
+    if (name === 'base') return to !== undefined && to !== null ? copyBaseFolder(args[0] ?? '', to, { engineRoot: linkRoot }) : baseTemplate(engineRoot, args[0] ?? '');
     if (name === 'door') {
         const { creations, issues } = await listCreations(engineRoot);
         return { ok: true, ...doorManifest({ dir, engineRoot }), creations: creations.map((c) => ({ id: c.id, title: c.title, headless: c.headless, loungeOnly: Boolean(c.loungeOnly), ...(c.table ? { table: true } : {}), page: c.page })), issues, limits: readLimits(dir).limits };
     }
-    throw Error(`unknown one-shot command "${sanitizeText(name, 24)}"; use door, games, who, limits, explore, scores, tables, base, saved, save, publish or unpublish, or run with no command for a session`);
+    throw Error(`unknown one-shot command "${sanitizeText(name, 24)}"; use door, games, who, limits, explore, scores, tables, base, saved, save, publish, unpublish or match, or run with no command for a session`);
 }
 
 /** The saved-creation one-shots: save a map as a lounge creation, publish it to Home, take it off Home. */
@@ -393,6 +418,168 @@ export async function savedCommand(name, args, options, { engineRoot, actor }) {
     if (name === 'publish') return publishCreation(engineRoot, id, { by: actor.label, owner: options.owner, note: options.note });
     if (name === 'unpublish') return unpublishCreation(engineRoot, id, { by: actor.label, owner: options.owner });
     return { ok: false, error: `unknown command ${sanitizeText(name, 24)}` };
+}
+
+// ---- matches: the loopback match host (DOOR-CONTRACT.md, Matches) ------------------------
+
+const MATCH_HOST = join(LOUNGE_DIR_HERE, 'match-host.mjs');
+const MATCH_START_TIMEOUT_MS = 30_000;
+const MATCH_CONNECT_TIMEOUT_MS = 3_000;
+const MATCH_REQUEST_TIMEOUT_MS = 30_000;
+export const MATCH_ACTIONS = 'an action is click <x> <y> | orbit <dx> <dy> | zoom <n> | press <code> | wait <ms>';
+const MATCH_USAGE = 'match start <folder> [--seats n] [--clock stepped|real] [--seed s] | match join <address> <token> [--name n] [--unit k] | match look <address> <token> | match act <address> <token> <action> | match leave <address> <token>';
+const NUMBER = /^-?\d+(?:\.\d+)?$/;
+
+/** A seat action from named fields ({ do, x, y, dx, dy, n, code, ms }, numbers or numeric strings): { action } or { error }. */
+export function matchAction(fields = {}) {
+    const verb = fields.do;
+    const num = (...names) => {
+        const values = names.map((name) => fields[name]);
+        if (!values.every((v) => (typeof v === 'number' && Number.isFinite(v)) || (typeof v === 'string' && NUMBER.test(v)))) return null;
+        return values.map(Number);
+    };
+    const need = (usage) => ({ error: `${usage} (${MATCH_ACTIONS})` });
+    switch (verb) {
+        case 'click': { const v = num('x', 'y'); return v ? { action: { do: 'click', x: v[0], y: v[1] } } : need('click needs <x> <y>, screen pixels from look'); }
+        case 'orbit': { const v = num('dx', 'dy'); return v ? { action: { do: 'orbit', dx: v[0], dy: v[1] } } : need('orbit needs <dx> <dy>, screen pixels'); }
+        case 'zoom': { const v = num('n'); return v ? { action: { do: 'zoom', steps: v[0] } } : need('zoom needs <n>, wheel notches (positive zooms out)'); }
+        case 'press': return typeof fields.code === 'string' && fields.code ? { action: { do: 'press', code: fields.code } } : need('press needs <code>, such as Escape');
+        case 'wait': { const v = num('ms'); return v ? { action: { do: 'wait', ms: v[0] } } : need('wait needs <ms>, at most 10000'); }
+        default: return { error: `unknown action "${sanitizeText(String(verb ?? ''), 24)}": ${MATCH_ACTIONS}` };
+    }
+}
+
+/** The words after `match act <address> <token>`, as the named fields matchAction reads ({ fields } or { error }). */
+export function matchActionWords(words = []) {
+    const [verb, ...values] = words;
+    const names = { click: ['x', 'y'], orbit: ['dx', 'dy'], zoom: ['n'], press: ['code'], wait: ['ms'] }[verb];
+    if (!names) return { fields: { do: verb } };
+    if (values.length > names.length) return { error: `too many words after ${verb}: ${MATCH_ACTIONS}` };
+    return { fields: { do: verb, ...Object.fromEntries(names.map((name, i) => [name, values[i]])) } };
+}
+
+/** The match host's address, loopback only: { url } or { error }. A seat token is never sent anywhere else. */
+function matchAddress(address) {
+    let url;
+    try { url = new URL(String(address ?? '')); } catch { return { error: `"${sanitizeText(String(address ?? ''), 80)}" is not an address; give the match host's http://127.0.0.1:<port> from match start` }; }
+    if (url.protocol !== 'http:' || !['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname) || !url.port) return { error: `the address must be the match host's loopback http://127.0.0.1:<port> (from match start), not ${sanitizeText(String(address), 80)}` };
+    return { url };
+}
+
+/** POST one request to the host: its JSON answer, or { ok:false, error }. Never hangs: 3 s to connect, 30 s in all. */
+function matchPost(address, route, body) {
+    const where = matchAddress(address);
+    if (where.error) return Promise.resolve({ ok: false, error: where.error });
+    const { url } = where;
+    const text = JSON.stringify(body);
+    return new Promise((done) => {
+        let settled = false;
+        const finish = (result) => { if (settled) return; settled = true; clearTimeout(connectTimer); clearTimeout(totalTimer); done(result); };
+        const req = httpRequest({ host: url.hostname.replace(/^\[|\]$/g, ''), port: Number(url.port), path: route, method: 'POST', agent: false, headers: { 'content-type': 'application/json', 'content-length': Buffer.byteLength(text) } }, (res) => {
+            const chunks = [];
+            res.on('data', (c) => chunks.push(c));
+            res.on('error', (error) => finish({ ok: false, error: `the match host at ${url.origin} broke off: ${error.message}` }));
+            res.on('end', () => {
+                let answer;
+                try { answer = JSON.parse(Buffer.concat(chunks).toString('utf8')); } catch { return finish({ ok: false, error: `${url.origin} did not answer as a match host (HTTP ${res.statusCode}, not JSON)` }); }
+                if (!answer || typeof answer !== 'object' || Array.isArray(answer)) return finish({ ok: false, error: `${url.origin} did not answer as a match host` });
+                if (res.statusCode !== 200 || answer.ok !== true) return finish({ ...answer, ok: false, error: answer.error ?? answer.reason ?? `HTTP ${res.statusCode}`, status: res.statusCode });
+                finish(answer);
+            });
+        });
+        const connectTimer = setTimeout(() => { req.destroy(); finish({ ok: false, error: `no match host at ${url.origin}: it did not connect within 3 s` }); }, MATCH_CONNECT_TIMEOUT_MS);
+        const totalTimer = setTimeout(() => { req.destroy(); finish({ ok: false, error: `the match host at ${url.origin} did not answer within 30 s` }); }, MATCH_REQUEST_TIMEOUT_MS);
+        req.on('socket', (socket) => socket.once('connect', () => clearTimeout(connectTimer)));
+        req.on('error', (error) => finish({ ok: false, error: error.code === 'ECONNREFUSED' ? `no match host at ${url.origin} (connection refused): it has ended or was never started; \`match start <folder>\` starts one` : `could not reach the match host at ${url.origin}: ${error.message}` }));
+        req.end(text);
+    });
+}
+
+/**
+ * `match start`: spawn match-host.mjs detached (its output goes to <folder>/matches/host-<time>.log), wait for
+ * its start line and return it with the host's pid and that log. The host is the one resident process: loopback
+ * only, it exits when its match ends (or after 15 minutes with no request). This call never keeps it attached.
+ */
+export async function matchStart({ folder, seats, clock, seed, engineRoot = DEFAULT_ENGINE_ROOT } = {}) {
+    if (typeof folder !== 'string' || !folder) return { ok: false, error: `match start needs a game folder: ${MATCH_USAGE}` };
+    const root = resolve(folder);
+    if (!existsSync(root) || !statSync(root).isDirectory()) return { ok: false, error: `${root} is not a folder; \`base arena-3d --to <folder>\` makes one` };
+    const args = [MATCH_HOST, '--game', root, '--engine-root', resolve(engineRoot)];
+    for (const [flag, value] of [['--seats', seats], ['--clock', clock], ['--seed', seed]]) if (value !== undefined && value !== null) args.push(flag, String(value));
+    const matches = join(root, 'matches');
+    const madeMatches = !existsSync(matches);
+    mkdirSync(matches, { recursive: true });
+    const output = join(matches, `host-${new Date().toISOString().replace(/:/g, '-')}-${process.pid}.log`);
+    const fd = openSync(output, 'a');
+    let child;
+    try { child = spawn(process.execPath, args, { detached: true, stdio: ['ignore', fd, fd] }); } finally { closeSync(fd); }
+    let exited = null;
+    child.on('exit', (code) => { exited = code ?? 1; });
+    child.on('error', (error) => { exited = `could not start the match host: ${error.message}`; });
+    const cleanUp = () => {
+        try { rmSync(output, { force: true }); } catch { /* best effort */ }
+        try { if (madeMatches && !readdirSync(matches).length) rmdirSync(matches); } catch { /* best effort */ }
+    };
+    const deadline = Date.now() + MATCH_START_TIMEOUT_MS;
+    for (;;) {
+        let textOut = '';
+        try { textOut = readFileSync(output, 'utf8'); } catch { /* not yet */ }
+        for (const line of textOut.split('\n')) {
+            if (!line.startsWith('{')) continue;
+            let start;
+            try { start = JSON.parse(line); } catch { continue; }
+            if (start && typeof start.address === 'string' && Array.isArray(start.seats)) {
+                child.removeAllListeners('exit');
+                child.unref();
+                return { ok: true, address: start.address, seats: start.seats, watch: start.watch, log: start.log, pid: child.pid, output };
+            }
+        }
+        if (exited !== null) {
+            const reason = typeof exited === 'string' ? exited : (textOut.split('\n').find((l) => l.startsWith('match-host: ')) ?? `match-host exited with code ${exited}: ${textOut.trim().split('\n').at(-1) ?? ''}`);
+            cleanUp();
+            return { ok: false, error: reason.trim() };
+        }
+        if (Date.now() > deadline) {
+            try { process.kill(child.pid, 'SIGKILL'); } catch { /* gone */ }
+            cleanUp();
+            return { ok: false, error: 'the match host did not start within 30 s' };
+        }
+        await new Promise((r) => setTimeout(r, 40));
+    }
+}
+
+/** The match one-shots and MCP tools: start, join, look, act, leave. Always one JSON object; errors are { ok:false, error }. */
+export async function matchCommand(sub, fields = {}, { engineRoot = DEFAULT_ENGINE_ROOT } = {}) {
+    if (sub === 'start') return matchStart({ ...fields, engineRoot });
+    if (!['join', 'look', 'act', 'leave'].includes(sub)) return { ok: false, error: `unknown match command "${sanitizeText(String(sub ?? ''), 24)}": ${MATCH_USAGE}` };
+    if (typeof fields.address !== 'string' || !fields.address) return { ok: false, error: `match ${sub} needs <address> <token>: ${MATCH_USAGE}` };
+    if (typeof fields.token !== 'string' || !fields.token) return { ok: false, error: `match ${sub} needs a seat token after the address (from match start's seats)` };
+    const where = matchAddress(fields.address);
+    if (where.error) return { ok: false, error: where.error };
+    const body = { token: fields.token };
+    if (sub === 'join') {
+        if (fields.name !== undefined && fields.name !== null) body.name = String(fields.name);
+        if (fields.unit !== undefined && fields.unit !== null) body.unit = String(fields.unit);
+    }
+    if (sub === 'act') {
+        const parsed = fields.actionError ? { error: fields.actionError } : fields.action && typeof fields.action === 'object' ? matchAction(fields.action) : { error: MATCH_ACTIONS };
+        if (parsed.error) return { ok: false, error: parsed.error };
+        body.action = parsed.action;
+    }
+    return matchPost(fields.address, `/${sub}`, body);
+}
+
+/** `match <sub> …` from the command line. */
+export function matchCommandFromArgs(rest, options, context) {
+    const [sub, ...words] = rest;
+    if (sub === 'start') return matchCommand('start', { folder: words[0], seats: options.seats, clock: options.clock, seed: options.seed }, context);
+    const [address, token, ...more] = words;
+    if (sub === 'act') {
+        const parsed = matchActionWords(more);
+        return matchCommand('act', { address, token, action: parsed.fields ?? null, actionError: parsed.error }, context);
+    }
+    if (more.length && ['look', 'leave', 'join'].includes(sub)) return Promise.resolve({ ok: false, error: `match ${sub} takes <address> <token>${sub === 'join' ? ' [--name n] [--unit k]' : ''}; unexpected "${sanitizeText(more.join(' '), 40)}"` });
+    return matchCommand(sub, { address, token, name: options.name, unit: options.unit }, context);
 }
 
 // ---- the line session ------------------------------------------------------------------
@@ -500,7 +687,7 @@ const TOOLS = [
     ['lounge_leave', 'Stop this session. The outcome is recorded; the live world is not saved.', {}],
     ['lounge_rest', 'Rest: a quiet moment. Up to 60 s of World time passes (default 20) and the reply stays quiet. Works in any world; The Quiet Garden is made for it.', { seconds: { type: 'number' } }],
     ['lounge_explore', 'Explore: the places there are, the newest notes people left, and what hangs in the gallery. Works before entering.', {}],
-    ['lounge_base', 'Make: a starting map for any new game (`kit`), a sling game (`sling`) or a place (`place`), with what to do next.', { base: { type: 'string' } }, ['base']],
+    ['lounge_base', 'Make: a starting map for any new game (`kit`), a sling game (`sling`) or a place (`place`), with what to do next. `arena-3d` is a 3D match game in its own folder: give `to` (a new or empty folder) to copy the starter there with its `engine` link.', { base: { type: 'string' }, to: { type: 'string' } }, ['base']],
     ['lounge_save', 'Make: save a map as your own game or place (checked by the engine\'s own validator). base: kit | sling | place; area for a place: explore | rest.', { id: { type: 'string' }, title: { type: 'string' }, summary: { type: 'string' }, base: { type: 'string' }, area: { type: 'string' }, map: { type: 'object' } }, ['id', 'title', 'summary', 'base', 'map']],
     ['lounge_paint', 'Express: put a painting on your easel and see it as a sketch. `painting` is painting JSON: {title, shape: wide|square|tall, mirror?, marks: [...]}; marks are line, curve, dot, ring, arc, glow, fill, spray on a 0-1 canvas (lounge_help lists their fields).', { painting: { type: ['object', 'string'] } }, ['painting']],
     ['lounge_show', 'Express: your easel, or a gallery piece by id, as a sketch.', { id: { type: 'string' } }],
@@ -510,6 +697,11 @@ const TOOLS = [
     ['lounge_withdraw', 'Express: take your own piece down (its file stays).', { id: { type: 'string' } }, ['id']],
     ['lounge_export', 'Express: a painting as JSON and as SVG written from its marks (your easel, or a piece by id).', { id: { type: 'string' } }],
     ['lounge_help', 'The commands and the current creation\'s notes.', {}],
+    ['lounge_match_start', 'Matches: start the loopback match host for a 3D folder game (made with lounge_base base "arena-3d" and `to`). Returns { address, seats: [seat tokens], watch, log, pid }. Give one seat token to each player; the watch token is for spectators only. The host exits when the match ends.', { folder: { type: 'string' }, seats: { type: ['number', 'string'] }, clock: { type: 'string', enum: ['stepped', 'real'] }, seed: { type: ['number', 'string'] } }, ['folder']],
+    ['lounge_match_join', 'Matches: take a seat with a seat token. `unit` is a roster kind (default: the first); `name` is yours (a claim).', { address: { type: 'string' }, token: { type: 'string' }, name: { type: 'string' }, unit: { type: 'string' } }, ['address', 'token']],
+    ['lounge_match_look', 'Matches: what your seat sees: screen pixels, names, health fractions, verbs and the HUD (never world coordinates).', { address: { type: 'string' }, token: { type: 'string' } }, ['address', 'token']],
+    ['lounge_match_act', 'Matches: one seat action. do: click (x, y) | orbit (dx, dy) | zoom (n) | press (code, e.g. Escape) | wait (ms, at most 10000). At least 150 ms between your actions; a refusal says why.', { address: { type: 'string' }, token: { type: 'string' }, do: { type: 'string', enum: ['click', 'orbit', 'zoom', 'press', 'wait'] }, x: { type: 'number' }, y: { type: 'number' }, dx: { type: 'number' }, dy: { type: 'number' }, n: { type: 'number' }, code: { type: 'string' }, ms: { type: 'number' } }, ['address', 'token', 'do']],
+    ['lounge_match_leave', 'Matches: leave your seat (it frees the slot; when every seat has left the match ends).', { address: { type: 'string' }, token: { type: 'string' } }, ['address', 'token']],
 ].map(([name, description, properties, required = []]) => ({ name, description, inputSchema: { type: 'object', properties, required, additionalProperties: false } }));
 
 export async function runMcpServer(session, { input = process.stdin, output = process.stdout } = {}) {
@@ -518,7 +710,12 @@ export async function runMcpServer(session, { input = process.stdin, output = pr
     const call = async (name, args = {}) => {
         const command = name.replace(/^lounge_/, '');
         if (command === 'enter') return session.enter(String(args.creation ?? ''), { name: args.name === undefined ? null : String(args.name), seed: args.seed === undefined ? null : String(args.seed) });
-        if (command === 'base') return baseTemplate(session.engineRoot, String(args.base ?? ''));
+        if (command === 'base') return args.to !== undefined ? copyBaseFolder(String(args.base ?? ''), String(args.to), { engineRoot: session.linkRoot ?? null }) : baseTemplate(session.engineRoot, String(args.base ?? ''));
+        if (command.startsWith('match_')) {
+            const sub = command.slice('match_'.length);
+            const { do: verb, x, y, dx, dy, n, code, ms, ...rest } = args;
+            return matchCommand(sub, { ...rest, ...(sub === 'act' ? { action: { do: verb, x, y, dx, dy, n, code, ms } } : {}) }, { engineRoot: session.engineRoot });
+        }
         if (command === 'table_open') return session.command('table', ['open', String(args.game ?? ''), ...(args.seed !== undefined ? ['seed', String(args.seed)] : []), ...(args.name !== undefined ? ['as', String(args.name)] : [])]);
         if (command === 'table_join') return session.command('table', ['join', String(args.table ?? ''), ...(args.name !== undefined ? ['as', String(args.name)] : [])]);
         if (command === 'table_wait') return session.command('table', ['wait', ...(args.seconds !== undefined ? [String(args.seconds)] : [])]);
@@ -553,7 +750,8 @@ export async function runMcpServer(session, { input = process.stdin, output = pr
                     try { result = await call(params.name, params.arguments ?? {}); }
                     catch (error) { write({ jsonrpc: '2.0', id, error: { code: -32603, message: `internal error: ${error.message}` } }); break; }
                     const described = params.name.replace(/^lounge_/, '').replace(/^table_\w+$/, 'table');
-                    write({ jsonrpc: '2.0', id, result: { content: [{ type: 'text', text: describe(described, result) }], structuredContent: result, isError: result.ok !== true } });
+                    const text = described.startsWith('match_') ? JSON.stringify(result) : describe(described, result);
+                    write({ jsonrpc: '2.0', id, result: { content: [{ type: 'text', text }], structuredContent: result, isError: result.ok !== true } });
                     break;
                 }
                 default: write({ jsonrpc: '2.0', id, error: { code: -32601, message: `method not found: ${sanitizeText(method, 40)}` } });
@@ -572,14 +770,21 @@ export async function main(argv = process.argv.slice(2), io = {}) {
     const output = io.output ?? process.stdout;
     if (options.command) {
         const [name, ...rest] = options.command;
+        if (name === 'match') {
+            // Always one JSON line, in --json mode or not: a program reads it, a person can too.
+            const result = await matchCommandFromArgs(rest, options, { engineRoot });
+            output.write(`${JSON.stringify(result)}\n`);
+            return result.ok ? 0 : 2;
+        }
         const result = ['save', 'publish', 'unpublish'].includes(name)
             ? await savedCommand(name, rest, options, { engineRoot, actor: actorFrom(options.actor) })
-            : await oneShot(name, { dir, engineRoot, args: rest });
+            : await oneShot(name, { dir, engineRoot, args: rest, to: options.to ?? null, linkRoot: options.engineRoot ?? null });
         if (!result.ok) { output.write(options.json ? `${JSON.stringify(result)}\n` : `${describe(name, result)}\n`); return 2; }
         output.write(options.json ? `${JSON.stringify(result)}\n` : `${describe(options.command[0], result)}\n`);
         return 0;
     }
     const session = new LoungeSession({ dir, engineRoot, actor: actorFrom(options.actor) });
+    session.linkRoot = options.engineRoot ?? null;   // what `base arena-3d --to` links, when given
     if (options.mcp) await runMcpServer(session, io);
     else await runLineSession(session, { ...io, json: options.json });
     return 0;

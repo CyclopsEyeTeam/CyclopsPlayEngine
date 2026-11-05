@@ -8,9 +8,9 @@
 // makes; the simulation decides what each intent means. Reading is read-only:
 // `look` discovers interactions through InteractionSystem.discover, the same
 // list the right-click menu shows, and reports World truth as it stands.
-import { readFileSync } from 'node:fs';
-import { createHash, randomUUID } from 'node:crypto';
-import { dirname, join } from 'node:path';
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { createHash, randomInt, randomUUID } from 'node:crypto';
+import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { engineImport as importFrom, installHeadless, openPlay, STEP_SECONDS } from './headless.mjs';
 import { CONTRACT, LOUNGE_VERSION, NOT_MEASURED, SAVED, SCHEMA_VERSION, appendLedger, dailyUsedSeconds, isId, limitLabel, liveSessions, readLedger, readLimits, readSessions, sanitizeText, sessionPath, writeJsonAtomic } from './records.mjs';
@@ -44,6 +44,22 @@ export function resolveCreation(id, engineRoot = DEFAULT_ENGINE_ROOT) {
     if (CREATIONS[id]) return CREATIONS[id];
     return savedAdapters(engineRoot).adapters.find((adapter) => adapter.id === id) ?? null;
 }
+/**
+ * A folder game (G8; ruling R15 lifted for these only): `enter <folder>` where <folder> holds a game.json, as
+ * `base arena-3d --to <folder>` makes. Any other 3D map is refused with the arena-3d hint (saved.mjs).
+ */
+export function folderGamePath(id) {
+    if (typeof id !== 'string' || !(id.includes('/') || id.startsWith('.'))) return null;
+    const root = resolve(id);
+    try { return statSync(root).isDirectory() && existsSync(join(root, 'game.json')) ? root : null; } catch { return null; }
+}
+/** In a folder game the lounge session is seat 1 of a stepped match; these lines map onto match.act. */
+const FOLDER_HELP = Object.freeze([
+    'A 3D folder game: you are seat 1 of a 1-seat stepped match. You see what your seat sees: screen pixels, never world coordinates.',
+    '`look`: what is in view (units, scenery, HUD, lastClick). `do <x> <y>` or `click <x> <y>`: click there (a thing whose `available` is true: your unit acts on it).',
+    '`orbit <dx> <dy>` turns the camera, `zoom <n>` zooms (positive zooms out), `press Escape` stops your unit, `wait <ms>` lets game time pass (at most 10000 ms).',
+    'For more seats, start a match host instead: `match start <folder> --seats n` (the folder\'s README.md, "Playing a match").',
+]);
 const MAX_WAIT_SECONDS = 30;
 const MAX_WALK_STEPS = 60 * 20;
 const HAPPENED_LIMIT = 40;
@@ -205,6 +221,7 @@ export class LoungeSession {
         this.aimed = null;
         this.pending = null;
         this.finalOutcome = null;
+        this.match = null;               // a folder game's in-process match and this session's seat, or none
         this.easel = undefined;          // Express: loaded on first use (an Individual's draft), or none
         this.table = null;               // a table this session sits at (lounge/table.mjs), or none
         this.expressCounts = { painted: 0, shared: 0 };
@@ -229,8 +246,9 @@ export class LoungeSession {
      */
     async enter(creationId, { name = null, seed = null } = {}) {
         if (this.state !== 'idle') return { ok: false, error: this.state === 'stopped' ? 'this session has stopped; start a new lounge process to play again' : `already in ${this.creation.id}` };
-        const adapter = resolveCreation(creationId, this.engineRoot);
-        if (!adapter) return { ok: false, error: `no headless creation "${sanitizeText(creationId, 64)}"; \`games\` lists what can be entered` };
+        const folder = folderGamePath(creationId);
+        const adapter = folder ? null : resolveCreation(creationId, this.engineRoot);
+        if (!adapter && !folder) return { ok: false, error: `no headless creation "${sanitizeText(creationId, 64)}"; \`games\` lists what can be entered` };
         let seedAsked = null;
         if (seed !== null && seed !== undefined) {
             const text = String(seed).trim().toLowerCase();
@@ -256,6 +274,7 @@ export class LoungeSession {
             return { ok: false, refused: 'limit_daily', error: `today's lounge time is used up: ${round(this.dailyAtEnter)} s of ${this.limits.limits.dailySeconds.value} s (${limitLabel(this.limits.limits.dailySeconds)})` };
         }
         const engineImport = (specifier) => importFrom(this.engineRoot, specifier);
+        if (folder) return this._enterFolder(folder, { now, seed: seedAsked });
         this.sessionId = `lounge-${new Date(now).toISOString().replace(/[-:.TZ]/g, '').slice(0, 14)}-${randomUUID().slice(0, 8)}`;
         this.startedAtMs = now;
         this.loaded = await adapter.load({ engineImport, engineRoot: this.engineRoot, session: this, seed: seedAsked });
@@ -268,13 +287,75 @@ export class LoungeSession {
         this._listen();
         this.state = 'entered';
         this.step();
+        this._opened(now);
+        return { ok: true, sessionId: this.sessionId, actor: this.actor, creation: { id: adapter.id, title: this.title }, help: adapter.help, ...(adapter.welcome ? { welcome: adapter.welcome(this.loaded) } : {}), status: this.creation.status(this.play, this.loaded).line, look: this.look().look, view: this.view() };
+    }
+
+    /** The record, the ledger line and the heartbeat of a session that has just opened. */
+    _opened(now) {
         this.writeRecord();
-        appendLedger(this.dir, { kind: 'entered', at: new Date(now).toISOString(), sessionId: this.sessionId, actor: this.actor, creation: { id: adapter.id, title: this.title } });
+        appendLedger(this.dir, { kind: 'entered', at: new Date(now).toISOString(), sessionId: this.sessionId, actor: this.actor, creation: { id: this.creation.id, title: this.title } });
         if (this.heartbeatEnabled) {
             this._timer = setInterval(() => { try { if (this.active) this.writeRecord(); } catch {} }, this.heartbeatSeconds * 1000);
             this._timer.unref?.();
         }
-        return { ok: true, sessionId: this.sessionId, actor: this.actor, creation: { id: adapter.id, title: this.title }, help: adapter.help, ...(adapter.welcome ? { welcome: adapter.welcome(this.loaded) } : {}), status: this.creation.status(this.play, this.loaded).line, look: this.look().look, view: this.view() };
+    }
+
+    /**
+     * Enter a folder game: load it as the match host does (loadFolderGame: game.json, systems/, hud.js, the
+     * Play Kit and map checks), start a 1-seat stepped match in this process and take seat 1 as this session.
+     */
+    async _enterFolder(folder, { now, seed }) {
+        const { loadFolderGame } = await import('./match-host.mjs');
+        let game;
+        try { game = await loadFolderGame(folder, { engineRoot: this.engineRoot }); } catch (error) { return { ok: false, error: error.message }; }
+        const { createMatch } = await importFrom(this.engineRoot, 'src/match/Match.js');
+        const matchSeed = seed === 'daily' ? Number(utcDay(now).replace(/-/g, '')) : seed ?? randomInt(0, 2 ** 31);
+        let match;
+        try { match = createMatch({ map: game.map, seed: matchSeed, clock: 'stepped', systems: game.systems, hud: game.hud, filesHash: game.filesHash, maxSeats: 1 }); } catch (error) { return { ok: false, error: error.message }; }
+        const seat = match.join({ name: this.actor.label });
+        if (seat.refused) return { ok: false, error: seat.refused };
+        this.match = { match, token: seat.token, seed: matchSeed, folder };
+        const status = () => {
+            const result = match.result();
+            const hud = match.hudValues().map((h) => `${h.label} ${h.value}${h.max !== undefined ? `/${h.max}` : ''}`).join(' · ');
+            return { line: result ? `${result.won ? 'won' : 'over'}: ${result.text}` : `game time ${round(match.now, 2)} s · ${hud}`, complete: Boolean(result), outcome: result ?? { ended: false, time: round(match.now, 3) } };
+        };
+        this.creation = { id: folder, title: basename(folder), folder: true, help: FOLDER_HELP, status, onStop: () => { if (match.seat(seat.token)) match.leave(seat.token); } };
+        this.loaded = {};
+        this.play = { active: true, stop() { this.active = false; } };
+        this.sessionId = `lounge-${new Date(now).toISOString().replace(/[-:.TZ]/g, '').slice(0, 14)}-${randomUUID().slice(0, 8)}`;
+        this.startedAtMs = now;
+        this.state = 'entered';
+        this._opened(now);
+        return { ok: true, sessionId: this.sessionId, actor: this.actor, creation: { id: folder, title: this.title }, help: FOLDER_HELP, welcome: [`seed ${matchSeed} (\`enter <folder> seed ${matchSeed}\` plays the same match again) · you are seat 1, unit ${seat.unit.id} (${seat.unit.kind})`], status: status().line, seat: { seat: seat.seat, unit: seat.unit }, match: match.look(seat.token) };
+    }
+
+    /** One line in a folder game: `look`, or a seat action (match.act). Counted as a move, like any act. */
+    _folderCommand(name, args) {
+        const { match, token } = this.match;
+        const number = (v) => (typeof v === 'string' && /^-?\d+(?:\.\d+)?$/.test(v) ? Number(v) : NaN);
+        let action;
+        switch (name) {
+            case 'look': this.moves++; return { ok: true, match: match.look(token) };
+            case 'do': case 'click': {
+                const [x, y] = [number(args[0]), number(args[1])];
+                if (!Number.isFinite(x) || !Number.isFinite(y)) return { ok: false, error: `in a 3D folder game, ${name} takes screen pixels: \`${name} <x> <y>\` (a thing's x y from look)` };
+                action = { do: 'click', x, y };
+                break;
+            }
+            case 'orbit': action = { do: 'orbit', dx: number(args[0] ?? '0'), dy: number(args[1] ?? '0') }; break;
+            case 'zoom': action = { do: 'zoom', steps: number(args[0]) }; break;
+            case 'press': action = { do: 'press', code: String(args[0] ?? '') }; break;
+            case 'wait': action = { do: 'wait', ms: number(args[0]) }; break;
+            default: return { ok: false, error: `in a 3D folder game the commands are look, do <x> <y> (or click), orbit <dx> <dy>, zoom <n>, press <code>, wait <ms>, status, leave; not "${sanitizeText(name, 24)}"` };
+        }
+        this.moves++;
+        const acted = match.act(token, action);
+        this.ticks = Math.round(match.now * 60);
+        const status = this.creation.status();
+        this.writeRecord();
+        return { ...acted, ...(acted.ok ? {} : { error: acted.reason ?? 'refused' }), ended: match.ended, status: status.line, complete: status.complete, outcome: status.outcome, meter: { session: this.meter().session, moves: this.meter().moves } };
     }
 
     get title() {
@@ -423,6 +504,7 @@ export class LoungeSession {
         const stopped = this.checkMeter();
         if (stopped) return { ok: false, refused: stopped.reason, stop: stopped, saved: SAVED, meter: this.meter() };
         if (name === 'status') return { ok: true, ...this.statusReport() };
+        if (this.match) return this._folderCommand(name, args);
         if (name === 'table') return this.tableCommand(args);
         if (this.table && WORLD_ACTS.includes(name)) return { ok: false, error: `at a table the World moves only by table moves (${this.creation.table.moves.join(', ')}); \`${name}\` would move your World alone` };
         if (!free.includes(name)) this.moves++;
@@ -985,6 +1067,7 @@ export class LoungeSession {
 export const COMMANDS = Object.freeze([
     ['games', 'list the creations Play Engine offers and which can be entered here'],
     ['enter <id> [seed <n|daily>] [as <name>]', 'enter a creation (limits are checked first); a Single may choose its name for this visit with `as`; a game with chance in it plays the seed you give, today\'s shared one, or its own'],
+    ['enter <folder>', 'a 3D folder game (made by `base arena-3d --to <folder>`): you are seat 1 of a stepped match; look, do <x> <y>, orbit <dx> <dy>, zoom <n>, press <code>, wait <ms>'],
     ['look', 'the World as it stands: you, every part, what each offers now'],
     ['view', 'the World drawn as text: what a terminal shows (colour in a colour terminal)'],
     ['do <entity> [interaction]', 'request an interaction on a part (the default one, as a click would)'],

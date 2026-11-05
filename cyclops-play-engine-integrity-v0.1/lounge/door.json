@@ -30,7 +30,8 @@
       "saved",
       "save",
       "publish",
-      "unpublish"
+      "unpublish",
+      "match"
     ]
   },
   "requires": {
@@ -118,5 +119,32 @@
     ],
     "authenticated": false,
     "doc": "lounge/TABLES.md"
+  },
+  "matches": {
+    "summary": "3D folder games (G8): `base arena-3d --to <folder>` makes one; `match start <folder>` runs the one resident process, the loopback match host, which exits when its match ends; seats play through `match join|look|act|leave` one-shots or the lounge_match_* MCP tools",
+    "optIn": true,
+    "host": "lounge/match-host.mjs",
+    "bind": "127.0.0.1",
+    "lifetime": "detached from the one-shot that starts it; exits 60 s after its match ends, or after 15 minutes with no request; its output goes to <folder>/matches/host-*.log and its match log to <folder>/matches/<start>-<seed>.json",
+    "commands": [
+      "base arena-3d --to <folder>",
+      "match start <folder> [--seats n] [--clock stepped|real] [--seed s]",
+      "match join <address> <token> [--name n] [--unit k]",
+      "match look <address> <token>",
+      "match act <address> <token> click <x> <y> | orbit <dx> <dy> | zoom <n> | press <code> | wait <ms>",
+      "match leave <address> <token>",
+      "enter <folder>"
+    ],
+    "mcp": [
+      "lounge_match_start",
+      "lounge_match_join",
+      "lounge_match_look",
+      "lounge_match_act",
+      "lounge_match_leave"
+    ],
+    "output": "one JSON object a line, in --json mode or not; errors are {ok:false, error} with exit code 2 and never hang (3 s to connect, 30 s a request)",
+    "tokens": "match start prints one seat token per seat and a separate watch token; a seat token is the seat's only credential; the watch token opens /watch (a spectator view with world coordinates) and is never a player's",
+    "authenticated": false,
+    "doc": "lounge/DOOR-CONTRACT.md#11-matches-3d-folder-games"
   }
 }

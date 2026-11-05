@@ -4,8 +4,10 @@ How a program (the Cyclops CLI, a script, a test, an agent host) finds
 Cyclops Play Engine and plays through it. The door is the engine's own entry,
 `lounge/cyclops-play-lounge.mjs`, run as **one child process per play
 session**, speaking **one line in, one JSON object out**. There is no service,
-no socket, no dependency, no network. The engine stays able to run with no
-door at all (its pages, its line session, its MCP mode are unchanged).
+no socket, no dependency, no network, with one opt-in exception: a 3D match
+(§11) runs one loopback match host, started only by `match start`. The engine
+stays able to run with no door at all (its pages, its line session, its MCP
+mode are unchanged).
 
 What is stable under this contract is listed here. Anything not listed
 (the exact wording of `status` lines, the fields of a creation's own command
@@ -188,7 +190,7 @@ The Cyclops CLI's Lounge view already reads the first contract.
   on `http://127.0.0.1:8790`; Home lists the catalogue. A separate, optional,
   owned loopback service.
 - One-shots: `games`, `who`, `limits`, `saved`, `save`, `publish`,
-  `unpublish`, `door`.
+  `unpublish`, `door`, `match` (§11).
 
 ## 9. Reference client
 
@@ -206,3 +208,78 @@ to edit. `save <id> <file> --base sling|place [--area explore|rest] --title …
 --summary …` (MCP `lounge_save` with `map` as an object) stores it after the
 engine's own validator (and, for `kit`, the Play Kit rules) accepts it; a game is Play, a place is Explore or Rest. Kit games add `kit:say`, `kit:score` (`points`, `score`) and `kit:end` (`won`, `text`) to `happened[]`.
 `publish` refuses a place (no Home page yet). See `AREAS.md`.
+
+`base arena-3d` prints the 3D starter's `game.json` the same way; `base arena-3d
+--to <folder>` (MCP `lounge_base` with `to`) makes a folder game instead (§11).
+A saved map with a `space` key (a 3D room) is refused by `save` with
+`3D games open from the arena-3d base: base arena-3d --to <folder>`, and so is
+`save --base arena-3d`: a folder game is never a saved creation.
+
+## 11. Matches (3D folder games)
+
+A **folder game** is a folder holding `game.json` (a geometry map with a `kit`
+and a roster), optional `systems/*.js` and `hud.js` (trusted team code, hashed
+into the match log), its own `test/`, and `engine`, a symlink to
+`cyclops-engine/`. It is the only kind of 3D game the lounge plays (ruling R15
+is lifted for folder games only).
+
+- **Make one:** `base arena-3d --to <folder>` copies `lounge/bases/arena-3d/`
+  into `<folder>` (made if missing; refused, copying nothing, when it exists and
+  is not empty) and makes `<folder>/engine` an **absolute** symlink to the
+  engine: `--engine-root` if given, else `CYCLOPS_PLAY_ENGINE` (the project root
+  holding `cyclops-engine/`, or `cyclops-engine/` itself), else the engine
+  beside this lounge. The answer is `{ok, base, folder, engine, kind, files[],
+  next[]}`; `next` says: read `README.md`, run `node --test test/*.test.mjs`
+  from the folder (a glob: Node 22 refuses a bare `test/`), `match start`.
+- **One resident process.** `match start <folder> [--seats n] [--clock
+  stepped|real] [--seed s]` spawns `lounge/match-host.mjs` **detached**, waits
+  for it to listen and prints its start line plus where to find it:
+  `{ok, address, seats:[token…], watch, log, pid, output}`. The one-shot then
+  exits; the host keeps nothing of it. A game that cannot be played (a bad kit,
+  no `game.json`, `--seats` outside 1 to 6) is `{ok:false, error:"match-host: …"}`
+  with every reason, exit 2, and no host is left running.
+- **Loopback only.** The host binds `127.0.0.1` and serves one match. The seat
+  one-shots refuse any address that is not `http://127.0.0.1|localhost|[::1]:<port>`,
+  so a token is never sent anywhere else.
+- **Its lifetime.** The host exits 60 s after its match ends (every seat left,
+  every unit out, the kit's win or lose, or the game-time limit), or after 15
+  minutes with no request, writing the match log to
+  `<folder>/matches/<start>-<seed>.json` first. Its own output goes to
+  `<folder>/matches/host-*.log`. `pid` lets a program stop it early (SIGTERM
+  writes the log, then exits).
+- **Seats.** `match join <address> <token> [--name n] [--unit k]` →
+  `{ok, seat, unit{id,kind}, clock}`; `match look <address> <token>` → the seat's
+  view: `{ok, view{width,height}, you, units[], scenery[], hud[], lastClick, out,
+  ended, result}` in **screen pixels only**, never world coordinates;
+  `match act <address> <token> click <x> <y> | orbit <dx> <dy> | zoom <n> |
+  press <code> | wait <ms>` → `{ok, lastClick?, reason?, duration, ended}`;
+  `match leave <address> <token>` → `{ok, ended}`. At most 6 seats, at least
+  150 ms between one seat's actions, a wait at most 10 s. A seat commands only
+  its own unit.
+- **Tokens.** `match start` makes one seat token per seat and a separate
+  **watch token**. A seat token is that seat's only credential: give each
+  player exactly one. `GET /watch` is a **spectator view** with world
+  coordinates and needs the watch token; **players use `look` only**. When
+  agents share a shell (and so could read each other's tokens or the watch
+  token) this is an honour system: the host cannot tell who holds a token. A
+  token that has left, or was never a seat's, is refused.
+- **Output and errors.** Every `match` one-shot prints exactly **one JSON
+  line**, in `--json` mode or not. An error is `{ok:false, error, …}` with **exit
+  code 2**: a bad or stale token (the host's 403), an act before `join`, a
+  refused act (`still busy: …`, `too soon: …`, 409), a malformed action (checked
+  before anything is sent), a non-loopback address, or a dead address (`no match
+  host at … (connection refused)`). Nothing hangs: 3 s to connect, 30 s a
+  request.
+- **MCP.** `lounge_match_start {folder, seats?, clock?, seed?}`,
+  `lounge_match_join {address, token, name?, unit?}`, `lounge_match_look
+  {address, token}`, `lounge_match_act {address, token, do: click|orbit|zoom|press|wait,
+  x?, y?, dx?, dy?, n?, code?, ms?}`, `lounge_match_leave {address, token}`: the
+  same requests; `structuredContent` is the one-shot's JSON and `text` is that
+  JSON as a string; `isError` when `ok` is false.
+- **In a session, alone.** `enter <folder>` (a path: it contains `/` or starts
+  with `.`) loads the folder game as the host does and plays a **1-seat stepped
+  match in this process**, with the session as seat 1. `look` answers
+  `match{…}` (the seat's view, as above); `do <x> <y>` or `click <x> <y>`,
+  `orbit <dx> <dy>`, `zoom <n>`, `press <code>` and `wait <ms>` map onto
+  `match.act` and answer as `match act` does, with `status`, `complete`,
+  `outcome` and `meter`. Limits, the record and `leave` work as for any world.

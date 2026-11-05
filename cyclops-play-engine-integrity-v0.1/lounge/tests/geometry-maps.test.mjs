@@ -1,5 +1,6 @@
-// The lounge plays tile maps only (ruling R15): any map with a `space` key is
-// refused at validation, with the same issues-string reply shape as any other.
+// The lounge plays tile maps only (ruling R15), except folder games (Task 9, G8): any
+// saved map with a `space` key is refused at validation, with the arena-3d base hint,
+// in the same issues-string reply shape as any other.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -10,7 +11,7 @@ import { validateMapFor } from '../saved.mjs';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ENGINE = join(HERE, '..', '..', 'cyclops-engine');
 const seed = (n) => JSON.parse(readFileSync(join(ENGINE, 'src/content/seed', n), 'utf8'));
-const REFUSAL = '3D rooms are not playable in the lounge yet';
+const REFUSAL = '3D games open from the arena-3d base: base arena-3d --to <folder>';
 
 test('validateMapFor refuses proof-room-3d on every base', async () => {
     for (const base of ['place', 'goblin-bell-slingshot']) {

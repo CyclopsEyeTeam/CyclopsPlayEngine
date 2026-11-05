@@ -2,15 +2,15 @@
 
 **What this is.** A small, working 3D match game that your team copies and turns into its own. A beacon
 (health 20) stands in a round 30 × 30 m arena. Five waves come from the edges, one every 20 s (at 0, 20, 40, 60
-and 80 s). Walkers go to the beacon and do 2 damage when they arrive. Seekers hunt the nearest guard and bite a
-unit for 10. Up to 6 seats each control one unit (guard or ranger) and click foes to attack them.
+and 80 s). Walkers go to the beacon and do 2 damage when they arrive. Seekers go to where the nearest guard stood
+when they spawned (they do not chase) and bite a unit within 3 m for 10. Up to 6 seats each control one unit (guard or ranger) and click foes to attack them.
 **Win:** 20 s after wave 5 starts, the game checks every 2 s. At the first check with no foe (walker or seeker)
 left, the beacon becomes `HELD` (the kit `goal`) and the match is won: "You held the arena".
 **Lose:** the beacon's health reaches 0 ("The beacon fell"), every seat's unit is out, or 1800 s of game time pass.
 The names are placeholders. Replace them with your own game rather than tweaking them.
 
 **How this folder was made.** `cyclops-play base arena-3d --to <folder>` copies this starter and makes
-`engine`, a symlink to the Play Engine's `cyclops-engine/` folder. If `engine` is missing or broken (`ls engine/src`
+`engine`, an absolute symlink to the Play Engine's `cyclops-engine/` folder (from `CYCLOPS_PLAY_ENGINE`, else the door's own). If `engine` is missing or broken (`ls engine/src`
 fails), recreate it: `ln -sfn /path/to/cyclops-play-engine-integrity-v0.1/cyclops-engine engine`.
 
 **The one rule: never edit `engine/`.** It is a link to the shared Play Engine. If your game needs something
@@ -103,12 +103,16 @@ Agents play only through `look` and `act`, like a person at a screen: the screen
 health fractions, verbs and the HUD. A seat never gets world coordinates and commands only its own unit.
 At most 6 seats, and at least 150 ms between one seat's actions (game time on the stepped clock, wall time on `real`).
 ```
-cyclops-play match start . --seats 2              # prints {address, seats:[token,…], watch, log}
+cyclops-play match start . --seats 2              # prints {ok, address, seats:[token,…], watch, log, pid, output}
 cyclops-play match join  <address> <token> --unit guard --name <you>
 cyclops-play match look  <address> <token>
 cyclops-play match act   <address> <token> click <x> <y>   # also: orbit <dx> <dy> | zoom <n> | press Escape | wait <ms>
 cyclops-play match leave <address> <token>
 ```
+Each prints one JSON line. An error (a bad or stale token, no host at the address, a malformed action, a refused act
+such as `still busy`) is `{"ok":false,"error":…}` with exit code 2. `match start` returns once the host is up; the host
+runs on its own (output in `matches/host-*.log`) and exits when the match ends. To play alone in a lounge session:
+`enter ./<folder>`, then `look`, `do <x> <y>`, `orbit <dx> <dy>`, `wait <ms>`.
 Without the `cyclops-play` wrapper, use the door directly: `node <engine-root>/../lounge/cyclops-play-lounge.mjs match …`
 (`<engine-root>` is where `engine` points: `readlink -f engine`). The `match` commands need a door that lists `match`
 in `oneShots` in `<engine-root>/../lounge/door.json`. If yours does not, run the host by itself and talk to it over HTTP:

@@ -28,6 +28,9 @@
 //   update(dt)
 //   takeOutcomes() -> []             Elements are { entity, entityId, fact: 'ARRIVED'|'BLOCKED' },
 //                                    only for bodies with movement.announcesOutcome === true.
+//   attemptActive(entity) -> boolean Optional. An announcing body's command is live, or its
+//                                    outcome is queued and not yet taken (WorldMomentResolver
+//                                    arms ARRIVED/BLOCKED moments only while one is).
 //   reset()                          Optional. MovementSystem.reset() calls it when present.
 //   reached(entity) -> boolean       Optional. Did the entity's last accepted move end where the
 //                                    space resolved it, within the radius the space applied?

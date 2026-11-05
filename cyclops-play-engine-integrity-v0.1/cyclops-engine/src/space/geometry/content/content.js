@@ -100,6 +100,26 @@ export const standingStoneDefinition = {
         : { color: hex('#6b7280'), emissive: 0.05 }),
 };
 
+// A Play Kit thing that does not walk (GeometrySpace): an upright box of
+// w x d x h metres, the same static blocking-aabb shape a standing stone
+// uses, so collision (isPoseFree), routing (_routeCandidateFrames) and
+// sight (lineOfSightClear) treat it as they treat the room's stones. It
+// blocks only when its kind is solid. Not registered as a definition:
+// the space spawns it directly and the room file never names it.
+export function createKitBox(transform, id, { w, d, h }, { solid = false } = {}) {
+    return createEntity({
+        id,
+        type: 'kit-box',
+        transform,
+        state: 'IDLE',
+        tags: [],
+        components: {
+            renderable: { kind: 'box', size: { x: w, y: h, z: d } },
+            collision: { shape: 'aabb', halfExtents: { x: w / 2, y: h / 2, z: d / 2 }, blocksMovement: solid },
+        },
+    });
+}
+
 export function registerGameContent(registry) {
     registry.register(playerDefinition);
     registry.register(standingStoneDefinition);

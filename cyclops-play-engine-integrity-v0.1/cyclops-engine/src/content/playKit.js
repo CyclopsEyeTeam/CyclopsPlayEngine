@@ -34,7 +34,8 @@
 // Metres (G5): on a geometry map (`checkKit(raw, { space: 'geometry' })`) a kind's
 // `size` is { w, d, h } in metres (each 0.2 to 20), and every point, verb `range`,
 // `near.within` and edge `inset` is in metres; the normalized kit holds px (through
-// spaceScale) and the kind's `size3d` in metres. Tile kits stay in px. A spawn may
+// spaceScale) and the kind's `size3d` in metres; a kind's `speed` is m/s, stored as px/s
+// (Ruling T3a). Tile kits stay in px. A spawn may
 // say `at: { edge: 'any'|'north'|'south'|'east'|'west', inset? }` (inset defaults to
 // 1 m on geometry, 1 tile on tiles): a seeded walkable point on that rim, or, when
 // the rim has no room, a kit:say and the routine goes on.
@@ -109,8 +110,10 @@ export function checkKit(raw, { mapEntityIds = [], momentIds = [], verbsRequired
         }
         const tags = (Array.isArray(k.tags) ? k.tags : []).filter((t) => typeof t === 'string');
         for (const t of tags) if (!ID.test(t)) issues.push(`${where}.tags: "${text(t, 32)}" is not a tag (lower-case, digits, -)`);
-        const speed = k.speed === undefined ? 0 : num(k.speed, 0, 400);
-        if (speed === null) issues.push(`${where}.speed: 0 to 400 px/s`);
+        // Ruling T3a: on geometry kits speed is metres/second (stored as px/s); tile kits keep px/s.
+        const speedRaw = k.speed === undefined ? 0 : num(k.speed, 0, geo ? 400 / mToPx(1) : 400);
+        const speed = speedRaw === null ? null : geo ? mToPx(speedRaw) : speedRaw;
+        if (speed === null) issues.push(geo ? `${where}.speed: 0 to ${400 / mToPx(1)} m/s` : `${where}.speed: 0 to 400 px/s`);
         let health;
         if (k.health !== undefined) {
             const max = k.health && typeof k.health === 'object' ? k.health.max : undefined;
@@ -423,6 +426,8 @@ function makeThing(kind, name, position, id, { state = null, towards = null } = 
         components: {
             renderable,
             ...(kind.health ? { health: { current: kind.health.max, max: kind.health.max } } : {}),
+            // On a geometry map the space gives the thing a box body of this size (metres).
+            ...(kind.size3d ? { kitShape: { ...kind.size3d } } : {}),
             ...(kind.solid ? { collision: { blocksMovement: true } } : {}),
             // A thing that travels owns its destination, announced to R3 world moments when it arrives or is blocked.
             ...(towards && kind.speed > 0 ? { movement: { speed: kind.speed, target: { ...towards }, arrivalRadius: 2, announcesOutcome: true } } : {}),
@@ -447,17 +452,18 @@ function resolvePoint(value, ctx) {
 }
 
 /**
- * A point on a map's rim, `inset` px inward (G5). The side is drawn from `rng` ('any' picks among the four;
- * "north" is the smallest y), then up to 16 positions along that side are drawn from the same stream; the first
- * that `world.space.isWalkable` accepts is returned ({ x, y } px), or null when none is.
+ * A point on a map's rim, `inset` px inward (G5). Up to 16 tries, each drawn from `rng`: for 'any' each try
+ * first draws one of the four sides (Ruling T3b: one blocked side never stops an 'any' spawn while another is
+ * free), then a position along that side; a named side keeps its one side ("north" is the smallest y). The
+ * first point `world.space.isWalkable` accepts is returned ({ x, y } px), or null when none is.
  */
 export function resolveEdgePoint(spec, { world, rng }) {
     const b = world.space.bounds();
-    const side = spec.edge === 'any' ? EDGES.slice(1)[Math.min(3, Math.floor(rng() * 4))] : spec.edge;
     const inset = spec.inset ?? (world.space.kind === 'geometry' ? mToPx(1) : TILE_PX);
     const x0 = b.minX + inset, x1 = b.maxX - inset, y0 = b.minY + inset, y1 = b.maxY - inset;
     if (x1 < x0 || y1 < y0) return null;
     for (let i = 0; i < EDGE_TRIES; i++) {
+        const side = spec.edge === 'any' ? EDGES.slice(1)[Math.min(3, Math.floor(rng() * 4))] : spec.edge;
         const t = rng();
         const p = side === 'north' ? { x: x0 + t * (x1 - x0), y: y0 }
             : side === 'south' ? { x: x0 + t * (x1 - x0), y: y1 }

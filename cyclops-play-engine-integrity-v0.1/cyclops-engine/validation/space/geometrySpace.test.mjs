@@ -349,7 +349,7 @@ test('a thing spawned with a preset movement.target walks there (R14)', () => {
     assert.equal(clips(), 0);
 });
 
-test('an arrived/blocked world moment is refused in a geometry world; a tile world still arms it', async () => {
+test('an arrived/blocked world moment arms in a geometry world (G2: the space announces outcomes), as on tiles', async () => {
     const warn = console.warn; console.warn = () => {};
     try {
         const arm = (engine, on) => engine.effectSystem.apply([{ type: 'armWorldMoment', momentId: 'landed', subjectId: 'stone', on }]);
@@ -361,8 +361,7 @@ test('an arrived/blocked world moment is refused in a geometry world; a tile wor
         geo.spawnEntity(thing(ground(2, -4)));
         const ge = new Engine(geo);
         for (const on of ['ARRIVED', 'BLOCKED']) arm(ge, on);
-        const reasons = ge.worldMoments.getDiagnostics().filter((d) => d.type === 'rejected-arm').map((d) => d.reason);
-        assert.deepEqual(reasons, ['movement-outcomes-unavailable', 'movement-outcomes-unavailable']);
+        assert.deepEqual(ge.worldMoments.getDiagnostics().filter((d) => d.type === 'rejected-arm'), [], 'geometry arms too');
 
         const tiles = new World(20, 20);
         tiles.worldMomentDefinitions = [{ id: 'landed' }];

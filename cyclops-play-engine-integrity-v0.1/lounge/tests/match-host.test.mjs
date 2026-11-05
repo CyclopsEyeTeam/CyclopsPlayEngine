@@ -15,16 +15,18 @@ const FIXTURE = join(HERE, '..', '..', 'cyclops-engine', 'validation', 'toolkit'
 function gameCopy(t) {
     const dir = mkdtempSync(join(tmpdir(), 'match-host-'));
     cpSync(FIXTURE, dir, { recursive: true });
-    t.after(() => rmSync(dir, { recursive: true, force: true }));
+    t.after(() => rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 }));
     return dir;
 }
 
 /** Spawn the host; resolves { child, start, exited, stderr } once its start line (or its exit) arrives. */
 function spawnHost(t, args) {
     const child = spawn(process.execPath, [HOST, ...args], { stdio: ['ignore', 'pipe', 'pipe'] });
-    t.after(() => { if (child.exitCode === null) child.kill('SIGKILL'); });
+    const kill = child.kill.bind(child);
+    child.kill = (signal = 'SIGKILL') => kill(signal); // tests stop hosts hard, so no log is written after the temp folder goes
     let out = '', err = '';
     const exited = new Promise((resolve) => child.on('close', (code) => resolve(code)));
+    t.after(async () => { if (child.exitCode === null) child.kill('SIGKILL'); await exited; });
     child.stderr.on('data', (d) => { err += d; });
     return new Promise((resolve) => {
         const finish = (start) => resolve({ child, start, exited, stderr: () => err });
@@ -101,11 +103,13 @@ test('join/look/act/leave round trip', async (t) => {
     assert.equal((await get(host, `/watch?token=${a}`)).status, 403, 'a seat token is not the watch token');
     assert.equal((await get(host, '/log')).status, 403);
     assert.equal((await get(host, `/log?token=${host.start.watch}`)).body.log.contract, 'cyclops-play.match-log');
+    assert.equal((await get(host, `/log?token=${a}`)).status, 403, 'a seat token cannot read the log mid-match');
 
     const left = await post(host, '/leave', { token: a });
     assert.equal(left.status, 200);
     assert.equal(left.body.ok, true);
     assert.equal((await post(host, '/look', { token: a })).status, 403, 'a departed token is dead');
+    assert.equal((await post(host, '/act', { token: a, action: { do: 'wait', ms: 1 } })).status, 403, 'a departed token cannot act');
     host.child.kill();
 });
 
@@ -195,4 +199,45 @@ test('a folder with an invalid kit exits 2 with the reason', async (t) => {
     assert.match(noGame.stderr(), /--game/);
     const badSeats = await spawnHost(t, ['--game', dir, '--seats', '9']);
     assert.equal(await badSeats.exited, 2);
+});
+
+test('a seat token may read /log only after the match has ended', async (t) => {
+    const host = await spawnHost(t, ['--game', gameCopy(t), '--seats', '1', '--seed', '3']);
+    const [a] = host.start.seats;
+    await post(host, '/join', { token: a });
+    assert.equal((await get(host, `/log?token=${a}`)).status, 403);
+    assert.equal((await get(host, `/log?token=${host.start.watch}`)).status, 200);
+    let last;
+    for (let i = 0; i < 20 && !last?.body.ended; i++) last = await post(host, '/act', { token: a, action: { do: 'wait', ms: 10000 } });
+    assert.equal(last.body.ended, true);
+    const after = await get(host, `/log?token=${a}`);
+    assert.equal(after.status, 200);
+    assert.equal(after.body.log.result.won, true);
+    host.child.kill();
+});
+
+test('a body over 64 KB gets 413 JSON, not a hang', async (t) => {
+    const host = await spawnHost(t, ['--game', gameCopy(t)]);
+    const res = await fetch(host.start.address + '/look', { method: 'POST', body: JSON.stringify({ token: host.start.seats[0], pad: 'x'.repeat(200 * 1024) }), signal: AbortSignal.timeout(5000) });
+    assert.equal(res.status, 413);
+    assert.equal((await res.json()).ok, false);
+    assert.equal((await get(host, `/watch?token=${host.start.watch}`)).status, 200, 'the host still serves');
+    host.child.kill();
+});
+
+test('--seats is 1 to 6', async (t) => {
+    const dir = gameCopy(t);
+    const seven = await spawnHost(t, ['--game', dir, '--seats', '7']);
+    assert.equal(await seven.exited, 2);
+    assert.match(seven.stderr(), /--seats/);
+    const six = await spawnHost(t, ['--game', dir, '--seats', '6']);
+    assert.equal(six.start.seats.length, 6);
+    six.child.kill();
+});
+
+test('SIGTERM writes the log before exiting', async (t) => {
+    const host = await spawnHost(t, ['--game', gameCopy(t)]);
+    host.child.kill('SIGTERM');
+    assert.equal(await host.exited, 0);
+    assert.ok(existsSync(host.start.log));
 });

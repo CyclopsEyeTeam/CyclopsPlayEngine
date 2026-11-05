@@ -24,7 +24,7 @@
 //        -> { map, bodies:[{id,name,kind,position,size3d,health,state,seat?}], hud, result, ended, now }
 //        A SPECTATOR view with world coordinates in metres ({x, y: ground, z: height}).
 //        Players must use /look only; the watch token must not be given to a seat.
-//   GET  /log   same token rule as /watch (a seat token also works) -> { ok, log }
+//   GET  /log   the watch token any time; a seat token only after the match has ended -> { ok, log }
 //
 // 403 bad/unknown token; 409 token not joined / already joined / action refused;
 // 400 bad JSON; 404 unknown route; 405 wrong method; 413 body over 64 KB.
@@ -149,7 +149,7 @@ function readBody(req) {
         const chunks = [];
         req.on('data', (chunk) => {
             size += chunk.length;
-            if (size > MAX_BODY) { reject(Object.assign(new Error('request body is over 64 KB'), { status: 413 })); req.destroy(); return; }
+            if (size > MAX_BODY) { reject(Object.assign(new Error('request body is over 64 KB'), { status: 413, close: true })); return; }
             chunks.push(chunk);
         });
         req.on('end', () => {
@@ -243,8 +243,9 @@ export async function startHost(options) {
             if (['/join', '/look', '/act', '/leave'].includes(route)) return fail(res, 405, `${route} is a POST route`);
             if (route !== '/watch' && route !== '/log') return fail(res, 404, `no route ${route}`);
             const token = watcher(req, url);
-            const allowed = token === watchToken || (route === '/log' && seatTokens.includes(token));
-            if (!allowed) return fail(res, 403, route === '/watch' ? 'bad token: /watch needs the watch token' : 'bad token: /log needs the watch token or a seat token');
+            // The log lists every seat's actions: the watch token reads it any time; a seat token only once the match has ended.
+            const allowed = token === watchToken || (route === '/log' && match.ended && seatTokens.includes(token));
+            if (!allowed) return fail(res, 403, route === '/watch' ? 'bad token: /watch needs the watch token' : 'bad token: /log needs the watch token (a seat token works only after the match has ended)');
             if (route === '/log') return send(res, 200, { ok: true, log: match.log() });
             const seatsByUnit = new Map(match.seats().filter((s) => !s.left && s.unit).map((s) => [s.unit, s]));
             return send(res, 200, {
@@ -255,7 +256,15 @@ export async function startHost(options) {
         if (req.method !== 'POST') return fail(res, 405, 'use POST (or GET /watch, GET /log)');
         if (!['/join', '/look', '/act', '/leave'].includes(route)) return fail(res, 404, `no route ${route}`);
         let body;
-        try { body = await readBody(req); } catch (error) { return fail(res, error.status ?? 400, error.message); }
+        try { body = await readBody(req); } catch (error) {
+            if (error.close) {
+                // Answer first with Connection: close, then drop the socket once the response is out.
+                res.setHeader('connection', 'close');
+                res.on('finish', () => req.socket.destroy());
+                req.resume();
+            }
+            return fail(res, error.status ?? 400, error.message);
+        }
         const auth = seatToken(body);
         if (auth.error) return fail(res, ...auth.error);
         const { token } = auth;
@@ -275,6 +284,7 @@ export async function startHost(options) {
             return send(res, 200, { ok: true, ...view });
         }
         if (route === '/act') {
+            if (!match.seat(token)) return fail(res, 403, 'bad token: this seat has left');
             const result = match.act(token, body.action);
             send(res, result.ok ? 200 : 409, result.ok ? { ...result, ended: match.ended } : { ...result, error: result.reason ?? 'refused', ended: match.ended });
             return checkEnd(res);
@@ -292,15 +302,16 @@ export async function startHost(options) {
     await new Promise((ok, bad) => { server.once('error', bad); server.listen(options.port, '127.0.0.1', ok); });
     bumpIdle();
     const address = `http://127.0.0.1:${server.address().port}`;
-    return { address, seats: seatTokens, watch: watchToken, log: logPath, server, match, stop: () => quit(0) };
+    return { address, seats: seatTokens, watch: watchToken, log: logPath, server, match, stop: () => quit(0), writeLog };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
     try {
         const options = parseArgs(process.argv.slice(2));
-        const host = await startHost(options);
+        let host = null;
+        for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => { try { host?.writeLog(); } catch { /* best effort */ } process.exit(0); });
+        host = await startHost(options);
         process.stdout.write(`${JSON.stringify({ address: host.address, seats: host.seats, watch: host.watch, log: host.log })}\n`);
-        for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => process.exit(0));
     } catch (error) {
         process.stderr.write(`match-host: ${error.message}\n`);
         process.exit(2);

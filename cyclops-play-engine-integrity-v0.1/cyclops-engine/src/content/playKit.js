@@ -13,7 +13,9 @@
 //            places them like any content and the renderer draws them by state;
 //   verbs  → InteractionDefinitions (`kit:<verb>`), so a player reaches them by
 //            the same Input → Intent → Interaction → Action path as every verb,
-//            and `discover` lists them with their reasons;
+//            and `discover` lists them with their reasons. A verb may carry
+//            `by: [kind…]` (1 to LIMITS.roster kit kinds): only those units may use
+//            it; for any other unit it is listed unavailable ("only X can");
 //   effects→ the EffectSystem's own effects (changeEntityState, giveItem,
 //            removeItem, spawnEntity, removeEntity, changeCollision,
 //            scheduleAfter, armWorldMoment, emitEvent), plus one session-level
@@ -74,7 +76,7 @@ const TILE_PX = 32;   // = World's TILE_SIZE (a test pins it)
 const TOKENS = ['@target', '@actor'];
 // Ruling T10b: on geometry kits these are the only fields a kind, verb or roster entry may carry.
 const KIND_FIELDS = new Set(['label', 'shape', 'size', 'color', 'states', 'initial', 'tags', 'solid', 'speed', 'health', 'glyph']);
-const VERB_FIELDS = new Set(['id', 'label', 'on', 'range', 'seconds', 'cooldown', 'if', 'do']);
+const VERB_FIELDS = new Set(['id', 'label', 'on', 'range', 'seconds', 'cooldown', 'if', 'do', 'by']);
 const ROSTER_FIELDS = new Set(['kind', 'label', 'benefit', 'respawn']);
 const NEAREST_FIELDS = new Set(['nearest', 'within']);
 const unknownFields = (obj, allowed, where, issues) => { for (const key of Object.keys(obj)) if (!allowed.has(key)) issues.push(`${where}: unknown field "${text(key, 32)}"`); };
@@ -227,10 +229,21 @@ export function checkKit(raw, { mapEntityIds = [], momentIds = [], verbsRequired
         if (seconds === null) issues.push(`${where}.seconds: 0 to 10`);
         const cooldown = v.cooldown === undefined ? undefined : num(v.cooldown, 0.1, 60);
         if (cooldown === null) issues.push(`${where}.cooldown: 0.1 to 60 seconds`);
+        // `by`: the kit kinds whose units may use this verb (any unit, when absent).
+        let by;
+        if (v.by !== undefined) {
+            const list = Array.isArray(v.by) ? v.by : null;
+            if (!list || !list.length || list.length > LIMITS.roster) issues.push(`${where}.by: 1 to ${LIMITS.roster} kit kinds`);
+            else {
+                const bad = list.filter((k) => typeof k !== 'string' || !kindNames.has(k));
+                if (bad.length) issues.push(`${where}.by: ${bad.map((k) => `"${text(k, 32)}"`).join(', ')} ${bad.length > 1 ? 'are' : 'is'} not one of kit.kinds`);
+                else by = [...new Set(list)];
+            }
+        }
         const conditions = checkConditions(v.if ?? [], `${where}.if`, known, issues);
         const effects = checkEffects(v.do ?? [], `${where}.do`, known, issues, 0);
         if (!effects.length) issues.push(`${where}.do: at least one effect`);
-        kit.verbs.push({ id: v.id, label: text(v.label ?? v.id, 40) || v.id, on, range: range === null ? 32 : (geo ? mToPx(range) : range), seconds: seconds ?? 0.3, ...(cooldown ? { cooldown } : {}), if: conditions, do: effects });
+        kit.verbs.push({ id: v.id, label: text(v.label ?? v.id, 40) || v.id, on, range: range === null ? 32 : (geo ? mToPx(range) : range), seconds: seconds ?? 0.3, ...(cooldown ? { cooldown } : {}), ...(by ? { by } : {}), if: conditions, do: effects });
     });
     if (!kit.verbs.length && verbsRequired) issues.push('kit.verbs: at least one verb, or there is nothing to play');
 
@@ -761,6 +774,11 @@ export function registerKitVerbs(interactionSystem, kit, { score = () => 0, runt
             // Listed even when not yet usable, with the reason; asking anyway gets the World's refusal, never a fake success.
             requestableWhenUnavailable: true,
             getAvailability: (ctx) => {
+                if (verb.by) {
+                    const type = String(ctx.actor?.type ?? '');
+                    const kind = type.startsWith(KIT_PREFIX) ? type.slice(KIT_PREFIX.length) : null;
+                    if (!verb.by.includes(kind)) return { ok: false, wrongUnit: true, failures: [`only ${verb.by.map((k) => kit.kinds[k]?.label ?? k).join(' or ')} can`] };
+                }
                 const failures = ctx.target?.state === DESTROYED ? ['it is destroyed'] : conditionFailures(verb.if, ctx, score);
                 if (verb.cooldown && !failures.length) {
                     const last = runtime?.lastUsed.get(`${ctx.actor.id}|${verb.id}`);

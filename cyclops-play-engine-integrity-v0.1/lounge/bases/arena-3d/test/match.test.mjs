@@ -59,7 +59,7 @@ async function play(seed) {
 }
 
 test('a 2-seat match (guard, ranger) plays to an end with a result', async () => {
-    const { match, said } = await play(7);
+    const { match, said } = await play(3);   // a seed where the seekers reach the guard (the ranger now shoots them from range)
     for (const line of said) console.log(`kit:say ${line}`);
     const result = match.result();
     console.log(`result: ${JSON.stringify(result)} at ${match.now.toFixed(1)} s`);

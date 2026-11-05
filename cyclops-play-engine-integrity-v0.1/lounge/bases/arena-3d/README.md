@@ -45,15 +45,12 @@ metres, where `y` is the second ground axis (not height). Map `entities[].positi
 - **Tags**: a kind's name is also its tag, so `walker` matches walkers in a verb's `on`, a `when`'s `tag`, `near`, `things` and a `{nearest: …}` selector, with no need to list it in `tags`. Put a shared tag such as `foe` in `tags` to cover several kinds.
 - **Verbs**: what a unit does to a clicked thing with a matching tag. It walks into `range` (metres) first, even
   after a moving target. `cooldown` is in seconds. `if` conditions decide when the verb is offered, with a reason.
-  **Verbs belong to the team, not to a unit.** A verb has only `on` (the tag of what is clicked): there is no field
-  that limits it to a unit kind, and no condition can ask what the actor is (`@actor` works in `do` and in `health`
-  conditions, nothing more). When several verbs match a clicked thing, a seat uses the first one in `verbs` that is
-  available now (a verb whose `if` fails, or that is cooling down, is skipped); every unit gets the same one. So
-  in the starter the guard and the ranger both `strike` foes (range 1.5 m): `shoot` is never offered, because
-  `strike` is listed first, and the units differ only by their stats (size, speed, health, respawn). To make units
-  differ today, change their kind's numbers, or give the verb an `if` on the *target* or the world (health, state,
-  `things`, `score`). A truly per-unit verb is an ENGINE-REQUESTS item (suggested change: an optional `by`
-  tag/kind list on a verb, checked against the acting unit).
+  **Per-unit verbs**: add `by: [<kind>, …]` (1 to 6 kinds from `kinds`) to limit a verb to those unit kinds. Another
+  unit sees it listed as unavailable ("only Ranger can") and never clicks it by default. Without `by` every unit may
+  use the verb. When several verbs match a clicked thing, a seat uses the first one it may use that is available now
+  (a verb whose `if` fails, or that is cooling down, is skipped). In the starter the guard `strike`s (1.5 m) and the
+  ranger `shoot`s (6 m):
+  `{"id": "strike", "on": "foe", "by": ["guard"], "range": 1.5, "do": [{"damage": "@target", "amount": 3}]}`
   `{"id": "shoot", "label": "shoot", "on": "foe", "range": 6, "seconds": 0.3, "cooldown": 1.5, "do": [{"damage": "@target", "amount": 2}]}`
   `{"id": "mend", "on": "beacon", "range": 2.5, "cooldown": 4, "if": [{"health": "@target", "below": 10}], "do": [{"heal": "@target", "amount": 2}]}`
 - **Damage and heal targets**: `"@target"`, `"@actor"`, an id, or `{"nearest": tag, "within"?: metres}`. The last is

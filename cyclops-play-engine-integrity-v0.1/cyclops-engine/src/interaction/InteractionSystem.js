@@ -67,7 +67,8 @@ export class InteractionSystem {
                 id: def.id,
                 label: def.getLabel?.({ ...ctx, availability: contextual }) ?? def.label,
                 available,
-                requestable: available || !!def.requestableWhenUnavailable,
+                // A verb this unit's kind may not use (`wrongUnit`) is never the click default.
+                requestable: available || (!!def.requestableWhenUnavailable && !contextual.wrongUnit),
                 reasons: [...failures, ...contextualFailures],
                 priority: Number.isFinite(def.priority) ? def.priority : 0,
                 definition: def,

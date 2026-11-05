@@ -836,8 +836,7 @@ principles" section, as a scannable checklist:
 - ~~World state stays 2D~~ — RETIRED (spec 2026-11-04): a World may carry
   a geometry space (`world.space`, see "Spaces: tile and geometry" in
   `CYCLOPS-ARCHITECTURE.md`). World state still stays free of
-  colors/particles/sounds/screen
-  effects; Depth/Light/Particles/Surface/Audio are presentation-only
+  colors/particles/sounds/screen effects; Depth/Light/Particles/Surface/Audio are presentation-only
   illusions over that truth.
 - Tile movement path unchanged; geometry bodies move only through
   GeometrySpace (nothing else writes a geometry body's position).

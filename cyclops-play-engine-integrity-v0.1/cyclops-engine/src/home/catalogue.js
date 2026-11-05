@@ -85,5 +85,5 @@ export async function loadCatalogue(url = CATALOGUE_URL) {
 }
 
 export const playHref = (creation) => `play.html?creation=${encodeURIComponent(creation.id)}`;
-/** The page the frame opens: a creation's own page, told which saved map to load when it has one. */
-export const pageSrc = (creation) => (creation.map ? `${creation.entry}?creation=${encodeURIComponent(creation.id)}` : creation.entry);
+/** The page the frame opens: a creation's own page, told which map to load when it has a saved one (or is a world3d.html room). */
+export const pageSrc = (creation) => (creation.map || creation.entry === 'world3d.html' ? `${creation.entry}?creation=${encodeURIComponent(creation.id)}` : creation.entry);

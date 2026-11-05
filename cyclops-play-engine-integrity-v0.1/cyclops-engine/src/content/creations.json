@@ -47,7 +47,7 @@
       "summary": "Select several units in a 3D room and send them places: click, box-drag, groups.",
       "entry": "world3d.html",
       "status": "preview",
-      "statusNote": "In development — Home opens the default room; units mode is world3d.html?map=units-room-3d.",
+      "statusNote": "In development — the 3D space is new; no human play review yet.",
       "accent": "#7fb069"
     }
   ]

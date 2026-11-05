@@ -219,7 +219,12 @@ async function boot() {
         toast: document.getElementById('hud-toast'),
     };
     const params = new URLSearchParams(window.location.search);
-    const mapId = /^[a-z0-9-]+$/.test(params.get('map') ?? '') ? params.get('map') : 'proof-room-3d';
+    // ?map=<seed id> first; else ?creation=<id> (Home passes it) when it names one of the two seeds.
+    const SEEDS = ['proof-room-3d', 'units-room-3d'];
+    const ID = /^[a-z0-9-]+$/;
+    const creationId = params.get('creation') ?? '';
+    const mapId = ID.test(params.get('map') ?? '') ? params.get('map')
+        : (ID.test(creationId) && SEEDS.includes(creationId) ? creationId : 'proof-room-3d');
     let session;
     try {
         const response = await fetch(`src/content/seed/${mapId}.map.json`);

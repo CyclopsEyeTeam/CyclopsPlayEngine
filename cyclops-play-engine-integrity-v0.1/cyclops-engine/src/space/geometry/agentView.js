@@ -20,8 +20,9 @@ const round = (v) => Math.round(v);
  * @param {string[]} o.selection selected unit ids
  * @param {(id: string) => string} [o.nameOf] display name for a unit id
  * @param {(entity: object) => object} [o.extra] more fields for each listed
- *        entity (units and entity scenery; not authored solids), merged over
- *        the item. The caller keeps it to screen facts: never world coordinates.
+ *        entity (units and entity scenery; not authored solids), merged under
+ *        the item's own screen fields (x, y, size, selected, moving win), so
+ *        it can add facts or a name but never move a pixel.
  * @returns {{ view, units, scenery, selected, selectedCount }}
  */
 export function describeView({ world, camera, target, rect, selection = [], nameOf = (id) => id, extra = null }) {
@@ -32,11 +33,11 @@ export function describeView({ world, camera, target, rect, selection = [], name
         if (!at) continue;
         units.push({
             name: nameOf(u.id),
+            ...(extra ? extra(u) : {}),
             ...local(at),
             size: Math.max(1, round(at.radius * 2)),
             selected: selection.includes(u.id),
             moving: !!u.components.movement?.target,
-            ...(extra ? extra(u) : {}),
         });
     }
     const scenery = [];
@@ -50,7 +51,7 @@ export function describeView({ world, camera, target, rect, selection = [], name
     for (const e of world.allEntities()) {
         if (e.components.actor || !e.components.renderable) continue;
         const at = seenAt(world, camera, target, rect, e);
-        if (at) scenery.push({ name: e.type, ...local(at), ...(extra ? extra(e) : {}) });
+        if (at) scenery.push({ name: e.type, ...(extra ? extra(e) : {}), ...local(at) });
     }
     return {
         view: { width: round(rect.width), height: round(rect.height) },

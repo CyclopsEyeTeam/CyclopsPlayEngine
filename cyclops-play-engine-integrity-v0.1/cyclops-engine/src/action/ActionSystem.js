@@ -20,6 +20,17 @@ export class ActionSystem {
     // if an actor hasn't reached interaction range within this long, give up
     // rather than leaving the action stuck in MOVING indefinitely.
     static MAX_APPROACH_SECONDS = 8;
+    // Ruling T6b: chasing a moving target. In a space that owns movement (the
+    // 3D GeometrySpace), an approach is re-aimed at the target's current
+    // position once it has moved more than CHASE_REAIM_PX (0.5 m at 32 px/m)
+    // from the last aim point, at most every CHASE_REAIM_SECONDS of game time;
+    // a unit that has stopped at the old aim point while the target went on
+    // re-aims at once (it is not stalled, it arrived where the target was).
+    // The tile path (TileSpace, ownsMovement false) never re-aims, so 2D
+    // behaviour and the R3 golden are unchanged. MAX_APPROACH_SECONDS still
+    // bounds the whole approach.
+    static CHASE_REAIM_PX = 16;
+    static CHASE_REAIM_SECONDS = 0.25;
 
     constructor({ world, eventBus, intentSystem, interactionSystem, movementSystem, effectSystem }) {
         this.world = world;
@@ -105,6 +116,8 @@ export class ActionSystem {
             this._activateAction(actor, action);
         } else {
             action.state = ActionState.MOVING;
+            action.aim = { x: target.position.x, y: target.position.y };
+            action.sinceAim = 0;
             this.movementSystem.moveTo(actor, target.position, { arrivalRadius: definition.range });
             this.eventBus?.emit('action:started', { actorId: actor.id, targetId: target.id, interactionId: definition.id, state: action.state });
         }
@@ -136,6 +149,7 @@ export class ActionSystem {
             }
 
             action.movingElapsed += dt;
+            if (this._chase(actor, action, target, definition, dt)) return;
             const stalled = !this.movementSystem.isMoving(actor); // stopped, e.g. blocked with nowhere to slide
             if (stalled || action.movingElapsed > ActionSystem.MAX_APPROACH_SECONDS) {
                 // v0.1 movement is direct-line-with-sliding, not real pathfinding
@@ -157,6 +171,22 @@ export class ActionSystem {
                 this._completeAction(actor, action);
             }
         }
+    }
+
+    // Re-aim an approach at a target that has moved (ruling T6b); true when it re-aimed this tick.
+    _chase(actor, action, target, definition, dt) {
+        if (!this.world.space?.ownsMovement || !action.aim) return false;
+        action.sinceAim += dt;
+        const moved = Math.hypot(target.position.x - action.aim.x, target.position.y - action.aim.y);
+        // A unit that stopped at the old aim point (arrived there, the target gone on) re-aims at once
+        // when the target has moved at all; one still walking re-aims on the distance and time limits.
+        const stopped = !this.movementSystem.isMoving(actor);
+        const due = stopped ? moved > 1 : (action.sinceAim >= ActionSystem.CHASE_REAIM_SECONDS - 1e-9 && moved > ActionSystem.CHASE_REAIM_PX);
+        if (!due) return false;
+        action.aim = { x: target.position.x, y: target.position.y };
+        action.sinceAim = 0;
+        this.movementSystem.moveTo(actor, target.position, { arrivalRadius: definition.range });
+        return true;
     }
 
     _activateAction(actor, action) {

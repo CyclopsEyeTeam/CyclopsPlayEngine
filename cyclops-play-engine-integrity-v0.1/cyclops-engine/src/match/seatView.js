@@ -21,8 +21,9 @@
 //                 gives `out-of-reach` if it gives up the approach); a verb
 //                 that is not available now → `refused` with its reason;
 //                 another seat's unit with no verb → `refused` (a seat
-//                 commands only its own unit);
-//              4. otherwise the ground point the ray meets (resolveWorldHit),
+//                 commands only its own unit); any other picked thing with
+//                 no verb → `nothing` (never a move to the floor behind it);
+//              4. nothing picked: the ground point the ray meets (resolveWorldHit),
 //                 when the eye can see it → intent { type: 'move', position:
 //                 toPx(point) } (`moved`); ground hidden behind a solid →
 //                 `nothing`; no ground at all → `refused`.
@@ -185,6 +186,8 @@ export function createSeatView({ world, engine, kit, unit, seatOf }) {
                 if (verb) return { lastClick: (lastClick = 'refused'), reason: verb.reasons.join(', ') || 'not now' };
                 const owner = seatOf(picked.id);
                 if (owner) return { lastClick: (lastClick = 'refused'), reason: `that is ${owner.name}'s unit (seat ${owner.seat}); a seat commands only its own unit` };
+                // A thing with nothing to do on it: the click stops there, never at the floor behind it.
+                return { lastClick: (lastClick = 'nothing') };
             }
             const hit = resolveWorldHit(ray, internal);
             if (!hit) return { lastClick: (lastClick = 'refused'), reason: 'no ground there' };

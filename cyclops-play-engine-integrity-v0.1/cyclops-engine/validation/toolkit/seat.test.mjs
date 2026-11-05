@@ -234,3 +234,37 @@ test('orbit, zoom, press and wait; durations; refusals', () => {
     assert.match(match.act(b.token, { do: 'click', x: 10, y: 10 }).reason, /out/);
     assert.equal(match.act(b.token, { do: 'orbit', dx: 10, dy: 0 }).ok, true);
 });
+
+test('T6b: clicking a walker that walks past chases it into range and strikes', () => {
+    const match = createMatch({ map: quiet(), makeToken });
+    const a = match.join({ name: 'Ada' });
+    // A walker 4 m east of the unit walking north-east, away and across (1.5 m/s).
+    const walker = match.makeThing('walker', { x: 8 * M, y: 4 * M }, 'passer');
+    walker.components.movement = { speed: match.kit.kinds.walker.speed, target: { x: 14 * M, y: 1.5 * M }, arrivalRadius: 2 };
+    match.engine.effectSystem.apply([{ type: 'spawnEntity', factory: () => walker }]);
+    steps(match, 2);
+    const w = thing(match.look(a.token), 'passer');
+    assert.ok(w && w.moving, 'the walker is walking, in view');
+    assert.equal(match.act(a.token, { do: 'click', x: w.x, y: w.y }).lastClick, 'acted');
+    const failed = [];
+    match.engine.eventBus.on('action:failed', (p) => failed.push(p.reason));
+    steps(match, 8 * 60);
+    assert.deepEqual(failed, [], 'the approach never gave up');
+    assert.equal(match.world.getEntity('passer').components.health.current, 1, 'the unit caught up and struck');
+    assert.equal(match.look(a.token).lastClick, 'acted', 'never out-of-reach');
+});
+
+test('a picked thing with no verb does not move the unit to the floor behind it', () => {
+    const match = createMatch({ map: quiet(), makeToken });
+    const a = match.join({ name: 'Ada' });
+    const beacon = thing(match.look(a.token), 'beacon');
+    assert.ok(beacon && beacon.verb === null, 'the beacon is in view with no verb');
+    const r = match.act(a.token, { do: 'click', x: beacon.x, y: beacon.y });
+    assert.equal(r.lastClick, 'nothing');
+    assert.equal(match.engine.intentSystem.getIntent(a.unit.id), null);
+    // A non-solid box (the seat pad, under the unit's feet is excluded): placed apart, click it, nothing.
+    place(match, 'pad', { x: 6, y: 5 }, 'pad-2');
+    const pad = thing(match.look(a.token), 'pad-2');
+    assert.ok(pad, 'a non-solid pad is in view');
+    assert.equal(match.act(a.token, { do: 'click', x: pad.x, y: pad.y }).lastClick, 'nothing');
+});

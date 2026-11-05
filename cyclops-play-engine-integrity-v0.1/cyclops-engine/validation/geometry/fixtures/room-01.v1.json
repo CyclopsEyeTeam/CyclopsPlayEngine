@@ -1,0 +1,52 @@
+{
+    "formatVersion": 1,
+    "bounds": { "x": 5, "y": 1.5, "z": 3.5 },
+    "playerSpawn": {
+        "position": { "x": -3, "y": 0.85, "z": 0 },
+        "yaw": 0,
+        "scale": 1
+    },
+    "entities": [
+        {
+            "definition": "floor",
+            "id": "floor-1",
+            "transform": { "position": { "x": 0, "y": 0, "z": 0 }, "yaw": 0, "scale": 1 },
+            "initialState": "SOLID",
+            "params": { "size": { "x": 10, "z": 7 } }
+        },
+        {
+            "definition": "wall",
+            "id": "wall-north",
+            "transform": { "position": { "x": 0, "y": 1.2, "z": 3.7 }, "yaw": 0, "scale": 1 },
+            "initialState": "SOLID",
+            "params": { "size": { "x": 10.8, "y": 2.4, "z": 0.4 } }
+        },
+        {
+            "definition": "wall",
+            "id": "wall-south",
+            "transform": { "position": { "x": 0, "y": 1.2, "z": -3.7 }, "yaw": 0, "scale": 1 },
+            "initialState": "SOLID",
+            "params": { "size": { "x": 10.8, "y": 2.4, "z": 0.4 } }
+        },
+        {
+            "definition": "wall",
+            "id": "wall-east",
+            "transform": { "position": { "x": 5.2, "y": 1.2, "z": 0 }, "yaw": 0, "scale": 1 },
+            "initialState": "SOLID",
+            "params": { "size": { "x": 0.4, "y": 2.4, "z": 7.8 } }
+        },
+        {
+            "definition": "wall",
+            "id": "wall-west",
+            "transform": { "position": { "x": -5.2, "y": 1.2, "z": 0 }, "yaw": 0, "scale": 1 },
+            "initialState": "SOLID",
+            "params": { "size": { "x": 0.4, "y": 2.4, "z": 7.8 } }
+        },
+        {
+            "definition": "standing-stone",
+            "id": "stone-1",
+            "transform": { "position": { "x": 2.5, "y": 0.9, "z": 0 }, "yaw": 0.6, "scale": 1 },
+            "initialState": "DORMANT"
+        }
+    ]
+}

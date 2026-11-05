@@ -1,0 +1,230 @@
+{
+ "material": "mono",
+ "note": "Rig for the example character mono (examples/mono.json): its one legs drawing split into two legs so the walk can step; pivots read off the drawing's own coordinates.",
+ "anchor": [
+  200,
+  364
+ ],
+ "split": {
+  "legs": {
+   "leg_l": {
+    "svg": "<g><rect x=\"168\" y=\"300\" width=\"22\" height=\"52\" fill=\"#2bb3a3\" stroke=\"#17202b\"/><ellipse cx=\"176\" cy=\"356\" rx=\"20\" ry=\"8\" fill=\"#ff6b6b\" stroke=\"#17202b\"/></g>",
+    "z": 1
+   },
+   "leg_r": {
+    "svg": "<g><rect x=\"210\" y=\"300\" width=\"22\" height=\"52\" fill=\"#2bb3a3\" stroke=\"#17202b\"/><ellipse cx=\"224\" cy=\"356\" rx=\"20\" ry=\"8\" fill=\"#ff6b6b\" stroke=\"#17202b\"/></g>",
+    "z": 1
+   }
+  }
+ },
+ "nodes": {
+  "root": {
+   "pivot": [
+    200,
+    364
+   ]
+  },
+  "leg_l": {
+   "parent": "root",
+   "pivot": [
+    179,
+    302
+   ],
+   "parts": [
+    "leg_l"
+   ]
+  },
+  "leg_r": {
+   "parent": "root",
+   "pivot": [
+    221,
+    302
+   ],
+   "parts": [
+    "leg_r"
+   ]
+  },
+  "torso": {
+   "parent": "root",
+   "pivot": [
+    200,
+    316
+   ],
+   "parts": [
+    "body"
+   ]
+  },
+  "arm_l": {
+   "parent": "torso",
+   "pivot": [
+    142,
+    237
+   ],
+   "parts": [
+    "arm_l"
+   ]
+  },
+  "arm_r": {
+   "parent": "torso",
+   "pivot": [
+    262,
+    237
+   ],
+   "parts": [
+    "arm_r"
+   ]
+  },
+  "head": {
+   "parent": "torso",
+   "pivot": [
+    200,
+    206
+   ],
+   "parts": [
+    "head"
+   ]
+  },
+  "face": {
+   "parent": "head",
+   "pivot": [
+    200,
+    150
+   ],
+   "parts": [
+    "eyes_open",
+    "eyes_blink",
+    "eyes_happy",
+    "mouth_closed",
+    "mouth_open_wide",
+    "mouth_smile_wide",
+    "mouth_narrow",
+    "mouth_round",
+    "mouth_pucker",
+    "mouth_teeth_bite"
+   ]
+  },
+  "antenna": {
+   "parent": "head",
+   "pivot": [
+    200,
+    78
+   ],
+   "parts": [
+    "antenna"
+   ]
+  }
+ },
+ "swaps": {
+  "eyes": [
+   "eyes_open",
+   "eyes_blink",
+   "eyes_happy"
+  ],
+  "mouth": [
+   "mouth_closed",
+   "mouth_open_wide",
+   "mouth_smile_wide",
+   "mouth_narrow",
+   "mouth_round",
+   "mouth_pucker",
+   "mouth_teeth_bite"
+  ]
+ },
+ "roles": {
+  "stride": 84,
+  "legLength": 60,
+  "legs": [
+   "leg_l",
+   "leg_r"
+  ],
+  "arms": [
+   "arm_l",
+   "arm_r"
+  ],
+  "torso": "torso",
+  "head": "head",
+  "look": {
+   "head": "head",
+   "face": "face"
+  },
+  "trail": [
+   "antenna"
+  ],
+  "blink": {
+   "open": "eyes_open",
+   "closed": "eyes_blink"
+  }
+ },
+ "clips": [
+  {
+   "id": "hop-wave",
+   "loop": false,
+   "tracks": [
+    {
+     "target": "arm_r.rot",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0
+      },
+      {
+       "t": 0.2,
+       "v": -80,
+       "ease": "easeOut"
+      },
+      {
+       "t": 0.35,
+       "v": -55,
+       "ease": "easeInOut"
+      },
+      {
+       "t": 0.5,
+       "v": -80,
+       "ease": "easeInOut"
+      },
+      {
+       "t": 0.65,
+       "v": -55,
+       "ease": "easeInOut"
+      },
+      {
+       "t": 0.95,
+       "v": 0,
+       "ease": "easeInOut"
+      }
+     ]
+    },
+    {
+     "target": "antenna.rot",
+     "keys": [
+      {
+       "t": 0,
+       "v": 0
+      },
+      {
+       "t": 0.25,
+       "v": 10,
+       "ease": "easeOut"
+      },
+      {
+       "t": 0.6,
+       "v": -6,
+       "ease": "easeInOut"
+      },
+      {
+       "t": 0.95,
+       "v": 0,
+       "ease": "easeInOut"
+      }
+     ]
+    }
+   ],
+   "events": [
+    {
+     "t": 0.2,
+     "name": "wave"
+    }
+   ]
+  }
+ ]
+}

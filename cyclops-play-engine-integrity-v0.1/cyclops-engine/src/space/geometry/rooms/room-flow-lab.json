@@ -1,0 +1,181 @@
+{
+    "formatVersion": 2,
+    "space": {
+        "footprint": [
+            [-18, -12],
+            [18, -12],
+            [18, 12],
+            [-18, 12]
+        ],
+        "height": 6,
+        "wallThickness": 0.4,
+        "floorSurface": "floor-stone",
+        "wallSurface": "wall-plaster"
+    },
+    "playerSpawn": {
+        "position": { "x": 0, "y": 0.85, "z": 10.5 },
+        "yaw": 0,
+        "scale": 1
+    },
+    "solids": [
+        {
+            "id": "lab-box",
+            "kind": "box",
+            "transform": { "position": { "x": -6, "y": 1, "z": -7 }, "yaw": 0, "scale": 1 },
+            "size": { "x": 4, "y": 2, "z": 1.2 },
+            "surfaceId": "wall-plaster"
+        },
+        {
+            "id": "lab-yaw15",
+            "kind": "box",
+            "transform": { "position": { "x": -1, "y": 1, "z": -7 }, "yaw": 0.2617993877991494, "scale": 1 },
+            "size": { "x": 3.2, "y": 2, "z": 1.2 },
+            "surfaceId": "wall-plaster"
+        },
+        {
+            "id": "lab-yaw30",
+            "kind": "box",
+            "transform": { "position": { "x": 4, "y": 1, "z": -7 }, "yaw": 0.5235987755982988, "scale": 1 },
+            "size": { "x": 3.2, "y": 2, "z": 1.2 },
+            "surfaceId": "wall-plaster"
+        },
+        {
+            "id": "lab-yaw45",
+            "kind": "box",
+            "transform": { "position": { "x": 9, "y": 1, "z": -7 }, "yaw": 0.7853981633974483, "scale": 1 },
+            "size": { "x": 3.2, "y": 2, "z": 1.2 },
+            "surfaceId": "wall-plaster"
+        },
+        {
+            "id": "lab-yaw60",
+            "kind": "box",
+            "transform": { "position": { "x": 14, "y": 1, "z": -7 }, "yaw": 1.0471975511965976, "scale": 1 },
+            "size": { "x": 3.2, "y": 2, "z": 1.2 },
+            "surfaceId": "wall-plaster"
+        },
+        {
+            "id": "lab-sharp",
+            "kind": "box",
+            "transform": { "position": { "x": -11, "y": 1, "z": -1 }, "yaw": 0, "scale": 1 },
+            "size": { "x": 1.7, "y": 2, "z": 1.7 },
+            "surfaceId": "wall-plaster"
+        },
+        {
+            "id": "lab-wall",
+            "kind": "box",
+            "transform": { "position": { "x": 3, "y": 1, "z": -1 }, "yaw": 0, "scale": 1 },
+            "size": { "x": 10, "y": 2, "z": 0.4 },
+            "surfaceId": "wall-plaster"
+        },
+        {
+            "id": "lab-gapA-west",
+            "kind": "box",
+            "transform": { "position": { "x": -8.8, "y": 1, "z": 6 }, "yaw": 0, "scale": 1 },
+            "size": { "x": 0.8, "y": 2, "z": 6 },
+            "surfaceId": "wall-plaster"
+        },
+        {
+            "id": "lab-gapA-east",
+            "kind": "box",
+            "transform": { "position": { "x": -7.2, "y": 1, "z": 6 }, "yaw": 0, "scale": 1 },
+            "size": { "x": 0.8, "y": 2, "z": 6 },
+            "surfaceId": "wall-plaster"
+        },
+        {
+            "id": "lab-gapB-west",
+            "kind": "box",
+            "transform": { "position": { "x": -3.76, "y": 1, "z": 6 }, "yaw": 0, "scale": 1 },
+            "size": { "x": 0.8, "y": 2, "z": 6 },
+            "surfaceId": "wall-plaster"
+        },
+        {
+            "id": "lab-gapB-east",
+            "kind": "box",
+            "transform": { "position": { "x": -2.24, "y": 1, "z": 6 }, "yaw": 0, "scale": 1 },
+            "size": { "x": 0.8, "y": 2, "z": 6 },
+            "surfaceId": "wall-plaster"
+        },
+        {
+            "id": "lab-pen1-north",
+            "kind": "box",
+            "transform": { "position": { "x": 3, "y": 1, "z": 7.8 }, "yaw": 0, "scale": 1 },
+            "size": { "x": 4.0, "y": 2, "z": 0.4 },
+            "surfaceId": "wall-plaster"
+        },
+        {
+            "id": "lab-pen1-south",
+            "kind": "box",
+            "transform": { "position": { "x": 3, "y": 1, "z": 4.2 }, "yaw": 0, "scale": 1 },
+            "size": { "x": 4.0, "y": 2, "z": 0.4 },
+            "surfaceId": "wall-plaster"
+        },
+        {
+            "id": "lab-pen1-east",
+            "kind": "box",
+            "transform": { "position": { "x": 4.8, "y": 1, "z": 6 }, "yaw": 0, "scale": 1 },
+            "size": { "x": 0.4, "y": 2, "z": 3.18 },
+            "surfaceId": "wall-plaster"
+        },
+        {
+            "id": "lab-pen1-west",
+            "kind": "box",
+            "transform": { "position": { "x": 1.2, "y": 1, "z": 6 }, "yaw": 0, "scale": 1 },
+            "size": { "x": 0.4, "y": 2, "z": 3.18 },
+            "surfaceId": "wall-plaster"
+        },
+        {
+            "id": "lab-pen2-north",
+            "kind": "box",
+            "transform": { "position": { "x": 9, "y": 1, "z": 7.76 }, "yaw": 0, "scale": 1 },
+            "size": { "x": 3.92, "y": 2, "z": 0.4 },
+            "surfaceId": "wall-plaster"
+        },
+        {
+            "id": "lab-pen2-south",
+            "kind": "box",
+            "transform": { "position": { "x": 9, "y": 1, "z": 4.24 }, "yaw": 0, "scale": 1 },
+            "size": { "x": 3.92, "y": 2, "z": 0.4 },
+            "surfaceId": "wall-plaster"
+        },
+        {
+            "id": "lab-pen2-east",
+            "kind": "box",
+            "transform": { "position": { "x": 10.76, "y": 1, "z": 6 }, "yaw": 0, "scale": 1 },
+            "size": { "x": 0.4, "y": 2, "z": 3.1 },
+            "surfaceId": "wall-plaster"
+        },
+        {
+            "id": "lab-pen2-west",
+            "kind": "box",
+            "transform": { "position": { "x": 7.24, "y": 1, "z": 6 }, "yaw": 0, "scale": 1 },
+            "size": { "x": 0.4, "y": 2, "z": 3.1 },
+            "surfaceId": "wall-plaster"
+        }
+    ],
+    "entities": [
+        {
+            "definition": "lab-orb",
+            "id": "orb-circle",
+            "transform": { "position": { "x": -14, "y": 0.85, "z": -7 }, "yaw": 0, "scale": 1 },
+            "params": { "radius": 0.85, "height": 1.7 }
+        },
+        {
+            "definition": "lab-orb",
+            "id": "orb-round",
+            "transform": { "position": { "x": -6, "y": 0.85, "z": -1 }, "yaw": 0, "scale": 1 },
+            "params": { "radius": 0.85, "height": 1.7 }
+        },
+        {
+            "definition": "lab-orb",
+            "id": "orb-pen1",
+            "transform": { "position": { "x": 3, "y": 0.85, "z": 6 }, "yaw": 0, "scale": 1 },
+            "params": { "radius": 0.85, "height": 1.7 }
+        },
+        {
+            "definition": "lab-orb",
+            "id": "orb-pen2",
+            "transform": { "position": { "x": 9, "y": 0.85, "z": 6 }, "yaw": 0, "scale": 1 },
+            "params": { "radius": 0.85, "height": 1.7 }
+        }
+    ]
+}

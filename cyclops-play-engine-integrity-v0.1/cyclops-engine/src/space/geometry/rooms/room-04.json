@@ -1,0 +1,45 @@
+{
+    "formatVersion": 2,
+    "space": {
+        "footprint": [
+            [-6, -4],
+            [6, -4],
+            [6, 4],
+            [-6, 4]
+        ],
+        "height": 6,
+        "wallThickness": 0.4,
+        "floorSurface": "floor-stone",
+        "wallSurface": "wall-plaster"
+    },
+    "playerSpawn": {
+        "position": { "x": -5, "y": 0.85, "z": 0 },
+        "yaw": 0,
+        "scale": 1
+    },
+    "solids": [
+        {
+            "id": "mesa-4",
+            "kind": "box",
+            "transform": { "position": { "x": 3.5, "y": 1.0, "z": 0 }, "yaw": 0, "scale": 1 },
+            "size": { "x": 3, "y": 2, "z": 4 },
+            "surfaceId": "wall-plaster"
+        },
+        {
+            "id": "ramp-1",
+            "kind": "wedge",
+            "transform": { "position": { "x": -1, "y": 1.0, "z": 0 }, "yaw": 0, "scale": 1 },
+            "size": { "x": 6, "y": 2, "z": 4 },
+            "surfaceId": "wall-plaster",
+            "slope": { "axis": "x", "lowTop": 0, "highTop": 2 }
+        }
+    ],
+    "entities": [
+        {
+            "definition": "standing-stone",
+            "id": "stone-4",
+            "transform": { "position": { "x": 3.5, "y": 2.9, "z": 0 }, "yaw": -0.2, "scale": 1 },
+            "initialState": "DORMANT"
+        }
+    ]
+}

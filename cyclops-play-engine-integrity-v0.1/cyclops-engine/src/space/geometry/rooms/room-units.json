@@ -1,0 +1,191 @@
+{
+    "formatVersion": 2,
+    "space": {
+        "footprint": [
+            [
+                -10,
+                -8
+            ],
+            [
+                10,
+                -8
+            ],
+            [
+                10,
+                8
+            ],
+            [
+                -10,
+                8
+            ]
+        ],
+        "height": 2.5,
+        "wallThickness": 0.4,
+        "floorSurface": "floor-stone",
+        "wallSurface": "wall-plaster"
+    },
+    "playerSpawn": {
+        "position": {
+            "x": -1,
+            "y": 0.85,
+            "z": 6
+        },
+        "yaw": 0,
+        "scale": 1
+    },
+    "solids": [
+        {
+            "id": "ledge-angled",
+            "kind": "box",
+            "transform": {
+                "position": {
+                    "x": -5,
+                    "y": 0.5,
+                    "z": 0
+                },
+                "yaw": 0.6109,
+                "scale": 1
+            },
+            "size": {
+                "x": 6,
+                "y": 1,
+                "z": 0.3
+            },
+            "surfaceId": "wall-plaster"
+        },
+        {
+            "id": "ledge-wedge",
+            "kind": "wedge",
+            "transform": {
+                "position": {
+                    "x": 4,
+                    "y": 0.5,
+                    "z": -3
+                },
+                "yaw": 0.5236,
+                "scale": 1
+            },
+            "size": {
+                "x": 4,
+                "y": 1,
+                "z": 3
+            },
+            "surfaceId": "wall-plaster",
+            "slope": {
+                "axis": "x",
+                "lowTop": 0,
+                "highTop": 1
+            }
+        },
+        {
+            "id": "pillar",
+            "kind": "cylinder",
+            "transform": {
+                "position": {
+                    "x": 5,
+                    "y": 1.5,
+                    "z": 3
+                },
+                "yaw": 0,
+                "scale": 1
+            },
+            "size": {
+                "x": 1.2,
+                "y": 3,
+                "z": 1.2
+            },
+            "surfaceId": "wall-plaster"
+        },
+        {
+            "id": "block-tall",
+            "kind": "box",
+            "transform": {
+                "position": {
+                    "x": -1,
+                    "y": 1.1,
+                    "z": 3.5
+                },
+                "yaw": 0,
+                "scale": 1
+            },
+            "size": {
+                "x": 3,
+                "y": 2.2,
+                "z": 1
+            },
+            "surfaceId": "wall-plaster"
+        }
+    ],
+    "entities": [
+        {
+            "definition": "unit",
+            "id": "unit-2",
+            "transform": {
+                "position": {
+                    "x": 0,
+                    "y": 0.85,
+                    "z": 6
+                },
+                "yaw": 0,
+                "scale": 1
+            },
+            "initialState": "IDLE"
+        },
+        {
+            "definition": "unit",
+            "id": "unit-3",
+            "transform": {
+                "position": {
+                    "x": 1,
+                    "y": 0.85,
+                    "z": 6
+                },
+                "yaw": 0,
+                "scale": 1
+            },
+            "initialState": "IDLE"
+        },
+        {
+            "definition": "unit",
+            "id": "unit-4",
+            "transform": {
+                "position": {
+                    "x": -1,
+                    "y": 0.85,
+                    "z": 7
+                },
+                "yaw": 0,
+                "scale": 1
+            },
+            "initialState": "IDLE"
+        },
+        {
+            "definition": "unit",
+            "id": "unit-5",
+            "transform": {
+                "position": {
+                    "x": 0,
+                    "y": 0.85,
+                    "z": 7
+                },
+                "yaw": 0,
+                "scale": 1
+            },
+            "initialState": "IDLE"
+        },
+        {
+            "definition": "unit",
+            "id": "unit-6",
+            "transform": {
+                "position": {
+                    "x": 1,
+                    "y": 0.85,
+                    "z": 7
+                },
+                "yaw": 0,
+                "scale": 1
+            },
+            "initialState": "IDLE"
+        }
+    ]
+}

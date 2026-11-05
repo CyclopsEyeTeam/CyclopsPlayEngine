@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ethereal — Units</title>
+<style>
+body {
+  margin: 0;
+  background: #0b0d12;
+  color: #d7dbe2;
+  font: 14px/1.45 system-ui, sans-serif;
+}
+#app {
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  align-items: flex-start;
+}
+#game-canvas {
+  border: 1px solid #2a2f3a;
+  background: #05060a;
+}
+#hud {
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#hud-title {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+#hud-status, #hud-prompt {
+  padding: 6px 8px;
+  background: #141822;
+  border: 1px solid #2a2f3a;
+}
+#hud-prompt {
+  color: #ffcf7d;
+}
+#hud-log div {
+  padding: 4px 8px;
+  border-left: 3px solid #3aa3ff;
+  margin-bottom: 4px;
+  background: #10141d;
+}
+#hud-help {
+  color: #8b93a3;
+  font-size: 12px;
+}
+#hud-debug {
+  display: flex;
+  gap: 8px;
+}
+#hud-debug button {
+  background: #141822;
+  color: #d7dbe2;
+  border: 1px solid #2a2f3a;
+  padding: 4px 10px;
+  font: inherit;
+  cursor: pointer;
+}
+#hud-toast {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  padding: 8px 12px;
+  background: #1d2b1d;
+  border: 1px solid #3f6b3f;
+}
+#hud-toast.error {
+  background: #2b1d1d;
+  border-color: #6b3f3f;
+}
+.hidden {
+  display: none;
+}
+
+  #drag-box { position: absolute; border: 1px solid #7dffcf; background: rgba(125, 255, 207, 0.12); pointer-events: none; display: none; }
+  #app { position: relative; }
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="game-canvas" width="960" height="600"></canvas>
+  <div id="drag-box"></div>
+  <div id="hud">
+    <div id="hud-title">ETHEREAL · units</div>
+    <div id="hud-status">—</div>
+    <div id="hud-log"></div>
+    <div id="hud-help">click a unit — select (shift: add/remove) · drag — box select · click ground — selected units go there · Ctrl+A — select all in view · Shift+1..9 — store group · 1..9 — recall group · Esc — clear · H — stop · Space — centre view · WASD / arrows — pan · wheel — zoom · right-drag — orbit · middle-click or C — reset view</div>
+  </div>
+</div>
+<div id="hud-toast" class="hidden"></div>
+<script type="module" src="src/space/geometry/units-page.js"></script>
+</body>
+</html>

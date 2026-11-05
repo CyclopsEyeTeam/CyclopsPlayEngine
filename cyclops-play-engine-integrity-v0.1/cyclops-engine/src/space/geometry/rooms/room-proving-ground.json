@@ -1,0 +1,268 @@
+{
+    "formatVersion": 2,
+    "space": {
+        "footprint": [
+            [
+                -13,
+                -9
+            ],
+            [
+                13,
+                -9
+            ],
+            [
+                13,
+                9
+            ],
+            [
+                -13,
+                9
+            ]
+        ],
+        "height": 6,
+        "wallThickness": 0.4,
+        "floorSurface": "floor-stone",
+        "wallSurface": "wall-plaster"
+    },
+    "playerSpawn": {
+        "position": {
+            "x": -11.5,
+            "y": 0.85,
+            "z": -6
+        },
+        "yaw": 0,
+        "scale": 1
+    },
+    "solids": [
+        {
+            "id": "slalom-p1",
+            "kind": "box",
+            "transform": {
+                "position": {
+                    "x": -10,
+                    "y": 0.6,
+                    "z": 1.5
+                },
+                "yaw": 0,
+                "scale": 1
+            },
+            "size": {
+                "x": 1.2,
+                "y": 1.2,
+                "z": 1.2
+            },
+            "surfaceId": "wall-plaster"
+        },
+        {
+            "id": "slalom-p2",
+            "kind": "box",
+            "transform": {
+                "position": {
+                    "x": -7.5,
+                    "y": 0.6,
+                    "z": -1.5
+                },
+                "yaw": 0,
+                "scale": 1
+            },
+            "size": {
+                "x": 1.2,
+                "y": 1.2,
+                "z": 1.2
+            },
+            "surfaceId": "wall-plaster"
+        },
+        {
+            "id": "slalom-p3",
+            "kind": "box",
+            "transform": {
+                "position": {
+                    "x": -5,
+                    "y": 0.6,
+                    "z": 1.5
+                },
+                "yaw": 0,
+                "scale": 1
+            },
+            "size": {
+                "x": 1.2,
+                "y": 1.2,
+                "z": 1.2
+            },
+            "surfaceId": "wall-plaster"
+        },
+        {
+            "id": "corr-north",
+            "kind": "box",
+            "transform": {
+                "position": {
+                    "x": 5.25,
+                    "y": 1.5,
+                    "z": 7.5
+                },
+                "yaw": 0,
+                "scale": 1
+            },
+            "size": {
+                "x": 12.5,
+                "y": 3,
+                "z": 0.4
+            },
+            "surfaceId": "wall-plaster"
+        },
+        {
+            "id": "corr-south-wide",
+            "kind": "box",
+            "transform": {
+                "position": {
+                    "x": 3,
+                    "y": 1.5,
+                    "z": 4.5
+                },
+                "yaw": 0,
+                "scale": 1
+            },
+            "size": {
+                "x": 8,
+                "y": 3,
+                "z": 0.4
+            },
+            "surfaceId": "wall-plaster"
+        },
+        {
+            "id": "corr-south-narrow",
+            "kind": "box",
+            "transform": {
+                "position": {
+                    "x": 9.25,
+                    "y": 1.5,
+                    "z": 5.9
+                },
+                "yaw": 0,
+                "scale": 1
+            },
+            "size": {
+                "x": 4.5,
+                "y": 3,
+                "z": 0.4
+            },
+            "surfaceId": "wall-plaster"
+        },
+        {
+            "id": "corr-jog",
+            "kind": "box",
+            "transform": {
+                "position": {
+                    "x": 7,
+                    "y": 1.5,
+                    "z": 5.2
+                },
+                "yaw": 0,
+                "scale": 1
+            },
+            "size": {
+                "x": 0.4,
+                "y": 3,
+                "z": 1.8
+            },
+            "surfaceId": "wall-plaster"
+        },
+        {
+            "id": "corr-cap",
+            "kind": "box",
+            "transform": {
+                "position": {
+                    "x": 11.5,
+                    "y": 1.5,
+                    "z": 6
+                },
+                "yaw": 0,
+                "scale": 1
+            },
+            "size": {
+                "x": 0.4,
+                "y": 3,
+                "z": 2.8
+            },
+            "surfaceId": "wall-plaster"
+        },
+        {
+            "id": "obstacle-open",
+            "kind": "box",
+            "transform": {
+                "position": {
+                    "x": 5,
+                    "y": 1,
+                    "z": -1.5
+                },
+                "yaw": 0,
+                "scale": 1
+            },
+            "size": {
+                "x": 2,
+                "y": 2,
+                "z": 2
+            },
+            "surfaceId": "wall-plaster"
+        },
+        {
+            "id": "mesa-pg",
+            "kind": "box",
+            "transform": {
+                "position": {
+                    "x": 8,
+                    "y": 1,
+                    "z": -5
+                },
+                "yaw": 0,
+                "scale": 1
+            },
+            "size": {
+                "x": 3,
+                "y": 2,
+                "z": 4
+            },
+            "surfaceId": "wall-plaster"
+        },
+        {
+            "id": "ramp-pg",
+            "kind": "wedge",
+            "transform": {
+                "position": {
+                    "x": 3.5,
+                    "y": 1,
+                    "z": -5
+                },
+                "yaw": 0,
+                "scale": 1
+            },
+            "size": {
+                "x": 6,
+                "y": 2,
+                "z": 4
+            },
+            "surfaceId": "wall-plaster",
+            "slope": {
+                "axis": "x",
+                "lowTop": 0,
+                "highTop": 2
+            }
+        }
+    ],
+    "entities": [
+        {
+            "definition": "standing-stone",
+            "id": "stone-pg",
+            "transform": {
+                "position": {
+                    "x": 8,
+                    "y": 2.9,
+                    "z": -5
+                },
+                "yaw": -0.2,
+                "scale": 1
+            },
+            "initialState": "DORMANT"
+        }
+    ]
+}

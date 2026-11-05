@@ -1,0 +1,37 @@
+{
+    "formatVersion": 2,
+    "space": {
+        "footprint": [
+            [-5, -4],
+            [5, -4],
+            [5, 4],
+            [-5, 4]
+        ],
+        "height": 6,
+        "wallThickness": 0.4,
+        "floorSurface": "floor-stone",
+        "wallSurface": "wall-plaster"
+    },
+    "playerSpawn": {
+        "position": { "x": 3, "y": 0.85, "z": -2 },
+        "yaw": 0,
+        "scale": 1
+    },
+    "solids": [
+        {
+            "id": "mesa-1",
+            "kind": "box",
+            "transform": { "position": { "x": -1, "y": 1.0, "z": 0 }, "yaw": 0, "scale": 1 },
+            "size": { "x": 3, "y": 2, "z": 3 },
+            "surfaceId": "wall-plaster"
+        }
+    ],
+    "entities": [
+        {
+            "definition": "standing-stone",
+            "id": "stone-top",
+            "transform": { "position": { "x": -1, "y": 2.9, "z": 0 }, "yaw": 0.3, "scale": 1 },
+            "initialState": "DORMANT"
+        }
+    ]
+}

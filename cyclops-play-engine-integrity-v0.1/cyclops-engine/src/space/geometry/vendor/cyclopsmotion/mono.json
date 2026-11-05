@@ -1,0 +1,137 @@
+{
+ "id": "mono",
+ "type": "character",
+ "size": [
+  400,
+  400
+ ],
+ "style": {
+  "outline": 4,
+  "shading": "flat+1shadow",
+  "palette": "toony"
+ },
+ "parts": {
+  "legs": {
+   "svg": "<g><rect x=\"168\" y=\"300\" width=\"22\" height=\"52\" fill=\"#2bb3a3\" stroke=\"#17202b\"/><rect x=\"210\" y=\"300\" width=\"22\" height=\"52\" fill=\"#2bb3a3\" stroke=\"#17202b\"/><ellipse cx=\"176\" cy=\"356\" rx=\"20\" ry=\"8\" fill=\"#ff6b6b\" stroke=\"#17202b\"/><ellipse cx=\"224\" cy=\"356\" rx=\"20\" ry=\"8\" fill=\"#ff6b6b\" stroke=\"#17202b\"/></g>",
+   "z": 1
+  },
+  "arm_l": {
+   "svg": "<g><rect x=\"92\" y=\"228\" width=\"56\" height=\"18\" fill=\"#9fe8c9\" stroke=\"#17202b\"/></g>",
+   "pivot": [
+    142,
+    237
+   ],
+   "z": 2
+  },
+  "body": {
+   "svg": "<g><ellipse cx=\"200\" cy=\"262\" rx=\"68\" ry=\"58\" fill=\"#2bb3a3\" stroke=\"#17202b\"/><ellipse cx=\"200\" cy=\"270\" rx=\"34\" ry=\"26\" fill=\"#ffb340\" stroke=\"#17202b\"/></g>",
+   "z": 3
+  },
+  "arm_r": {
+   "svg": "<g><rect x=\"258\" y=\"228\" width=\"62\" height=\"18\" fill=\"#9fe8c9\" stroke=\"#17202b\"/><circle cx=\"324\" cy=\"237\" r=\"12\" fill=\"#9fe8c9\" stroke=\"#17202b\"/></g>",
+   "pivot": [
+    262,
+    237
+   ],
+   "z": 4
+  },
+  "antenna": {
+   "svg": "<g><path d=\"M 200 78 L 200 44\" stroke=\"#17202b\" fill=\"none\"/><circle cx=\"200\" cy=\"36\" r=\"10\" fill=\"#ffb340\" stroke=\"#17202b\"/></g>",
+   "pivot": [
+    200,
+    78
+   ],
+   "z": 5
+  },
+  "head": {
+   "svg": "<g><circle cx=\"200\" cy=\"142\" r=\"66\" fill=\"#9fe8c9\" stroke=\"#17202b\"/></g>",
+   "z": 6
+  },
+  "eyes_open": {
+   "svg": "<g><ellipse cx=\"200\" cy=\"128\" rx=\"30\" ry=\"34\" fill=\"#ffffff\" stroke=\"#17202b\"/><circle cx=\"200\" cy=\"134\" r=\"13\" fill=\"#17202b\"/><circle cx=\"205\" cy=\"128\" r=\"4\" fill=\"#ffffff\"/></g>",
+   "z": 7
+  },
+  "eyes_blink": {
+   "svg": "<g><path d=\"M 168 128 Q 200 142 232 128\" stroke=\"#17202b\" fill=\"none\"/></g>",
+   "z": 7
+  },
+  "eyes_happy": {
+   "svg": "<g><path d=\"M 168 138 Q 200 108 232 138\" stroke=\"#17202b\" fill=\"none\"/></g>",
+   "z": 7
+  },
+  "mouth_closed": {
+   "svg": "<g><path d=\"M 182 182 L 218 182\" stroke=\"#17202b\" fill=\"none\"/></g>",
+   "z": 8
+  },
+  "mouth_open_wide": {
+   "svg": "<g><ellipse cx=\"200\" cy=\"184\" rx=\"18\" ry=\"16\" fill=\"#7c2d3e\" stroke=\"#17202b\"/></g>",
+   "z": 8
+  },
+  "mouth_smile_wide": {
+   "svg": "<g><path d=\"M 176 176 Q 200 196 224 176 Q 200 186 176 176 Z\" fill=\"#ffffff\" stroke=\"#17202b\"/></g>",
+   "z": 8
+  },
+  "mouth_narrow": {
+   "svg": "<g><ellipse cx=\"200\" cy=\"182\" rx=\"10\" ry=\"5\" fill=\"#7c2d3e\" stroke=\"#17202b\"/></g>",
+   "z": 8
+  },
+  "mouth_round": {
+   "svg": "<g><circle cx=\"200\" cy=\"182\" r=\"11\" fill=\"#7c2d3e\" stroke=\"#17202b\"/></g>",
+   "z": 8
+  },
+  "mouth_pucker": {
+   "svg": "<g><circle cx=\"200\" cy=\"182\" r=\"6\" fill=\"#7c2d3e\" stroke=\"#17202b\"/></g>",
+   "z": 8
+  },
+  "mouth_teeth_bite": {
+   "svg": "<g><rect x=\"182\" y=\"174\" width=\"36\" height=\"12\" fill=\"#ffffff\" stroke=\"#17202b\"/><path d=\"M 182 186 L 218 186\" stroke=\"#7c2d3e\" fill=\"none\"/></g>",
+   "z": 8
+  }
+ },
+ "variants": {
+  "expressions": {
+   "neutral": {
+    "mouth": "mouth_closed",
+    "eyes": "eyes_open"
+   },
+   "happy": {
+    "mouth": "mouth_smile_wide",
+    "eyes": "eyes_happy"
+   },
+   "blink": {
+    "mouth": "mouth_closed",
+    "eyes": "eyes_blink"
+   }
+  },
+  "poses": {
+   "idle": {},
+   "wave": {
+    "arm_r": {
+     "rotate": -70
+    }
+   },
+   "shrug": {
+    "arm_r": {
+     "rotate": -35
+    },
+    "arm_l": {
+     "rotate": 35
+    }
+   }
+  },
+  "visemes": {
+   "A": "mouth_open_wide",
+   "E": "mouth_smile_wide",
+   "I": "mouth_narrow",
+   "O": "mouth_round",
+   "U": "mouth_pucker",
+   "M": "mouth_closed",
+   "F": "mouth_teeth_bite",
+   "rest": "mouth_closed"
+  }
+ },
+ "origin": {
+  "tool": "hand",
+  "note": "original example character"
+ }
+}

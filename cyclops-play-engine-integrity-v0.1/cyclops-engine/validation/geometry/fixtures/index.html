@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ethereal — One Room</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game-canvas" width="960" height="600"></canvas>
+  <div id="hud">
+    <div id="hud-title">ETHEREAL · one room · one actor · one stone</div>
+    <div id="hud-status">—</div>
+    <div id="hud-prompt">—</div>
+    <div id="hud-log"></div>
+    <div id="hud-help">click ground — move there · E — interact · right-drag — orbit / tilt · middle-click or C — reset view · R — restart · P — save · L — load save · WASD / arrows — debug nudge (test only)</div>
+    <div id="hud-debug">
+      <button id="btn-restart" type="button">Restart</button>
+      <button id="btn-save" type="button">Save</button>
+      <button id="btn-load" type="button">Load</button>
+    </div>
+  </div>
+</div>
+<div id="hud-toast" class="hidden"></div>
+<script type="module" src="game/main.js"></script>
+</body>
+</html>

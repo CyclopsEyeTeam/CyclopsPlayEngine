@@ -1,0 +1,38 @@
+{
+    "formatVersion": 2,
+    "space": {
+        "footprint": [
+            [-4, -2],
+            [3, -3],
+            [5, 0.5],
+            [1, 3.5],
+            [-4, 2.5]
+        ],
+        "height": 3,
+        "wallThickness": 0.4,
+        "floorSurface": "floor-stone",
+        "wallSurface": "wall-plaster"
+    },
+    "playerSpawn": {
+        "position": { "x": -2.5, "y": 0.85, "z": -0.8 },
+        "yaw": 0,
+        "scale": 1
+    },
+    "solids": [
+        {
+            "id": "pillar-1",
+            "kind": "box",
+            "transform": { "position": { "x": -0.5, "y": 1.1, "z": 2.2 }, "yaw": 0.3, "scale": 1 },
+            "size": { "x": 0.8, "y": 2.2, "z": 0.8 },
+            "surfaceId": "wall-plaster"
+        }
+    ],
+    "entities": [
+        {
+            "definition": "standing-stone",
+            "id": "stone-2",
+            "transform": { "position": { "x": 2.5, "y": 0.9, "z": 0.5 }, "yaw": -0.4, "scale": 1 },
+            "initialState": "DORMANT"
+        }
+    ]
+}

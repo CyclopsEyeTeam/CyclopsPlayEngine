@@ -61,6 +61,11 @@
 // ({ name: n }, met at value >= n; allowed in a match), read them. Values live in the kit runtime
 // (`runtime.stock`), start from `start`, and so are per match or per lounge session.
 // Ruling T10b: geometry kits refuse unknown fields on kinds, verbs and roster entries; tile kits do not.
+// Guards (addendum C): a kind may carry `guards: { at: tag, range, every, damage }` (range in metres 0.5 to 30 on
+// geometry kits, px 16 to 960 on tiles; every 0.2 to 60 game seconds; damage 1 to LIMITS.health; `at` a tag some
+// kind carries; unknown fields refused on every kit). makeKitGuardSystem(kit, { runtime }) is the G1 system that
+// makes every living guard damage the nearest living thing with that tag in range, every `every` seconds (ties by
+// id). Matches add it by themselves; the lounge's 2D play does not run game systems, so there guards stand idle.
 import { createEntity } from '../world/Entity.js';
 import { registerEntityDefinition } from './ContentRegistry.js';
 import { mToPx } from '../space/spaceScale.js';
@@ -82,11 +87,12 @@ const EDGE_TRIES = 16;
 const TILE_PX = 32;   // = World's TILE_SIZE (a test pins it)
 const TOKENS = ['@target', '@actor'];
 // Ruling T10b: on geometry kits these are the only fields a kind, verb or roster entry may carry.
-const KIND_FIELDS = new Set(['label', 'shape', 'size', 'color', 'states', 'initial', 'tags', 'solid', 'speed', 'health', 'glyph']);
+const KIND_FIELDS = new Set(['label', 'shape', 'size', 'color', 'states', 'initial', 'tags', 'solid', 'speed', 'health', 'glyph', 'guards']);
 const VERB_FIELDS = new Set(['id', 'label', 'on', 'range', 'seconds', 'cooldown', 'if', 'do', 'by']);
 const ROSTER_FIELDS = new Set(['kind', 'label', 'benefit', 'respawn']);
 const STOCK_FIELDS = new Set(['start', 'max', 'label']);
 const NEAREST_FIELDS = new Set(['nearest', 'within']);
+const GUARD_FIELDS = new Set(['at', 'range', 'every', 'damage']);
 const unknownFields = (obj, allowed, where, issues) => { for (const key of Object.keys(obj)) if (!allowed.has(key)) issues.push(`${where}: unknown field "${text(key, 32)}"`); };
 // One printable character that a terminal draws one cell wide: no space, control or combining mark, nothing past U+2FFF.
 const isGlyph = (g) => typeof g === 'string' && /^[^\s\p{C}\p{M}]$/u.test(g) && g.codePointAt(0) <= 0x2fff;
@@ -151,6 +157,7 @@ export function checkKit(raw, { mapEntityIds = [], momentIds = [], verbsRequired
             if (!Number.isInteger(max) || max < 1 || max > LIMITS.health) issues.push(`${where}.health.max: a whole number, 1 to ${LIMITS.health}`);
             else health = { max };
         }
+        const guards = k.guards === undefined ? undefined : checkGuards(k.guards, `${where}.guards`, geo, issues);
         let glyph;
         if (typeof k.glyph === 'string') { if (isGlyph(k.glyph)) glyph = k.glyph; else issues.push(`${where}.glyph: one printable character`); }
         else if (k.glyph && typeof k.glyph === 'object' && !Array.isArray(k.glyph)) {
@@ -166,10 +173,16 @@ export function checkKit(raw, { mapEntityIds = [], momentIds = [], verbsRequired
             solid: k.solid === true,
             speed: speed ?? 0,
             ...(health ? { health } : {}),
+            ...(guards ? { guards } : {}),
             ...(glyph ? { glyph } : {}),
         };
     }
     const kindNames = new Set(Object.keys(kit.kinds));
+    // guards (addendum C): what a guard shoots at must be a tag some kind carries
+    const kindTagSet = new Set(Object.values(kit.kinds).flatMap((k) => k.tags));
+    for (const [name, k] of Object.entries(kit.kinds)) {
+        if (k.guards && !kindTagSet.has(k.guards.at)) { issues.push(`kit.kinds.${name}.guards.at: "${k.guards.at}" is not a tag any kind carries`); delete k.guards; }
+    }
 
     // roster (G6): the unit kinds a match seat may pick, each one that travels, with an optional respawn (ruling 3)
     if (raw.roster !== undefined) {
@@ -364,6 +377,26 @@ function scanActor(value, where, issues, depth = 0) {
     if (!value || typeof value !== 'object' || depth > 16) return;
     if (Array.isArray(value)) value.forEach((v, i) => scanActor(v, `${where}[${i}]`, issues, depth + 1));
     else for (const [key, v] of Object.entries(value)) scanActor(v, `${where}.${key}`, issues, depth + 1);
+}
+
+/**
+ * A kind's `guards: { at: tag, range, every, damage }` (addendum C): range in metres on geometry kits (0.5 to 30,
+ * stored as px), px on tile kits (16 to 960); every 0.2 to 60 game seconds; damage a whole number 1 to LIMITS.health.
+ * Unknown fields are refused on every kit. The normalized form, or undefined (with issues) when anything is wrong;
+ * whether some kind carries `at` is checked once every kind is known.
+ */
+function checkGuards(g, where, geo, issues) {
+    if (!g || typeof g !== 'object' || Array.isArray(g)) { issues.push(`${where}: { at: tag, range, every, damage }`); return undefined; }
+    const before = issues.length;
+    unknownFields(g, GUARD_FIELDS, where, issues);
+    if (typeof g.at !== 'string' || !ID.test(g.at)) issues.push(`${where}.at: a tag (lower-case, digits, -)`);
+    const range = geo ? num(g.range, 0.5, 30) : num(g.range, 16, 960);
+    if (range === null) issues.push(`${where}.range: ${geo ? '0.5 to 30 metres' : '16 to 960 px'}`);
+    const every = num(g.every, 0.2, 60);
+    if (every === null) issues.push(`${where}.every: 0.2 to 60 seconds`);
+    if (!Number.isInteger(g.damage) || g.damage < 1 || g.damage > LIMITS.health) issues.push(`${where}.damage: a whole number, 1 to ${LIMITS.health}`);
+    if (issues.length > before) return undefined;
+    return { at: g.at, range: geo ? mToPx(range) : range, every, damage: g.damage };
 }
 
 function checkConditions(list, where, known, issues) {
@@ -578,7 +611,7 @@ function nextSpawnId(world, kind) {
     return id;
 }
 
-function makeThing(kind, name, position, id, { state = null, towards = null } = {}) {
+function makeThing(kind, name, position, id, { state = null, towards = null, builtBy = null } = {}) {
     const renderable = kind.shape === 'rect'
         ? { shape: 'rect', width: kind.size * 2, height: kind.size * 2, color: kind.color, colorByState: kind.states, castsShadow: true }
         : { shape: 'circle', radius: kind.size, color: kind.color, colorByState: kind.states, castsShadow: true };
@@ -591,6 +624,8 @@ function makeThing(kind, name, position, id, { state = null, towards = null } = 
             // On a geometry map the space gives the thing a box body of this size (metres).
             ...(kind.size3d ? { kitShape: { ...kind.size3d } } : {}),
             ...(kind.solid ? { collision: { blocksMovement: true } } : {}),
+            // A guard spawned by a unit's verb remembers that unit, so a match credits its hits to the unit's seat.
+            ...(kind.guards && builtBy ? { kitBuiltBy: { id: builtBy } } : {}),
             // A thing that travels owns its destination, announced to R3 world moments when it arrives or is blocked.
             ...(towards && kind.speed > 0 ? { movement: { speed: kind.speed, target: { ...towards }, arrivalRadius: 2, announcesOutcome: true } } : {}),
             presentation: { responses: { stateChanged: { durationMs: 260, visual: { scale: 1.2 } } } },
@@ -684,7 +719,8 @@ export function compileEffects(list, ctx) {
             } else if (e.towards) towards = resolvePoint(e.towards, ctx);
             let id = e.id;
             if (!id || ctx.world.getEntity(id)) id = nextSpawnId(ctx.world, e.spawn);
-            out.push({ type: 'spawnEntity', factory: () => makeThing(kind, e.spawn, at, id, { state: e.state ?? null, towards }) });
+            const builtBy = kind.guards ? ctx.actor?.id ?? null : null;
+            out.push({ type: 'spawnEntity', factory: () => makeThing(kind, e.spawn, at, id, { state: e.state ?? null, towards, builtBy }) });
             if (towards && kind.speed > 0) {
                 if (e.onArrive) out.push({ type: 'armWorldMoment', momentId: e.onArrive, subjectId: id, on: 'ARRIVED', cause: 'kit' });
                 if (e.onBlocked) out.push({ type: 'armWorldMoment', momentId: e.onBlocked, subjectId: id, on: 'BLOCKED', cause: 'kit' });
@@ -762,6 +798,47 @@ export function registerKitEffects(effectSystem) {
         effectSystem.apply([{ type: 'changeEntityState', targetId: target.id, state: DESTROYED }]);
         effectSystem.eventBus?.emit(KIT_EVENTS.destroyed, { id: target.id, kind: String(target.type).startsWith(KIT_PREFIX) ? target.type.slice(KIT_PREFIX.length) : target.type });
     });
+}
+
+// ---- built-in guards (addendum C) ------------------------------------------------------------
+
+/** Game seconds are a sum of 1/60 s steps: a cooldown that is due "now" may sit a rounding error short. */
+const GUARD_EPSILON = 1e-6;
+
+/**
+ * The G1 game system that makes a kit's guards shoot: `{ id: 'kit-guards', update(dt, ctx) }`. Each step, every
+ * living (not DESTROYED) thing whose kind has `guards`, in id order, fires once `every` game seconds have passed
+ * since its last shot (or since it appeared: the start of the step it was first seen in) at the nearest living thing
+ * carrying `guards.at` within `range` (ground plane, px; ties by id; never itself). A shot is the kit's own damage
+ * effect through ctx.effectSystem (so health clamps, DESTROYED, kit:destroyed and `when` reactions all follow), and
+ * carries `by` = the unit whose verb spawned the guard, when one did, for a match's damage credit. No target: no
+ * shot, and the guard stays ready. Nothing fires once runtime.isOver(). Its only state is each guard's last shot.
+ */
+export function makeKitGuardSystem(kit, { runtime = null } = {}) {
+    const guarded = new Set(Object.entries(kit.kinds).filter(([, k]) => k.guards).map(([name]) => `${KIT_PREFIX}${name}`));
+    const last = new Map();   // guard id → game seconds of its last shot (or its appearing)
+    return {
+        id: 'kit-guards',
+        update(dt, ctx) {
+            const guards = [];
+            for (const e of ctx.world.allEntities()) if (guarded.has(e.type) && e.state !== DESTROYED) guards.push(e);
+            guards.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+            const living = new Set(guards.map((g) => g.id));
+            for (const id of [...last.keys()]) if (!living.has(id)) last.delete(id);   // fallen or gone: a return starts afresh
+            if (runtime?.isOver?.()) return;
+            for (const guard of guards) {
+                if (!last.has(guard.id)) last.set(guard.id, ctx.time - dt);
+                if (guard.state === DESTROYED || !ctx.world.getEntity(guard.id)) continue;   // an earlier shot this step
+                const g = kit.kinds[guard.type.slice(KIT_PREFIX.length)].guards;
+                if (ctx.time - last.get(guard.id) < g.every - GUARD_EPSILON) continue;
+                const target = findNearest({ nearest: g.at, within: g.range }, guard.position, ctx.world, guard.id);
+                if (!target) continue;
+                const by = guard.components.kitBuiltBy?.id;
+                ctx.effectSystem.apply([{ type: KIT_HEALTH, targetId: target.id, delta: -g.damage, ...(by ? { by } : {}) }]);
+                last.set(guard.id, ctx.time);
+            }
+        },
+    };
 }
 
 /**

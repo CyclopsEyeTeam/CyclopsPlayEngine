@@ -11,8 +11,11 @@
 // whoever's verb ran last, `@actor` meaning something only inside a verb);
 // the kit verbs, effects and events (score, say, end, destroyed, `when`) are
 // wired; `engine.setGameContext({ rng })` gives game systems the match's seeded
-// streams (ctx.time is the engine's own game time); the systems are added; the
-// kit's start runs.
+// streams (ctx.time is the engine's own game time); the systems are added (first
+// the kit's own `kit-guards` when any kind has `guards`, addendum C; then the
+// team's, so a team system may not take that id); the kit's start runs. A guard
+// built by a seat's verb credits its hits to that seat's damageDealt; a guard the
+// map or a routine placed credits no seat.
 //
 // Seats: join → { seat: 1..6, token, unit: { id, kind } }. At most maxSeats
 // live seats; a join takes the lowest seat number no live seat holds, so a
@@ -63,7 +66,7 @@ import { getEntityDefinition } from '../content/ContentRegistry.js';
 import { Inventory } from '../inventory/Inventory.js';
 import { Engine } from '../engine/Engine.js';
 import {
-    checkKit, registerKitKinds, registerKitEffects, registerKitVerbs, makeKitRuntime, goalProgress, makeRng,
+    checkKit, registerKitKinds, registerKitEffects, registerKitVerbs, makeKitRuntime, makeKitGuardSystem, goalProgress, makeRng,
     KIT_PREFIX, KIT_EVENTS, KIT_HEALTH, KIT_DECIDE, DESTROYED,
 } from '../content/playKit.js';
 import { mToPx } from '../space/spaceScale.js';
@@ -227,6 +230,8 @@ export function createMatch({ map, seed = 0, clock = 'stepped', systems = [], hu
         return streams.get(key);
     };
     engine.setGameContext({ rng });
+    // Built-in guards (addendum C): a kit whose kinds guard gets the kit-guards system, before the team's own.
+    if (Object.values(kit.kinds).some((k) => k.guards)) engine.addSystem(makeKitGuardSystem(kit, { runtime }));
     for (const system of systems) engine.addSystem(system);
     if (kit.start.length) effects.apply(runtime.start());
 

@@ -13,6 +13,7 @@
 //   node lounge/cyclops-play-lounge.mjs match start <folder> [--seats n] [--clock stepped|real] [--seed s]
 //   node lounge/cyclops-play-lounge.mjs match join <address> <token> [--name n] [--unit k]
 //   node lounge/cyclops-play-lounge.mjs match look|leave <address> <token>
+//   node lounge/cyclops-play-lounge.mjs match stop <address> <watch token>   (ends a host early; writes its log)
 //   node lounge/cyclops-play-lounge.mjs match act <address> <token> click <x> <y> | orbit <dx> <dy> | zoom <n> | press <code> | wait <ms>
 //   node lounge/cyclops-play-lounge.mjs [--json]              a line session: commands in, answers out
 //   node lounge/cyclops-play-lounge.mjs --mcp                 a Model Context Protocol stdio server over the same session
@@ -427,7 +428,7 @@ const MATCH_START_TIMEOUT_MS = 30_000;
 const MATCH_CONNECT_TIMEOUT_MS = 3_000;
 const MATCH_REQUEST_TIMEOUT_MS = 30_000;
 export const MATCH_ACTIONS = 'an action is click <x> <y> | orbit <dx> <dy> | zoom <n> | press <code> | wait <ms>';
-const MATCH_USAGE = 'match start <folder> [--seats n] [--clock stepped|real] [--seed s] | match join <address> <token> [--name n] [--unit k] | match look <address> <token> | match act <address> <token> <action> | match leave <address> <token>';
+const MATCH_USAGE = 'match start <folder> [--seats n] [--clock stepped|real] [--seed s] | match join <address> <token> [--name n] [--unit k] | match look <address> <token> | match act <address> <token> <action> | match leave <address> <token> | match stop <address> <watch token>';
 const NUMBER = /^-?\d+(?:\.\d+)?$/;
 
 /** A seat action from named fields ({ do, x, y, dx, dy, n, code, ms }, numbers or numeric strings): { action } or { error }. */
@@ -548,12 +549,12 @@ export async function matchStart({ folder, seats, clock, seed, engineRoot = DEFA
     }
 }
 
-/** The match one-shots and MCP tools: start, join, look, act, leave. Always one JSON object; errors are { ok:false, error }. */
+/** The match one-shots and MCP tools: start, join, look, act, leave (and stop, a one-shot only). Always one JSON object; errors are { ok:false, error }. */
 export async function matchCommand(sub, fields = {}, { engineRoot = DEFAULT_ENGINE_ROOT } = {}) {
     if (sub === 'start') return matchStart({ ...fields, engineRoot });
-    if (!['join', 'look', 'act', 'leave'].includes(sub)) return { ok: false, error: `unknown match command "${sanitizeText(String(sub ?? ''), 24)}": ${MATCH_USAGE}` };
+    if (!['join', 'look', 'act', 'leave', 'stop'].includes(sub)) return { ok: false, error: `unknown match command "${sanitizeText(String(sub ?? ''), 24)}": ${MATCH_USAGE}` };
     if (typeof fields.address !== 'string' || !fields.address) return { ok: false, error: `match ${sub} needs <address> <token>: ${MATCH_USAGE}` };
-    if (typeof fields.token !== 'string' || !fields.token) return { ok: false, error: `match ${sub} needs a seat token after the address (from match start's seats)` };
+    if (typeof fields.token !== 'string' || !fields.token) return { ok: false, error: `match ${sub} needs a ${sub === 'stop' ? 'watch token' : 'seat token'} after the address (from match start's ${sub === 'stop' ? 'watch' : 'seats'})` };
     const where = matchAddress(fields.address);
     if (where.error) return { ok: false, error: where.error };
     const body = { token: fields.token };
@@ -578,7 +579,7 @@ export function matchCommandFromArgs(rest, options, context) {
         const parsed = matchActionWords(more);
         return matchCommand('act', { address, token, action: parsed.fields ?? null, actionError: parsed.error }, context);
     }
-    if (more.length && ['look', 'leave', 'join'].includes(sub)) return Promise.resolve({ ok: false, error: `match ${sub} takes <address> <token>${sub === 'join' ? ' [--name n] [--unit k]' : ''}; unexpected "${sanitizeText(more.join(' '), 40)}"` });
+    if (more.length && ['look', 'leave', 'join', 'stop'].includes(sub)) return Promise.resolve({ ok: false, error: `match ${sub} takes <address> <token>${sub === 'join' ? ' [--name n] [--unit k]' : ''}; unexpected "${sanitizeText(more.join(' '), 40)}"` });
     return matchCommand(sub, { address, token, name: options.name, unit: options.unit }, context);
 }
 

@@ -133,6 +133,7 @@
       "match look <address> <token>",
       "match act <address> <token> click <x> <y> | orbit <dx> <dy> | zoom <n> | press <code> | wait <ms>",
       "match leave <address> <token>",
+      "match stop <address> <watch token>",
       "enter <folder>"
     ],
     "mcp": [

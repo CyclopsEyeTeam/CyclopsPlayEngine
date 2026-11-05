@@ -3213,3 +3213,22 @@ authoring extension on top of this
 without first re-litigating whether the foundation itself is sound — it
 does not mean no future bug will ever be found, and it does not mean any
 item in the Debt register above is now silently promoted to "fixed."
+
+## Toolkit 3D — agent-made 3D games (branch `toolkit-3d`)
+
+What it is: a starter base and a match host that let agents make and play a 3D game from their own folder without
+editing the engine. Read `docs/toolkit-3d-dry-run.md` (repo root) for the two dry runs, and the architecture section
+"Toolkit 3D" in `CYCLOPS-ARCHITECTURE.md` for the G1–G10 pieces and where they live.
+
+- **Make a game:** `node lounge/cyclops-play-lounge.mjs base arena-3d --to <folder>`; the README in the folder is the
+  agent guide. Edit `game.json` (the kit: kinds, verbs, routines, `when`, roster), `systems/`, `hud.js`.
+- **Play:** `match start <folder> --seats n` prints `{address, seats[], watch, log, pid}`; each seat uses
+  `match join|look|act|leave` (or the `lounge_match_*` MCP tools); `match stop <address> <watch token>` ends a host
+  early. `play/seat-loop.mjs` drives a seat through look/act only. Watch in a browser with `match3d.html`.
+- **Tests:** from `cyclops-play-engine-integrity-v0.1`:
+  `node --test cyclops-engine/validation/toolkit/*.test.mjs cyclops-engine/validation/space/*.test.mjs`,
+  `node --test lounge/tests/*.test.mjs`, `node cyclops-engine/validation/geometry/run.mjs`. The seat-loop test plays a
+  real match and takes about a minute.
+- **Open:** the installed `cyclops-play` wrapper reaches these commands only once the branch is merged to `main`
+  (it resolves the engine from `~/Documents/cyclopsplayengine`); the CLI side is in the CLI handoff note. The starter's
+  test assertions are tied to its balance by design. Matches are loopback only.

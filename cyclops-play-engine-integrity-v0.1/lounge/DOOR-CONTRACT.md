@@ -246,7 +246,9 @@ is lifted for folder games only).
   minutes with no request, writing the match log to
   `<folder>/matches/<start>-<seed>.json` first. Its own output goes to
   `<folder>/matches/host-*.log`. `pid` lets a program stop it early (SIGTERM
-  writes the log, then exits).
+  writes the log, then exits), and so does `match stop <address> <watch token>`
+  (a one-shot only, no MCP tool): the host writes the log, answers
+  `{ok, log}` and exits. A seat token cannot stop a host.
 - **Seats.** `match join <address> <token> [--name n] [--unit k]` →
   `{ok, seat, unit{id,kind}, clock}`; `match look <address> <token>` → the seat's
   view: `{ok, view{width,height}, you, units[], scenery[], hud[], lastClick, out,

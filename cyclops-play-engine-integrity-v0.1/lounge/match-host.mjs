@@ -20,6 +20,7 @@
 //   POST /look  { token }                   -> { ok, ...match.look }  (screen pixels only)
 //   POST /act   { token, action }           -> { ok, ..., ended }     (409 with error when refused)
 //   POST /leave { token }                   -> { ok }
+//   POST /stop  { token: <watch token> }    -> { ok, log }  (writes the log, then the host exits)
 //   GET  /watch  ?token=<watch> | Authorization: Bearer <watch>
 //        -> { map, bodies:[{id,name,kind,position,size3d,health,state,seat?}], hud, result, ended, now }
 //        A SPECTATOR view with world coordinates in metres ({x, y: ground, z: height}).
@@ -277,7 +278,7 @@ export async function startHost(options) {
             });
         }
         if (req.method !== 'POST') return fail(res, 405, 'use POST (or GET /watch, GET /log, OPTIONS)');
-        if (!['/join', '/look', '/act', '/leave'].includes(route)) return fail(res, 404, `no route ${route}`);
+        if (!['/join', '/look', '/act', '/leave', '/stop'].includes(route)) return fail(res, 404, `no route ${route}`);
         let body;
         try { body = await readBody(req); } catch (error) {
             if (error.close) {
@@ -287,6 +288,14 @@ export async function startHost(options) {
                 req.resume();
             }
             return fail(res, error.status ?? 400, error.message);
+        }
+        if (route === '/stop') {
+            // Only the watch token stops a host (a seat token cannot): write the log, answer, then exit.
+            if (body.token !== watchToken) return fail(res, 403, 'bad token: /stop needs the watch token');
+            writeLog();
+            send(res, 200, { ok: true, log: logPath });
+            res.on('finish', () => quit(0));
+            return;
         }
         const auth = seatToken(body);
         if (auth.error) return fail(res, ...auth.error);

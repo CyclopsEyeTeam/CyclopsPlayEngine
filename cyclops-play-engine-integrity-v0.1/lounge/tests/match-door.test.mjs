@@ -259,6 +259,28 @@ test('MCP lists lounge_match_* and they round-trip', async (t) => {
     await server.close();
 });
 
+test('match stop <address> <watch token> writes the log and ends the host; a seat token cannot', async (t) => {
+    const folder = await arenaFolder(t);
+    const started = await startMatch(t, folder, ['--seats', '1', '--seed', '6']);
+    assert.equal(started.code, 0, started.out + started.err);
+    const { address, seats: [seat], watch, log, pid } = started.json;
+    const refused = await door(['match', 'stop', address, seat]);
+    assert.equal(refused.code, 2);
+    assert.equal(refused.json.ok, false);
+    assert.match(refused.json.error, /watch token/);
+    process.kill(pid, 0); // still running
+    const stopped = await door(['match', 'stop', address, watch]);
+    assert.equal(stopped.code, 0, stopped.out + stopped.err);
+    assert.equal(stopped.json.ok, true);
+    assert.equal(stopped.json.log, log);
+    assert.ok(existsSync(log), 'the log was written');
+    for (let i = 0; i < 100; i++) { try { process.kill(pid, 0); } catch { break; } await new Promise((r) => setTimeout(r, 30)); }
+    assert.throws(() => process.kill(pid, 0), 'the host has exited');
+    const again = await door(['match', 'stop', address, watch]);
+    assert.equal(again.code, 2);
+    assert.match(again.json.error, /no match host/);
+});
+
 test('enter <folder> plays a 1-seat stepped match in-process', async (t) => {
     const folder = await arenaFolder(t);
     const { LoungeSession, actorFrom } = await import('../session.mjs');

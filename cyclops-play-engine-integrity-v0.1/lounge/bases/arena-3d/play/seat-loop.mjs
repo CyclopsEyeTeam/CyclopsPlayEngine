@@ -35,13 +35,23 @@ function door(...words) {
 }
 const sleep = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 
-/** The policy: click the nearest thing in view whose verb is available now, else wait 500 ms. */
+/**
+ * The policy, kept simple: attack before support. Of the things in view whose verb is available now,
+ * click the nearest moving one (a foe on its way), else the nearest attack-verb one, and use a support verb
+ * (mend, heal, repair) only when nothing can be attacked or the thing it helps is below half health.
+ * Nothing available: wait 500 ms.
+ */
+const SUPPORT = /mend|heal|repair|restore/i;
 function decide(view) {
     const me = view.units.find((u) => u.name === view.you) ?? { x: view.view.width / 2, y: view.view.height / 2 };
     const things = [...view.units, ...(view.scenery ?? [])].filter((t) => t.verb && t.available);
     if (!things.length) return ['wait', 500];
     const away = (t) => (t.x - me.x) ** 2 + (t.y - me.y) ** 2;
-    const best = things.reduce((a, b) => (away(b) < away(a) ? b : a));
+    const nearest = (list) => list.reduce((a, b) => (away(b) < away(a) ? b : a));
+    const needy = things.filter((t) => SUPPORT.test(t.verb) && t.health !== null && t.health !== undefined && t.health < 0.5);
+    const attacks = things.filter((t) => !SUPPORT.test(t.verb));
+    const moving = attacks.filter((t) => t.moving);
+    const best = needy.length ? nearest(needy) : moving.length ? nearest(moving) : attacks.length ? nearest(attacks) : nearest(things);
     return ['click', best.x, best.y];
 }
 

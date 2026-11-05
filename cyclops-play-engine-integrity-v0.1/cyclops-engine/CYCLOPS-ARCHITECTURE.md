@@ -2310,3 +2310,34 @@ See `CYCLOPS-HANDOFF.md` for the current debt register (what's intentionally
 out of scope vs. what's a real known gap) and the authoritative inventory of
 current browser validation gates. The concise runtime→authoring truth is kept in
 `PLAY-ENGINE-AUTHORING-CAPABILITY-MATRIX.md`.
+
+## Toolkit 3D (agent-made 3D games)
+
+The Play Engine can be used as a toolkit by a team of agents that make a 3D game in their own folder and never edit
+the engine. Design: `docs/superpowers/specs/2026-11-05-play-toolkit-3d-starter-design.md`; the record of the two
+fresh-agent dry runs: `docs/toolkit-3d-dry-run.md` (repo root). Everything is data or a trusted team file in the
+game folder, and the engine stays one World with the space seam.
+
+| Piece | What | Where |
+|---|---|---|
+| G1 game systems | `engine.addSystem({ id, update(dt, ctx) })`, run after `world.update` and before world moments | `src/engine/Engine.js` |
+| G2 Play Kit in 3D | kit sections on geometry maps; metres; `towards` uses `space.moveTo`; `edge` spawns (G5) | `src/content/playKit.js` (`checkKit(…, { space: 'geometry' })`) |
+| G3 health and damage | `health`, `damage` / `heal` effects, `DESTROYED`, `kit:destroyed`, `cooldown`, `range`, nearest selector | `src/content/playKit.js`, `src/action/ActionSystem.js` |
+| G4 act on a clicked thing | default verb, walks into range first; per-unit verbs with `by: [kind…]` | `src/match/seatView.js`, `src/interaction/InteractionSystem.js` |
+| Kit things as bodies | kit things are GeometrySpace bodies; `ARRIVED` / `BLOCKED` outcomes, bounds | `src/space/GeometrySpace.js`, `src/space/TileSpace.js` |
+| G6/G7 roster, seats, matches | roster with `respawn`, seats, stepped / real clocks, action log, replay | `src/match/Match.js`, `clock.js`, `log.js` |
+| G9 HUD hook | `hud.js` items and kit counters in `look()` | `src/match/hud.js` |
+| Browser view | `match3d.html?host=…&watch=…` or `&seat=…` | `match3d.html`, `src/match/match3dPage.js` |
+| G7 match host | loopback HTTP: `/join /look /act /leave /stop`, `/watch`, `/log`; detached, exits when the match ends | `lounge/match-host.mjs` |
+| G8 the door | `base arena-3d --to`, `match start|join|look|act|leave|stop`, `lounge_match_*` MCP tools | `lounge/cyclops-play-lounge.mjs`, `lounge/door.json`, `lounge/DOOR-CONTRACT.md` §11 |
+| G10 starter base | the folder a team copies: `game.json`, `systems/`, `hud.js`, `test/`, `play/seat-loop.mjs`, README for agents | `lounge/bases/arena-3d/` |
+
+Rules that hold: a seat sees only its `look` (screen pixels, names, health fractions, verbs, HUD), never world
+coordinates, acts at no more than one action per 150 ms and commands only its own unit; `/watch` (world coordinates)
+needs the separate watch token. The same seed, kit, team files and actions give the same match (the log carries a
+hash of the team files). R3 golden replays and the 2D games are untouched; systems are empty by default.
+
+Tests: from `cyclops-play-engine-integrity-v0.1`,
+`node --test cyclops-engine/validation/toolkit/*.test.mjs cyclops-engine/validation/space/*.test.mjs`,
+`node --test lounge/tests/*.test.mjs` and `node cyclops-engine/validation/geometry/run.mjs`. A game folder tests
+itself with `node --test test/*.test.mjs`.

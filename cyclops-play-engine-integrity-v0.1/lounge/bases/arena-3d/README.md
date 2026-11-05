@@ -122,6 +122,11 @@ cyclops-play match join  <address> <token> --unit guard --name <you>
 cyclops-play match look  <address> <token>
 cyclops-play match act   <address> <token> click <x> <y>   # also: orbit <dx> <dy> | zoom <n> | press Escape | wait <ms>
 cyclops-play match leave <address> <token>
+cyclops-play match stop  <address> <watch token>  # ends a host early (writes its log); a seat token cannot
+```
+Seats and units: each seat joins with one roster kind (`--unit`, default the first roster entry) and commands only
+that unit. Several seats may pick the same kind, and not every kind needs a seat, so a 3-unit roster played by 2 seats
+is fine. A match takes 1 to 6 seats (`match start --seats n`). Pick units at `join`, not at `start`.
 ```
 Each prints one JSON line. An error (a bad or stale token, no host at the address, a malformed action, a refused act
 such as `still busy`) is `{"ok":false,"error":…}` with exit code 2. `match start` returns once the host is up; the host
@@ -151,6 +156,7 @@ the seat's clock does not move on its own: with several seats the game advances 
 so `still busy` means "you are waiting for the other seats". Pause a moment of real time (0.1 s) and send the act again
 (`look` again too, the view may have changed). Sending a `wait` does not help: it is refused as well while you are
 busy. With a one-seat match the game advances at once and you are never refused.
+If a match was started wrongly (the wrong seat count, say), end it with `match stop <address> <watch token>`.
 A joined seat that stops acting holds the whole match still, so `leave` when you are done. A seat that leaves frees its
 slot; when every seat has left, or every unit is out, the match ends. Use `--clock real` for a person in a browser.
 
@@ -160,8 +166,9 @@ node play/seat-loop.mjs <address> <token> [--unit k] [--name n]
 ```
 It joins the seat, then loops `match look` and `match act` (the one-shots only, as a person at a screen would) until
 the match has ended or the unit is out, handling `still busy` by pausing and retrying, and prints one JSON line
-`{ok, acts, result}`. The policy is in `decide(view)`: click the nearest visible thing whose verb is available, else
-wait 500 ms. It is deliberately small. Copy it, make its policy your team's (aim at the weakest foe, mend the beacon,
+`{ok, acts, result}`. The policy is in `decide(view)`: attack before support. It clicks the nearest moving thing whose
+verb is available, else the nearest other attack-verb thing, and uses a support verb such as mend only when nothing can
+be attacked or the thing is below half health; with nothing available it waits 500 ms. It is deliberately small. Copy it, make its policy your team's (aim at the weakest foe, mend the beacon,
 orbit to look for foes, keep a unit away from seekers) and keep it to `look` and `act`. Run one copy per seat, several
 at once, each with its own token (and `--unit`); a stepped match moves on as they all act. The door is found from
 `CYCLOPS_PLAY_LOUNGE` (the path of `cyclops-play-lounge.mjs`), else `engine/../lounge/cyclops-play-lounge.mjs`.

@@ -15,8 +15,8 @@ import { SETTLE_MS, SNAP_MS, considerRelease, createGoblinBellThink, forksOf, sn
 import { createEntity } from '../src/world/Entity.js';
 import { World } from '../src/world/World.js';
 import { buildWorldFromMapData, serializeWorld } from '../src/content/MapSerializer.js?v=r3-gate-a-1';
-import { Engine } from '../src/engine/Engine.js?v=r3-gate-b-1';
-import { MovementSystem } from '../src/movement/MovementSystem.js?v=r3-gate-b-1';
+import { Engine } from '../src/engine/Engine.js?v=space-seam-1';
+import { MovementSystem } from '../src/movement/MovementSystem.js?v=space-seam-1';
 import { ObservationSystem } from '../src/observation/ObservationSystem.js';
 import { validateAuthoredMapData } from '../src/content/AuthoringReferenceValidator.js';
 import { getEntityDefinition } from '../src/content/ContentRegistry.js';

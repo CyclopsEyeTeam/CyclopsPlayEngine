@@ -11,7 +11,7 @@ import { createTestWorld } from './content/testWorld.js';
 // AudioAssets/AudioDefinitions Tree/Door's presentation responses now
 // reference ('tree-impact', 'door-toggle' — see audioSeed.js/entities.js).
 import './content/audioSeed.js';
-import { Engine } from './engine/Engine.js?v=reactive-compound-v0-1';
+import { Engine } from './engine/Engine.js?v=space-seam-1';
 import { GameLoop } from './engine/GameLoop.js';
 import { Camera } from './rendering/Camera.js';
 import { CanvasRenderer } from './rendering/CanvasRenderer.js';

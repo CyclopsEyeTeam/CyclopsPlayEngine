@@ -14,7 +14,7 @@
 // never a mega-system that builds its own World/Presentation/Light/etc.
 
 import { createLivingScene01World } from '../content/sceneSeed.js';
-import { Engine } from '../engine/Engine.js?v=reactive-compound-v0-1';
+import { Engine } from '../engine/Engine.js?v=space-seam-1';
 import { GameLoop } from '../engine/GameLoop.js';
 import { Camera } from '../rendering/Camera.js';
 import { CanvasRenderer } from '../rendering/CanvasRenderer.js';

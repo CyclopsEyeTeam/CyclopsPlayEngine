@@ -16,7 +16,7 @@ import { createEntity } from '../src/world/Entity.js';
 import { World } from '../src/world/World.js';
 import { createPlayer } from '../src/content/entities.js';
 import { buildWorldFromMapData, serializeWorld } from '../src/content/MapSerializer.js?v=r3-gate-a-1';
-import { Engine } from '../src/engine/Engine.js?v=r3-gate-b-1';
+import { Engine } from '../src/engine/Engine.js?v=space-seam-1';
 import { ObservationSystem } from '../src/observation/ObservationSystem.js';
 import {
     normalizeWorldMomentDefinitions, WORLD_MOMENT_CHECK_KINDS, WORLD_MOMENT_OUTCOME_EFFECTS, WORLD_MOMENT_SUBJECT,

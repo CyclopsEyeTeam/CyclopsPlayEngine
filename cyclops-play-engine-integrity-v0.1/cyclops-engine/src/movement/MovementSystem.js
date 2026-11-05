@@ -28,9 +28,13 @@ export class MovementSystem {
         this._recentCommits = [];
         this._nextCommitId = 1;
         this._outcomes = [];
+        // A world space that owns movement (geometry) takes over every call below;
+        // null keeps the tile path exactly as it was.
+        this.space = null;
     }
 
     moveTo(entity, targetPosition, { arrivalRadius = 2, semanticCommit = null } = {}) {
+        if (this.space) return this.space.moveTo(entity, targetPosition, { arrivalRadius });
         const movement = entity.components.movement;
         if (!movement) return false;
         movement.target = { x: targetPosition.x, y: targetPosition.y };
@@ -48,6 +52,7 @@ export class MovementSystem {
     }
 
     stop(entity) {
+        if (this.space) return this.space.stop(entity);
         const movement = entity.components.movement;
         if (!movement) return;
         movement.target = null;
@@ -55,10 +60,12 @@ export class MovementSystem {
     }
 
     isMoving(entity) {
+        if (this.space) return this.space.isMoving(entity);
         return !!entity.components.movement?.target;
     }
 
     update(dt, world) {
+        if (this.space) return this.space.update(dt);
         for (const entity of world.entitiesWithComponent('movement')) {
             const movement = entity.components.movement;
             if (!movement.target) continue;
@@ -124,6 +131,7 @@ export class MovementSystem {
 
     /** Hand this step's outcome facts to the caller and clear them. */
     takeOutcomes() {
+        if (this.space) return this.space.takeOutcomes();
         const outcomes = this._outcomes;
         this._outcomes = [];
         return outcomes;

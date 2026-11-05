@@ -16,7 +16,7 @@ import { SceneSystem } from '../scene/SceneSystem.js?v=workshop-hoist-v1-1';
 import { SpatialCommitSystem } from '../spatial/SpatialCommitSystem.js?v=workshop-hoist-v1-1';
 import { ObservationSystem } from '../observation/ObservationSystem.js';
 import { EventBus } from '../events/EventBus.js';
-import { Engine } from '../engine/Engine.js?v=reactive-compound-v0-1';
+import { Engine } from '../engine/Engine.js?v=space-seam-1';
 import { ManaicSystem } from '../manaic/ManaicSystem.js?v=scene-manaic-1';
 import { EyePerformanceSystem } from '../eye/EyePerformanceSystem.js?v=eye-semantic-v0-2';
 import { createDefaultEyePerformanceDefinition } from '../eye/EyePerformanceDefinition.js?v=eye-semantic-v0-2';

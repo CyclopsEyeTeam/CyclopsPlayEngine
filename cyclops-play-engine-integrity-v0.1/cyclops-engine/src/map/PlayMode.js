@@ -18,7 +18,7 @@
 // No manual export step, no save-to-disk, no page reload — AUTHORED DATA
 // -> runtime clone -> PLAY, exactly the shape spec section 19 asks for.
 
-import { Engine } from '../engine/Engine.js?v=r3-gate-b-1';
+import { Engine } from '../engine/Engine.js?v=space-seam-1';
 import { GameLoop } from '../engine/GameLoop.js';
 import { Camera } from '../rendering/Camera.js?v=reflection-v0-6';
 import { PresentationSystem } from '../presentation/PresentationSystem.js?v=true-inclined-service-ramp-v1-1';

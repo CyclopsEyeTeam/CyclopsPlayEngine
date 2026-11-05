@@ -9,6 +9,7 @@
 // (e.g. by tests, or later by a server) with zero changes.
 
 import { hasTag, distanceBetween } from './Entity.js';
+import { TileSpace } from '../space/TileSpace.js';
 
 export const TILE_SIZE = 32;
 
@@ -43,6 +44,9 @@ export class World {
     constructor(widthTiles, heightTiles, blockedGrid = null, tileKinds = null) {
         this.widthTiles = widthTiles;
         this.heightTiles = heightTiles;
+
+        // The spatial seam (see space/TileSpace.js for the contract). Tiles by default.
+        this.space = new TileSpace(this);
 
         if (tileKinds) {
             this.tileKinds = tileKinds;
@@ -135,11 +139,13 @@ export class World {
 
     spawnEntity(entity) {
         this.entities.set(entity.id, entity);
+        this.space.attach?.(entity);
         return entity;
     }
 
     removeEntity(idOrEntity) {
         const id = typeof idOrEntity === 'string' ? idOrEntity : idOrEntity.id;
+        this.space.detach?.(id);
         return this.entities.delete(id);
     }
 

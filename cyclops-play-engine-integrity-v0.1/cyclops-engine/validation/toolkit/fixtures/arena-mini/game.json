@@ -1,0 +1,300 @@
+{
+ "formatVersion": 1,
+ "size": {
+  "width": 16,
+  "height": 16
+ },
+ "playerSpawn": {
+  "x": 32,
+  "y": 32
+ },
+ "entities": [
+  {
+   "definition": "kit:beacon",
+   "id": "beacon",
+   "position": {
+    "x": 256,
+    "y": 256
+   }
+  },
+  {
+   "definition": "kit:pad",
+   "id": "seat-1",
+   "position": {
+    "x": 128,
+    "y": 128
+   }
+  }
+ ],
+ "sceneId": null,
+ "sceneDefinition": null,
+ "particleDefinitions": [],
+ "manaicDefinition": null,
+ "eyePerformanceDefinition": null,
+ "compounds": [],
+ "worldMomentDefinitions": [
+  {
+   "id": "strike",
+   "check": {
+    "kind": "stateIn",
+    "states": [
+     "WALKING"
+    ]
+   },
+   "met": [
+    {
+     "type": "changeEntityState",
+     "targetId": "@subject",
+     "state": "STRIKING"
+    }
+   ],
+   "unmet": []
+  }
+ ],
+ "space": {
+  "kind": "geometry",
+  "room": {
+   "formatVersion": 2,
+   "space": {
+    "footprint": [
+     [
+      0,
+      0
+     ],
+     [
+      16,
+      0
+     ],
+     [
+      16,
+      16
+     ],
+     [
+      0,
+      16
+     ]
+    ],
+    "height": 3,
+    "wallThickness": 0.4,
+    "floorSurface": "floor-stone",
+    "wallSurface": "wall-plaster"
+   },
+   "playerSpawn": {
+    "position": {
+     "x": 1,
+     "y": 0.85,
+     "z": 1
+    },
+    "yaw": 0,
+    "scale": 1
+   },
+   "solids": [],
+   "entities": []
+  }
+ },
+ "kit": {
+  "title": "Arena mini",
+  "kinds": {
+   "beacon": {
+    "label": "Beacon",
+    "size": {
+     "w": 1,
+     "d": 1,
+     "h": 2
+    },
+    "solid": true,
+    "health": {
+     "max": 20
+    },
+    "states": {
+     "LIT": "#ffcc33",
+     "DESTROYED": "#333333"
+    },
+    "initial": "LIT"
+   },
+   "pad": {
+    "label": "Seat pad",
+    "size": {
+     "w": 0.6,
+     "d": 0.6,
+     "h": 0.2
+    },
+    "color": "#446688"
+   },
+   "runner": {
+    "label": "Runner",
+    "size": {
+     "w": 0.5,
+     "d": 0.5,
+     "h": 1.6
+    },
+    "speed": 4,
+    "health": {
+     "max": 3
+    },
+    "states": {
+     "READY": "#33aaff",
+     "DESTROYED": "#222222"
+    },
+    "initial": "READY"
+   },
+   "guard": {
+    "label": "Guard",
+    "size": {
+     "w": 0.8,
+     "d": 0.8,
+     "h": 1.8
+    },
+    "speed": 1.5,
+    "health": {
+     "max": 8
+    },
+    "states": {
+     "READY": "#ffaa33",
+     "DESTROYED": "#222222"
+    },
+    "initial": "READY"
+   },
+   "walker": {
+    "label": "Walker",
+    "size": {
+     "w": 0.6,
+     "d": 0.6,
+     "h": 1.7
+    },
+    "speed": 1.5,
+    "health": {
+     "max": 2
+    },
+    "tags": [
+     "foe"
+    ],
+    "states": {
+     "WALKING": "#33aa33",
+     "STRIKING": "#aa3333",
+     "DESTROYED": "#222222"
+    },
+    "initial": "WALKING"
+   }
+  },
+  "roster": [
+   {
+    "kind": "runner",
+    "label": "Runner",
+    "benefit": "Fast but fragile; back in 5 s when it falls.",
+    "respawn": {
+     "after": 5
+    }
+   },
+   {
+    "kind": "guard",
+    "label": "Guard",
+    "benefit": "Slow and tough; it does not come back."
+   }
+  ],
+  "verbs": [
+   {
+    "id": "strike",
+    "label": "strike",
+    "on": "foe",
+    "range": 2,
+    "seconds": 0.3,
+    "cooldown": 0.5,
+    "do": [
+     {
+      "damage": "@target",
+      "amount": 1
+     }
+    ]
+   }
+  ],
+  "start": [
+   {
+    "run": "wave"
+   },
+   {
+    "after": 90,
+    "do": [
+     {
+      "win": "The beacon held."
+     }
+    ]
+   }
+  ],
+  "routines": {
+   "wave": [
+    {
+     "say": "Wave {run}"
+    },
+    {
+     "repeat": {
+      "base": 2,
+      "perRun": 1,
+      "max": 4
+     },
+     "every": 1,
+     "do": [
+      {
+       "spawn": "walker",
+       "at": {
+        "edge": "any",
+        "inset": 1
+       },
+       "towards": "beacon",
+       "onArrive": "strike"
+      }
+     ]
+    },
+    {
+     "after": 30,
+     "do": [
+      {
+       "run": "wave"
+      }
+     ]
+    }
+   ],
+   "hit": [
+    {
+     "damage": "beacon",
+     "amount": 2
+    },
+    {
+     "remove": "@target"
+    }
+   ],
+   "fallen": [
+    {
+     "score": 1
+    },
+    {
+     "remove": "@target"
+    }
+   ]
+  },
+  "when": [
+   {
+    "tag": "walker",
+    "state": "STRIKING",
+    "run": "hit"
+   },
+   {
+    "tag": "walker",
+    "state": "DESTROYED",
+    "run": "fallen"
+   }
+  ],
+  "counters": [
+   "wave"
+  ],
+  "goal": {
+   "text": "Keep the beacon lit for 90 s.",
+   "lose": [
+    {
+     "id": "beacon",
+     "state": "DESTROYED"
+    }
+   ]
+  }
+ }
+}

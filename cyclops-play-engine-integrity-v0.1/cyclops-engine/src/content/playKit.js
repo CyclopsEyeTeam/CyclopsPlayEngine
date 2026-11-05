@@ -39,6 +39,11 @@
 // say `at: { edge: 'any'|'north'|'south'|'east'|'west', inset? }` (inset defaults to
 // 1 m on geometry, 1 tile on tiles): a seeded walkable point on that rim, or, when
 // the rim has no room, a kit:say and the routine goes on.
+//
+// Roster (G6, ruling 3): `roster: [{ kind, label, benefit, respawn?: { after } }]`, at
+// most 6, lists the unit kinds a match seat may pick (each a kind with speed > 0;
+// `after` 1 to 120 s). Ruling 7: `@actor` is the acting unit, so it is refused in
+// `start` and routines (what `when` runs); the runtime's actor is set per verb call.
 import { createEntity } from '../world/Entity.js';
 import { registerEntityDefinition } from './ContentRegistry.js';
 import { mToPx } from '../space/spaceScale.js';
@@ -140,6 +145,31 @@ export function checkKit(raw, { mapEntityIds = [], momentIds = [], verbsRequired
     }
     const kindNames = new Set(Object.keys(kit.kinds));
 
+    // roster (G6): the unit kinds a match seat may pick, each one that travels, with an optional respawn (ruling 3)
+    if (raw.roster !== undefined) {
+        kit.roster = [];
+        if (!Array.isArray(raw.roster)) issues.push('kit.roster: a list of {kind, label, benefit, respawn?: {after: seconds}}');
+        else {
+            if (raw.roster.length > LIMITS.roster) issues.push(`kit.roster: at most ${LIMITS.roster} entries`);
+            raw.roster.slice(0, LIMITS.roster).forEach((r, i) => {
+                const at = `kit.roster[${i}]`;
+                if (!r || typeof r !== 'object' || Array.isArray(r)) { issues.push(`${at}: {kind, label, benefit, respawn?}`); return; }
+                if (!kindNames.has(r.kind)) { issues.push(`${at}.kind: "${text(r.kind, 32)}" is not one of kit.kinds`); return; }
+                if (!(kit.kinds[r.kind].speed > 0)) { issues.push(`${at}.kind: "${r.kind}" has no speed, and a seat's unit must move (give the kind speed > 0)`); return; }
+                if (typeof r.benefit !== 'string' || r.benefit.length > LIMITS.text) { issues.push(`${at}.benefit: one line, up to ${LIMITS.text} characters`); return; }
+                let respawn;
+                if (r.respawn !== undefined) {
+                    const after = r.respawn && typeof r.respawn === 'object' ? num(r.respawn.after, 1, 120) : null;
+                    if (after === null) { issues.push(`${at}.respawn: {after: 1 to 120 seconds}`); return; }
+                    respawn = { after };
+                }
+                kit.roster.push({ kind: r.kind, label: text(r.label ?? kit.kinds[r.kind].label, 40) || r.kind, benefit: text(r.benefit), ...(respawn ? { respawn } : {}) });
+            });
+        }
+    }
+    // Ruling 7: @actor is the acting seat's unit, so it means something only inside a verb.
+    scanActor(raw.start, 'kit.start', issues);
+
     // items
     for (const [name, label] of Object.entries(raw.items && typeof raw.items === 'object' ? raw.items : {}).slice(0, LIMITS.items)) {
         if (!ID.test(name)) issues.push(`kit.items.${text(name, 32)}: an item's name is lower-case letters, digits and -`);
@@ -148,6 +178,7 @@ export function checkKit(raw, { mapEntityIds = [], momentIds = [], verbsRequired
     const rawRoutines = raw.routines && typeof raw.routines === 'object' && !Array.isArray(raw.routines) ? Object.entries(raw.routines) : [];
     if (raw.routines !== undefined && (typeof raw.routines !== 'object' || Array.isArray(raw.routines))) issues.push('kit.routines: an object of named effect lists');
     if (rawRoutines.length > LIMITS.routines) issues.push(`kit.routines: at most ${LIMITS.routines}`);
+    for (const [name, list] of rawRoutines.slice(0, LIMITS.routines)) scanActor(list, `kit.routines.${text(name, 32)}`, issues);
     const known = { geo, kinds: kindNames, items: new Set(Object.keys(kit.items)), entities: new Set(mapEntityIds), moments: new Set(momentIds), spawned: new Set(), kindTags: Object.fromEntries(Object.entries(kit.kinds).map(([name, k]) => [name, k.tags])),
         routines: new Set(rawRoutines.slice(0, LIMITS.routines).map(([name]) => name).filter((name) => ID.test(name))), random: false };
 
@@ -246,6 +277,15 @@ export function checkKit(raw, { mapEntityIds = [], momentIds = [], verbsRequired
         kit.goal = goal;
     }
     return { kit: issues.length ? null : kit, issues };
+}
+
+const ACTOR_OUTSIDE_VERB = '@actor only means something inside a verb';
+/** Refuse every "@actor" found in a start or routine (its effects, their conditions, nested lists). */
+function scanActor(value, where, issues, depth = 0) {
+    if (value === '@actor') { issues.push(`${where}: ${ACTOR_OUTSIDE_VERB}`); return; }
+    if (!value || typeof value !== 'object' || depth > 16) return;
+    if (Array.isArray(value)) value.forEach((v, i) => scanActor(v, `${where}[${i}]`, issues, depth + 1));
+    else for (const [key, v] of Object.entries(value)) scanActor(v, `${where}.${key}`, issues, depth + 1);
 }
 
 function checkConditions(list, where, known, issues) {
@@ -575,6 +615,8 @@ export function registerKitEffects(effectSystem) {
 export function makeKitRuntime(kit, { world, actor, seed = 0, score = () => 0, isOver = () => false, now = () => 0 }) {
     const runtime = {
         seed, score, isOver, now,
+        /** Who acts: the session's player, or in a match the unit of the seat whose verb ran last (set per verb call). */
+        actor,
         /** When each actor last used each cooldown verb, in game seconds ("actor|verb"). */
         lastUsed: new Map(), runs: {}, total: 0, refused: 0,
         verbRng: makeRng(seed, 'verbs'),
@@ -583,10 +625,10 @@ export function makeKitRuntime(kit, { world, actor, seed = 0, score = () => 0, i
             if (runtime.total >= LIMITS.runs) { runtime.refused++; return []; }
             runtime.total++;
             const n = (runtime.runs[name] = (runtime.runs[name] ?? 0) + 1);
-            return compileEffects(kit.routines[name], { actor, target, world, kit, runtime, run: n, rng: makeRng(seed, `${name}#${n}`) });
+            return compileEffects(kit.routines[name], { actor: runtime.actor, target, world, kit, runtime, run: n, rng: makeRng(seed, `${name}#${n}`) });
         },
         /** The start's effects, drawn from the seed's own "start" stream. */
-        start() { return compileEffects(kit.start, { actor, target: null, world, kit, runtime, run: 1, rng: makeRng(seed, 'start') }); },
+        start() { return compileEffects(kit.start, { actor: runtime.actor, target: null, world, kit, runtime, run: 1, rng: makeRng(seed, 'start') }); },
         /** Reactions: a thing that came to a state runs its routine with itself as @target. */
         react(entity, state) {
             const out = [];
@@ -652,7 +694,11 @@ export function registerKitVerbs(interactionSystem, kit, { score = () => 0, runt
                 }
                 return failures.length ? { ok: false, failures } : { ok: true, failures: [] };
             },
-            getEffects: (ctx) => (verb.cooldown && runtime?.lastUsed.set(`${ctx.actor.id}|${verb.id}`, runtime.now()), compileEffects(verb.do, { ...ctx, kit, runtime, run: 1, rng: runtime?.verbRng })),
+            getEffects: (ctx) => {
+                if (runtime) runtime.actor = ctx.actor;
+                if (verb.cooldown) runtime?.lastUsed.set(`${ctx.actor.id}|${verb.id}`, runtime.now());
+                return compileEffects(verb.do, { ...ctx, kit, runtime, run: 1, rng: runtime?.verbRng });
+            },
         });
     }
 }

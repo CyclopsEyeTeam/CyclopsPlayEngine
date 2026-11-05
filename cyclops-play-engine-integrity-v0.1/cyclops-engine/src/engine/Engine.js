@@ -53,6 +53,11 @@ export class Engine {
         this._gameExtra = {};
     }
 
+    /** Game time in seconds: the sum of every step's dt so far (G1 ctx.time). */
+    get time() {
+        return this._time;
+    }
+
     /** Add a game system `{ id, update(dt, ctx) }`; only before the first update. */
     addSystem(system) {
         if (this._started) throw new Error('addSystem after the first update');

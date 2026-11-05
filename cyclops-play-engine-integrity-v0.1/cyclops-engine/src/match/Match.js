@@ -64,7 +64,7 @@ import { Inventory } from '../inventory/Inventory.js';
 import { Engine } from '../engine/Engine.js';
 import {
     checkKit, registerKitKinds, registerKitEffects, registerKitVerbs, makeKitRuntime, goalProgress, makeRng,
-    KIT_PREFIX, KIT_EVENTS, KIT_HEALTH, KIT_DECIDE,
+    KIT_PREFIX, KIT_EVENTS, KIT_HEALTH, KIT_DECIDE, DESTROYED,
 } from '../content/playKit.js';
 import { mToPx } from '../space/spaceScale.js';
 import { createHud } from './hud.js';
@@ -199,6 +199,9 @@ export function createMatch({ map, seed = 0, clock = 'stepped', systems = [], hu
         const seat = seatOfUnit.get(id);
         if (!seat || seat.left || seat.unit !== id) return;
         seat.unitsLost++;
+        // A downed unit stops where it fell: its walk and any verb under way end now.
+        const fallen = world.getEntity(id);
+        if (fallen) { engine.actionSystem._cancelCurrentAction(fallen, 'unit destroyed'); engine.movementSystem.stop(fallen); }
         const respawn = kit.roster.find((r) => r.kind === seat.kind)?.respawn;
         // Ruling T5d: state.step is the step being run (inside engine.update) or the last one run (between steps).
         if (respawn) pending.push({ seat, due: state.step + Math.round(respawn.after * STEPS_PER_S) });
@@ -259,6 +262,13 @@ export function createMatch({ map, seed = 0, clock = 'stepped', systems = [], hu
     // ---- one seat action: check it, then apply it ----
     const ACTIONS = 'an action is { do: click | orbit | zoom | press | wait, ... }';
     const OUT = 'your unit is out; you may still look, orbit, zoom and wait';
+    /** Why a seat whose unit is down (destroyed, waiting for its respawn) cannot click or press, or null. */
+    const down = (seat) => {
+        if (seat.out) return OUT;
+        if (world.getEntity(seat.unit)?.state !== DESTROYED) return null;
+        const back = pending.find((p) => p.seat === seat);
+        return back ? `your unit is down; it is back in ${Number(Math.max(0, (back.due - state.step) / STEPS_PER_S).toFixed(1))} s` : 'your unit is down';
+    };
     const finite = (...v) => v.every(Number.isFinite);
     const inView = (x, y) => x >= 0 && y >= 0 && x < SEAT_RECT.width && y < SEAT_RECT.height;
     /** Why this seat cannot take this action now, or null. Changes nothing. */
@@ -269,7 +279,7 @@ export function createMatch({ map, seed = 0, clock = 'stepped', systems = [], hu
             case 'click':
                 if (!finite(action.x, action.y)) return 'click needs x and y, screen pixels';
                 if (!inView(action.x, action.y)) return 'outside the view';
-                return seat.out ? OUT : null;
+                return down(seat);
             case 'orbit': {
                 const dx = action.dx ?? 0, dy = action.dy ?? 0;
                 if (!finite(dx, dy)) return 'orbit needs dx and dy, screen pixels';
@@ -278,7 +288,7 @@ export function createMatch({ map, seed = 0, clock = 'stepped', systems = [], hu
             case 'zoom': return Number.isFinite(action.steps) ? null : 'zoom needs steps (wheel notches; positive zooms out)';
             case 'press':
                 if (!SEAT_KEYS.includes(action.code)) return `only ${SEAT_KEYS.join(' and ')} (stop) are keys here`;
-                return seat.out ? OUT : null;
+                return down(seat);
             case 'wait': return Number.isFinite(action.ms) && action.ms >= 0 ? null : `wait needs ms, 0 to ${SEAT_WAIT_MAX_MS}`;
             default: return ACTIONS;
         }

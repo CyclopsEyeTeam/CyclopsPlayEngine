@@ -51,6 +51,13 @@ export class Engine {
         this._started = false;
         this._time = 0;
         this._gameExtra = {};
+        // Default ctx.rng: one stream per name for this engine's life (a match injects its own seeded ones).
+        this._streams = new Map();
+        this._rng = (stream = '') => {
+            const key = String(stream);
+            if (!this._streams.has(key)) this._streams.set(key, makeRng(0, key));
+            return this._streams.get(key);
+        };
     }
 
     /** Game time in seconds: the sum of every step's dt so far (G1 ctx.time). */
@@ -83,7 +90,7 @@ export class Engine {
                 world: this.world,
                 eventBus: this.eventBus,
                 effectSystem: this.effectSystem,
-                rng: (stream) => makeRng(0, stream),
+                rng: this._rng,
                 time: this._time,
                 ...this._gameExtra,
             };

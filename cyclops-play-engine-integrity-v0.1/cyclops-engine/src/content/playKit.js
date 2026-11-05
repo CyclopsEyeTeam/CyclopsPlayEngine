@@ -186,8 +186,6 @@ export function checkKit(raw, { mapEntityIds = [], momentIds = [], verbsRequired
             });
         }
     }
-    // Ruling 7: @actor is the acting seat's unit, so it means something only inside a verb.
-    scanActor(raw.start, 'kit.start', issues);
 
     // items
     for (const [name, label] of Object.entries(raw.items && typeof raw.items === 'object' ? raw.items : {}).slice(0, LIMITS.items)) {
@@ -197,9 +195,14 @@ export function checkKit(raw, { mapEntityIds = [], momentIds = [], verbsRequired
     const rawRoutines = raw.routines && typeof raw.routines === 'object' && !Array.isArray(raw.routines) ? Object.entries(raw.routines) : [];
     if (raw.routines !== undefined && (typeof raw.routines !== 'object' || Array.isArray(raw.routines))) issues.push('kit.routines: an object of named effect lists');
     if (rawRoutines.length > LIMITS.routines) issues.push(`kit.routines: at most ${LIMITS.routines}`);
-    for (const [name, list] of rawRoutines.slice(0, LIMITS.routines)) scanActor(list, `kit.routines.${text(name, 32)}`, issues);
     // Ruling T5a: a kit with a roster (or checked for a match) is a match kit: no single player carries items.
     const matchKit = match === true || raw.roster !== undefined;
+    // Ruling 7: in a match (or on a geometry map) @actor is the acting seat's unit, so it means something only
+    // inside a verb. A tile kit's start and routines keep their single player as @actor.
+    if (geo || matchKit) {
+        scanActor(raw.start, 'kit.start', issues);
+        for (const [name, list] of rawRoutines.slice(0, LIMITS.routines)) scanActor(list, `kit.routines.${text(name, 32)}`, issues);
+    }
     const known = { geo, match: matchKit, kinds: kindNames, items: new Set(Object.keys(kit.items)), entities: new Set(mapEntityIds), moments: new Set(momentIds), spawned: new Set(), kindTags: Object.fromEntries(Object.entries(kit.kinds).map(([name, k]) => [name, k.tags])),
         routines: new Set(rawRoutines.slice(0, LIMITS.routines).map(([name]) => name).filter((name) => ID.test(name))), random: false };
 
@@ -513,7 +516,15 @@ function checkEffects(list, where, known, issues, depth, { start = false, routin
 // ---- installing a kit ---------------------------------------------------------------------
 
 const kindId = (name) => `${KIT_PREFIX}${name}`;
-let spawnSerial = 0;
+// The serial a spawn without its own id is named by, counted per World: a second match or a replay in the same
+// process names its spawns as the first did.
+const spawnSerials = new WeakMap();
+function nextSpawnId(world, kind) {
+    let n = spawnSerials.get(world) ?? 0, id;
+    do { n++; id = `${kind}-${n}`; } while (world.getEntity(id));
+    spawnSerials.set(world, n);
+    return id;
+}
 
 function makeThing(kind, name, position, id, { state = null, towards = null } = {}) {
     const renderable = kind.shape === 'rect'
@@ -619,7 +630,7 @@ export function compileEffects(list, ctx) {
                 towards = { ...goal.position };
             } else if (e.towards) towards = resolvePoint(e.towards, ctx);
             let id = e.id;
-            if (!id || ctx.world.getEntity(id)) { do { spawnSerial++; id = `${e.spawn}-${spawnSerial}`; } while (ctx.world.getEntity(id)); }
+            if (!id || ctx.world.getEntity(id)) id = nextSpawnId(ctx.world, e.spawn);
             out.push({ type: 'spawnEntity', factory: () => makeThing(kind, e.spawn, at, id, { state: e.state ?? null, towards }) });
             if (towards && kind.speed > 0) {
                 if (e.onArrive) out.push({ type: 'armWorldMoment', momentId: e.onArrive, subjectId: id, on: 'ARRIVED', cause: 'kit' });
@@ -760,9 +771,19 @@ export function conditionFailures(conditions, { actor, target, world }, score = 
     return failures;
 }
 
+/** Whether an effect list (nested lists included) damages or heals the verb's own target ("@target"). */
+function hurtsTarget(list) {
+    return (list ?? []).some((e) => e && ((e.damage ?? e.heal) === '@target'
+        || hurtsTarget(e.do) || hurtsTarget(e.else) || (Array.isArray(e.pick) && e.pick.some((o) => hurtsTarget(o?.do)))));
+}
+/** A unit with health that has been destroyed: it neither starts nor finishes a verb. */
+const isDown = (actor) => actor?.state === DESTROYED && Boolean(actor.components?.health);
+
 /** Register the kit's verbs on one PLAY session's InteractionSystem. `score()` gives the session's current score. */
 export function registerKitVerbs(interactionSystem, kit, { score = () => 0, runtime = null } = {}) {
     for (const verb of kit.verbs) {
+        // Only a verb that damages or heals its target is refused on a destroyed one; a rebuild verb still works.
+        const hurts = hurtsTarget(verb.do);
         interactionSystem.register({
             id: `${KIT_PREFIX}${verb.id}`,
             label: verb.label,
@@ -774,12 +795,13 @@ export function registerKitVerbs(interactionSystem, kit, { score = () => 0, runt
             // Listed even when not yet usable, with the reason; asking anyway gets the World's refusal, never a fake success.
             requestableWhenUnavailable: true,
             getAvailability: (ctx) => {
+                if (isDown(ctx.actor)) return { ok: false, failures: ['you are down'] };
                 if (verb.by) {
                     const type = String(ctx.actor?.type ?? '');
                     const kind = type.startsWith(KIT_PREFIX) ? type.slice(KIT_PREFIX.length) : null;
                     if (!verb.by.includes(kind)) return { ok: false, wrongUnit: true, failures: [`only ${verb.by.map((k) => kit.kinds[k]?.label ?? k).join(' or ')} can`] };
                 }
-                const failures = ctx.target?.state === DESTROYED ? ['it is destroyed'] : conditionFailures(verb.if, ctx, score);
+                const failures = hurts && ctx.target?.state === DESTROYED ? ['it is destroyed'] : conditionFailures(verb.if, ctx, score);
                 if (verb.cooldown && !failures.length) {
                     const last = runtime?.lastUsed.get(`${ctx.actor.id}|${verb.id}`);
                     if (last !== undefined && runtime.now() - last < verb.cooldown) failures.push('cooling down');
@@ -787,6 +809,8 @@ export function registerKitVerbs(interactionSystem, kit, { score = () => 0, runt
                 return failures.length ? { ok: false, failures } : { ok: true, failures: [] };
             },
             getEffects: (ctx) => {
+                // An actor destroyed while the verb was under way does nothing when it completes.
+                if (isDown(ctx.actor)) return [];
                 if (verb.cooldown) runtime?.lastUsed.set(`${ctx.actor.id}|${verb.id}`, runtime.now());
                 // Ruling T5a: the acting unit is the runtime's actor only while this verb's effects compile; then
                 // it is reset, so a routine the verb runs (or a later reaction) never acts on the last seat's unit.

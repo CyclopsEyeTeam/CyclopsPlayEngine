@@ -261,6 +261,14 @@ export class GeometrySpace {
         return standable(this._world, this._probe, m.x, m.z);
     }
 
+    // The footprint's bounding box, px (z of the room is ground y).
+    bounds() {
+        const fp = this.room.space.footprint;
+        const xs = fp.map((p) => p[0]), zs = fp.map((p) => p[1]);
+        const lo = toPx({ x: Math.min(...xs), y: 0, z: Math.min(...zs) }), hi = toPx({ x: Math.max(...xs), y: 0, z: Math.max(...zs) });
+        return { minX: lo.x, minY: lo.y, maxX: hi.x, maxY: hi.y };
+    }
+
     heightOf(entity) {
         const s = this._bodies.get(entity?.id);
         if (!s) return 0;

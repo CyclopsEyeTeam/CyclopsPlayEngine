@@ -30,8 +30,17 @@
 // A kind may also carry a `glyph`: the character a text view draws it with (one
 // character, or one per state). It is how the thing looks in a terminal, never a
 // rule of the game.
+//
+// Metres (G5): on a geometry map (`checkKit(raw, { space: 'geometry' })`) a kind's
+// `size` is { w, d, h } in metres (each 0.2 to 20), and every point, verb `range`,
+// `near.within` and edge `inset` is in metres; the normalized kit holds px (through
+// spaceScale) and the kind's `size3d` in metres. Tile kits stay in px. A spawn may
+// say `at: { edge: 'any'|'north'|'south'|'east'|'west', inset? }` (inset defaults to
+// 1 m on geometry, 1 tile on tiles): a seeded walkable point on that rim, or, when
+// the rim has no room, a kit:say and the routine goes on.
 import { createEntity } from '../world/Entity.js';
 import { registerEntityDefinition } from './ContentRegistry.js';
+import { mToPx } from '../space/spaceScale.js';
 
 export const KIT_PREFIX = 'kit:';
 export const KIT_EVENTS = Object.freeze({ say: 'kit:say', score: 'kit:score', end: 'kit:end', destroyed: 'kit:destroyed' });
@@ -44,6 +53,9 @@ const ID = /^[a-z][a-z0-9-]{0,31}$/;
 const HEX = /^#[0-9a-fA-F]{6}$/;
 const STATE = /^[A-Z][A-Z0-9_-]{0,23}$/;
 const SHAPES = ['circle', 'rect'];
+const EDGES = ['any', 'north', 'south', 'east', 'west'];
+const EDGE_TRIES = 16;
+const TILE_PX = 32;   // = World's TILE_SIZE (a test pins it)
 const TOKENS = ['@target', '@actor'];
 // One printable character that a terminal draws one cell wide: no space, control or combining mark, nothing past U+2FFF.
 const isGlyph = (g) => typeof g === 'string' && /^[^\s\p{C}\p{M}]$/u.test(g) && g.codePointAt(0) <= 0x2fff;
@@ -60,8 +72,9 @@ const point = (value) => (value && Number.isFinite(value.x) && Number.isFinite(v
  * the map places; `momentIds` the world-moment definitions it authors. `verbsRequired: false` is for a game whose
  * play comes from its own commands (a duel's shots), so a kit with no verbs is not refused for having none.
  */
-export function checkKit(raw, { mapEntityIds = [], momentIds = [], verbsRequired = true } = {}) {
+export function checkKit(raw, { mapEntityIds = [], momentIds = [], verbsRequired = true, space = 'tile' } = {}) {
     const issues = [];
+    const geo = space === 'geometry';
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { kit: null, issues: ['the map has no "kit" section (an object)'] };
     const kit = { title: text(raw.title, 60), kinds: {}, items: {}, verbs: [], start: [], goal: null, routines: {}, when: [], counters: [], board: false, moves: null, random: false };
 
@@ -75,8 +88,17 @@ export function checkKit(raw, { mapEntityIds = [], momentIds = [], verbsRequired
         if (!k || typeof k !== 'object') { issues.push(`${where}: an object`); continue; }
         const shape = k.shape ?? 'circle';
         if (!SHAPES.includes(shape)) issues.push(`${where}.shape: circle or rect`);
-        const size = num(k.size ?? 10, 2, 64);
-        if (size === null) issues.push(`${where}.size: 2 to 64 px`);
+        // Tile kits: `size` is a number of px. Geometry kits: { w, d, h } in metres, stored as px plus size3d.
+        let size, size3d;
+        if (geo) {
+            const s3 = k.size;
+            const ok = s3 && typeof s3 === 'object' && !Array.isArray(s3) && ['w', 'd', 'h'].every((a) => num(s3[a], 0.2, 20) !== null);
+            if (!ok) issues.push(`${where}.size: { w, d, h } in metres, each 0.2 to 20`);
+            else { size3d = { w: s3.w, d: s3.d, h: s3.h }; size = mToPx(Math.max(s3.w, s3.d) / 2); }
+        } else {
+            size = num(k.size ?? 10, 2, 64);
+            if (size === null) issues.push(`${where}.size: 2 to 64 px (a geometry map takes { w, d, h } in metres)`);
+        }
         const colour = k.color ?? '#cccccc';
         if (!HEX.test(colour)) issues.push(`${where}.color: #rrggbb`);
         const states = {};
@@ -104,7 +126,7 @@ export function checkKit(raw, { mapEntityIds = [], momentIds = [], verbsRequired
         } else if (k.glyph !== undefined) issues.push(`${where}.glyph: one printable character, or {STATE: character, "*": character}`);
         kit.kinds[name] = {
             label: text(k.label ?? name, 40) || name,
-            shape, size: size ?? 10, color: colour, states,
+            shape, size: size ?? 10, ...(size3d ? { size3d } : {}), color: colour, states,
             initial: STATE.test(k.initial ?? '') ? k.initial : (Object.keys(states)[0] ?? 'HERE'),
             tags: [...new Set([name, ...tags.filter((t) => ID.test(t))])],
             solid: k.solid === true,
@@ -123,7 +145,7 @@ export function checkKit(raw, { mapEntityIds = [], momentIds = [], verbsRequired
     const rawRoutines = raw.routines && typeof raw.routines === 'object' && !Array.isArray(raw.routines) ? Object.entries(raw.routines) : [];
     if (raw.routines !== undefined && (typeof raw.routines !== 'object' || Array.isArray(raw.routines))) issues.push('kit.routines: an object of named effect lists');
     if (rawRoutines.length > LIMITS.routines) issues.push(`kit.routines: at most ${LIMITS.routines}`);
-    const known = { kinds: kindNames, items: new Set(Object.keys(kit.items)), entities: new Set(mapEntityIds), moments: new Set(momentIds), spawned: new Set(), kindTags: Object.fromEntries(Object.entries(kit.kinds).map(([name, k]) => [name, k.tags])),
+    const known = { geo, kinds: kindNames, items: new Set(Object.keys(kit.items)), entities: new Set(mapEntityIds), moments: new Set(momentIds), spawned: new Set(), kindTags: Object.fromEntries(Object.entries(kit.kinds).map(([name, k]) => [name, k.tags])),
         routines: new Set(rawRoutines.slice(0, LIMITS.routines).map(([name]) => name).filter((name) => ID.test(name))), random: false };
 
     // verbs
@@ -145,16 +167,16 @@ export function checkKit(raw, { mapEntityIds = [], momentIds = [], verbsRequired
         if (!on.length || on.some((t) => !ID.test(t))) issues.push(`${where}.on: one or more tags (a kind's name is also its tag)`);
         const allTags = new Set(Object.values(kit.kinds).flatMap((k) => k.tags));
         for (const t of on) if (ID.test(t) && !allTags.has(t)) issues.push(`${where}.on: no kind carries the tag "${t}"`);
-        const range = num(v.range ?? 32, 4, 2000);
+        const range = geo ? num(v.range ?? 1, 0.1, 60) : num(v.range ?? 32, 4, 2000);
         const seconds = num(v.seconds ?? 0.3, 0, 10);
-        if (range === null) issues.push(`${where}.range: 4 to 2000 px`);
+        if (range === null) issues.push(geo ? `${where}.range: 0.1 to 60 metres` : `${where}.range: 4 to 2000 px`);
         if (seconds === null) issues.push(`${where}.seconds: 0 to 10`);
         const cooldown = v.cooldown === undefined ? undefined : num(v.cooldown, 0.1, 60);
         if (cooldown === null) issues.push(`${where}.cooldown: 0.1 to 60 seconds`);
         const conditions = checkConditions(v.if ?? [], `${where}.if`, known, issues);
         const effects = checkEffects(v.do ?? [], `${where}.do`, known, issues, 0);
         if (!effects.length) issues.push(`${where}.do: at least one effect`);
-        kit.verbs.push({ id: v.id, label: text(v.label ?? v.id, 40) || v.id, on, range: range ?? 32, seconds: seconds ?? 0.3, ...(cooldown ? { cooldown } : {}), if: conditions, do: effects });
+        kit.verbs.push({ id: v.id, label: text(v.label ?? v.id, 40) || v.id, on, range: range === null ? 32 : (geo ? mToPx(range) : range), seconds: seconds ?? 0.3, ...(cooldown ? { cooldown } : {}), if: conditions, do: effects });
     });
     if (!kit.verbs.length && verbsRequired) issues.push('kit.verbs: at least one verb, or there is nothing to play');
 
@@ -247,10 +269,10 @@ function checkConditions(list, where, known, issues) {
             // Some other thing with this tag (and state) within `within` px of the target: a tower in range, a light nearby.
             const n = c.near;
             const allTags = new Set(Object.values(known.kindTags ?? {}).flat());
-            const ok = n && typeof n === 'object' && ID.test(n.tag ?? '') && (n.state === undefined || STATE.test(n.state)) && num(n.within, 1, 2000) !== null;
-            if (!ok) issues.push(`${at}.near: {tag, state?, within: px}`);
+            const ok = n && typeof n === 'object' && ID.test(n.tag ?? '') && (n.state === undefined || STATE.test(n.state)) && (known.geo ? num(n.within, 0.1, 60) : num(n.within, 1, 2000)) !== null;
+            if (!ok) issues.push(`${at}.near: {tag, state?, within: ${known.geo ? 'metres' : 'px'}}`);
             else if (!allTags.has(n.tag)) issues.push(`${at}.near: no kind carries the tag "${n.tag}"`);
-            else out.push({ near: { tag: n.tag, ...(n.state ? { state: n.state } : {}), within: n.within } });
+            else out.push({ near: { tag: n.tag, ...(n.state ? { state: n.state } : {}), within: known.geo ? mToPx(n.within) : n.within } });
         } else if (c.things !== undefined) {
             // How many things with this tag (and state) the World holds: at least / at most so many.
             const t = c.things;
@@ -309,10 +331,18 @@ function checkEffects(list, where, known, issues, depth, { start = false, routin
             else out.push({ solid: e.solid, target: e.target ?? '@target' });
         } else if (e.spawn !== undefined) {
             if (!known.kinds.has(e.spawn)) { issues.push(`${at}: "${text(e.spawn, 32)}" is not one of kit.kinds`); return; }
-            const at2 = typeof e.at === 'string' ? (TOKENS.includes(e.at) || known.entities.has(e.at) ? e.at : null) : point(e.at);
-            if (!at2 || (start && e.at === '@target')) { issues.push(`${at}.at: "@target", "@actor", an id, or {x, y}`); return; }
-            const towards = e.towards === undefined ? null : (typeof e.towards === 'string' ? (TOKENS.includes(e.towards) || known.entities.has(e.towards) ? e.towards : undefined) : point(e.towards) ?? undefined);
-            if (towards === undefined) { issues.push(`${at}.towards: "@actor", an id, or {x, y}`); return; }
+            const unit = known.geo ? ' (metres)' : '';
+            const px = (p) => (p && known.geo ? { x: mToPx(p.x), y: mToPx(p.y) } : p);
+            let at2;
+            if (typeof e.at === 'string') at2 = TOKENS.includes(e.at) || known.entities.has(e.at) ? e.at : null;
+            else if (e.at && typeof e.at === 'object' && e.at.edge !== undefined) {
+                const inset = e.at.inset === undefined ? undefined : num(e.at.inset, 0, known.geo ? 50 : 100);
+                if (!EDGES.includes(e.at.edge) || inset === null) { issues.push(`${at}.at: {edge: ${EDGES.join('|')}, inset?: ${known.geo ? 'metres' : 'tiles'}, 0 or more}`); return; }
+                at2 = { edge: e.at.edge, inset: known.geo ? mToPx(inset ?? 1) : (inset ?? 1) * TILE_PX };
+            } else at2 = px(point(e.at));
+            if (!at2 || (start && e.at === '@target')) { issues.push(`${at}.at: "@target", "@actor", an id, {x, y}${unit} or {edge, inset?}`); return; }
+            const towards = e.towards === undefined ? null : (typeof e.towards === 'string' ? (TOKENS.includes(e.towards) || known.entities.has(e.towards) ? e.towards : undefined) : px(point(e.towards)) ?? undefined);
+            if (towards === undefined) { issues.push(`${at}.towards: "@actor", an id, or {x, y}${unit}`); return; }
             for (const key of ['onArrive', 'onBlocked']) if (e[key] !== undefined && !known.moments.has(e[key])) issues.push(`${at}.${key}: "${text(e[key], 40)}" is not one of the map's worldMomentDefinitions`);
             if (e.id !== undefined && !ID.test(e.id)) issues.push(`${at}.id: lower-case letters, digits and -`);
             if (e.state !== undefined && !STATE.test(e.state)) issues.push(`${at}.state: UPPER_CASE`);
@@ -412,7 +442,30 @@ function resolvePoint(value, ctx) {
     if (value === '@target') return ctx.target ? { ...ctx.target.position } : null;
     if (value === '@actor') return { ...ctx.actor.position };
     if (typeof value === 'string') { const e = ctx.world.getEntity(value); return e ? { ...e.position } : null; }
+    if (value && value.edge !== undefined) return resolveEdgePoint(value, { world: ctx.world, rng: ctx.rng ?? makeRng(0, 'unseeded') });
     return { ...value };
+}
+
+/**
+ * A point on a map's rim, `inset` px inward (G5). The side is drawn from `rng` ('any' picks among the four;
+ * "north" is the smallest y), then up to 16 positions along that side are drawn from the same stream; the first
+ * that `world.space.isWalkable` accepts is returned ({ x, y } px), or null when none is.
+ */
+export function resolveEdgePoint(spec, { world, rng }) {
+    const b = world.space.bounds();
+    const side = spec.edge === 'any' ? EDGES.slice(1)[Math.min(3, Math.floor(rng() * 4))] : spec.edge;
+    const inset = spec.inset ?? (world.space.kind === 'geometry' ? mToPx(1) : TILE_PX);
+    const x0 = b.minX + inset, x1 = b.maxX - inset, y0 = b.minY + inset, y1 = b.maxY - inset;
+    if (x1 < x0 || y1 < y0) return null;
+    for (let i = 0; i < EDGE_TRIES; i++) {
+        const t = rng();
+        const p = side === 'north' ? { x: x0 + t * (x1 - x0), y: y0 }
+            : side === 'south' ? { x: x0 + t * (x1 - x0), y: y1 }
+            : side === 'west' ? { x: x0, y: y0 + t * (y1 - y0) }
+            : { x: x1, y: y0 + t * (y1 - y0) };
+        if (world.space.isWalkable(p.x, p.y)) return p;
+    }
+    return null;
 }
 const resolveId = (value, ctx) => (value === '@target' ? ctx.target?.id : value === '@actor' ? ctx.actor.id : value);
 
@@ -430,6 +483,7 @@ export function compileEffects(list, ctx) {
             const kind = ctx.kit.kinds[e.spawn];
             const at = resolvePoint(e.at, ctx);
             const towards = e.towards ? resolvePoint(e.towards, ctx) : null;
+            if (!at && e.at?.edge !== undefined) { out.push({ type: 'emitEvent', eventName: KIT_EVENTS.say, payload: { text: `no room to spawn ${e.spawn} at the ${e.at.edge} edge` } }); continue; }
             if (!at) continue;
             let id = e.id;
             if (!id || ctx.world.getEntity(id)) { do { spawnSerial++; id = `${e.spawn}-${spawnSerial}`; } while (ctx.world.getEntity(id)); }

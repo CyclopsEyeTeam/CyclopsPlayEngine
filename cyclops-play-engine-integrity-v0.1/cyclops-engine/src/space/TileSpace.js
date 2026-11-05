@@ -9,6 +9,10 @@
 //   isWalkable(x, y, ignoreEntityId = null) -> boolean
 //                                    For tiles this is exactly world.isWalkable.
 //   heightOf(entity) -> number       Feet height in px. Always 0 for tiles.
+//   bounds() -> { minX, minY, maxX, maxY }   Optional. The space's ground extent in px
+//                                    (tiles: the tile grid; geometry: the footprint's
+//                                    bounding box). Smallest y is "north". Callers that
+//                                    need it (edge spawns) must cope with it being absent.
 //
 // Only when ownsMovement is true (MovementSystem.space is then set, and every
 // MovementSystem call delegates here):
@@ -54,5 +58,10 @@ export class TileSpace {
 
     heightOf(_entity) {
         return 0;
+    }
+
+    bounds() {
+        const tile = this.world.tileSize ?? 32;   // World's TILE_SIZE
+        return { minX: 0, minY: 0, maxX: this.world.widthTiles * tile, maxY: this.world.heightTiles * tile };
     }
 }

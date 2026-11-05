@@ -1,0 +1,218 @@
+{
+ "formatVersion": 1,
+ "size": {
+  "width": 8,
+  "height": 8
+ },
+ "tiles": [
+  [
+   "stone",
+   "stone",
+   "stone",
+   "stone",
+   "stone",
+   "stone",
+   "stone",
+   "stone"
+  ],
+  [
+   "stone",
+   "stone",
+   "stone",
+   "stone",
+   "stone",
+   "stone",
+   "stone",
+   "stone"
+  ],
+  [
+   "stone",
+   "stone",
+   "stone",
+   "stone",
+   "stone",
+   "stone",
+   "stone",
+   "stone"
+  ],
+  [
+   "stone",
+   "stone",
+   "stone",
+   "stone",
+   "stone",
+   "stone",
+   "stone",
+   "stone"
+  ],
+  [
+   "stone",
+   "stone",
+   "stone",
+   "stone",
+   "stone",
+   "stone",
+   "stone",
+   "stone"
+  ],
+  [
+   "stone",
+   "stone",
+   "stone",
+   "stone",
+   "stone",
+   "stone",
+   "stone",
+   "stone"
+  ],
+  [
+   "stone",
+   "stone",
+   "stone",
+   "stone",
+   "stone",
+   "stone",
+   "stone",
+   "stone"
+  ],
+  [
+   "stone",
+   "stone",
+   "stone",
+   "stone",
+   "stone",
+   "stone",
+   "stone",
+   "stone"
+  ]
+ ],
+ "playerSpawn": {
+  "x": 128,
+  "y": 128
+ },
+ "entities": [],
+ "sceneId": null,
+ "sceneDefinition": null,
+ "particleDefinitions": [],
+ "manaicDefinition": null,
+ "eyePerformanceDefinition": null,
+ "compounds": [],
+ "space": {
+  "kind": "geometry",
+  "room": {
+   "formatVersion": 2,
+   "space": {
+    "footprint": [
+     [
+      0,
+      0
+     ],
+     [
+      8,
+      0
+     ],
+     [
+      8,
+      8
+     ],
+     [
+      0,
+      8
+     ]
+    ],
+    "height": 2.5,
+    "wallThickness": 0.4,
+    "floorSurface": "floor-stone",
+    "wallSurface": "wall-plaster"
+   },
+   "playerSpawn": {
+    "position": {
+     "x": 4,
+     "y": 0.85,
+     "z": 4
+    },
+    "yaw": 0,
+    "scale": 1
+   },
+   "solids": [
+    {
+     "id": "rim-n",
+     "kind": "box",
+     "transform": {
+      "position": {
+       "x": 4,
+       "y": 1.5,
+       "z": 1
+      },
+      "yaw": 0,
+      "scale": 1
+     },
+     "size": {
+      "x": 8,
+      "y": 3,
+      "z": 2
+     },
+     "surfaceId": "wall-plaster"
+    },
+    {
+     "id": "rim-s",
+     "kind": "box",
+     "transform": {
+      "position": {
+       "x": 4,
+       "y": 1.5,
+       "z": 7
+      },
+      "yaw": 0,
+      "scale": 1
+     },
+     "size": {
+      "x": 8,
+      "y": 3,
+      "z": 2
+     },
+     "surfaceId": "wall-plaster"
+    },
+    {
+     "id": "rim-w",
+     "kind": "box",
+     "transform": {
+      "position": {
+       "x": 1,
+       "y": 1.5,
+       "z": 4
+      },
+      "yaw": 0,
+      "scale": 1
+     },
+     "size": {
+      "x": 2,
+      "y": 3,
+      "z": 8
+     },
+     "surfaceId": "wall-plaster"
+    },
+    {
+     "id": "rim-e",
+     "kind": "box",
+     "transform": {
+      "position": {
+       "x": 7,
+       "y": 1.5,
+       "z": 4
+      },
+      "yaw": 0,
+      "scale": 1
+     },
+     "size": {
+      "x": 2,
+      "y": 3,
+      "z": 8
+     },
+     "surfaceId": "wall-plaster"
+    }
+   ],
+   "entities": []
+  }
+ }
+}

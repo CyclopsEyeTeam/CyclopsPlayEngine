@@ -14,8 +14,9 @@
 // streams (ctx.time is the engine's own game time); the systems are added; the
 // kit's start runs.
 //
-// Seats: join → { seat: 1..6, token, unit: { id, kind } }. Seat numbers are
-// handed out in join order and never reused, so a log names each seat once. A
+// Seats: join → { seat: 1..6, token, unit: { id, kind } }. At most maxSeats
+// live seats; a join takes the lowest seat number no live seat holds, so a
+// seat that left frees its number (ruling T5b; unit ids are never reused). A
 // token is 16 hex characters from `makeToken` (default: the platform's
 // crypto.getRandomValues); it is never part of the sim, so the same seed plays
 // the same whatever the tokens. Seat n starts at the map entity `seat-<n>`
@@ -26,6 +27,12 @@
 // with `respawn: { after }` spawns a fresh unit of the same kind at the seat
 // start `after` seconds later (the fallen unit is cleared then) and re-binds
 // the seat; without it the seat is `out` (it may still look, as a watcher).
+// When every live seat is out the match is lost: "Every unit is out." (T5c).
+//
+// Seat views (G4, ruling 8; seatView.js): look(token) and act(token, action)
+// give each seat its own camera, screen-pixel view and click/key actions,
+// which become intents on its own unit only. Units carry `actor` so the
+// ActionSystem carries those intents out. The map's own player is removed.
 //
 // The match ends when the kit's `end` event fires (a lose condition already
 // reached stands over a later win), when its goal is met or lost, when every
@@ -44,6 +51,7 @@ import {
 } from '../content/playKit.js';
 import { mToPx } from '../space/spaceScale.js';
 import { createHud } from './hud.js';
+import { createSeatView, seatDuration, SEAT_RECT, SEAT_KEYS, SEAT_ZOOM_MAX_STEPS, SEAT_WAIT_MAX_MS } from './seatView.js';
 
 export const MATCH_TIME_LIMIT_S = 1800;
 export const MATCH_STEP_S = 1 / 60;
@@ -83,7 +91,7 @@ export function createMatch({ map, seed = 0, clock = 'stepped', systems = [], hu
 
     // ---- the kit, the World, the Engine ----
     const { kit, issues } = checkKit(map.kit, {
-        space: 'geometry',
+        space: 'geometry', match: true,
         mapEntityIds: map.entities.map((e) => e?.id).filter(Boolean),
         momentIds: (map.worldMomentDefinitions ?? []).map((d) => d?.id).filter(Boolean),
     });
@@ -97,7 +105,9 @@ export function createMatch({ map, seed = 0, clock = 'stepped', systems = [], hu
     if (!kit || all.length) throw new Error(`the match cannot start: ${all.slice(0, 6).join('; ')}${all.length > 6 ? ` (and ${all.length - 6} more)` : ''}`);
     if (!kit.roster?.length) throw new Error('the match cannot start: the kit needs a roster (kit.roster: [{ kind, label, benefit, respawn? }]) so a seat has a unit to play');
     registerKitKinds(kit);
-    const { world } = buildWorldFromMapData(map);
+    const { world, player: mapPlayer } = buildWorldFromMapData(map);
+    // A match has no single player: the seats' units are its players, so the map's own player body goes.
+    world.removeEntity(mapPlayer.id);
     const engine = new Engine(world);
     const effects = engine.effectSystem;
     const hudList = Array.isArray(hud) ? createHud(hud) : hud;
@@ -118,6 +128,11 @@ export function createMatch({ map, seed = 0, clock = 'stepped', systems = [], hu
     const runtime = makeKitRuntime(kit, { world, actor: nobody, seed, score: () => state.score, isOver, now: () => engine.time });
 
     const finish = (ended) => { if (!state.ended) state.ended = ended; };
+    // Ruling T5c: when every seat still in the match is out, the match is lost.
+    const allOut = () => {
+        const here = seats.filter((s) => !s.left);
+        if (here.length && here.every((s) => s.out)) finish({ won: false, text: 'Every unit is out.' });
+    };
     const lostText = (lost) => `Lost: ${lost}.`;
 
     // ---- kit verbs, effects and events ----
@@ -160,8 +175,20 @@ export function createMatch({ map, seed = 0, clock = 'stepped', systems = [], hu
         if (!seat || seat.left || seat.unit !== id) return;
         seat.unitsLost++;
         const respawn = kit.roster.find((r) => r.kind === seat.kind)?.respawn;
+        // Ruling T5d: state.step is the step being run (inside engine.update) or the last one run (between steps).
         if (respawn) pending.push({ seat, due: state.step + Math.round(respawn.after * STEPS_PER_S) });
-        else seat.out = true;
+        else { seat.out = true; allOut(); }
+    });
+    // A seat's lastClick follows what the World did with its clicked verb.
+    bus.on('action:failed', ({ actorId, reason }) => {
+        const seat = seatOfUnit.get(actorId);
+        if (!seat || seat.left || seat.unit !== actorId || seat.view.lastClick !== 'acted') return;
+        if (reason === 'could not reach target') seat.view.outOfReach();
+        else seat.view.refusedByWorld();
+    });
+    bus.on('action:cancelled', ({ actorId, reason }) => {
+        const seat = seatOfUnit.get(actorId);
+        if (seat && !seat.left && seat.unit === actorId && seat.view.lastClick === 'acted' && reason === 'target vanished while approaching') seat.view.outOfReach();
     });
 
     // ---- game systems, then the kit's start ----
@@ -181,7 +208,8 @@ export function createMatch({ map, seed = 0, clock = 'stepped', systems = [], hu
         if (!def || !kit.kinds[kind]) throw new Error(`no kit kind "${kind}"`);
         return def.create({ x: position.x, y: position.y }, id);
     };
-    const freeId = (base) => { let id = base, k = 1; while (world.getEntity(id)) id = `${base}-${++k}`; return id; };
+    // A unit id is never reused, even after its seat left (a departed unit's credit stays its own).
+    const freeId = (base) => { let id = base, k = 1; while (world.getEntity(id) || seatOfUnit.has(id)) id = `${base}-${++k}`; return id; };
     const seatStart = (n) => {
         const marker = world.getEntity(`seat-${n}`);
         if (marker) return { x: marker.position.x, y: marker.position.y };
@@ -193,6 +221,8 @@ export function createMatch({ map, seed = 0, clock = 'stepped', systems = [], hu
         const entity = makeThing(seat.kind, seat.start, id);
         entity.components.movement = { speed: kit.kinds[seat.kind].speed, target: null, arrivalRadius: 2 };
         entity.components.inventory = new Inventory();
+        // An actor, so the ActionSystem carries out the seat's intents (move, interact) for it.
+        entity.components.actor = {};
         effects.apply([{ type: 'spawnEntity', factory: () => entity }]);
         seat.unit = id;
         seatOfUnit.set(id, seat);
@@ -214,14 +244,18 @@ export function createMatch({ map, seed = 0, clock = 'stepped', systems = [], hu
         /** Take a seat: { seat, token, unit: { id, kind } }, or { refused: reason }. */
         join({ name, unit } = {}) {
             if (state.ended) return { refused: 'the match has ended' };
-            if (seats.length >= maxSeats) return { refused: `the match is full (${maxSeats} seats)` };
+            // Ruling T5b: at most maxSeats live seats; a seat that left frees its number for a later join.
+            const here = seats.filter((s) => !s.left);
+            if (here.length >= maxSeats) return { refused: `the match is full (${maxSeats} seats)` };
             const entry = unit === undefined ? kit.roster[0] : kit.roster.find((r) => r.kind === unit);
             if (!entry) return { refused: `"${text(unit, 32)}" is not a unit here; the roster is ${kit.roster.map((r) => r.kind).join(', ')}` };
             const token = makeToken();
             if (typeof token !== 'string' || !TOKEN.test(token)) throw new Error('makeToken must give 16 hex characters');
             if (seats.some((s) => s.token === token)) throw new Error('makeToken gave a token already in use');
-            const n = seats.length + 1;
+            let n = 1;
+            while (here.some((s) => s.seat === n)) n++;
             const seat = { seat: n, token, name: text(name, 40) || `seat ${n}`, kind: entry.kind, unit: null, start: seatStart(n), life: 1, out: false, left: false, actions: 0, damageDealt: 0, unitsLost: 0 };
+            seat.view = createSeatView({ world, engine, kit, unit: () => seat.unit, seatOf: (id) => { const s = seatOfUnit.get(id); return s && !s.left ? s : null; } });
             seats.push(seat);
             spawnUnit(seat);
             return { seat: n, token, unit: { id: seat.unit, kind: seat.kind } };
@@ -234,6 +268,7 @@ export function createMatch({ map, seed = 0, clock = 'stepped', systems = [], hu
             for (let i = pending.length - 1; i >= 0; i--) if (pending[i].seat === seat) pending.splice(i, 1);
             if (world.getEntity(seat.unit)) effects.apply([{ type: 'removeEntity', targetId: seat.unit }]);
             if (seats.every((s) => s.left)) finish({ won: false, text: 'Everyone left.' });
+            else allOut();
             return true;
         },
         /** A live seat's record (a copy), or null for an unknown or departed token. */
@@ -243,7 +278,69 @@ export function createMatch({ map, seed = 0, clock = 'stepped', systems = [], hu
         },
         /** Every seat that has joined, in seat order, departed ones included (copies). */
         seats() { return seats.map((s) => ({ ...view(s), left: s.left })); },
-        /** Count one action for a seat (Task 6's act calls this). */
+        /**
+         * What a seat sees (G4, ruling 8): describeView for its own camera, each visible thing with
+         * { label, health, verb, available, reason }, plus { you, hud, lastClick, out, ended, result }.
+         * Screen pixels only. null for an unknown or departed token.
+         */
+        look(token) {
+            const seat = live(token);
+            if (!seat) return null;
+            const view = seat.view.look();
+            return { ...view, you: seat.unit, hud: match.hudValues(), lastClick: seat.view.lastClick, out: seat.out, ended: Boolean(state.ended), result: match.result() };
+        },
+        /**
+         * One seat action: { do: 'click', x, y } | { do: 'orbit', dx, dy } | { do: 'zoom', steps } |
+         * { do: 'press', code } (Escape or KeyH: stop) | { do: 'wait', ms }.
+         * → { ok, reason?, lastClick? (clicks), duration (ms) }. Accepted actions count for the seat.
+         */
+        act(token, action) {
+            const duration = seatDuration(action);
+            const no = (reason) => ({ ok: false, reason, duration });
+            const seat = live(token);
+            if (!seat) return no('not a seat in this match (unknown or departed token)');
+            if (state.ended) return no('the match has ended');
+            if (!action || typeof action !== 'object') return no('an action is { do: click | orbit | zoom | press | wait, ... }');
+            const finite = (...v) => v.every(Number.isFinite);
+            const inView = (x, y) => x >= 0 && y >= 0 && x < SEAT_RECT.width && y < SEAT_RECT.height;
+            let out = { ok: true, duration };
+            switch (action.do) {
+                case 'click': {
+                    if (!finite(action.x, action.y)) return no('click needs x and y, screen pixels');
+                    if (!inView(action.x, action.y)) return no('outside the view');
+                    if (seat.out) return no('your unit is out; you may still look, orbit, zoom and wait');
+                    const r = seat.view.click(action.x, action.y);
+                    out = { ok: true, ...(r.reason ? { reason: r.reason } : {}), lastClick: r.lastClick, duration };
+                    break;
+                }
+                case 'orbit': {
+                    const dx = action.dx ?? 0, dy = action.dy ?? 0;
+                    if (!finite(dx, dy)) return no('orbit needs dx and dy, screen pixels');
+                    if (!inView(SEAT_RECT.width / 2 + dx, SEAT_RECT.height / 2 + dy)) return no('outside the view');
+                    seat.view.orbit(dx, dy);
+                    break;
+                }
+                case 'zoom': {
+                    if (!Number.isFinite(action.steps)) return no('zoom needs steps (wheel notches; positive zooms out)');
+                    const n = Math.sign(action.steps) * Math.min(SEAT_ZOOM_MAX_STEPS, Math.abs(Math.round(action.steps)));
+                    seat.view.zoom(n);
+                    break;
+                }
+                case 'press':
+                    if (!SEAT_KEYS.includes(action.code)) return no(`only ${SEAT_KEYS.join(' and ')} (stop) are keys here`);
+                    if (seat.out) return no('your unit is out; you may still look, orbit, zoom and wait');
+                    seat.view.stop();
+                    break;
+                case 'wait':
+                    if (!Number.isFinite(action.ms) || action.ms < 0) return no(`wait needs ms, 0 to ${SEAT_WAIT_MAX_MS}`);
+                    break;
+                default:
+                    return no('an action is { do: click | orbit | zoom | press | wait, ... }');
+            }
+            seat.actions++;
+            return out;
+        },
+        /** Count one action for a seat (act counts its own; for other hosts' actions). */
         noteAction(token) {
             const seat = live(token);
             if (seat) seat.actions++;
@@ -274,8 +371,10 @@ export function createMatch({ map, seed = 0, clock = 'stepped', systems = [], hu
         /** One fixed 1/60 s step; false (and nothing moves) once the match has ended. */
         stepOnce() {
             if (state.ended) return false;
-            engine.update(MATCH_STEP_S);
+            // Ruling T5d: the step counter names the step being run, so a unit destroyed inside
+            // engine.update respawns exactly `after` seconds of steps later.
             state.step++;
+            engine.update(MATCH_STEP_S);
             for (let i = 0; i < pending.length;) {
                 const p = pending[i];
                 if (state.step < p.due) { i++; continue; }

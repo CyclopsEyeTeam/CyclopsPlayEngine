@@ -19,9 +19,12 @@ const round = (v) => Math.round(v);
  * @param {object} o.rect       view rect {left, top, width, height}
  * @param {string[]} o.selection selected unit ids
  * @param {(id: string) => string} [o.nameOf] display name for a unit id
+ * @param {(entity: object) => object} [o.extra] more fields for each listed
+ *        entity (units and entity scenery; not authored solids), merged over
+ *        the item. The caller keeps it to screen facts: never world coordinates.
  * @returns {{ view, units, scenery, selected, selectedCount }}
  */
-export function describeView({ world, camera, target, rect, selection = [], nameOf = (id) => id }) {
+export function describeView({ world, camera, target, rect, selection = [], nameOf = (id) => id, extra = null }) {
     const local = (p) => ({ x: round(p.x - rect.left), y: round(p.y - rect.top) });
     const units = [];
     for (const u of world.entitiesWithComponent('actor')) {
@@ -33,6 +36,7 @@ export function describeView({ world, camera, target, rect, selection = [], name
             size: Math.max(1, round(at.radius * 2)),
             selected: selection.includes(u.id),
             moving: !!u.components.movement?.target,
+            ...(extra ? extra(u) : {}),
         });
     }
     const scenery = [];
@@ -46,7 +50,7 @@ export function describeView({ world, camera, target, rect, selection = [], name
     for (const e of world.allEntities()) {
         if (e.components.actor || !e.components.renderable) continue;
         const at = seenAt(world, camera, target, rect, e);
-        if (at) scenery.push({ name: e.type, ...local(at) });
+        if (at) scenery.push({ name: e.type, ...local(at), ...(extra ? extra(e) : {}) });
     }
     return {
         view: { width: round(rect.width), height: round(rect.height) },

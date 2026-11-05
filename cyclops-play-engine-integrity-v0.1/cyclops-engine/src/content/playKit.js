@@ -43,7 +43,10 @@
 // Roster (G6, ruling 3): `roster: [{ kind, label, benefit, respawn?: { after } }]`, at
 // most 6, lists the unit kinds a match seat may pick (each a kind with speed > 0;
 // `after` 1 to 120 s). Ruling 7: `@actor` is the acting unit, so it is refused in
-// `start` and routines (what `when` runs); the runtime's actor is set per verb call.
+// `start` and routines (what `when` runs); the runtime's actor is set while a verb's
+// effects compile and reset afterwards (ruling T5a). A kit with a roster (or checked
+// with `match: true`) is a match kit: it refuses `goal.items`, and `give`/`take`
+// outside verbs, since a match has no single player to carry things.
 import { createEntity } from '../world/Entity.js';
 import { registerEntityDefinition } from './ContentRegistry.js';
 import { mToPx } from '../space/spaceScale.js';
@@ -78,7 +81,7 @@ const point = (value) => (value && Number.isFinite(value.x) && Number.isFinite(v
  * the map places; `momentIds` the world-moment definitions it authors. `verbsRequired: false` is for a game whose
  * play comes from its own commands (a duel's shots), so a kit with no verbs is not refused for having none.
  */
-export function checkKit(raw, { mapEntityIds = [], momentIds = [], verbsRequired = true, space = 'tile' } = {}) {
+export function checkKit(raw, { mapEntityIds = [], momentIds = [], verbsRequired = true, space = 'tile', match = false } = {}) {
     const issues = [];
     const geo = space === 'geometry';
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { kit: null, issues: ['the map has no "kit" section (an object)'] };
@@ -179,7 +182,9 @@ export function checkKit(raw, { mapEntityIds = [], momentIds = [], verbsRequired
     if (raw.routines !== undefined && (typeof raw.routines !== 'object' || Array.isArray(raw.routines))) issues.push('kit.routines: an object of named effect lists');
     if (rawRoutines.length > LIMITS.routines) issues.push(`kit.routines: at most ${LIMITS.routines}`);
     for (const [name, list] of rawRoutines.slice(0, LIMITS.routines)) scanActor(list, `kit.routines.${text(name, 32)}`, issues);
-    const known = { geo, kinds: kindNames, items: new Set(Object.keys(kit.items)), entities: new Set(mapEntityIds), moments: new Set(momentIds), spawned: new Set(), kindTags: Object.fromEntries(Object.entries(kit.kinds).map(([name, k]) => [name, k.tags])),
+    // Ruling T5a: a kit with a roster (or checked for a match) is a match kit: no single player carries items.
+    const matchKit = match === true || raw.roster !== undefined;
+    const known = { geo, match: matchKit, kinds: kindNames, items: new Set(Object.keys(kit.items)), entities: new Set(mapEntityIds), moments: new Set(momentIds), spawned: new Set(), kindTags: Object.fromEntries(Object.entries(kit.kinds).map(([name, k]) => [name, k.tags])),
         routines: new Set(rawRoutines.slice(0, LIMITS.routines).map(([name]) => name).filter((name) => ID.test(name))), random: false };
 
     // verbs
@@ -260,7 +265,8 @@ export function checkKit(raw, { mapEntityIds = [], momentIds = [], verbsRequired
                     return { id: s.id, state: s.state };
                 }).filter(Boolean);
             }
-            if (g.items !== undefined) {
+            if (g.items !== undefined && known.match) issues.push('kit.goal.items: a match has no single player to carry items (a kit with a roster is a match); use score, states or lose');
+            else if (g.items !== undefined) {
                 goal.items = Object.entries(g.items ?? {}).map(([item, count]) => {
                     if (!known.items.has(item) || num(count, 1, 1000) === null) { issues.push(`kit.goal.items.${text(item, 32)}: a known item and a count`); return null; }
                     return { item, count };
@@ -364,7 +370,8 @@ function checkEffects(list, where, known, issues, depth, { start = false, routin
             else out.push({ [e.damage !== undefined ? 'damage' : 'heal']: who, amount: e.amount });
         } else if (e.give !== undefined || e.take !== undefined) {
             const item = e.give ?? e.take;
-            if (!known.items.has(item)) issues.push(`${at}: "${text(item, 32)}" is not one of kit.items`);
+            if (known.match && (start || routine)) issues.push(`${at}: in a match, ${e.give !== undefined ? 'give' : 'take'} works only inside a verb (the start and routines have no acting unit)`);
+            else if (!known.items.has(item)) issues.push(`${at}: "${text(item, 32)}" is not one of kit.items`);
             else out.push({ [e.give !== undefined ? 'give' : 'take']: item, count: num(e.count ?? 1, 1, 1000) ?? 1 });
         } else if (e.remove !== undefined) {
             if (!targetOk(e.remove)) issues.push(`${at}: {remove: "@target" | an id}`);
@@ -695,9 +702,12 @@ export function registerKitVerbs(interactionSystem, kit, { score = () => 0, runt
                 return failures.length ? { ok: false, failures } : { ok: true, failures: [] };
             },
             getEffects: (ctx) => {
-                if (runtime) runtime.actor = ctx.actor;
                 if (verb.cooldown) runtime?.lastUsed.set(`${ctx.actor.id}|${verb.id}`, runtime.now());
-                return compileEffects(verb.do, { ...ctx, kit, runtime, run: 1, rng: runtime?.verbRng });
+                // Ruling T5a: the acting unit is the runtime's actor only while this verb's effects compile; then
+                // it is reset, so a routine the verb runs (or a later reaction) never acts on the last seat's unit.
+                const before = runtime?.actor;
+                if (runtime) runtime.actor = ctx.actor;
+                try { return compileEffects(verb.do, { ...ctx, kit, runtime, run: 1, rng: runtime?.verbRng }); } finally { if (runtime) runtime.actor = before; }
             },
         });
     }

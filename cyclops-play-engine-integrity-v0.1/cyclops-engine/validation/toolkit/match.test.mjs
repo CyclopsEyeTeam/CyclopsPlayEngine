@@ -77,9 +77,9 @@ test('a destroyed unit with respawn comes back after its delay at its seat start
     assert.equal(match.world.getEntity(first).state, DESTROYED);
     assert.equal(match.seat(runner.token).unitsLost, 1);
     assert.equal(match.seat(runner.token).out, false);
-    steps(match, 60 * 5 - 2);
+    steps(match, 60 * 5 - 1);
     assert.equal(match.seat(runner.token).unit, first, 'not back before 5 s');
-    steps(match, 3);
+    steps(match, 1);
     const again = match.seat(runner.token).unit;
     assert.notEqual(again, first, 'the seat is re-bound to a fresh unit');
     const fresh = match.world.getEntity(again);
@@ -180,7 +180,8 @@ test('a verb credits its acting seat: actions, damage dealt; the runtime actor i
     const ctx = { actor: unit, target, world: match.world };
     match.engine.effectSystem.apply(def.getEffects(ctx));
     assert.equal(target.components.health.current, 1);
-    assert.equal(match.runtime.actor, unit);
+    assert.notEqual(match.runtime.actor, unit, 'ruling T5a: the runtime actor is reset once the verb has compiled');
+    assert.equal(match.runtime.actor.id, null);
     assert.equal(match.seat(a.token).damageDealt, 1);
     assert.equal(def.getAvailability(ctx).failures[0], 'cooling down', 'cooldowns run on game time');
     steps(match, 31);
@@ -234,4 +235,90 @@ test('a match ends on the kit end, when every seat has left, or at the time limi
     while (endless.stepOnce()) n++;
     assert.equal(n, MATCH_TIME_LIMIT_S * 60);
     assert.match(endless.result().text, /Time is up/);
+});
+
+const MAP_IDS = { space: 'geometry', mapEntityIds: ['beacon', 'seat-1'], momentIds: ['strike'] };
+
+test('T5a: a match kit refuses goal.items and give/take outside verbs; routines never act on the last unit', () => {
+    const base = { ...arena().kit, items: { gem: 'Gem' } };
+    const items = checkKit({ ...base, goal: { text: 'Gems.', items: { gem: 3 } } }, MAP_IDS).issues;
+    assert.ok(items.some((i) => i.startsWith('kit.goal.items') && /match/.test(i)), items.join(' | '));
+    const inStart = checkKit({ ...base, start: [{ give: 'gem' }] }, MAP_IDS).issues;
+    assert.ok(inStart.some((i) => i.startsWith('kit.start[0]') && /inside a verb/.test(i) && /match/.test(i)), inStart.join(' | '));
+    const inRoutine = checkKit({ ...base, routines: { ...base.routines, hit: [{ take: 'gem' }, ...base.routines.hit] } }, MAP_IDS).issues;
+    assert.ok(inRoutine.some((i) => i.startsWith('kit.routines.hit[0]') && /inside a verb/.test(i)), inRoutine.join(' | '));
+    const nested = checkKit({ ...base, start: [{ after: 2, do: [{ give: 'gem' }] }] }, MAP_IDS).issues;
+    assert.ok(nested.some((i) => i.startsWith('kit.start[0].do[0]')), nested.join(' | '));
+    // Inside a verb it is the acting unit's, as before.
+    assert.deepEqual(checkKit({ ...base, verbs: [...base.verbs, { id: 'grab', on: 'beacon', do: [{ give: 'gem' }] }] }, MAP_IDS).issues, []);
+    // A kit with no roster (the lounge's) keeps both.
+    const { roster, ...solo } = base;
+    assert.deepEqual(checkKit({ ...solo, start: [{ give: 'gem' }, ...solo.start], goal: { text: 'Gems.', items: { gem: 3 } } }, MAP_IDS).issues, []);
+    // A verb that runs a routine: the routine's effects are compiled with no acting unit.
+    const map = arena();
+    map.kit.start = [];
+    map.kit.routines.echo = [{ say: 'echo' }];
+    map.kit.verbs.push({ id: 'ping', on: 'beacon', do: [{ run: 'echo' }] });
+    const match = createMatch({ map, seed: 9 });
+    const a = match.join({});
+    const def = match.engine.interactionSystem.getDefinition('kit:ping');
+    const unit = match.world.getEntity(a.unit.id);
+    let actorAtRun = 'unset';
+    const run = match.runtime.run;
+    match.runtime.run = (name, target) => { actorAtRun = match.runtime.actor; return run(name, target); };
+    match.engine.effectSystem.apply(def.getEffects({ actor: unit, target: match.world.getEntity('beacon'), world: match.world }));
+    assert.equal(actorAtRun?.id, null, 'the routine ran with no acting unit');
+    assert.deepEqual(match.said.at(-1), 'echo');
+});
+
+test('T5b: a seat that leaves frees its slot; a later join may reuse its number', () => {
+    const match = createMatch({ map: arena(), makeToken });
+    const joined = Array.from({ length: 6 }, (_, i) => match.join({ name: `S${i + 1}` }));
+    assert.match(match.join({}).refused, /full/);
+    assert.equal(match.leave(joined[2].token), true);
+    const again = match.join({ name: 'Late' });
+    assert.equal(again.seat, 3, 'the freed seat number');
+    assert.notEqual(again.unit.id, joined[2].unit.id, 'a fresh unit id, never a departed one');
+    assert.match(match.join({}).refused, /full/, 'at most 6 live seats');
+    assert.equal(match.seat(joined[2].token), null);
+    assert.equal(match.seat(again.token).seat, 3);
+    assert.equal(match.seats().filter((s) => !s.left).length, 6);
+});
+
+test('T5c: when every joined seat is out, the match is lost', () => {
+    const match = createMatch({ map: arena(), makeToken });
+    const g1 = match.join({ unit: 'guard' });
+    const g2 = match.join({ unit: 'guard' });
+    match.engine.effectSystem.apply([{ type: KIT_HEALTH, targetId: g1.unit.id, delta: -8 }]);
+    assert.equal(match.ended, false, 'one seat is still in');
+    match.engine.effectSystem.apply([{ type: KIT_HEALTH, targetId: g2.unit.id, delta: -8 }]);
+    assert.equal(match.ended, true);
+    assert.equal(match.result().won, false);
+    assert.match(match.result().text, /Every unit is out/);
+    // A seat that respawns is not out.
+    const other = createMatch({ map: arena(), makeToken });
+    const r = other.join({});
+    other.engine.effectSystem.apply([{ type: KIT_HEALTH, targetId: r.unit.id, delta: -3 }]);
+    assert.equal(other.ended, false);
+});
+
+test('T5d: a unit destroyed inside engine.update respawns exactly `after` seconds of steps later', () => {
+    let match = null, killedAt = null, unitId = null;
+    const KILL_STEP = 10;
+    const killer = { id: 'killer', update(dt, ctx) {
+        if (killedAt === null && Math.round(ctx.time * 60) === KILL_STEP) {
+            killedAt = KILL_STEP;
+            match.engine.effectSystem.apply([{ type: KIT_HEALTH, targetId: unitId, delta: -3 }]);
+        }
+    } };
+    match = createMatch({ map: arena(), seed: 1, makeToken, systems: [killer] });
+    const r = match.join({});
+    unitId = r.unit.id;
+    steps(match, KILL_STEP);
+    assert.equal(killedAt, KILL_STEP);
+    assert.equal(match.world.getEntity(unitId).state, DESTROYED);
+    steps(match, 5 * 60 - 1);
+    assert.equal(match.seat(r.token).unit, unitId, 'one step short of 5 s: not back');
+    steps(match, 1);
+    assert.notEqual(match.seat(r.token).unit, unitId, 'exactly 300 steps after the kill');
 });

@@ -1,0 +1,357 @@
+{
+ "formatVersion": 1,
+ "size": {
+  "width": 30,
+  "height": 30
+ },
+ "playerSpawn": {
+  "x": 480,
+  "y": 384
+ },
+ "entities": [
+  {
+   "definition": "kit:beacon",
+   "id": "beacon",
+   "position": {
+    "x": 480,
+    "y": 480
+   }
+  }
+ ],
+ "sceneId": null,
+ "sceneDefinition": null,
+ "particleDefinitions": [],
+ "manaicDefinition": null,
+ "eyePerformanceDefinition": null,
+ "compounds": [],
+ "worldMomentDefinitions": [
+  {
+   "id": "arrive",
+   "check": {
+    "kind": "stateIn",
+    "states": [
+     "WALKING"
+    ]
+   },
+   "met": [
+    {
+     "type": "changeEntityState",
+     "targetId": "@subject",
+     "state": "ARRIVED"
+    }
+   ],
+   "unmet": []
+  }
+ ],
+ "space": {
+  "kind": "geometry",
+  "room": {
+   "formatVersion": 2,
+   "space": {
+    "footprint": [
+     [
+      9,
+      0
+     ],
+     [
+      21,
+      0
+     ],
+     [
+      30,
+      9
+     ],
+     [
+      30,
+      21
+     ],
+     [
+      21,
+      30
+     ],
+     [
+      9,
+      30
+     ],
+     [
+      0,
+      21
+     ],
+     [
+      0,
+      9
+     ]
+    ],
+    "height": 2.5,
+    "wallThickness": 0.4,
+    "floorSurface": "floor-stone",
+    "wallSurface": "wall-plaster"
+   },
+   "playerSpawn": {
+    "position": {
+     "x": 15,
+     "y": 0.85,
+     "z": 12
+    },
+    "yaw": 0,
+    "scale": 1
+   },
+   "solids": [],
+   "entities": []
+  }
+ },
+ "kit": {
+  "title": "Arena 3D starter",
+  "kinds": {
+   "beacon": {
+    "label": "Beacon",
+    "size": {
+     "w": 2,
+     "d": 2,
+     "h": 4
+    },
+    "solid": true,
+    "health": {
+     "max": 20
+    },
+    "states": {
+     "LIT": "#ffcc33",
+     "DESTROYED": "#333333"
+    },
+    "initial": "LIT"
+   },
+   "guard": {
+    "label": "Guard",
+    "size": {
+     "w": 0.8,
+     "d": 0.8,
+     "h": 1.8
+    },
+    "speed": 3,
+    "health": {
+     "max": 10
+    },
+    "states": {
+     "READY": "#ffaa33",
+     "DESTROYED": "#222222"
+    },
+    "initial": "READY"
+   },
+   "ranger": {
+    "label": "Ranger",
+    "size": {
+     "w": 0.6,
+     "d": 0.6,
+     "h": 1.7
+    },
+    "speed": 4,
+    "health": {
+     "max": 6
+    },
+    "states": {
+     "READY": "#33aaff",
+     "DESTROYED": "#222222"
+    },
+    "initial": "READY"
+   },
+   "walker": {
+    "label": "Walker",
+    "size": {
+     "w": 0.7,
+     "d": 0.7,
+     "h": 1.6
+    },
+    "speed": 1.5,
+    "health": {
+     "max": 4
+    },
+    "tags": [
+     "foe"
+    ],
+    "states": {
+     "WALKING": "#33aa33",
+     "ARRIVED": "#aa3333",
+     "DESTROYED": "#222222"
+    },
+    "initial": "WALKING"
+   }
+  },
+  "roster": [
+   {
+    "kind": "guard",
+    "label": "Guard",
+    "benefit": "Tough, strikes up close; back 5 s after it falls.",
+    "respawn": {
+     "after": 5
+    }
+   },
+   {
+    "kind": "ranger",
+    "label": "Ranger",
+    "benefit": "Fast, shoots from 6 m; fragile and does not come back."
+   }
+  ],
+  "verbs": [
+   {
+    "id": "strike",
+    "label": "strike",
+    "on": "foe",
+    "range": 1.5,
+    "seconds": 0.3,
+    "cooldown": 0.8,
+    "do": [
+     {
+      "damage": "@target",
+      "amount": 3
+     }
+    ]
+   },
+   {
+    "id": "shoot",
+    "label": "shoot",
+    "on": "foe",
+    "range": 6,
+    "seconds": 0.3,
+    "cooldown": 1.5,
+    "do": [
+     {
+      "damage": "@target",
+      "amount": 2
+     }
+    ]
+   }
+  ],
+  "start": [
+   {
+    "run": "wave"
+   }
+  ],
+  "routines": {
+   "wave": [
+    {
+     "say": "Wave {run}"
+    },
+    {
+     "repeat": {
+      "base": 3,
+      "perRun": 2,
+      "max": 20
+     },
+     "every": 1.5,
+     "do": [
+      {
+       "spawn": "walker",
+       "at": {
+        "edge": "any",
+        "inset": 1
+       },
+       "towards": "beacon",
+       "onArrive": "arrive"
+      }
+     ]
+    },
+    {
+     "pick": [
+      {
+       "weight": 4,
+       "perRun": -1,
+       "do": [
+        {
+         "after": 20,
+         "do": [
+          {
+           "run": "wave"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "weight": 1,
+       "from": 5,
+       "do": [
+        {
+         "after": 20,
+         "do": [
+          {
+           "run": "last-check"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "last-check": [
+    {
+     "if": [
+      {
+       "things": {
+        "tag": "walker",
+        "atMost": 0
+       }
+      }
+     ],
+     "do": [
+      {
+       "win": "You held the arena"
+      }
+     ],
+     "else": [
+      {
+       "after": 2,
+       "do": [
+        {
+         "run": "last-check"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "hit": [
+    {
+     "damage": "beacon",
+     "amount": 2
+    },
+    {
+     "remove": "@target"
+    }
+   ],
+   "fallen": [
+    {
+     "score": 1
+    },
+    {
+     "remove": "@target"
+    }
+   ],
+   "beacon-fell": [
+    {
+     "lose": "The beacon fell"
+    }
+   ]
+  },
+  "when": [
+   {
+    "tag": "walker",
+    "state": "ARRIVED",
+    "run": "hit"
+   },
+   {
+    "tag": "walker",
+    "state": "DESTROYED",
+    "run": "fallen"
+   },
+   {
+    "tag": "beacon",
+    "state": "DESTROYED",
+    "run": "beacon-fell"
+   }
+  ],
+  "counters": [
+   "wave"
+  ]
+ }
+}

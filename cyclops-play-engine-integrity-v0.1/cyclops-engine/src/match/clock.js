@@ -37,7 +37,7 @@ export function steppedClock({ now, blocking, step }) {
         /** Why this seat cannot act now, or null. */
         refuse(seat) {
             const left = seat.busyUntil - now();
-            return left > EPS ? `still busy: your last action ends in ${seconds(left)} s` : null;
+            return left > EPS ? `still busy: your last action ends in ${seconds(left)} s (refused, no time spent): in a stepped match the game moves on only when every other seat has acted, so pause a moment and send it again (a wait is refused too)` : null;
         },
         /** The seat's accepted action starts now and lasts durationMs of game time. */
         begin(seat, durationMs) { seat.busyUntil = Math.ceil((now() + durationMs / 1000) * STEPS_PER_S - EPS) / STEPS_PER_S; },

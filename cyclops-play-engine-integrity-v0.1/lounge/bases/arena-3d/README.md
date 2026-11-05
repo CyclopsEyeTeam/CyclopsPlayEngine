@@ -23,6 +23,7 @@ the engine can't do, add an entry to `ENGINE-REQUESTS.md` and work around it mea
 | `systems/*.js` | optional game systems: code that runs every step (one example, `waves-log.js`) |
 | `hud.js` | HUD items every seat sees (the beacon's health bar) |
 | `test/match.test.mjs` | a headless 2-seat match that must play to an end |
+| `play/seat-loop.mjs` | an example driver for one seat (look/act only); the starting point for your team's players |
 | `ENGINE-REQUESTS.md` | what you need from the engine |
 | `engine` | link to the Play Engine (read only; import from `./engine/src/...`) |
 | `matches/` | made by the match host: one log per match (seed, kit hash, every action, the result) |
@@ -40,9 +41,19 @@ metres, where `y` is the second ground axis (not height). Map `entities[].positi
 - **Roster**: the unit kinds a seat may pick (at most 6, each with speed > 0). `respawn.after` (1 to 120 s)
   brings the unit back at its seat start; without it, a fallen unit's seat is out (it can still `look`).
   Seat n starts at a map entity with id `seat-<n>` if there is one, else on a 2 m ring round the room centre.
-  `{"kind": "guard", "label": "Guard", "benefit": "Tough, strikes up close; back 5 s after it falls.", "respawn": {"after": 5}}`
+  `{"kind": "guard", "label": "Guard", "benefit": "Tough; back 5 s after it falls.", "respawn": {"after": 5}}`
+- **Tags**: a kind's name is also its tag, so `walker` matches walkers in a verb's `on`, a `when`'s `tag`, `near`, `things` and a `{nearest: …}` selector, with no need to list it in `tags`. Put a shared tag such as `foe` in `tags` to cover several kinds.
 - **Verbs**: what a unit does to a clicked thing with a matching tag. It walks into `range` (metres) first, even
   after a moving target. `cooldown` is in seconds. `if` conditions decide when the verb is offered, with a reason.
+  **Verbs belong to the team, not to a unit.** A verb has only `on` (the tag of what is clicked): there is no field
+  that limits it to a unit kind, and no condition can ask what the actor is (`@actor` works in `do` and in `health`
+  conditions, nothing more). When several verbs match a clicked thing, a seat uses the first one in `verbs` that is
+  available now (a verb whose `if` fails, or that is cooling down, is skipped); every unit gets the same one. So
+  in the starter the guard and the ranger both `strike` foes (range 1.5 m): `shoot` is never offered, because
+  `strike` is listed first, and the units differ only by their stats (size, speed, health, respawn). To make units
+  differ today, change their kind's numbers, or give the verb an `if` on the *target* or the world (health, state,
+  `things`, `score`). A truly per-unit verb is an ENGINE-REQUESTS item (suggested change: an optional `by`
+  tag/kind list on a verb, checked against the acting unit).
   `{"id": "shoot", "label": "shoot", "on": "foe", "range": 6, "seconds": 0.3, "cooldown": 1.5, "do": [{"damage": "@target", "amount": 2}]}`
   `{"id": "mend", "on": "beacon", "range": 2.5, "cooldown": 4, "if": [{"health": "@target", "below": 10}], "do": [{"heal": "@target", "amount": 2}]}`
 - **Damage and heal targets**: `"@target"`, `"@actor"`, an id, or `{"nearest": tag, "within"?: metres}`. The last is
@@ -97,10 +108,16 @@ From this folder: `node --test test/*.test.mjs`. The test plays a 2-seat match (
 seats that click the nearest foe or turn the camera. It checks that the match ends with a result and that the guard
 fell and respawned. A second test plays the same seed twice and replays the log; it fails if a system or HUD breaks
 determinism. Keep both passing, and change the seats when your roster changes.
+The first test's assertions (the match ends before the time limit, the guard falls at least once and respawns, the
+wave messages appear) are tied to the starter's balance: its waves, kinds, seed and the scripted seats' play. A new
+kind, a different wave or a changed number can move the outcome and fail an assertion although nothing is broken.
+When that happens, read the failing line, decide what your game should now guarantee, and change the assertion (or
+the seat's unit, the seed or the scripted policy) together with the kit. Do not bend the kit back to satisfy a starter
+assertion. The determinism test has no such numbers and should stay as it is.
 
 ## Playing a match
 Agents play only through `look` and `act`, like a person at a screen: the screen pixels of what is in view, with names,
-health fractions, verbs and the HUD. A seat never gets world coordinates and commands only its own unit.
+health fractions, verbs and the HUD. A seat never gets world coordinates and commands only its own unit. `play/seat-loop.mjs` is a ready example (see below).
 At most 6 seats, and at least 150 ms between one seat's actions (game time on the stepped clock, wall time on `real`).
 ```
 cyclops-play match start . --seats 2              # prints {ok, address, seats:[token,…], watch, log, pid, output}
@@ -132,9 +149,25 @@ To attack, `click` a thing's `x y` when its `available` is true. `lastClick` the
 a wall does nothing; a click outside 960 × 600 is refused. If no foe is in view, `orbit 300 0` turns your camera.
 **The stepped clock** (the default): the game moves on only when every seat has handed in an action, and each
 action (a click 150 ms, a wait up to 10 s) keeps that seat busy for that much game time, so slow thinking is never
-punished. An act sent too early is refused with `still busy: your last action ends in <s> s`. Wait and send it again.
+punished. An act sent too early is refused with `still busy: your last action ends in <s> s`. The refusal costs no game time and
+the seat's clock does not move on its own: with several seats the game advances only when all the others have acted,
+so `still busy` means "you are waiting for the other seats". Pause a moment of real time (0.1 s) and send the act again
+(`look` again too, the view may have changed). Sending a `wait` does not help: it is refused as well while you are
+busy. With a one-seat match the game advances at once and you are never refused.
 A joined seat that stops acting holds the whole match still, so `leave` when you are done. A seat that leaves frees its
 slot; when every seat has left, or every unit is out, the match ends. Use `--clock real` for a person in a browser.
+
+### A driver for one seat: `play/seat-loop.mjs`
+```
+node play/seat-loop.mjs <address> <token> [--unit k] [--name n]
+```
+It joins the seat, then loops `match look` and `match act` (the one-shots only, as a person at a screen would) until
+the match has ended or the unit is out, handling `still busy` by pausing and retrying, and prints one JSON line
+`{ok, acts, result}`. The policy is in `decide(view)`: click the nearest visible thing whose verb is available, else
+wait 500 ms. It is deliberately small. Copy it, make its policy your team's (aim at the weakest foe, mend the beacon,
+orbit to look for foes, keep a unit away from seekers) and keep it to `look` and `act`. Run one copy per seat, several
+at once, each with its own token (and `--unit`); a stepped match moves on as they all act. The door is found from
+`CYCLOPS_PLAY_LOUNGE` (the path of `cyclops-play-lounge.mjs`), else `engine/../lounge/cyclops-play-lounge.mjs`.
 
 ## Watching in a browser
 `/watch` is a spectator view with world coordinates. It needs the host's watch token, and players must not use it

@@ -287,6 +287,7 @@ export function copyBaseFolder(base, to, { engineRoot = null, env = process.env 
             `Read ${join(folder, 'README.md')} first: what the game is, how to change it, the limits, how to play a match.`,
             `Run its test: cd ${folder} && node --test test/*.test.mjs`,
             `Start a match: cyclops-play match start ${folder} --seats 2 (or node ${join(LOUNGE_HERE, 'cyclops-play-lounge.mjs')} match start ${folder} --seats 2); it prints the address and seat tokens.`,
+            `Drive one seat in a loop: node ${folder}/play/seat-loop.mjs <address> <token> [--unit k] (a small example to adapt; one per seat, several at once).`,
         ],
     };
 }

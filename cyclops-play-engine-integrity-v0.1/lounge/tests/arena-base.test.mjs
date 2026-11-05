@@ -22,12 +22,12 @@ function baseCopy(t) {
 }
 
 test('arena base has the starter files and no engine of its own', () => {
-    for (const f of ['README.md', 'game.json', 'hud.js', 'systems/waves-log.js', 'test/match.test.mjs', 'ENGINE-REQUESTS.md']) {
+    for (const f of ['README.md', 'game.json', 'hud.js', 'systems/waves-log.js', 'test/match.test.mjs', 'play/seat-loop.mjs', 'ENGINE-REQUESTS.md']) {
         assert.ok(existsSync(join(BASE, f)), `bases/arena-3d/${f}`);
     }
     assert.ok(!existsSync(join(BASE, 'engine')), 'the base carries no engine link; the copy step makes it');
     const readme = readFileSync(join(BASE, 'README.md'), 'utf8');
-    assert.ok(readme.split('\n').length <= 170, 'the README stays short');
+    assert.ok(readme.split('\n').length <= 200, 'the README stays short');
     for (const word of ['ENGINE-REQUESTS.md', 'checkKit', 'node --test test/*.test.mjs', 'match start', 'ctx.rng', 'metres']) assert.ok(readme.includes(word), `README mentions ${word}`);
     const all = ['README.md', 'game.json', 'hud.js', 'systems/waves-log.js', 'test/match.test.mjs'].map((f) => readFileSync(join(BASE, f), 'utf8')).join('\n');
     assert.ok(!/goblin|crystal|lighthouse/i.test(all), 'the demo stays neutral');

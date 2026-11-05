@@ -77,7 +77,7 @@ test('stepped: sim waits for a seat that owes an action', () => {
     assert.equal(match.now, 0, 'seat 2 still owes its action, so the sim does not move');
     assert.equal(match.seat(a.token).busyUntil, 1);
     r = match.act(a.token, { do: 'wait', ms: 150 });
-    assert.deepEqual([r.ok, r.reason], [false, 'still busy: your last action ends in 1 s']);
+    assert.deepEqual([r.ok, r.reason], [false, 'still busy: your last action ends in 1 s (refused, no time spent): in a stepped match the game moves on only when every other seat has acted, so pause a moment and send it again (a wait is refused too)']);
     assert.equal(match.seat(a.token).actions, 1, 'a busy refusal is not an action');
 
     r = match.act(b.token, { do: 'wait', ms: 150 });
@@ -85,7 +85,7 @@ test('stepped: sim waits for a seat that owes an action', () => {
     assert.ok(Math.abs(match.now - 0.15) < EPS, `the sim ran to seat 2's end (0.15 s), not ${match.now}`);
     assert.equal(owes(match, b.token), true);
     assert.equal(owes(match, a.token), false);
-    assert.equal(match.act(a.token, { do: 'wait', ms: 150 }).reason, 'still busy: your last action ends in 0.85 s');
+    assert.equal(match.act(a.token, { do: 'wait', ms: 150 }).reason, 'still busy: your last action ends in 0.85 s (refused, no time spent): in a stepped match the game moves on only when every other seat has acted, so pause a moment and send it again (a wait is refused too)');
     // An invalid action is refused and costs no time: the seat still owes.
     assert.equal(match.act(b.token, { do: 'jump' }).ok, false);
     assert.ok(Math.abs(match.now - 0.15) < EPS);

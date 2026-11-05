@@ -208,7 +208,7 @@
    {
     "kind": "guard",
     "label": "Guard",
-    "benefit": "Tough, strikes up close; back 5 s after it falls.",
+    "benefit": "Tough; back 5 s after it falls.",
     "respawn": {
      "after": 5
     }
@@ -216,7 +216,7 @@
    {
     "kind": "ranger",
     "label": "Ranger",
-    "benefit": "Fast, shoots from 6 m; fragile and does not come back."
+    "benefit": "Fast; fragile and does not come back."
    }
   ],
   "verbs": [

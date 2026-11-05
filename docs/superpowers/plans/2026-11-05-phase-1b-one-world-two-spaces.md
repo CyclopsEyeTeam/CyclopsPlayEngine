@@ -197,6 +197,7 @@ Paths below are relative to the repository root `/home/fluffy/Documents/cyclopsp
   - `heightOf(entity)`: the attached body's feet height in px, else 0.
   - `takeOutcomes()`: returns `[]`. ARRIVED and BLOCKED for geometry bodies is a later step, and the header says so.
   - `bodies()`: the internal bodies, for the debug view only.
+  - Read-only getters `internalWorld`, `internalEngine` and `mover(id)`. The 3D page and the units controls drive these (Task 6).
 
 - [ ] **Step 1: Write the failing tests** (use Play Engine `World`, `Engine`, `IntentSystem` and `ActionSystem`, all
   real):
@@ -297,6 +298,10 @@ Paths below are relative to the repository root `/home/fluffy/Documents/cyclopsp
 - Separate repo: in EtheralEngine `README.md`, add a top line "Frozen 2026-11-05: moved into the Cyclops Play Engine
   (`src/space/geometry`); this repository is the archive." Commit it on EtheralEngine master.
 
+- [ ] **Step 0: Check expressions on a 3D World.** Open `/map.html` and run
+  `__cyclopsMap.loadMap(<the proof-room-3d map>)`. The top-down renderer draws the stone floor and the player at its
+  ground position, with no console errors. PLAY then STOP leaves the editor World untouched. (The spec says existing
+  expressions keep running by reading ground position.)
 - [ ] **Step 1: Run every gate on the branch head.** Expected:
   - `node E/validation/geometry/run.mjs`: 882/0;
   - `node --test E/validation/space/*.test.mjs E/validation/geometry/*.test.mjs`: all pass;

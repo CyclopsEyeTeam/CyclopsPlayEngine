@@ -34,9 +34,12 @@ import { createEntity } from '../world/Entity.js';
 import { registerEntityDefinition } from './ContentRegistry.js';
 
 export const KIT_PREFIX = 'kit:';
-export const KIT_EVENTS = Object.freeze({ say: 'kit:say', score: 'kit:score', end: 'kit:end' });
+export const KIT_EVENTS = Object.freeze({ say: 'kit:say', score: 'kit:score', end: 'kit:end', destroyed: 'kit:destroyed' });
+export const KIT_HEALTH = 'kitHealth';
+/** The state a thing comes to when its health reaches 0. */
+export const DESTROYED = 'DESTROYED';
 export const KIT_DECIDE = 'kitDecide';
-export const LIMITS = Object.freeze({ kinds: 40, items: 40, verbs: 60, effects: 16, depth: 4, text: 120, conditions: 8, routines: 16, when: 16, repeat: 50, pick: 8, runs: 5000 });
+export const LIMITS = Object.freeze({ kinds: 40, items: 40, verbs: 60, effects: 16, depth: 4, text: 120, conditions: 8, routines: 16, when: 16, repeat: 50, pick: 8, runs: 5000, roster: 6, health: 10000 });
 const ID = /^[a-z][a-z0-9-]{0,31}$/;
 const HEX = /^#[0-9a-fA-F]{6}$/;
 const STATE = /^[A-Z][A-Z0-9_-]{0,23}$/;
@@ -86,6 +89,12 @@ export function checkKit(raw, { mapEntityIds = [], momentIds = [], verbsRequired
         for (const t of tags) if (!ID.test(t)) issues.push(`${where}.tags: "${text(t, 32)}" is not a tag (lower-case, digits, -)`);
         const speed = k.speed === undefined ? 0 : num(k.speed, 0, 400);
         if (speed === null) issues.push(`${where}.speed: 0 to 400 px/s`);
+        let health;
+        if (k.health !== undefined) {
+            const max = k.health && typeof k.health === 'object' ? k.health.max : undefined;
+            if (!Number.isInteger(max) || max < 1 || max > LIMITS.health) issues.push(`${where}.health.max: a whole number, 1 to ${LIMITS.health}`);
+            else health = { max };
+        }
         let glyph;
         if (typeof k.glyph === 'string') { if (isGlyph(k.glyph)) glyph = k.glyph; else issues.push(`${where}.glyph: one printable character`); }
         else if (k.glyph && typeof k.glyph === 'object' && !Array.isArray(k.glyph)) {
@@ -100,6 +109,7 @@ export function checkKit(raw, { mapEntityIds = [], momentIds = [], verbsRequired
             tags: [...new Set([name, ...tags.filter((t) => ID.test(t))])],
             solid: k.solid === true,
             speed: speed ?? 0,
+            ...(health ? { health } : {}),
             ...(glyph ? { glyph } : {}),
         };
     }
@@ -139,10 +149,12 @@ export function checkKit(raw, { mapEntityIds = [], momentIds = [], verbsRequired
         const seconds = num(v.seconds ?? 0.3, 0, 10);
         if (range === null) issues.push(`${where}.range: 4 to 2000 px`);
         if (seconds === null) issues.push(`${where}.seconds: 0 to 10`);
+        const cooldown = v.cooldown === undefined ? undefined : num(v.cooldown, 0.1, 60);
+        if (cooldown === null) issues.push(`${where}.cooldown: 0.1 to 60 seconds`);
         const conditions = checkConditions(v.if ?? [], `${where}.if`, known, issues);
         const effects = checkEffects(v.do ?? [], `${where}.do`, known, issues, 0);
         if (!effects.length) issues.push(`${where}.do: at least one effect`);
-        kit.verbs.push({ id: v.id, label: text(v.label ?? v.id, 40) || v.id, on, range: range ?? 32, seconds: seconds ?? 0.3, if: conditions, do: effects });
+        kit.verbs.push({ id: v.id, label: text(v.label ?? v.id, 40) || v.id, on, range: range ?? 32, seconds: seconds ?? 0.3, ...(cooldown ? { cooldown } : {}), if: conditions, do: effects });
     });
     if (!kit.verbs.length && verbsRequired) issues.push('kit.verbs: at least one verb, or there is nothing to play');
 
@@ -249,11 +261,17 @@ function checkConditions(list, where, known, issues) {
             if (!ok) issues.push(`${at}.things: {tag, state?, atLeast?, atMost?}`);
             else if (!allTags.has(t.tag)) issues.push(`${at}.things: no kind carries the tag "${t.tag}"`);
             else out.push({ things: { tag: t.tag, ...(t.state ? { state: t.state } : {}), ...(t.atLeast !== undefined ? { atLeast: t.atLeast } : {}), ...(t.atMost !== undefined ? { atMost: t.atMost } : {}) } });
+        } else if (c.health !== undefined) {
+            // The target's health (an absolute number of points): below n, or at least n.
+            const bound = c.below !== undefined ? c.below : c.atLeast;
+            if (!TARGET(c.health, known)) issues.push(`${at}.health: "@target", "@actor" or an id`);
+            else if ((c.below === undefined) === (c.atLeast === undefined) || num(bound, 0, LIMITS.health) === null) issues.push(`${at}: {health: target, below: n} or {health: target, atLeast: n}`);
+            else out.push({ health: c.health, ...(c.below !== undefined ? { below: c.below } : { atLeast: c.atLeast }) });
         } else if (c.score !== undefined) {
             const n = num(c.score?.atLeast, 0, 100000);
             if (n === null) issues.push(`${at}.score: {atLeast: n}`);
             else out.push({ score: { atLeast: n } });
-        } else issues.push(`${at}: a condition is targetState, has, lacks, state, near, things or score`);
+        } else issues.push(`${at}: a condition is targetState, has, lacks, state, near, things or score (or health: {health: target, below|atLeast: n})`);
     });
     return out;
 }
@@ -275,6 +293,10 @@ function checkEffects(list, where, known, issues, depth, { start = false, routin
         if (e.set !== undefined) {
             if (!targetOk(e.set) || !STATE.test(e.state ?? '')) issues.push(`${at}: {set: "@target" | "@actor" | an id, state: "STATE"}`);
             else out.push({ set: e.set, state: e.state });
+        } else if (e.damage !== undefined || e.heal !== undefined) {
+            const who = e.damage ?? e.heal;
+            if (!targetOk(who) || !Number.isInteger(e.amount) || e.amount < 1 || e.amount > LIMITS.health) issues.push(`${at}: {${e.damage !== undefined ? 'damage' : 'heal'}: "@target" | "@actor" | an id, amount: a whole number 1 to ${LIMITS.health}}`);
+            else out.push({ [e.damage !== undefined ? 'damage' : 'heal']: who, amount: e.amount });
         } else if (e.give !== undefined || e.take !== undefined) {
             const item = e.give ?? e.take;
             if (!known.items.has(item)) issues.push(`${at}: "${text(item, 32)}" is not one of kit.items`);
@@ -351,7 +373,7 @@ function checkEffects(list, where, known, issues, depth, { start = false, routin
             const conditions = checkConditions(e.if, `${at}.if`, known, issues);
             if (!conditions.length) issues.push(`${at}.if: at least one condition`);
             out.push({ if: conditions, do: inner(e.do, `${at}.do`), else: inner(e.else, `${at}.else`) });
-        } else issues.push(`${at}: an effect is set, give, take, remove, solid, spawn, after, moment, score, say, win, lose, run, repeat, pick or if`);
+        } else issues.push(`${at}: an effect is set, give, take, remove, solid, spawn, after, moment, score, say, win, lose, run, repeat, pick, if, damage or heal`);
     });
     return out;
 }
@@ -370,6 +392,7 @@ function makeThing(kind, name, position, id, { state = null, towards = null } = 
         tags: ['inspectable', ...kind.tags],
         components: {
             renderable,
+            ...(kind.health ? { health: { current: kind.health.max, max: kind.health.max } } : {}),
             ...(kind.solid ? { collision: { blocksMovement: true } } : {}),
             // A thing that travels owns its destination, announced to R3 world moments when it arrives or is blocked.
             ...(towards && kind.speed > 0 ? { movement: { speed: kind.speed, target: { ...towards }, arrivalRadius: 2, announcesOutcome: true } } : {}),
@@ -398,6 +421,7 @@ export function compileEffects(list, ctx) {
     const out = [];
     for (const e of list) {
         if (e.set) out.push({ type: 'changeEntityState', targetId: resolveId(e.set, ctx), state: e.state });
+        else if (e.damage || e.heal) out.push({ type: KIT_HEALTH, targetId: resolveId(e.damage ?? e.heal, ctx), delta: e.damage ? -e.amount : e.amount });
         else if (e.give) out.push({ type: 'giveItem', actorId: ctx.actor.id, itemId: e.give, amount: e.count });
         else if (e.take) out.push({ type: 'removeItem', actorId: ctx.actor.id, itemId: e.take, amount: e.count });
         else if (e.remove) out.push({ type: 'removeEntity', targetId: resolveId(e.remove, ctx) });
@@ -472,15 +496,27 @@ export function makeRng(seed, stream = '') {
 /** Register the one session-level effect a kit needs (`kitDecide`: make the effects when applied, apply them). */
 export function registerKitEffects(effectSystem) {
     effectSystem.register(KIT_DECIDE, (effect) => effectSystem.apply(effect.decide()));
+    // Health: one whole-number change, kept between 0 and max. A thing with no health, or already destroyed, is left alone.
+    effectSystem.register(KIT_HEALTH, (effect) => {
+        const target = effectSystem.world.getEntity(effect.targetId);
+        const health = target?.components.health;
+        if (!health || target.state === DESTROYED) return;
+        health.current = Math.min(health.max, Math.max(0, health.current + effect.delta));
+        if (health.current > 0) return;
+        effectSystem.apply([{ type: 'changeEntityState', targetId: target.id, state: DESTROYED }]);
+        effectSystem.eventBus?.emit(KIT_EVENTS.destroyed, { id: target.id, kind: String(target.type).startsWith(KIT_PREFIX) ? target.type.slice(KIT_PREFIX.length) : target.type });
+    });
 }
 
 /**
  * One play session's kit runtime: counts each routine's runs and gives each run its own seeded stream.
- * `isOver()` stops routines once the game has ended; at most LIMITS.runs runs a session.
+ * `isOver()` stops routines once the game has ended; `now()` is the game clock in seconds (cooldowns); at most LIMITS.runs runs a session.
  */
-export function makeKitRuntime(kit, { world, actor, seed = 0, score = () => 0, isOver = () => false }) {
+export function makeKitRuntime(kit, { world, actor, seed = 0, score = () => 0, isOver = () => false, now = () => 0 }) {
     const runtime = {
-        seed, score, isOver, runs: {}, total: 0, refused: 0,
+        seed, score, isOver, now,
+        /** When each actor last used each cooldown verb, in game seconds ("actor|verb"). */
+        lastUsed: new Map(), runs: {}, total: 0, refused: 0,
         verbRng: makeRng(seed, 'verbs'),
         run(name, target = null) {
             if (isOver() || !kit.routines[name]) return [];
@@ -523,6 +559,13 @@ export function conditionFailures(conditions, { actor, target, world }, score = 
             if (c.things.atLeast !== undefined && n < c.things.atLeast) failures.push(`${n} ${what}, not yet ${c.things.atLeast}`);
             else if (c.things.atMost !== undefined && n > c.things.atMost) failures.push(`${n} ${what}, more than ${c.things.atMost}`);
         }
+        else if (c.health) {
+            const who = c.health === '@target' ? target : c.health === '@actor' ? actor : world.getEntity(c.health);
+            const hp = who?.components.health?.current;
+            if (hp === undefined) failures.push(`${c.health === '@target' ? 'it' : c.health === '@actor' ? 'you' : c.health} has no health`);
+            else if (c.below !== undefined && hp >= c.below) failures.push(`health ${hp}, not below ${c.below}`);
+            else if (c.atLeast !== undefined && hp < c.atLeast) failures.push(`health ${hp}, needs ${c.atLeast}`);
+        }
         else if (c.score && score() < c.score.atLeast) failures.push(`it needs a score of ${c.score.atLeast}`);
     }
     return failures;
@@ -541,8 +584,15 @@ export function registerKitVerbs(interactionSystem, kit, { score = () => 0, runt
             priority: 5,
             // Listed even when not yet usable, with the reason; asking anyway gets the World's refusal, never a fake success.
             requestableWhenUnavailable: true,
-            getAvailability: (ctx) => { const failures = conditionFailures(verb.if, ctx, score); return failures.length ? { ok: false, failures } : { ok: true, failures: [] }; },
-            getEffects: (ctx) => compileEffects(verb.do, { ...ctx, kit, runtime, run: 1, rng: runtime?.verbRng }),
+            getAvailability: (ctx) => {
+                const failures = ctx.target?.state === DESTROYED ? ['it is destroyed'] : conditionFailures(verb.if, ctx, score);
+                if (verb.cooldown && !failures.length) {
+                    const last = runtime?.lastUsed.get(`${ctx.actor.id}|${verb.id}`);
+                    if (last !== undefined && runtime.now() - last < verb.cooldown) failures.push('cooling down');
+                }
+                return failures.length ? { ok: false, failures } : { ok: true, failures: [] };
+            },
+            getEffects: (ctx) => (verb.cooldown && runtime?.lastUsed.set(`${ctx.actor.id}|${verb.id}`, runtime.now()), compileEffects(verb.do, { ...ctx, kit, runtime, run: 1, rng: runtime?.verbRng })),
         });
     }
 }

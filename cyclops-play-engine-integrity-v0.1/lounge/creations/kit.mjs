@@ -86,7 +86,7 @@ export function makeKitGame(spec) {
         const { kit, playKit } = loaded;
         loaded.session = session;
         const isOver = () => Boolean(loaded.ended) || Boolean(playKit.goalProgress(kit, { world: play.world, actor: play.player, score: loaded.score })?.lost);
-        const runtime = playKit.makeKitRuntime(kit, { world: play.world, actor: play.player, seed: loaded.seed.value, score: () => loaded.score, isOver });
+        const runtime = playKit.makeKitRuntime(kit, { world: play.world, actor: play.player, seed: loaded.seed.value, score: () => loaded.score, isOver, now: () => session.simSeconds });
         loaded.runtime = runtime;
         playKit.registerKitEffects(play.engine.effectSystem);
         playKit.registerKitVerbs(play.engine.interactionSystem, kit, { score: () => loaded.score, runtime });

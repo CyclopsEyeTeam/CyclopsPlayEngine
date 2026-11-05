@@ -323,7 +323,7 @@
         "inset": 1
        },
        "towards": {
-        "nearest": "guard"
+        "nearest": "unit"
        },
        "onArrive": "arrive"
       }

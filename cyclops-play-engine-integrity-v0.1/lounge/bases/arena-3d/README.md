@@ -2,7 +2,7 @@
 
 **What this is.** A small, working 3D match game that your team copies and turns into its own. A beacon
 (health 20) stands in a round 30 × 30 m arena. Five waves come from the edges, one every 20 s (at 0, 20, 40, 60
-and 80 s). Walkers go to the beacon and do 2 damage when they arrive. Seekers go to where the nearest guard stood
+and 80 s). Walkers go to the beacon and do 2 damage when they arrive. Seekers go to where the nearest unit (guard or ranger) stood
 when they spawned (they do not chase) and bite a unit within 3 m for 10. Up to 6 seats each control one unit (guard or ranger) and click foes to attack them.
 **Win:** 20 s after wave 5 starts, the game checks every 2 s. At the first check with no foe (walker or seeker)
 left, the beacon becomes `HELD` (the kit `goal`) and the match is won: "You held the arena".
@@ -62,7 +62,7 @@ metres, where `y` is the second ground axis (not height). Map `entities[].positi
   `"wave": [{"say": "Wave {run}"}, {"heal": "beacon", "amount": 2}, {"repeat": {"base": 3, "perRun": 2, "max": 20}, "every": 1.5,
      "do": [{"spawn": "walker", "at": {"edge": "any", "inset": 1}, "towards": "beacon", "onArrive": "arrive"}]}, …]`
   `at.edge` is `any|north|south|east|west`, a seeded point on the rim (wave 5 adds 3 walkers from `north`).
-  `towards` is an id, `{x, y}` or `{"nearest": tag, "within"?}` (seekers: `{"nearest": "guard"}`). The spot is fixed when
+  `towards` is an id, `{x, y}` or `{"nearest": tag, "within"?}` (seekers: `{"nearest": "unit"}`). The spot is fixed when
   the thing spawns; it does not follow a moving target. `onArrive`/`onBlocked` name a `worldMomentDefinitions` id in
   `game.json`. Here: a foe arrives → moment `arrive` sets it `ARRIVED` → `when` runs `hit` (walker: beacon −2) or
   `bite` (seeker) with it as `@target`, and removes it. A foe a seat kills runs `fallen` (score +1).
@@ -81,6 +81,9 @@ metres, where `y` is the second ground axis (not height). Map `entities[].positi
   `{ id: 'beacon', label: 'beacon', value: (ctx) => ctx.world.getEntity('beacon')?.components.health?.current ?? 0, max: 20 }`
 - **Systems** (`systems/name.js`): `export default { id, update(dt, ctx) }` (or a list of them), run in file-name
   order every 1/60 s step. `ctx` is `{ world, eventBus, effectSystem, rng(stream), time }`.
+  Positions in `ctx.world` are engine px, not kit metres: 32 px per metre (`metres = px / 32`, `px = metres * 32`),
+  with `x` and `y` the ground plane and `z` the feet height. A kit point `{"x": 15, "y": 15}` m is `{ x: 480, y: 480 }`
+  px on an entity's `position`.
   `ctx.effectSystem.apply([{ type: 'emitEvent', eventName: 'kit:say', payload: { text: 'hello' } }])`
 
 ### Match rules the checker enforces

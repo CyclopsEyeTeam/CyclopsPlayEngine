@@ -221,3 +221,33 @@ test('a team-stock goal ends the match won; the same run replays identically', (
     const replay = replayMatch(log, { map: stockMap() });
     assert.equal(replay.same, true, replay.why);
 });
+
+test('in a match, a stock-gated verb shows available:false with the needs-reason in look() until the team has enough, then works', () => {
+    const map = stockMap({ text: 'Rich.', stock: { gold: 8 } });
+    map.kit.kinds.spot = { label: 'Build spot', size: { w: 1, d: 1, h: 0.2 }, color: '#555555' };
+    map.kit.kinds.tower = { label: 'Tower', size: { w: 1, d: 1, h: 3 }, solid: true, color: '#999999' };
+    map.kit.verbs.push({ id: 'build', label: 'build tower', on: 'spot', range: 3, if: [{ stock: 'gold', atLeast: 5 }],
+        do: [{ spend: 'gold', amount: 5 }, { spawn: 'tower', at: '@target', id: 'built-1' }, { remove: '@target' }] });
+    map.entities.push({ definition: 'kit:spot', id: 'spot-1', position: { x: 5 * 32, y: 4 * 32 } });
+    const match = createMatch({ map, seed: 2, makeToken });
+    const { token } = match.join({ name: 'Ada' });
+    const spotIn = (view) => [...view.units, ...view.scenery].find((t) => t.name === 'spot-1');
+    let spot = spotIn(match.look(token));
+    assert.ok(spot, 'the build spot is in view');
+    assert.equal(spot.verb, 'build tower');
+    assert.equal(spot.available, false);
+    assert.equal(spot.reason, 'needs 5 gold (team has 1)');
+    const early = match.act(token, { do: 'click', x: spot.x, y: spot.y });
+    assert.notEqual(early.lastClick, 'acted', 'an unavailable build does not act');
+    assert.ok(!match.world.getEntity('built-1'));
+    for (let i = 0; i < 40 && !spotIn(match.look(token))?.available; i++) match.act(token, { do: 'wait', ms: 150 });
+    spot = spotIn(match.look(token));
+    assert.equal(spot.available, true, 'the team has 5 gold now');
+    assert.equal(spot.reason, null);
+    assert.equal(match.act(token, { do: 'click', x: spot.x, y: spot.y }).lastClick, 'acted');
+    for (let i = 0; i < 40 && !match.world.getEntity('built-1'); i++) match.act(token, { do: 'wait', ms: 150 });
+    assert.ok(match.world.getEntity('built-1'), 'the tower was built');
+    assert.ok(!match.world.getEntity('spot-1'), 'the spot is used up');
+    assert.deepEqual(match.hudValues().find((h) => h.label === 'gold'), { label: 'gold', value: 0, max: 8 }, 'the build spent 5');
+    assert.ok(match.look(token).events.some((e) => e.what === 'stock' && e.whom === 'gold' && e.amount === -5), 'the spend shows as a stock event');
+});

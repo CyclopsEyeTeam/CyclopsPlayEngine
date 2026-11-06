@@ -52,3 +52,24 @@ test('a kit without stock has no stock in its status line', async () => {
     assert.doesNotMatch(status.status, /gold/);
     s.end('left');
 });
+
+test('a stock goal with lose states is not a survival run ("Lost:"), and the outcome stock is keyed by stock name, not label', async () => {
+    const map = stockMap(true, { text: 'Seven gold.', stock: { gold: 7 }, lose: [{ id: 'trap-1', state: 'SPRUNG' }] });
+    map.kit.stock.gold.label = 'coins';
+    map.kit.kinds.trap = { states: { SET: '#888888', SPRUNG: '#ff0000' }, initial: 'SET' };
+    map.kit.verbs.push({ id: 'poke', on: 'trap', seconds: 0.3, do: [{ set: '@target', state: 'SPRUNG' }] });
+    map.entities.push({ definition: 'kit:trap', id: 'trap-1', position: { x: 520, y: 250 } });
+    const saved = await saveCreation(ENGINE, { id: 'gold-trap', title: 'Gold Trap', summary: 'Dig gold, mind the trap.', base: 'kit', map, creator: actorFrom({ label: 'agent' }) });
+    assert.equal(saved.ok, true, JSON.stringify(saved));
+    const s = new LoungeSession({ dir: scratch('stock-trap-'), engineRoot: ENGINE, actor: actorFrom({ label: 'agent' }), heartbeat: false });
+    assert.equal((await s.enter('gold-trap', { name: 'Miner' })).ok, true);
+    let status = await s.command('status');
+    assert.match(status.status, /coins 1/);
+    assert.deepEqual(status.outcome.stock, { gold: 1 }, 'keyed by the stock name');
+    await s.command('do', ['trap-1']), await s.command('wait', ['1']);
+    status = await s.command('status');
+    assert.equal(status.outcome.won, false);
+    assert.match(status.status, /Lost: /);
+    assert.doesNotMatch(status.status, /Run over/);
+    s.end('left');
+});

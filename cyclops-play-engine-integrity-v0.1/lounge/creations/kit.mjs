@@ -64,7 +64,8 @@ export function makeKitGame(spec) {
     }
 
     // A game whose goal has only lose states is a survival run: it ends, and the score is what it made.
-    const survival = (kit) => Boolean(kit.goal) && kit.goal.score === undefined && !kit.goal.states?.length && !kit.goal.items?.length;
+    // A stock goal (normalized to a list) is something to reach, so a kit with one is not a survival run.
+    const survival = (kit) => Boolean(kit.goal) && kit.goal.score === undefined && !kit.goal.states?.length && !kit.goal.items?.length && !kit.goal.stock?.length;
     const lostText = (kit, lost) => (survival(kit) ? `Run over: ${lost}.` : `Lost: ${lost}.`);
 
     /** The run ends once: the first ending stands, and a board game writes its line then. */
@@ -130,7 +131,7 @@ export function makeKitGame(spec) {
         const used = loaded.session?.moves ?? 0;
         if (loaded.kit.moves && used >= loaded.kit.moves && !loaded.ended) finish(loaded, { won: false, text: `Out of moves (${loaded.kit.moves}).` });
         const counters = loaded.kit.counters.map((name) => [name, loaded.runtime?.runs[name] ?? 0]);
-        const stocks = Object.entries(loaded.kit.stock ?? {}).map(([name, d]) => [d.label ?? name, loaded.runtime?.stock[name] ?? d.start]);
+        const stocks = Object.entries(loaded.kit.stock ?? {}).map(([name, d]) => [name, d.label ?? name, loaded.runtime?.stock[name] ?? d.start]);
         const won = loaded.ended ? loaded.ended.won : progress?.met === true;
         const complete = Boolean(loaded.ended) || progress?.met === true;
         const carrying = play.player.components.inventory?.entries() ?? [];
@@ -138,7 +139,7 @@ export function makeKitGame(spec) {
             title,
             ...(loaded.kit.goal?.score === undefined ? [`score ${loaded.score}`] : []),
             ...counters.map(([name, n]) => `${name} ${n}`),
-            ...stocks.map(([label, v]) => `${label} ${v}`),
+            ...stocks.map(([, label, v]) => `${label} ${v}`),
             ...(loaded.kit.moves ? [`moves ${Math.min(used, loaded.kit.moves)} / ${loaded.kit.moves}`] : []),
             ...(progress?.parts.length ? [`goal: ${progress.parts.map((p) => `${p.what}${p.met ? ' ✓' : ''}`).join(', ')}`] : []),
             ...(carrying.length ? [`carrying ${carrying.map(([item, n]) => `${item}×${n}`).join(', ')}`] : []),
@@ -149,7 +150,7 @@ export function makeKitGame(spec) {
         ].join(' · ');
         return { line, complete, outcome: { complete, won: complete ? won : null, score: loaded.score, goal: progress ? progress.parts : null, carrying,
             ...(counters.length ? { counters: Object.fromEntries(counters) } : {}),
-            ...(stocks.length ? { stock: Object.fromEntries(stocks) } : {}),
+            ...(stocks.length ? { stock: Object.fromEntries(stocks.map(([name, , v]) => [name, v])) } : {}),   // keyed by stock name; the line shows labels
             ...(loaded.kit.random ? { seed: loaded.seed.value, daily: loaded.seed.daily } : {}),
             ...(loaded.kit.moves ? { moves: { used: Math.min(used, loaded.kit.moves), allowance: loaded.kit.moves } } : {}),
             ...(loaded.board ? { board: loaded.board } : {}) } };

@@ -71,7 +71,8 @@ Units: on a 3D map **every length is metres and every speed is metres/second**. 
   `{"things": {"tag": "foe", "atMost": 0}}` holds, sets the beacon `HELD` and wins; otherwise it checks again 2 s later.
 - **Goal**: `"goal": {"text": "You held the arena", "states": [{"id": "beacon", "state": "HELD"}]}`. It can also take `score` or `lose: [{id,
   state}]`; a `lose` goal reports its own text ("Lost: beacon destroyed."), so this kit loses through a `when` instead.
-- **Reactions (`when`)**: when a thing with this tag comes to this state, run a routine with it as `@target`.
+- **Reactions (`when`)**: when a thing with this tag comes to this state, run a routine with it as `@target`. A destroyed foe (a walker or
+  seeker) runs `fallen`, which adds score and 1 team gold.
   `{"tag": "beacon", "state": "DESTROYED", "run": "beacon-fell"}` with `"beacon-fell": [{"lose": "The beacon fell"}]`
 - **Counters**: `"counters": ["wave"]` shows how many times `wave` has run, in every HUD.
 - **HUD** (`hud.js`): `export default [{ id, label, value: (ctx) => number|string, max? }]`, at most 16 items.
@@ -89,26 +90,31 @@ Units: on a 3D map **every length is metres and every speed is metres/second**. 
 refused: a match has no single player who carries things. Score, win and lose belong to the whole team.
 
 ## Building, team stock and towers
-The team shares **stock** (here `gold`), builds on **pads**, and **towers** guard by themselves. It is all kit data.
+The team shares **stock** (here `gold`), builds on **pads**, and **towers** guard by themselves. It is all kit data; the full kit is in
+`game.json` → `kit`.
 - **Stock**: `"stock": {"gold": {"start": 5, "label": "gold"}}` (`start` defaults to 0, `max` optional; every HUD shows `{"label": "gold", "value":
   5}`). `{"gain": "gold", "amount": 1}` and `{"spend": "gold", "amount": 5}` work wherever effects do and keep it in 0..`max`. Condition `{"stock":
   "gold", "atLeast": 5}` (or `"below"`); goal `"goal": {"text": "Rich", "stock": {"gold": 50}}`.
 - **Earning**: a destroyed foe runs `fallen`: `[{"score": 1}, {"gain": "gold", "amount": 1}, {"remove": "@target"}]`; a foe worth 2 needs its own `when`.
-- **Pads**: kind `pad` (`"solid": false`, 0.2 m high); four map entities 4 m from the beacon on the diagonals, `{"definition": "kit:pad", "id":
-  "pad-1", "position": {"x": 384, "y": 384}}` (px: 12 m).
+- **Pads**: the kind is `{"pad": {"label": "Build pad", "size": {"w": 1.2, "d": 1.2, "h": 0.2}, "solid": false, "states": {"OPEN": "#777777"},
+  "initial": "OPEN"}}`. Four map entities about 4 m from the beacon on the diagonals, `{"definition": "kit:pad", "id": "pad-1", "position": {"x": 384,
+  "y": 384}}` (px: 12 m).
 - **Build verb** (any unit; `by` limits it): `{"id": "build", "label": "build tower", "on": "pad", "range": 2, "seconds": 0.5, "cooldown": 1, "if":
   [{"stock": "gold", "atLeast": 5}], "do": [{"spend": "gold", "amount": 5}, {"spawn": "tower", "at": "@target"}, {"remove": "@target"}]}`. The tower
   gets an id such as `tower-4`.
-- **Towers** (built-in guards, no code): `"tower": {"size": {"w": 1, "d": 1, "h": 3}, "solid": true, "health": {"max": 8}, …, "guards": {"at": "foe",
-  "range": 6, "every": 1.2, "damage": 1}}`. Every `every` game seconds a living tower damages the nearest living thing tagged `at` within `range` m
+- **Towers** (built-in guards, no code): the kind is `{"tower": {"label": "Tower", "size": {"w": 1, "d": 1, "h": 3}, "solid": true, "health":
+  {"max": 8}, "states": {"GUARDING": "#aaaaaa", "DESTROYED": "#333333"}, "initial": "GUARDING", "guards": {"at": "foe", "range": 6, "every": 1.2,
+  "damage": 1}}}`. Every `every` game seconds a living tower damages the nearest living thing tagged `at` within `range` m
   (ties by id). Its kills run `fallen`; a tower built by a seat's unit credits that seat's `damageDealt`. Guards run in matches only. Nothing attacks
   towers yet.
 - **What a seat sees.** Until the team can pay, a pad shows `"available": false, "reason": "needs 5 gold (team has 3)"` and a click on it does
   nothing. The HUD `gold` moves, and `look().events` (the last 8 things this seat may know, newest last, each with game time `t`) tells the story:
   `{"what":"stock","whom":"gold","amount":-5}`, `{"what":"spawned","whom":"tower-4"}`,
-  `{"what":"hit","who":"tower-4","whom":"walker-3","amount":1,"by":"you"}` (your unit built it), `{"what":"destroyed","whom":"walker-3"}`; also
+  `{"what":"hit","who":"tower-4","whom":"walker-3","amount":1,"by":"you"}` (`"by":"you"` credits the seat whose unit built the tower; it does not
+  mean your unit attacked), `{"what":"destroyed","whom":"walker-3"}`; also
   `healed`, and `down`/`back` for your unit. `look().news` is the last 6 `say` lines `{t, text}`. A new click replaces the unit's job: after clicking
   a pad, `wait` about 1.5 s or the build never finishes.
+- **Example policy**: `play/seat-loop.mjs` builds whenever gold ≥ 5 and a pad is visible, before it defends.
 
 ## Limits (`checkKit`) and how to read a refusal
 At most: 40 kinds, 60 verbs, 6 roster entries, 16 routines, 16 `when`, 16 effects per list, nesting 4 deep, 8 conditions, `repeat` 50, `pick` 8

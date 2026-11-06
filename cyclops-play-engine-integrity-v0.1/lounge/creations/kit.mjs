@@ -101,7 +101,7 @@ export function makeKitGame(spec) {
                 if (effects.length) play.engine.effectSystem.apply(effects);
             });
         }
-        bus.on(playKit.KIT_EVENTS.stock, ({ name, value, delta }) => note({ event: 'kit:stock', name, value, delta }));
+        bus.on(playKit.KIT_EVENTS.stock, ({ name, value, delta }) => note({ event: 'kit:stock', name, label: kit.stock?.[name]?.label ?? name, value, delta }));
         bus.on(playKit.KIT_EVENTS.say, ({ text }) => { loaded.said.push(text); if (loaded.said.length > MAX_SAID) loaded.said.shift(); note({ event: 'kit:say', text }); });
         bus.on(playKit.KIT_EVENTS.end, ({ won, text }) => {
             // A lose condition already reached stands, even if a timed `win` fires afterwards.

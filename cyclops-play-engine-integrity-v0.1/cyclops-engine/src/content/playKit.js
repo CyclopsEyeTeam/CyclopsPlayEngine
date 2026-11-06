@@ -945,6 +945,7 @@ export function registerKitVerbs(interactionSystem, kit, { score = () => 0, runt
     for (const verb of kit.verbs) {
         // Only a verb that damages or heals its target is refused on a destroyed one; a rebuild verb still works.
         const hurts = hurtsTarget(verb.do);
+        const unmet = (ctx) => (hurts && ctx.target?.state === DESTROYED ? ['it is destroyed'] : conditionFailures(verb.if, { ...ctx, kit, stock: runtime?.stock }, score));
         interactionSystem.register({
             id: `${KIT_PREFIX}${verb.id}`,
             label: verb.label,
@@ -962,7 +963,7 @@ export function registerKitVerbs(interactionSystem, kit, { score = () => 0, runt
                     const kind = type.startsWith(KIT_PREFIX) ? type.slice(KIT_PREFIX.length) : null;
                     if (!verb.by.includes(kind)) return { ok: false, wrongUnit: true, failures: [`only ${verb.by.map((k) => kit.kinds[k]?.label ?? k).join(' or ')} can`] };
                 }
-                const failures = hurts && ctx.target?.state === DESTROYED ? ['it is destroyed'] : conditionFailures(verb.if, { ...ctx, kit, stock: runtime?.stock }, score);
+                const failures = unmet(ctx);
                 if (verb.cooldown && !failures.length) {
                     const last = runtime?.lastUsed.get(`${ctx.actor.id}|${verb.id}`);
                     if (last !== undefined && runtime.now() - last < verb.cooldown) failures.push('cooling down');
@@ -972,6 +973,9 @@ export function registerKitVerbs(interactionSystem, kit, { score = () => 0, runt
             getEffects: (ctx) => {
                 // An actor destroyed while the verb was under way does nothing when it completes.
                 if (isDown(ctx.actor)) return [];
+                // Conditions are re-checked at completion: another seat's verb finishing first (same tick) may have
+                // spent the stock or destroyed the target, so a verb that no longer holds does nothing.
+                if (unmet(ctx).length) return [];
                 if (verb.cooldown) runtime?.lastUsed.set(`${ctx.actor.id}|${verb.id}`, runtime.now());
                 // Ruling T5a: the acting unit is the runtime's actor only while this verb's effects compile; then
                 // it is reset, so a routine the verb runs (or a later reaction) never acts on the last seat's unit.

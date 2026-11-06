@@ -101,17 +101,18 @@ The team shares **stock** (here `gold`), builds on **pads**, and **towers** guar
   "y": 384}}` (px: 12 m).
 - **Build verb** (any unit; `by` limits it): `{"id": "build", "label": "build tower", "on": "pad", "range": 2, "seconds": 0.5, "cooldown": 1, "if":
   [{"stock": "gold", "atLeast": 5}], "do": [{"spend": "gold", "amount": 5}, {"spawn": "tower", "at": "@target"}, {"remove": "@target"}]}`. The tower
-  gets an id such as `tower-4`.
+  gets an id such as `tower-4`. A tower spawned inside a routine (`run`) is credited to no builder: spawn it directly in the verb's `do` for builder
+  credit. One click takes the first available verb on a thing, so tower types need different pad kinds, or `by` per unit.
 - **Towers** (built-in guards, no code): the kind is `{"tower": {"label": "Tower", "size": {"w": 1, "d": 1, "h": 3}, "solid": true, "health":
   {"max": 8}, "states": {"GUARDING": "#aaaaaa", "DESTROYED": "#333333"}, "initial": "GUARDING", "guards": {"at": "foe", "range": 6, "every": 1.2,
   "damage": 1}}}`. Every `every` game seconds a living tower damages the nearest living thing tagged `at` within `range` m
-  (ties by id). Its kills run `fallen`; a tower built by a seat's unit credits that seat's `damageDealt`. Guards run in matches only. Nothing attacks
-  towers yet.
+  (ties by id). Its kills run `fallen`; a tower built by a seat's unit credits that seat's `damageDealt`. Guards run in matches only. A foe kind can carry
+  `guards: { "at": "tower" }` (archers as data) to attack towers.
 - **What a seat sees.** Until the team can pay, a pad shows `"available": false, "reason": "needs 5 gold (team has 3)"` and a click on it does
   nothing. The HUD `gold` moves, and `look().events` (the last 8 things this seat may know, newest last, each with game time `t`) tells the story:
   `{"what":"stock","whom":"gold","amount":-5}`, `{"what":"spawned","whom":"tower-4"}`,
   `{"what":"hit","who":"tower-4","whom":"walker-3","amount":1,"by":"you"}` (`"by":"you"` credits the seat whose unit built the tower; it does not
-  mean your unit attacked), `{"what":"destroyed","whom":"walker-3"}`; also
+  mean your unit attacked; when a verb runs a routine on `@target`, an event's `who` is that target, with `"by":"you"` too), `{"what":"destroyed","whom":"walker-3"}`; also
   `healed`, and `down`/`back` for your unit. `look().news` is the last 6 `say` lines `{t, text}`. A new click replaces the unit's job: after clicking
   a pad, `wait` about 1.5 s or the build never finishes.
 - **Example policy**: `play/seat-loop.mjs` builds whenever gold ≥ 5 and a pad is visible, before it defends.

@@ -672,7 +672,10 @@ export function resolveEdgePoint(spec, { world, rng }) {
 }
 const resolveId = (value, ctx) => (value === '@target' ? ctx.target?.id : value === '@actor' ? ctx.actor.id : value);
 
-/** The nearest live thing with `sel.nearest`'s tag to `from` (px), not `excludeId`, within `sel.within`; ties by id. */
+/**
+ * The nearest live thing with `sel.nearest`'s tag to `from` (px), not `excludeId`, within `sel.within`; ties by id.
+ * `accept(entity)`, when given, must also hold (the guards pass only things with health).
+ */
 export function findNearest(sel, from, world, excludeId = null, accept = null) {
     if (!from) return null;
     let best = null, bestD = Infinity;
@@ -700,7 +703,10 @@ export function compileEffects(list, ctx) {
         if (e.set) out.push({ type: 'changeEntityState', targetId: resolveId(e.set, ctx), state: e.state });
         else if (e.damage || e.heal) {
             const targetId = resolveTarget(e.damage ?? e.heal, ctx);
-            if (targetId) out.push({ type: KIT_HEALTH, targetId, delta: e.damage ? -e.amount : e.amount });
+            // `from` names who did it for a match's seat events (addendum A): a routine's or `when` reaction's
+            // subject (its @target), never the target itself; a verb has no subject (its credit is `by`).
+            const from = ctx.subject?.id && ctx.subject.id !== targetId ? ctx.subject.id : null;
+            if (targetId) out.push({ type: KIT_HEALTH, targetId, delta: e.damage ? -e.amount : e.amount, ...(from ? { from } : {}) });
         }
         else if (e.gain || e.spend) out.push({ type: KIT_STOCK, runtime: ctx.runtime, name: e.gain ?? e.spend, delta: e.gain ? e.amount : -e.amount });
         else if (e.give) out.push({ type: 'giveItem', actorId: ctx.actor.id, itemId: e.give, amount: e.count });

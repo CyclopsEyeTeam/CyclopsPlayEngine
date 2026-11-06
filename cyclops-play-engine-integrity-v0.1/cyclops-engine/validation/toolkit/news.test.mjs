@@ -178,3 +178,18 @@ test('looking changes nothing: a played match replays identically, looked at or 
     const replay = replayMatch(JSON.parse(JSON.stringify(looked.log())), { map: arena() });
     assert.equal(replay.same, true, replay.why);
 });
+
+test('a routine or `when` hit names its subject: the walker that struck the beacon', () => {
+    const match = createMatch({ map: quiet(), makeToken });
+    const a = match.join({ name: 'Ada' });
+    place(match, 'walker', { x: 8, y: 7 }, 'walker-s');
+    assert.ok(thing(match.look(a.token), 'beacon'), 'the seat sees the beacon');
+    // The arena's `when` STRIKING → routine `hit`: damage the beacon 2, remove @target.
+    match.engine.effectSystem.apply([{ type: 'changeEntityState', targetId: 'walker-s', state: 'STRIKING' }]);
+    assert.equal(match.world.getEntity('beacon').components.health.current, 18);
+    const events = strip(match.look(a.token).events);
+    assert.deepEqual(events.find((e) => e.what === 'hit'), { what: 'hit', who: 'walker-s', whom: 'beacon', amount: 2 });
+    // An effect with no subject (as the kit's start) names no who.
+    match.engine.effectSystem.apply(compileEffects([{ damage: 'beacon', amount: 1 }], { actor: match.runtime.actor, target: null, world: match.world, kit: match.kit, runtime: match.runtime }));
+    assert.deepEqual(strip(match.look(a.token).events).at(-1), { what: 'hit', whom: 'beacon', amount: 1 });
+});

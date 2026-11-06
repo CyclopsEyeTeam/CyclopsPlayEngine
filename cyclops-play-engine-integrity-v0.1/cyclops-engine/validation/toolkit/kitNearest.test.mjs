@@ -52,7 +52,8 @@ test('damage nearest resolves from the routine subject; skips itself and DESTROY
     ]);
     const runtime = makeKitRuntime(kit, { world, actor: { id: null, position: at(0, 0), components: {} } });
     const effects = runtime.run('bite', world.getEntity('seeker-1'));
-    assert.deepEqual(effects, [{ type: KIT_HEALTH, targetId: 'unit-a', delta: -3 }]);
+    // `from`: the routine's subject, which a match's seat events name as the hitter (addendum A).
+    assert.deepEqual(effects, [{ type: KIT_HEALTH, targetId: 'unit-a', delta: -3, from: 'seeker-1' }]);
     // Nothing within 2 m of a lone seeker: no effect at all.
     const far = fakeWorld([{ id: 'seeker-1', position: at(5, 5), tags: ['seeker', 'foe'] }, { id: 'unit-d', position: at(15, 5), tags: ['unit'] }]);
     assert.deepEqual(makeKitRuntime(kit, { world: far, actor: { id: null, position: at(0, 0), components: {} } }).run('bite', far.getEntity('seeker-1')), []);

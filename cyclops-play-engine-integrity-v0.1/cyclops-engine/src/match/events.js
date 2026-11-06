@@ -8,8 +8,11 @@
 //
 //   hit / healed  its own unit dealt it (who 'you') or took it (whom 'you'), or
 //                 the target was in its view (at its last look or now);
-//                 amount = health actually changed. A guard's shot names the guard
-//                 (who), plus by: 'you' when this seat's unit built it.
+//                 amount = health actually changed. who: the seat unit whose verb did
+//                 it, a guard, or a routine / `when` reaction's subject (a walker
+//                 striking the beacon). A guard's shot adds by: 'you' when this seat's
+//                 unit built it, and a built guard's hits reach its builder even when
+//                 the target is out of the builder's view.
 //   destroyed     a thing in its view (last look or now), or its own unit.
 //   spawned       a kit thing in its view now (never its own unit: that is 'back').
 //   down / back   its own unit destroyed / respawned.

@@ -324,3 +324,22 @@ test('item 10: a request whose Host is not 127.0.0.1:<port> or localhost:<port> 
     assert.equal(await host.exited, 0, 'the idle host exited although foreign requests kept coming');
     assert.ok(Date.now() - t0 < 2500, `exited after ${Date.now() - t0} ms`);
 });
+
+test('a stepped seat that falls silent while it owes its action is waited for it, so the others play on', async (t) => {
+    // Crystal Lighthouse 2 (7 Nov): one player's program quit without leaving and the stepped match stood still for everyone.
+    const host = await spawnHost(t, ['--game', gameCopy(t), '--seats', '2', '--seed', '5', '--seat-timeout-ms', '1500']);
+    const [a, b] = host.start.seats;
+    assert.equal((await post(host, '/join', { token: a, name: 'Ada' })).status, 200);
+    assert.equal((await post(host, '/join', { token: b, name: 'Bo' })).status, 200);
+    assert.equal((await post(host, '/act', { token: a, action: { do: 'wait', ms: 500 } })).status, 200);
+    const stuck = await post(host, '/act', { token: a, action: { do: 'wait', ms: 500 } });
+    assert.equal(stuck.status, 409, 'Bo has not acted, so the game has not moved');
+    let moved = false;
+    for (let i = 0; i < 40 && !moved; i++) {
+        await new Promise((r) => setTimeout(r, 100));
+        moved = (await post(host, '/act', { token: a, action: { do: 'wait', ms: 500 } })).status === 200;
+    }
+    assert.ok(moved, 'after Bo was silent past the timeout, Ada could act again');
+    assert.equal((await post(host, '/act', { token: b, action: { do: 'wait', ms: 200 } })).status, 200, 'Bo can come back and play');
+    host.child.kill();
+});

@@ -174,7 +174,7 @@ is in view, `orbit 300 0` turns your camera.
 **The stepped clock** (the default): the game moves on only when every seat has handed in an action, and each action (a click 150 ms, a wait up to
 10 s) keeps that seat busy for that much game time, so slow thinking is never punished. An act sent too early is refused with `still busy: your last
 action ends in <s> s` at no game time: with several seats it means "you are waiting for the other seats". Pause 0.1 s of real time, `look` again and
-resend (a `wait` is refused too while busy). A one-seat match advances at once. A seat that stops acting holds the match still, so `leave` when done;
+resend (a `wait` is refused too while busy). A one-seat match advances at once. A seat that stops acting holds the match still (after 5 minutes of silence the host waits 1 s in its name so the others play on; `--seat-timeout-ms` changes that, 0 turns it off), so `leave` when done;
 when every seat has left or every unit is out, the match ends. `match stop <address> <watch token>` ends a match started wrongly. Use `--clock real`
 for a person in a browser.
 

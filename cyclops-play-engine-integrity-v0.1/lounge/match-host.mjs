@@ -2,7 +2,7 @@
 // The loopback match host (G7): one multi-seat 3D match over HTTP on 127.0.0.1.
 //
 //   node lounge/match-host.mjs --game <folder> [--seats n] [--clock stepped|real]
-//        [--seed s] [--port 0] [--exit-on-end] [--idle-ms n] [--engine-root path]
+//        [--seed s] [--port 0] [--exit-on-end] [--idle-ms n] [--seat-timeout-ms n] [--engine-root path]
 //
 // <folder> holds game.json (a geometry map with a `kit` and a roster), optional
 // systems/*.js (default export: a { id, update(dt, ctx) } or a list of them) and
@@ -44,6 +44,8 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const DEFAULT_ENGINE_ROOT = join(HERE, '..', 'cyclops-engine');
 const END_GRACE_MS = 60_000;
 const IDLE_MS = 15 * 60_000;
+/** A stepped seat silent this long while it owes its action gets a 1 s wait in its name (--seat-timeout-ms; 0: never). */
+const SEAT_TIMEOUT_MS = 5 * 60_000;
 const MAX_BODY = 64 * 1024;
 
 class Refusal extends Error {}
@@ -119,7 +121,7 @@ export async function loadFolderGame(folder, { engineRoot = DEFAULT_ENGINE_ROOT 
 }
 
 function parseArgs(argv) {
-    const options = { game: null, seats: 2, clock: 'stepped', seed: null, port: 0, exitOnEnd: false, idleMs: IDLE_MS, engineRoot: DEFAULT_ENGINE_ROOT };
+    const options = { game: null, seats: 2, clock: 'stepped', seed: null, port: 0, exitOnEnd: false, idleMs: IDLE_MS, seatTimeoutMs: SEAT_TIMEOUT_MS, engineRoot: DEFAULT_ENGINE_ROOT };
     for (let i = 0; i < argv.length; i++) {
         const arg = argv[i];
         const value = () => { if (i + 1 >= argv.length) refuse(`${arg} needs a value`); return argv[++i]; };
@@ -130,6 +132,7 @@ function parseArgs(argv) {
         else if (arg === '--seed') options.seed = whole('--seed', value(), 0, 2 ** 31 - 1);
         else if (arg === '--port') options.port = whole('--port', value(), 0, 65535);
         else if (arg === '--idle-ms') options.idleMs = whole('--idle-ms', value(), 1, 2 ** 31 - 1);
+        else if (arg === '--seat-timeout-ms') options.seatTimeoutMs = whole('--seat-timeout-ms', value(), 0, 2 ** 31 - 1);
         else if (arg === '--engine-root') options.engineRoot = resolve(value());
         else if (arg === '--exit-on-end') options.exitOnEnd = true;
         else refuse(`unknown option ${arg}`);
@@ -224,6 +227,24 @@ export async function startHost(options) {
     const endPoll = setInterval(() => checkEnd(null), 100);
     endPoll.unref();
 
+    // A stepped match waits for every seat, so a player whose program quit without leaving held it still for everyone
+    // (Crystal Lighthouse 2, 7 Nov: one script crashed on a refused click). A seat that owes its action and has sent
+    // nothing for seatTimeoutMs of wall time is given a 1 s wait in its own name (logged like any act); its player can
+    // come back and play on. 0 turns this off.
+    const heard = new Map();
+    const STAND_IN = { do: 'wait', ms: 1000 };
+    const standIn = options.clock === 'stepped' && (options.seatTimeoutMs ?? SEAT_TIMEOUT_MS) > 0 ? setInterval(() => {
+        if (match.ended) return;
+        const cutoff = Date.now() - (options.seatTimeoutMs ?? SEAT_TIMEOUT_MS);
+        for (const token of joined) {
+            if ((heard.get(token) ?? 0) > cutoff) continue;
+            const seat = match.seat(token);
+            if (seat && !seat.out) match.act(token, STAND_IN);   // refused (no time spent) unless the seat owes an action
+        }
+        checkEnd(null);
+    }, 1000) : null;
+    standIn?.unref();
+
     const seatToken = (body) => {
         const token = typeof body.token === 'string' ? body.token : '';
         if (!seatTokens.includes(token)) return { error: [403, 'bad token: not a seat token of this match'] };
@@ -308,6 +329,7 @@ export async function startHost(options) {
         const auth = seatToken(body);
         if (auth.error) return fail(res, ...auth.error);
         const { token } = auth;
+        heard.set(token, Date.now());
         if (route === '/join') {
             if (joined.has(token)) return fail(res, 409, 'this token has already joined');
             bind = token;
